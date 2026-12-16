@@ -89,7 +89,7 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 
 .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:72px 32px}
 .wcard{display:block;color:#222;text-decoration:none}
-.wcard .media img{aspect-ratio:808/632;object-fit:cover}
+.wcard .media{border-radius:0;background:none;aspect-ratio:729/561}.wcard .media img{aspect-ratio:808/632;object-fit:cover;width:calc(100% * 808 / 729);max-width:none;margin:calc(-100% * 31 / 729) 0 0 calc(-100% * 39 / 729)}
 .wcard:hover .media img{transform:scale(1.03);filter:brightness(92%)}
 .wmeta{display:flex;align-items:center;gap:14px;margin-top:22px}
 .wmeta .tag{margin-left:auto}
