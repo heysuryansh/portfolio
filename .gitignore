@@ -1,0 +1,4 @@
+.DS_Store
+.vercel
+behance-exports/
+node_modules/
