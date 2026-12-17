@@ -77,7 +77,7 @@ function firstVisit(){
 
 /* 02 Connecting: case to case, only if the next page takes over 300ms */
 function caseToCase(){
-  var NAMES={'raven-ui':'Raven Design System','near-miss-reporting':'Near-miss reporting','raven-copilot':'Raven Copilot','studio':'Studio','flexcloud':'FlexCloud','design-inspire':'Design Inspire','valuater':'Valuater','bhumicheck':'BhūmiCheck'};
+  var NAMES={'raven-design-system':'Raven Design System','near-miss-reporting':'Near-miss reporting','raven-copilot':'Raven Copilot','studio':'Studio','flexcloud':'FlexCloud','design-inspire':'Design Inspire','valuater':'Valuater','bhumicheck':'BhūmiCheck'};
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a.nx,a.nc-btn');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     var key=(a.getAttribute('href')||'').replace(/[?#].*/,'').replace(/\.html$/,'').split('/').pop();if(!NAMES[key])return;
