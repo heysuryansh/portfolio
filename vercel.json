@@ -1,3 +1,7 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/work/raven-ui", "destination": "/work/raven-design-system", "permanent": true },
+    { "source": "/work/raven-ui.html", "destination": "/work/raven-design-system", "permanent": true }
+  ]
 }
