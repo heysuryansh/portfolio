@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Suryansh Srivastava · Senior Visual Designer & Design Engineer</title><meta name="description" content="Suryansh Srivastava, Senior Visual Designer and Design Engineer. Design systems, AI product interfaces and front-end, at Raven.">
+<title>Suryansh Srivastava · Senior Visual Designer & Design Engineer</title>
+<meta name="description" content="Suryansh Srivastava, Senior Visual Designer and Design Engineer. Design systems, AI product interfaces and front-end, at Raven.">
 <meta property="og:title" content="Suryansh Srivastava · Senior Visual Designer &amp; Design Engineer"><meta property="og:description" content="Suryansh Srivastava, Senior Visual Designer and Design Engineer. Design systems, AI product interfaces and front-end, at Raven.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23222'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet"><style>
@@ -89,7 +90,7 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 
 .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:72px 32px}
 .wcard{display:block;color:#222;text-decoration:none}
-.wcard .media{border-radius:0;background:none;aspect-ratio:729/561}.wcard .media img{aspect-ratio:808/632;object-fit:cover;width:calc(100% * 808 / 729);max-width:none;margin:calc(-100% * 31 / 729) 0 0 calc(-100% * 39 / 729)}
+.wcard .media{border-radius:0;background:none;aspect-ratio:808/574}.wcard .media img{aspect-ratio:808/632;object-fit:cover;width:100%;max-width:none;margin:calc(-100% * 58 / 808) 0 0 0}
 .wcard:hover .media img{transform:scale(1.03);filter:brightness(92%)}
 .wmeta{display:flex;align-items:center;gap:14px;margin-top:22px}
 .wmeta .tag{margin-left:auto}
@@ -99,6 +100,7 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 .links{display:flex;gap:28px;flex-wrap:wrap;font-size:16px;font-weight:500}
 .mail{font-size:clamp(26px,4.2vw,56px);font-weight:600;letter-spacing:-0.02em;color:#222;text-decoration:none;word-break:break-all}
 .mail:hover{opacity:.7}
+.cline{font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:#222;max-width:34em;margin:0 0 28px}.cbtns{display:flex;flex-wrap:wrap;gap:12px}
 .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:28px 40px 40px;max-width:1400px;margin:0 auto;font-size:13px;color:#6B6B6B;border-top:.5px solid #DEDEDE}
 @media (max-width:860px){.wgrid{grid-template-columns:1fr;gap:56px}.split{grid-template-columns:1fr!important;gap:28px!important}.wrap{padding:0 20px}.kv{grid-template-columns:1fr;gap:2px}.foot{padding:24px 20px 32px}.hdr .nav a.hide{display:none}.hdr .nav .btn{height:38px;padding:0 14px;font-size:14px}.hdr .nav a{white-space:nowrap}}
 </style><style>html,body{margin:0;background:#F8F8F8}
@@ -142,10 +144,40 @@ html.reflow main.fixed [style*="border-top:1px dotted #A7A7A7;padding-top:20px;d
  header.wrap .nav a[href$="#about"]{display:none}
  header.wrap{flex-wrap:nowrap!important;gap:12px!important}
 }
-</style></head><body class="home"><main class="pg">
+</style><style id="motion-glass">
+/* Liquid Glass: two places only. Nav pill + card label. No drop shadows, 0.5px edges. */
+.hdr{position:sticky;top:12px;z-index:60;margin-top:12px;max-width:1320px!important;padding:10px 12px 10px 22px!important;border-radius:999px;transition:background .4s ease,border-color .4s ease}
+.hdr.is-glass{background:rgba(248,248,248,.42);border:.5px solid rgba(255,255,255,.75);outline:.5px solid rgba(34,34,34,.10);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.35)}
+html.refract .hdr.is-glass{backdrop-filter:url(#lg-refract) blur(10px) saturate(170%)}
+.hdr:not(.is-glass){border:.5px solid transparent}
+@media (max-width:1360px){.hdr{margin-left:20px!important;margin-right:20px!important}}
+@media (max-width:860px){.hdr{margin-left:10px!important;margin-right:10px!important;top:8px;padding-left:16px!important}}
+.wcard .media{position:relative}
+/* Parallax: cover image moves inside its frame; hero drifts. */
+.wcard .media{overflow:hidden}.wcard .media img{will-change:transform;transform:scale(1.08)}
+.wcard:hover .media img{filter:brightness(94%)}
+.px-hero,.px-sub{will-change:transform,opacity}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.pv-note{position:fixed;right:12px;bottom:12px;z-index:70;font:500 12px/1.4 'Inter Tight',system-ui,sans-serif;color:#222;background:#fff;border:.5px solid #DEDEDE;border-radius:8px;padding:8px 10px;max-width:240px}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+</style><style id="breathing-space">
+/* Breathing space pass, Dec 17. Overrides only spacing. */
+.wrap{padding:0 clamp(20px,4vw,64px)}
+.block{margin-bottom:clamp(96px,12vw,200px)}
+#work>div:first-child,#valuelabs>div:first-child{margin-bottom:clamp(40px,5vw,80px)!important}
+.wgrid{gap:clamp(96px,9vw,168px) clamp(32px,4vw,72px)}
+.wmeta{margin-top:clamp(24px,2.2vw,32px)}
+.wline{margin:10px 0 24px;line-height:1.55}
+.kv{padding:18px 0}
+.split{gap:clamp(48px,6vw,96px)!important}
+#contact .cline{margin-bottom:36px}
+.foot{padding:36px clamp(20px,4vw,64px) 48px}
+@media (max-width:860px){.wgrid{grid-template-columns:1fr;gap:80px}.wline{margin-bottom:20px}.block{margin-bottom:96px}.split{gap:32px!important}}
+</style></head><body class="home"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refract" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="nb"/><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg><main class="pg">
 <header class="wrap hdr" style="padding-top:28px;padding-bottom:28px;display:flex;justify-content:space-between;align-items:center;gap:16px">
 <a href="index.html" style="font-size:16px;font-weight:600;color:#222;text-decoration:none;letter-spacing:-0.01em">Suryansh Srivastava</a>
-<nav class="nav" style="display:flex;gap:28px;align-items:center"><a href="#work">Work (04)</a><a class="hide" href="#about">About</a><a class="btn btn-solid" href="#contact" style="color:#fff">Get in touch</a></nav>
+<nav class="nav" style="display:flex;gap:28px;align-items:center"><a href="#work">Work (04)</a><a href="resume.html">Resume</a><a class="hide" href="#about">About</a><a class="btn btn-solid" href="#contact" style="color:#fff">Get in touch</a></nav>
 </header>
 <section class="wrap block">
 <p class="tag" style="margin:0 0 28px">Portfolio 2026</p>
@@ -180,7 +212,7 @@ html.reflow main.fixed [style*="border-top:1px dotted #A7A7A7;padding-top:20px;d
 <span class="lu wgo">View case study <span aria-hidden="true">→</span></span></a>
 </div>
 </section>
-<section id="valuelabs" class="wrap block"><style>.wcard.vl .media{background:#111}.wcard.vl .media img{width:100%;margin:0;aspect-ratio:729/561;object-fit:cover}</style><div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;gap:16px"><h2 class="h5">Work at ValueLabs, 2020 to 2022</h2><span class="num">(02)</span></div><div class="wgrid"><a class="wcard vl" href="work/flexcloud.html"><div class="media"><img src="https://indigoawards.s3.amazonaws.com/store/cover/8682/image/optimal-1b5318e015e351a45ab9e5076c515900.jpg" alt="FlexCloud Developer Portal case study cover" width="1400" height="1050" loading="lazy"></div><div class="wmeta"><span class="num">05</span><span class="ct">FlexCloud Developer Portal</span><span class="tag">Client work, InfoTrax</span></div><p class="wline">A door for the engineers who would build on a shared engine</p><span class="lu wgo">View case study <span aria-hidden="true">→</span></span></a><a class="wcard vl" href="work/design-inspire.html"><div class="media"><img src="https://indigoawards.s3.amazonaws.com/cache/cover/7034/image/2f48f882331c88cb44bc5d7e93d19b46.png" alt="Design Inspire case study cover" width="1400" height="1050" loading="lazy"></div><div class="wmeta"><span class="num">06</span><span class="ct">Design Inspire</span><span class="tag">Identity and event</span></div><p class="wline">One look for a talk series, its website and its online conference</p><span class="lu wgo">View case study <span aria-hidden="true">→</span></span></a></div></section><section id="about" class="wrap block">
+<section id="valuelabs" class="wrap block"><div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;gap:16px"><h2 class="h5">Work at ValueLabs, 2020 to 2022</h2><span class="num">(02)</span></div><div class="wgrid"><a class="wcard vl" href="work/flexcloud.html"><div class="media"><img src="media/flexcloud-cover.png" alt="FlexCloud Developer Portal case study cover" width="808" height="632" loading="lazy"></div><div class="wmeta"><span class="num">05</span><span class="ct">FlexCloud Developer Portal</span><span class="tag">Client work, InfoTrax</span></div><p class="wline">A door for the engineers who would build on a shared engine</p><span class="lu wgo">View case study <span aria-hidden="true">→</span></span></a><a class="wcard vl" href="work/design-inspire.html"><div class="media"><img src="media/design-inspire-cover.png" alt="Design Inspire case study cover" width="808" height="632" loading="lazy"></div><div class="wmeta"><span class="num">06</span><span class="ct">Design Inspire</span><span class="tag">Identity and event</span></div><p class="wline">One look for a talk series, its website and its online conference</p><span class="lu wgo">View case study <span aria-hidden="true">→</span></span></a></div></section><section id="about" class="wrap block">
 <div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px">
 <h2 class="h3">About</h2>
 <div>
@@ -189,18 +221,42 @@ html.reflow main.fixed [style*="border-top:1px dotted #A7A7A7;padding-top:20px;d
 <p class="p">I came to product work from fine art and visual design, and I still work like one: type, colour, motion and detail first. Lately I prototype and ship with AI-assisted development.</p>
 </div>
 <div style="margin-top:36px">
-<div class="kv"><span class="k">Now</span><span>Raven, AI for manufacturing</span></div>
-<div class="kv"><span class="k">Before</span><span>ValueLabs, 2020 to 2022</span></div>
-<div class="kv"><span class="k">Education</span><span>M.Des Visual Design, IIT Hyderabad<br>BFA, College of Art, Delhi University</span></div>
-<div class="kv"><span class="k">Tools</span><span>Figma, React, MUI, Storybook</span></div>
+<div class="kv"><span class="k">What I do</span><span>Visual design, design systems and front-end in React</span></div>
+<div class="kv"><span class="k">Background</span><span>BFA, College of Art, Delhi University, 2017<br>M.Des Visual Design, IIT Hyderabad, 2020</span></div>
+<div class="kv"><span class="k">Approach</span><span>I design things that explain themselves, then I build them, so what ships matches what was designed.</span></div>
+<div class="kv"><span class="k">Career</span><span>Raven, Product Designer, 2024 to now<br>Raven, Digital Product Designer, 2022 to 2024<br>ValueLabs, Senior Visual Designer to Senior Designer, 2020 to 2022<br>IIT Hyderabad, Teaching Assistant, 2018 to 2020</span></div>
+<div class="kv"><span class="k">Tools</span><span>Figma, React, MUI, Storybook, Chromatic</span></div>
 </div>
 </div>
 </div>
 </section>
 <section id="contact" class="wrap block">
 <h2 class="h3" style="margin-bottom:36px">Let's talk</h2>
-<a class="mail" href="mailto:heysuryansh@gmail.com">heysuryansh@gmail.com</a>
+<p class="cline">Open to Senior Visual Designer and Design Engineer roles. Email or call me.</p>
+<div class="cbtns"><a class="btn btn-solid" href="mailto:heysuryansh@gmail.com">Email me <span aria-hidden="true">→</span></a><a class="btn btn-line" href="tel:+919818139110">Call +91 98181 39110</a><a class="btn btn-line" href="resume.html">Resume</a></div>
 <div class="links" style="margin-top:36px"><a class="lu" href="https://www.behance.net/SuryanshSrivastava" rel="noopener">Behance</a><a class="lu" href="https://github.com/heysuryansh" rel="noopener">GitHub</a><a class="lu" href="https://www.linkedin.com/in/suryansh-srivastava" rel="noopener">LinkedIn</a></div>
 </section>
 <footer class="foot"><span>© 2026 Suryansh Srivastava</span><span>Plant names and data in the Raven case studies are mock.</span></footer>
-</main></body></html>
+</main><script>
+(()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(window.chrome&&CSS.supports('backdrop-filter','url(#x)'))document.documentElement.classList.add('refract');
+const hdr=document.querySelector('.hdr');
+const onGlass=()=>hdr&&hdr.classList.toggle('is-glass',scrollY>40);onGlass();addEventListener('scroll',onGlass,{passive:true});
+const rv=document.querySelectorAll('.wcard,#work h2,#valuelabs h2,#about h2,#contact h2');
+if(R){return}
+rv.forEach(e=>e.classList.add('rv'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});rv.forEach(e=>io.observe(e));
+const h1=document.querySelector('.h1');h1&&h1.classList.add('px-hero');const sub=document.querySelector('.hero-sub');sub&&sub.classList.add('px-sub');
+const imgs=[...document.querySelectorAll('.wcard .media img')];
+const k=matchMedia('(max-width:860px)').matches?.5:1;
+const st=imgs.map(()=>({c:0}));let hc=0;
+function tick(){const vh=innerHeight,y=scrollY;
+ const ht=Math.min(y,vh);hc+=(ht-hc)*.12;
+ if(h1){h1.style.transform=`translate3d(0,${hc*.22*k}px,0)`;h1.style.opacity=String(Math.max(.25,1-hc/vh*.9))}
+ if(sub)sub.style.transform=`translate3d(0,${hc*.1*k}px,0)`;
+ imgs.forEach((im,i)=>{const r=(im.closest('.wcard')||im.parentElement).getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
+  const p=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);const t=Math.max(-1,Math.min(1,p))*-16*k;
+  st[i].c+=(t-st[i].c)*.1;im.style.transform=`translate3d(0,${st[i].c}px,0) scale(1.08)`});
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick)})();
+</script></body></html>
