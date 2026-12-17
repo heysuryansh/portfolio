@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BhūmiCheck · Suryansh Srivastava</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23222'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="BhūmiCheck · Suryansh Srivastava">
+<meta property="og:description" content="BhūmiCheck: mark a point in India and get an honest property-buyer dossier from official and open data. Case study by Suryansh Srivastava.">
+<meta property="og:image" content="https://heysuryansh.vercel.app/media/bhumicheck-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+
 <meta name="claude:search" content="A portfolio case study for BhūmiCheck, a free open-source tool that turns a pin on a map of India into a property-buyer dossier from official and open data. The page plays a live product moment where the report builds section by section, and has a clickable document checklist. Light grey page, large uppercase Inter Tight headings, hairline rules and one orange accent.">
 <meta name="description" content="BhūmiCheck: an honest, open-data location dossier for Indian property buyers. Case study by Suryansh Srivastava.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,7 +52,7 @@ header.top nav a{text-decoration:none}
 .app{position:relative;background:var(--bg);border:.5px solid #CFCFCF;border-radius:10px;overflow:hidden}
 .tb{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#fff;border-bottom:.5px solid var(--line)}
 .mark{width:34px;height:34px;border:.5px solid #222;border-radius:6px;display:grid;place-items:center;font-weight:600;font-size:15px}
-.tb h4{margin:0;font-size:15px;font-weight:600;letter-spacing:.04em}
+.tb .tbn{margin:0;font-size:15px;font-weight:600;letter-spacing:.04em}
 .tb small{display:block;font-size:11px;color:var(--soft);line-height:1.3}
 .meta{margin-left:auto;text-align:right;font-size:11px;line-height:1.5;color:var(--soft);font-variant-numeric:tabular-nums}
 .meta b{color:#222;font-weight:600}
@@ -103,7 +109,7 @@ header.top nav a{text-decoration:none}
 .eight{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:.5px solid var(--ink)}
 .eight div{padding:22px 20px 26px 0;border-bottom:1px dotted var(--dot)}
 .eight b{display:block;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:10px}
-.eight h4{margin:0 0 6px;font-size:18px;font-weight:600;line-height:1.25}
+.eight h3{margin:0 0 6px;font-size:18px;font-weight:600;line-height:1.25}
 .eight p{margin:0;font-size:13.5px;line-height:1.5;color:var(--soft)}
 
 /* decisions */
@@ -144,7 +150,7 @@ header.top nav a{text-decoration:none}
 
 /* impact */
 .aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.aud h4{margin:0 0 8px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+.aud h3{margin:0 0 8px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
 .aud p{margin:0;font-size:15.5px;line-height:1.55}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 .stat{background:#fff;border:.5px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
@@ -215,7 +221,7 @@ footer{border-top:1px dotted var(--dot);padding-top:20px;padding-bottom:48px;dis
 <section class="wrap block" aria-label="Live product moment">
 <div class="stage">
 <div class="app" id="app">
- <div class="tb"><div class="mark">भू</div><div><h4>BHŪMICHECK</h4><small>Location insights and first-time buyer dossier · India</small></div>
+ <div class="tb"><div class="mark">भू</div><div><div class="tbn">BHŪMICHECK</div><small>Location insights and first-time buyer dossier · India</small></div>
   <div class="meta">SHEET <b id="sheet">—</b><br>DATUM <b>WGS-84</b></div></div>
  <div class="body">
   <div>
@@ -279,9 +285,9 @@ footer{border-top:1px dotted var(--dot);padding-top:20px;padding-bottom:48px;dis
  </div>
 </div>
 <div class="aud">
- <div class="card"><h4>For a first-time buyer in India</h4><p>Knows the area by name, not by survey number. Needs early warnings before paying a lawyer, and a list of the documents that are deal-breakers if missing.</p></div>
- <div class="card"><h4>For an NRI or OCI buyer</h4><p>Buying from another time zone, often through a power of attorney. Has extra rules on what they may buy and how the money moves, and fewer chances to walk the land.</p></div>
- <div class="card"><h4>For the data itself</h4><p>Air and amenities have open APIs. Zoning exists only as plan sheets. RERA and land title have no public API at all. The design had to show all three honestly.</p></div>
+ <div class="card"><h3>For a first-time buyer in India</h3><p>Knows the area by name, not by survey number. Needs early warnings before paying a lawyer, and a list of the documents that are deal-breakers if missing.</p></div>
+ <div class="card"><h3>For an NRI or OCI buyer</h3><p>Buying from another time zone, often through a power of attorney. Has extra rules on what they may buy and how the money moves, and fewer chances to walk the land.</p></div>
+ <div class="card"><h3>For the data itself</h3><p>Air and amenities have open APIs. Zoning exists only as plan sheets. RERA and land title have no public API at all. The design had to show all three honestly.</p></div>
 </div>
 
 <div style="margin-top:72px">
@@ -304,14 +310,14 @@ footer{border-top:1px dotted var(--dot);padding-top:20px;padding-bottom:48px;dis
  <p class="lg" style="margin:0">The report reads like a surveyor's drawing sheet: a title block with the sheet reference, date and datum, then numbered sections, each tagged with its source. It prints, and it exports a PDF that carries your ticked documents with it.</p>
 </div>
 <div class="eight">
- <div><b>01</b><h4>Location identity</h4><p>Place, ward, pin code, coordinates, elevation.</p></div>
- <div><b>02</b><h4>Environment</h4><p>Air quality, PM2.5, PM10, temperature, 7-day rain.</p></div>
- <div><b>03</b><h4>Risk flags</h4><p>Low-lying terrain, heavy rain ahead, possible coastal zone.</p></div>
- <div><b>04</b><h4>Amenities</h4><p>Nearest hospital, school, bank, pharmacy, station.</p></div>
- <div><b>05</b><h4>Zoning</h4><p>Land use at the pin and the master-plan sheet for the city.</p></div>
- <div><b>06</b><h4>RERA</h4><p>Your state's portal and five things to verify on it.</p></div>
- <div><b>07</b><h4>Documents</h4><p>18 papers for residents and 12 for NRI buyers.</p></div>
- <div><b>08</b><h4>Sources</h4><p>Every source, its licence, and what it cannot tell you.</p></div>
+ <div><b>01</b><h3>Location identity</h3><p>Place, ward, pin code, coordinates, elevation.</p></div>
+ <div><b>02</b><h3>Environment</h3><p>Air quality, PM2.5, PM10, temperature, 7-day rain.</p></div>
+ <div><b>03</b><h3>Risk flags</h3><p>Low-lying terrain, heavy rain ahead, possible coastal zone.</p></div>
+ <div><b>04</b><h3>Amenities</h3><p>Nearest hospital, school, bank, pharmacy, station.</p></div>
+ <div><b>05</b><h3>Zoning</h3><p>Land use at the pin and the master-plan sheet for the city.</p></div>
+ <div><b>06</b><h3>RERA</h3><p>Your state's portal and five things to verify on it.</p></div>
+ <div><b>07</b><h3>Documents</h3><p>18 papers for residents and 12 for NRI buyers.</p></div>
+ <div><b>08</b><h3>Sources</h3><p>Every source, its licence, and what it cannot tell you.</p></div>
 </div>
 </section>
 
@@ -368,9 +374,9 @@ footer{border-top:1px dotted var(--dot);padding-top:20px;padding-bottom:48px;dis
 <div class="secno"><b>04</b><span>What changed</span></div>
 <h2 class="h3" style="margin-bottom:48px">What the tool changes, and for whom</h2>
 <div class="aud">
- <div class="card"><h4>For a first-time buyer</h4><p>A starting brief on any locality in seconds, and a list of papers to ask for before paying anyone.</p></div>
- <div class="card"><h4>For an NRI buyer</h4><p>The rules that apply only to them, in one list, ready to share as a PDF with family or a lawyer back home.</p></div>
- <div class="card"><h4>For me as a designer</h4><p>Proof that a careful product can be built from public data alone, and that saying "we don't know" can be designed well.</p></div>
+ <div class="card"><h3>For a first-time buyer</h3><p>A starting brief on any locality in seconds, and a list of papers to ask for before paying anyone.</p></div>
+ <div class="card"><h3>For an NRI buyer</h3><p>The rules that apply only to them, in one list, ready to share as a PDF with family or a lawyer back home.</p></div>
+ <div class="card"><h3>For me as a designer</h3><p>Proof that a careful product can be built from public data alone, and that saying "we don't know" can be designed well.</p></div>
 </div>
 <div class="stats">
  <div class="stat"><span class="big">8</span><p>sections in one report, each loading on its own.</p></div>
