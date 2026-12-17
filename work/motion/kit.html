@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Live widget</title><meta name="robots" content="noindex"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:transparent}
+body{font-family:"Inter Tight",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;align-items:center;justify-content:center;padding:1px}
+.card{--bg:#121212;--fg:#f4f4f4;--mu:#8d8d8d;--ln:rgba(255,255,255,.14);--tl:rgba(255,255,255,.05);--a:#60C8ED;--at:#60C8ED;--ok:#5BD39A;--bad:#F07A6B;
+position:relative;width:100%;height:100%;max-width:380px;max-height:475px;background:var(--bg);color:var(--fg);border-radius:28px;box-shadow:inset 0 0 0 .5px var(--ln);overflow:hidden;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding:22px;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.card.light{--bg:#fff;--fg:#222;--mu:#8a8a8a;--ln:rgba(0,0,0,.16);--tl:#f4f4f4;--at:#137099;--ok:#1E8A5A;--bad:#C24A3A}
+.card.down{transform:scale(.985)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.ttl{font-size:14px;font-weight:600;letter-spacing:-.01em}
+.live{font-size:12px;color:var(--mu);display:flex;gap:6px;align-items:center}
+.live i{width:6px;height:6px;border-radius:50%;background:var(--a);animation:pl 1.6s ease-in-out infinite}
+@keyframes pl{50%{opacity:.35}}
+.big{font-size:30px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-top:14px;font-variant-numeric:tabular-nums}
+.sub{font-size:12px;color:var(--mu);margin-top:6px}
+.stg{flex:1;margin:18px 0 12px;position:relative;display:flex;flex-direction:column;gap:6px;justify-content:flex-end}
+.bot{display:flex;justify-content:space-between;font-size:12px;color:var(--mu)}
+.row{height:34px;border-radius:10px;background:var(--tl);box-shadow:inset 0 0 0 .5px var(--ln);display:flex;align-items:center;gap:10px;padding:0 12px;font-size:12.5px;transition:opacity .4s,transform .5s cubic-bezier(.16,1,.3,1),background .3s}
+.row.in{opacity:0;transform:translateY(10px)}
+.row .r{margin-left:auto;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mu);flex:none;transition:background .3s}
+.dot.ok{background:var(--ok)}.dot.wa{background:var(--a)}.dot.bad{background:var(--bad)}
+.tag{font-size:10px;font-weight:600;letter-spacing:.05em;padding:3px 7px;border-radius:999px;box-shadow:inset 0 0 0 .5px var(--ln);color:var(--mu);white-space:nowrap}
+.tag.lv{background:var(--fg);color:var(--bg);box-shadow:none}.tag.inf{color:var(--at);box-shadow:inset 0 0 0 .5px var(--a)}
+.btn{height:40px;border-radius:999px;border:0;background:var(--fg);color:var(--bg);font:500 13px "Inter Tight",sans-serif;transition:transform .12s,opacity .3s}
+.btn.dn{transform:scale(.95)}
+.bar{height:6px;border-radius:999px;background:var(--tl);box-shadow:inset 0 0 0 .5px var(--ln);overflow:hidden;position:relative}
+.bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--a);border-radius:999px;transition:width .7s cubic-bezier(.16,1,.3,1),left .7s cubic-bezier(.16,1,.3,1)}
+.toast{position:absolute;left:50%;bottom:4px;transform:translate(-50%,8px);opacity:0;font-size:12px;font-weight:500;background:var(--fg);color:var(--bg);padding:7px 12px;border-radius:999px;transition:all .35s cubic-bezier(.16,1,.3,1);white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.caret{display:inline-block;width:1px;height:13px;background:var(--a);vertical-align:middle;animation:pl 1s steps(1) infinite}
+.sk{background:linear-gradient(90deg,var(--tl),var(--ln),var(--tl));background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:6px;height:10px;width:60%}
+@keyframes sh{to{background-position:-200% 0}}
+.ring{width:150px;height:150px;margin:0 auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:34px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ring .v small{font-size:11px;color:var(--mu);font-weight:400;letter-spacing:0}
+.thumb{width:22px;height:22px;border-radius:6px;background:var(--ln);flex:none}
+.rng{position:relative;height:56px;margin-top:6px}
+.rng .bar{position:absolute;left:0;right:0;top:24px}
+.rng .lo,.rng .hi{position:absolute;top:0;font-size:11px;color:var(--mu);font-variant-numeric:tabular-nums;transition:left .7s cubic-bezier(.16,1,.3,1)}
+.rng .pin{position:absolute;top:16px;width:2px;height:22px;background:var(--fg);transition:left .7s cubic-bezier(.16,1,.3,1)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="card" id="c" tabindex="0" role="img"><div class="top"><span class="ttl" id="t"></span><span class="live"><i></i>Live</span></div><div class="big" id="b"></div><div class="sub" id="s"></div><div class="stg" id="g"></div><div class="bot"><span id="f">Mock data</span><span>Tap to replay</span></div></div>
+<script>
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const P=new URLSearchParams(location.search),K=P.get('c')||'fc-key';
+const C=document.getElementById('c'),T=document.getElementById('t'),B=document.getElementById('b'),S=document.getElementById('s'),G=document.getElementById('g');
+if(P.get('t')==='light')C.classList.add('light');
+let run=0;const sl=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+const h=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const row=(l,r,extra)=>{const e=h('div','row in',(extra||'')+'<span>'+l+'</span><span class="r">'+(r||'')+'</span>');G.appendChild(e);requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.remove('in')));return e};
+const count=async(el,from,to,ms,fmt,id)=>{const n=RM?1:Math.max(1,Math.round(ms/30));for(let i=1;i<=n;i++){if(id!==run)return;el.textContent=fmt(from+(to-from)*(1-Math.pow(1-i/n,3)));await sl(30)}};
+const inr=v=>'₹'+Math.round(v).toLocaleString('en-IN');
+const W={
+'fc-key':{t:'API keys',b:'Create a key',s:'Scoped to one environment',async run(id){
+ const r=row('<span class="mono" id="k"></span>','Sandbox','<span class="dot wa"></span>');const k=r.querySelector('#k');
+ const full='ixk_sbx_4f9a2c7e1b';for(let i=1;i<=full.length;i++){if(id!==run)return;k.innerHTML=full.slice(0,i)+'<span class="caret"></span>';await sl(55)}
+ await sl(500);if(id!==run)return;k.textContent='ixk_sbx_••••••••1b';r.querySelector('.dot').className='dot ok';
+ const sc=['orders.read','commissions.read','reports.write'];for(const x of sc){await sl(260);if(id!==run)return;row('<span class="mono">'+x+'</span>','Allowed','<span class="dot ok"></span>')}
+ await sl(400);const t=h('div','toast','Key copied');G.appendChild(t);await sl(30);t.classList.add('on');await sl(1600);t.classList.remove('on')}},
+'fc-env':{t:'Mock environment',b:'Test before going live',s:'A copy of the engine with sample data',async run(id){
+ const svc=['Distributors','Orders','Commissions','Reports'];const rs=svc.map(x=>row(x,'Waiting','<span class="dot"></span>'));
+ await sl(500);const bt=h('button','btn','Start sandbox');G.appendChild(bt);await sl(700);if(id!==run)return;bt.classList.add('dn');await sl(140);bt.classList.remove('dn');bt.textContent='Starting…';bt.style.opacity=.6;
+ for(const r of rs){await sl(520);if(id!==run)return;r.querySelector('.dot').className='dot wa';r.querySelector('.r').textContent='Seeding';await sl(380);r.querySelector('.dot').className='dot ok';r.querySelector('.r').textContent='Ready'}
+ bt.textContent='Sandbox ready';bt.style.opacity=1;B.textContent='Ready in 4.2 s'}},
+'fc-try':{t:'Try it',b:'Send a test call',s:'Real request shape, mock response',async run(id){
+ const rq=row('<span class="mono">GET /v2/orders?limit=3</span>','','<span class="tag">GET</span>');await sl(700);if(id!==run)return;
+ const st=row('Waiting for response','<span id="ms">0 ms</span>','<span class="dot wa"></span>');await count(st.querySelector('#ms'),0,184,900,v=>Math.round(v)+' ms',id);if(id!==run)return;
+ st.querySelector('.dot').className='dot ok';st.firstElementChild.nextElementSibling.textContent='200 OK';
+ for(const o of [['#10482','$42.50'],['#10481','$19.80'],['#10479','$126.00']]){await sl(260);if(id!==run)return;row('<span class="mono">'+o[0]+'</span>',o[1])}}},
+'fc-int':{t:'Integrations',b:'0 of 4 connected',s:'Each app connects on its own',async run(id){
+ const ap=['Distributor app','Back office','Payments','Reporting'];const rs=ap.map(x=>row(x,'Not connected','<span class="dot"></span>'));
+ let n=0;for(const r of rs){await sl(700);if(id!==run)return;r.querySelector('.dot').className='dot wa';r.querySelector('.r').textContent='Connecting';await sl(600);if(id!==run)return;
+  if(n===2&&!RM){r.querySelector('.dot').className='dot bad';r.querySelector('.r').textContent='Check the key';await sl(900);r.querySelector('.dot').className='dot wa';r.querySelector('.r').textContent='Retrying';await sl(600)}
+  r.querySelector('.dot').className='dot ok';r.querySelector('.r').textContent='Connected';n++;B.textContent=n+' of 4 connected'}}},
+'va-id':{t:'What is it?',b:'Matching…',s:'Candidates narrow as the photo is read',async run(id){
+ const c=[['Brass oil lamp, 1950s',38],['Brass diya, modern',27],['Temple bell',14]];const rs=c.map(x=>{const r=row(x[0],'<span>0%</span>','<span class="thumb"></span>');return r});
+ for(let i=0;i<rs.length;i++)count(rs[i].querySelector('.r span'),0,c[i][1],700,v=>Math.round(v)+'%',id);
+ await sl(1100);if(id!==run)return;const f=[[86],[9],[3]];for(let i=0;i<rs.length;i++)count(rs[i].querySelector('.r span'),c[i][1],f[i][0],900,v=>Math.round(v)+'%',id);
+ await sl(1000);if(id!==run)return;rs[1].style.opacity=.4;rs[2].style.opacity=.4;rs[0].style.boxShadow='inset 0 0 0 1px var(--a)';B.textContent='Brass oil lamp';S.textContent='86% match · AI estimate'}},
+'va-range':{t:'Estimated value',b:'₹0',s:'A range, not a single price',async run(id){
+ const w=h('div','rng','<span class="lo">₹0</span><span class="hi">₹0</span><div class="bar"><i></i></div><span class="pin"></span>');G.appendChild(w);
+ const lo=w.querySelector('.lo'),hi=w.querySelector('.hi'),bar=w.querySelector('.bar i'),pin=w.querySelector('.pin');
+ const set=(a,b,m)=>{bar.style.left=a+'%';bar.style.width=(b-a)+'%';lo.style.left=a+'%';hi.style.left='calc('+b+'% - 44px)';pin.style.left=m+'%'};set(0,100,50);lo.textContent='₹500';hi.textContent='₹40,000';
+ await sl(800);if(id!==run)return;set(20,80,48);lo.textContent='₹2,000';hi.textContent='₹18,000';count(B,0,6000,700,inr,id);
+ await sl(1000);if(id!==run)return;set(34,62,47);lo.textContent='₹3,500';hi.textContent='₹8,500';count(B,6000,5200,700,inr,id);
+ await sl(900);if(id!==run)return;for(const x of ['Age read from the patina','Maker mark not found','Condition: good']){await sl(300);if(id!==run)return;row(x,'')}}},
+'va-col':{t:'My collection',b:'₹0',s:'Total of the middle estimates',async run(id){
+ const it=[['Brass oil lamp','₹5,200',5200],['Pokémon card, Charizard','₹3,800',3800],['Madhubani print','₹2,400',2400],['Pocket watch','₹6,100',6100]];let tot=0;
+ for(const x of it){await sl(650);if(id!==run)return;row(x[0],x[1],'<span class="thumb"></span>');const a=tot;tot+=x[2];await count(B,a,tot,500,inr,id)}
+ S.textContent='4 items · saved on this device'}},
+'va-local':{t:'Stays with you',b:'Saved on this device',s:'No account, no upload of your list',async run(id){
+ const r=row('Pocket watch','<span class="sk" style="width:60px;display:inline-block"></span>','<span class="thumb"></span>');await sl(900);if(id!==run)return;r.querySelector('.r').textContent='₹6,100';
+ const s1=row('Browser storage','Saving','<span class="dot wa"></span>');await sl(700);if(id!==run)return;s1.querySelector('.dot').className='dot ok';s1.querySelector('.r').textContent='Saved';
+ const s2=row('Network','Offline','<span class="dot"></span>');await sl(900);if(id!==run)return;row('Collection opens','Still there','<span class="dot ok"></span>');
+ await sl(400);const t=h('div','toast','Works offline');G.appendChild(t);await sl(30);t.classList.add('on');await sl(1600);t.classList.remove('on')}},
+'bc-score':{t:'Buyer checklist',b:'',s:'Each tick moves the score',async run(id){
+ B.textContent='';const rg=h('div','ring','<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--tl)" stroke-width="8"/><circle id="ar" cx="60" cy="60" r="52" fill="none" stroke="var(--a)" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset="327" style="transition:stroke-dashoffset .6s cubic-bezier(.16,1,.3,1)"/></svg><div class="v"><span id="n">0</span><small>of 8 checked</small></div>');
+ G.style.justifyContent='flex-start';G.appendChild(rg);const ar=rg.querySelector('#ar'),n=rg.querySelector('#n');
+ const q=['Title deed seen','Encumbrance certificate','RERA number','Khata status'];const box=h('div','',null);box.style.cssText='display:flex;flex-direction:column;gap:6px;margin-top:10px';G.appendChild(box);
+ let k=0;for(const x of q){await sl(650);if(id!==run)return;const r=h('div','row',' <span class="dot ok"></span><span>'+x+'</span><span class="r">Done</span>');box.appendChild(r);if(box.children.length>2)box.firstElementChild.remove();k++;n.textContent=k;ar.style.strokeDashoffset=327-327*k/8}}},
+'bc-label':{t:'Three words of honesty',b:'Every value says how it was got',s:'Live, inference or a known gap',async run(id){
+ const v=[['Elevation','<span class="tag lv">LIVE</span>','921 m'],['Air quality','<span class="tag inf">INFERENCE</span>','Moderate'],['Flood history','<span class="tag">VERIFIED-GAP</span>','No open data'],['Nearest hospital','<span class="tag lv">LIVE</span>','1.2 km']];
+ for(const x of v){await sl(700);if(id!==run)return;const r=row(x[0],'<span class="sk" style="width:56px;display:inline-block"></span>');await sl(600);if(id!==run)return;r.querySelector('.r').innerHTML=x[2]+' '+x[1]}}},
+'bc-near':{t:'Nearest first',b:'Within 2.5 km',s:'Sorted by distance from the pin',async run(id){
+ const it=[['Metro station','1.8 km',1.8],['School','0.6 km',.6],['Hospital','1.2 km',1.2],['Bank','0.3 km',.3]];const rs=it.map(x=>row(x[0],x[1],'<span class="dot wa"></span>'));
+ await sl(1200);if(id!==run)return;const sorted=[...it.keys()].sort((a,b)=>it[a][2]-it[b][2]);
+ rs.forEach((r,i)=>{r.style.transform='translateY('+(sorted.indexOf(i)-i)*40+'px)';r.querySelector('.dot').className='dot ok'});
+ await sl(700);if(id!==run)return;B.textContent='Bank, 0.3 km'}},
+'bc-air':{t:'At the pin, right now',b:'Air, weather, elevation',s:'Air is a model estimate',async run(id){
+ const m=[['Temperature','°C',24,60],['Air quality index','',78,52],['Rain this week','mm',12,24],['Elevation','m',921,92]];
+ for(const x of m){await sl(450);if(id!==run)return;const w=h('div','',null);w.style.cssText='display:flex;flex-direction:column;gap:5px;margin-bottom:6px';
+  w.innerHTML='<div style="display:flex;justify-content:space-between;font-size:12.5px"><span>'+x[0]+'</span><span class="r" style="color:var(--mu);font-variant-numeric:tabular-nums">0</span></div><div class="bar"><i></i></div>';G.appendChild(w);
+  const v=w.querySelector('.r'),b=w.querySelector('.bar i');await sl(40);b.style.width=x[3]+'%';count(v,0,x[2],700,y=>Math.round(y)+(x[1]?' '+x[1]:''),id)}}}
+};
+const w=W[K]||W['fc-key'];document.title=w.t+' · live widget';C.setAttribute('aria-label',w.t+', live widget with mock data');
+async function go(){const id=++run;G.innerHTML='';G.removeAttribute('style');T.textContent=w.t;B.textContent=w.b;S.textContent=w.s;await sl(300);await w.run(id);if(RM)return;await sl(3200);if(id===run)go()}
+C.addEventListener('pointerdown',()=>C.classList.add('down'));C.addEventListener('pointerup',()=>{C.classList.remove('down');go()});C.addEventListener('pointerleave',()=>C.classList.remove('down'));
+C.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+go();
+</script></body></html>
