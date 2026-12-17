@@ -90,8 +90,8 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 
 .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:72px 32px}
 .wcard{display:block;color:#222;text-decoration:none}
-.wcard .media{border-radius:0;background:none;aspect-ratio:808/574}.wcard .media img{aspect-ratio:808/632;object-fit:cover;width:100%;max-width:none;margin:calc(-100% * 58 / 808) 0 0 0}
-.wcard:hover .media img{transform:scale(1.03);filter:brightness(92%)}
+.wcard .media{border-radius:0;background:none;aspect-ratio:808/582}.wcard .media img{aspect-ratio:808/632;object-fit:cover;width:100%;max-width:none;margin:calc(-100% * 50 / 808) 0 0 0}
+.wcard:hover .media img{transform:scale(1.02);filter:brightness(92%)}
 .wmeta{display:flex;align-items:center;gap:14px;margin-top:22px}
 .wmeta .tag{margin-left:auto}
 .wline{margin:8px 0 14px;font-size:16px;line-height:1.5;color:#444;max-width:520px}
@@ -154,7 +154,7 @@ html.refract .hdr.is-glass{backdrop-filter:url(#lg-refract) blur(10px) saturate(
 @media (max-width:860px){.hdr{margin-left:10px!important;margin-right:10px!important;top:8px;padding-left:16px!important}}
 .wcard .media{position:relative}
 /* Parallax: cover image moves inside its frame; hero drifts. */
-.wcard .media{overflow:hidden}.wcard .media img{will-change:transform;transform:scale(1.08)}
+.wcard .media{overflow:hidden}.wcard .media{will-change:transform}
 .wcard:hover .media img{filter:brightness(94%)}
 .px-hero,.px-sub{will-change:transform,opacity}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -247,7 +247,7 @@ if(R){return}
 rv.forEach(e=>e.classList.add('rv'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});rv.forEach(e=>io.observe(e));
 const h1=document.querySelector('.h1');h1&&h1.classList.add('px-hero');const sub=document.querySelector('.hero-sub');sub&&sub.classList.add('px-sub');
-const imgs=[...document.querySelectorAll('.wcard .media img')];
+const imgs=[...document.querySelectorAll('.wcard .media')];
 const k=matchMedia('(max-width:860px)').matches?.5:1;
 const st=imgs.map(()=>({c:0}));let hc=0;
 function tick(){const vh=innerHeight,y=scrollY;
@@ -256,7 +256,7 @@ function tick(){const vh=innerHeight,y=scrollY;
  if(sub)sub.style.transform=`translate3d(0,${hc*.1*k}px,0)`;
  imgs.forEach((im,i)=>{const r=(im.closest('.wcard')||im.parentElement).getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)return;
   const p=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);const t=Math.max(-1,Math.min(1,p))*-16*k;
-  st[i].c+=(t-st[i].c)*.1;im.style.transform=`translate3d(0,${st[i].c}px,0) scale(1.08)`});
+  st[i].c+=(t-st[i].c)*.1;im.style.transform=`translate3d(0,${st[i].c}px,0)`});
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick)})();
 </script></body></html>
