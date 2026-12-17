@@ -4,7 +4,7 @@ Senior Visual Designer and Design Engineer. This repo is the source of my portfo
 
 ## Case studies
 
-1. [Raven UI](work/raven-ui.html): one visual language for four safety products (design system).
+1. [Raven Design System](work/raven-ui.html): one visual language for four safety products (design system).
 2. [Near-miss reporting](work/near-miss-reporting.html): a reporting flow for plant floors, built on the same system.
 3. [Raven Copilot](work/raven-copilot.html): answers from a plant's own documents, with the page beside every claim.
 4. [Studio](work/studio.html): a desktop and phone app for my two open-source video agents, [product-studio](https://github.com/heysuryansh/product-studio) and [reel-maker](https://github.com/heysuryansh/reel-maker).
