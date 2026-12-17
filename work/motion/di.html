@@ -126,7 +126,7 @@ function base(card,tpl,fmt){
  o.loop=(frame,begin,offset)=>{o.size();addEventListener('resize',()=>{o.size();o.widths=null});let t0=0;
   const go=now=>{begin(now);t0=now};
   const tick=now=>{let t=now-t0;if(t>=LOOP){go(now);t=0}o.ctx.clearRect(0,0,o.W,o.H);frame(t);requestAnimationFrame(tick)};
-  setTimeout(()=>{go(performance.now());requestAnimationFrame(tick)},400+offset);
+  setTimeout(()=>{go(performance.now());if(still){o.ctx.clearRect(0,0,o.W,o.H);frame(LOOP*.7);return}requestAnimationFrame(tick)},400+offset);
   card.addEventListener('pointerdown',()=>{card.classList.add('down');go(performance.now())});
   ['pointerup','pointercancel','pointerleave'].forEach(n=>card.addEventListener(n,()=>card.classList.remove('down')));
   card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(performance.now())}})};
