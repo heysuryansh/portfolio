@@ -80,7 +80,7 @@ function caseToCase(){
   var NAMES={'raven-ui':'Raven Design System','near-miss-reporting':'Near-miss reporting','raven-copilot':'Raven Copilot','studio':'Studio','flexcloud':'FlexCloud','design-inspire':'Design Inspire','valuater':'Valuater','bhumicheck':'BhūmiCheck'};
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a.nx,a.nc-btn');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    var key=(a.getAttribute('href')||'').replace(/\.html.*/,'');if(!NAMES[key])return;
+    var key=(a.getAttribute('href')||'').replace(/[?#].*/,'').replace(/\.html$/,'').split('/').pop();if(!NAMES[key])return;
     var label=(document.title||'').split(' · ')[0].replace(' Developer Portal','')+' to '+NAMES[key];
     setTimeout(function(){
       style();var ov=document.createElement('div');ov.className='dl-ov dl-ct';ov.setAttribute('role','status');
@@ -145,4 +145,21 @@ function start(){
   holdMedia();resumeDownload();notFound();netChip();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+/* Reduced motion: hold every looping animation still on one finished frame */
+(function(){
+  if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: reduce)').matches||!document.getAnimations)return;
+  function hold(){document.getAnimations().forEach(function(a){
+    try{var t=a.effect&&a.effect.getTiming();if(!t||t.iterations!==Infinity||a.playState!=='running')return;
+      var d=+t.duration||0;a.pause();a.currentTime=(t.delay<=-1000)?0:d*0.7;}catch(e){}
+  });}
+  hold();setInterval(hold,400);
+  function stills(){document.querySelectorAll('img[src$=".gif"]').forEach(function(im){
+    var gif=im.getAttribute('src'),still=gif.replace(/\.gif$/,'-still.png'),b=document.createElement('button');
+    im.setAttribute('src',still);b.type='button';b.textContent='Play animation';
+    b.style.cssText='display:inline-block;margin:10px 0 0;padding:6px 12px;font:inherit;font-size:13px;color:inherit;background:transparent;border:.5px solid currentColor;border-radius:999px;cursor:pointer';
+    b.addEventListener('click',function(){var on=im.getAttribute('src')===still;im.setAttribute('src',on?gif:still);b.textContent=on?'Pause animation':'Play animation'});
+    im.insertAdjacentElement('afterend',b);
+  });}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',stills);else stills();
 })();
