@@ -88,6 +88,7 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 @media (max-width:640px){.dgrid,.stats{grid-template-columns:1fr}.dgrid .wide{grid-column:auto}}
 .pg :focus-visible{outline:2px solid #222;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){.pg *{transition:none !important}a.media:hover img{transform:none}}
+@media (max-width:640px){.swg{grid-template-columns:1fr 1fr!important;gap:24px 16px!important}.swg .sw{height:88px!important}}
 </style>
 <style>html,body{margin:0;background:#F8F8F8}
 a.lk{color:inherit;text-decoration:none}
@@ -287,7 +288,7 @@ html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;
 <h2 class="h3">Visual system</h2>
 <p class="lg" style="margin: 0">Quiet chrome, a grey stage, one colour per meaning. This page stays in one ink and one typeface so the product supplies the colour. The Raven Design System is not used here; this is personal work.</p>
 </div>
-<div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px">
+<div class="swg" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px">
 <div><div class="sw" style="background: #0b1b2b"></div><p class="ct" style="margin-top: 14px; font-size: 16px">Ink</p><p class="muted" style="margin: 0">#0B1B2B · yours</p></div>
 <div><div class="sw" style="background: #1556d4"></div><p class="ct" style="margin-top: 14px; font-size: 16px">Agent blue</p><p class="muted" style="margin: 0">#1556D4 · acting, proposing</p></div>
 <div><div class="sw" style="background: #1c1d1f"></div><p class="ct" style="margin-top: 14px; font-size: 16px">Stage</p><p class="muted" style="margin: 0">#1C1D1F · behind pictures</p></div>
