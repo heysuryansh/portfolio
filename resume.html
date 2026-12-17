@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume · Suryansh Srivastava</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23222'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='15' font-weight='700' fill='%23fff' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light}
+body{margin:0;background:#F8F8F8;color:#222;font:16px/1.55 "Inter Tight","Inter",system-ui,sans-serif;overflow-x:clip}
+a{color:#222}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
+.hdr{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;max-width:1320px;margin:0 auto}
+.hdr .name{font-weight:600;text-decoration:none;font-size:15px}
+nav{display:flex;gap:28px;align-items:center}
+nav a{text-decoration:none;font-size:14px;font-weight:500}
+nav a[aria-current]{opacity:.55}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#222;color:#fff!important;text-decoration:none;font-size:14px;font-weight:500;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible{outline:2px solid #222;outline-offset:3px}
+.btn.ghost{background:none;color:#222!important;border:.5px solid #222}
+.top{padding:72px 0 48px;border-bottom:.5px solid #222;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
+h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.02em;font-weight:600;margin:0}
+.role{font-size:20px;margin:16px 0 0;color:#444}
+.contact{display:flex;flex-direction:column;gap:6px;font-size:15px;justify-self:end;text-align:right}
+.contact a{text-decoration:none}
+.acts{display:flex;gap:12px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
+.sum{font-size:20px;line-height:1.5;max-width:860px;margin:40px 0 0}
+section.row{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:40px 0;border-bottom:.5px solid rgba(34,34,34,.35)}
+section.row>h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B;margin:4px 0 0}
+.job{padding:0 0 24px}.jh{display:flex;justify-content:space-between;gap:24px;align-items:baseline}
+.job+.job{padding-top:24px;border-top:1px dotted #A7A7A7}
+.job h3{font-size:18px;font-weight:600;margin:0}
+.job .co{color:#555}
+.job .yr{color:#6B6B6B;font-size:14px;white-space:nowrap;text-align:right}
+.job ul{margin:8px 0 0;padding-left:18px;color:#333}
+.job li{margin:4px 0}
+.job p{margin:6px 0 0;color:#333}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{display:flex;justify-content:space-between;gap:24px;padding-bottom:10px;border-bottom:1px dotted #A7A7A7}
+.list li:last-child{border:0}
+.list .yr{color:#6B6B6B;font-size:14px}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;margin:0;padding:0;list-style:none}
+.work a{font-weight:600}
+.work span{display:block;color:#555;font-size:15px}
+.skills{display:grid;gap:8px}
+.skills div{display:flex;gap:12px}.skills b{flex:none;font-weight:500;color:#6B6B6B;font-size:14px;width:120px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:32px 0 48px;color:#6B6B6B;font-size:13px}
+@media (max-width:860px){
+ .wrap,.hdr{padding-left:20px;padding-right:20px}
+ nav{gap:16px}
+ .top{grid-template-columns:1fr;padding-top:40px}
+ .contact{justify-self:start;text-align:left}.acts{justify-content:flex-start}
+ section.row{grid-template-columns:1fr;gap:16px}
+ .work{grid-template-columns:1fr}
+ .sum{font-size:18px}
+ .skills div{display:block}.skills b{display:block;width:auto}
+}
+@page{size:A4;margin:11mm 13mm}
+@media print{
+ body{background:#fff;font-size:9.5pt;line-height:1.36}
+ .hdr,.acts,.foot,.noprint{display:none!important}
+ .wrap{padding:0;max-width:none}
+ .top{padding:0 0 9pt;grid-template-columns:1.6fr 1fr;gap:16pt}
+ h1{font-size:28pt}.role{font-size:12pt;margin-top:6pt}
+ .contact{font-size:9.5pt;gap:2pt}
+ .sum{font-size:10pt;margin:9pt 0 0}
+ section.row{grid-template-columns:90pt 1fr;gap:16pt;padding:7pt 0}.job{break-inside:avoid}
+ section.row>h2{font-size:8pt}
+ .job{padding-bottom:5pt}.job+.job{padding-top:5pt}
+ .job h3{font-size:10.5pt}.job .yr,.list .yr{font-size:9pt}
+ .job ul{margin-top:3pt}.job li{margin:1pt 0}
+ .list{gap:4pt}.list li{padding-bottom:4pt}
+ .work{gap:6pt 16pt}.work span{font-size:9pt}
+ .skills{gap:3pt}.skills b{font-size:9pt;width:80pt}
+ a{text-decoration:none}
+}
+</style>
+</head>
+<body>
+<header class="hdr">
+<a class="name" href="index.html">Suryansh Srivastava</a>
+<nav><a href="index.html#work">Work (04)</a><a href="resume.html" aria-current="page">Resume</a><a class="btn" href="index.html#contact">Get in touch</a></nav>
+</header>
+<main class="wrap">
+<div class="top">
+<div>
+<h1>Suryansh Srivastava</h1>
+<p class="role">Senior Visual Designer and Design Engineer</p>
+</div>
+<div>
+<div class="contact">
+<span>Bengaluru, India</span>
+<a href="mailto:heysuryansh@gmail.com">heysuryansh@gmail.com</a>
+<a href="tel:+919818139110">+91 98181 39110</a>
+<a href="https://heysuryansh.vercel.app">heysuryansh.vercel.app</a>
+<a href="https://www.linkedin.com/in/suryansh-srivastava">linkedin.com/in/suryansh-srivastava</a>
+<a href="https://github.com/heysuryansh">github.com/heysuryansh</a>
+</div>
+<div class="acts"><a class="btn" href="resume.pdf" download="Suryansh-Srivastava-Resume.pdf">Download PDF</a></div>
+</div>
+</div>
+<p class="sum">I design things that explain themselves, then I build them. Six years of turning complex products into clear, crafted interfaces and carrying them from design tools to front-end code, grounded in fine art and visual design.</p>
+
+<section class="row">
+<h2>Experience</h2>
+<div>
+<div class="job"><div class="jh"><h3>Product Designer</h3><span class="yr">Jan 2024 to now</span></div><div class="co">Raven, AI for manufacturing, Bengaluru</div>
+<ul>
+<li>Built Raven's design system in React and MUI, now used by 4 products, with Storybook docs, Chromatic visual testing and an MCP server that connects it to AI tooling.</li>
+<li>Designed and built the near-miss reporting front-end for safety (HSE) teams, from chat and form reporting to analytics dashboards and PDF and Excel exports.</li>
+<li>Moved from Figma-first design to shipping production front-end with AI-assisted development; Figma stays for early exploration.</li>
+<li>Run pre-release QA across web and mobile so what ships matches what was designed.</li>
+</ul></div>
+<div class="job"><div class="jh"><h3>Digital Product Designer</h3><span class="yr">Oct 2022 to Jan 2024</span></div><div class="co">Raven, multi-channel notifications for developers, Bengaluru</div></div>
+<div class="job"><div class="jh"><h3>Senior Designer, earlier Senior Visual Designer</h3><span class="yr">Aug 2020 to Oct 2022</span></div><div class="co">ValueLabs, Hyderabad</div>
+<p>Work recognised at the VEGA Digital Awards and MUSE Creative Awards.</p></div>
+<div class="job"><div class="jh"><h3>Graduate Teaching Assistant</h3><span class="yr">Aug 2018 to Jul 2020</span></div><div class="co">Department of Design, IIT Hyderabad</div></div>
+<div class="job"><div class="jh"><h3>Visual Designer</h3><span class="yr">May to Jul 2019</span></div><div class="co">Svaya Robotics, brand identity and brand book</div></div>
+<div class="job"><div class="jh"><h3>Designer and illustrator</h3><span class="yr">2015 to 2017</span></div><div class="co">The Fantasy of Art Design Studio, New Delhi; digital comic artist for ICAI</div></div>
+</div>
+</section>
+
+<section class="row">
+<h2>Education</h2>
+<ul class="list">
+<li><span>M.Des, Visual Design, IIT Hyderabad</span><span class="yr">2018 to 2020</span></li>
+<li><span>BFA, Visual Communication, College of Art, Delhi University</span><span class="yr">2013 to 2017</span></li>
+</ul>
+</section>
+
+<section class="row">
+<h2>Selected work</h2>
+<ul class="work">
+<li><a href="work/raven-ui.html">Raven Design System</a><span>One visual language for four safety products</span></li>
+<li><a href="work/near-miss-reporting.html">Near-miss reporting</a><span>A reporting flow for plant floors, built on the same system</span></li>
+<li><a href="work/raven-copilot.html">Raven Copilot</a><span>Answers from a plant’s own documents, with the page beside every claim</span></li>
+<li><a href="work/studio.html">Studio</a><span>A desktop and phone app for two working video agents</span></li>
+</ul>
+</section>
+
+<section class="row">
+<h2>Skills</h2>
+<div class="skills">
+<div><b>Design</b>Visual design, design systems, interaction design, typography, motion, illustration</div>
+<div><b>Build</b>React, MUI, Storybook, Chromatic, MCP, AI-assisted development</div>
+<div><b>Tools</b>Figma, Adobe Illustrator, Photoshop, InDesign, After Effects, Premiere Pro</div>
+<div><b>Languages</b>English, Hindi</div>
+</div>
+</section>
+
+<section class="row">
+<h2>Awards</h2>
+<ul class="list">
+<li><span>Mario Miranda Award, College of Art, Delhi University</span><span class="yr">2017</span></li>
+<li><span>VEGA Digital Awards and MUSE Creative Awards, for ValueLabs work</span><span class="yr">2020 to 2022</span></li>
+</ul>
+</section>
+
+<footer class="foot"><span>© 2026 Suryansh Srivastava</span><a href="index.html">Back to work</a></footer>
+</main>
+</body>
+</html>
