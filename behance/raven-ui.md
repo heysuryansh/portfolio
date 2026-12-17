@@ -1,6 +1,6 @@
-# Behance post: Raven UI
+# Behance post: Raven Design System
 
-Title: Raven UI, one visual language for four safety products
+Title: Raven Design System, one visual language for four safety products
 Cover: raven-ui-cover.png (808 x 632)
 Creative fields: UI/UX, Interaction Design, Graphic Design
 Tools: Figma, React, Storybook
