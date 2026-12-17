@@ -50,7 +50,7 @@ async lmt6(w){const d=$(w,'.dlg'),ph=$(w,'.ph'),ty=$(w,'.ty'),car=$(w,'.caret'),
 };
 const started=new Set();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!started.has(e.target.id)){started.add(e.target.id);loops[e.target.id](e.target)}}),{threshold:.3});
-Object.keys(loops).forEach(id=>io.observe(document.getElementById(id)));
+Object.keys(loops).forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el)});
 }
 
 })();
