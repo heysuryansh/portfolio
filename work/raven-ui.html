@@ -126,6 +126,11 @@ html.reflow main.fixed .hero .hero-crop>.hero-show>div{box-shadow:none!important
 html.reflow main.fixed .hero .hero-stack>.hero-show>div{width:680px!important;height:440px!important}
 html.reflow main.fixed .hero .hero-stack>.hero-show>div>div:not(:last-child){display:none!important}
 html.reflow main.fixed .hero .hero-stack>.hero-show>div>div:last-child{left:0!important;top:0!important;box-shadow:none!important;border-radius:0!important}
+html.reflow main.fixed .hero .hero-crop.hero-stack>.hero-show{left:-177px!important;right:0!important}
+html.reflow main.fixed .hero .hero-stack>.hero-show>div{width:100%!important}
+html.reflow main.fixed .hero .hero-stack>.hero-show>div>div:last-child{width:100%!important}
+html.reflow main.fixed .hero .hero-stack>.hero-show>div>div:last-child>div{width:100%!important}
+@media (max-width:400px){html.reflow main.fixed .hero .hero-stack [style*="grid-template-columns:58px 1fr 136px 26px"]{grid-template-columns:1fr 128px 26px!important}html.reflow main.fixed .hero .hero-stack [style*="grid-template-columns:58px 1fr 136px 26px"]>:first-child{display:none!important}}
 html.reflow main.fixed .hero .hero-phone{height:460px!important;background:#E9E9E9!important}
 html.reflow main.fixed .hero .hero-phone>.hero-show{left:50%!important;top:24px!important;margin-left:-160px}
 html.reflow main.fixed .hero .hero-themes-m{order:5;display:block!important;margin-top:20px}
