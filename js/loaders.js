@@ -1,8 +1,8 @@
-/* Dot loaders: one dot family, one orange accent. Our own code. */
+/* Dot loaders: one dot family, one blue accent. Our own code. */
 (function(){
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
-function acc(a){return 'rgba(250,93,41,'+a+')'}
+function acc(a){return 'rgba(96,200,237,'+a+')'}
 function ink(a){return 'rgba(34,34,34,'+a+')'}
 function sphere(n){var p=[],g=Math.PI*(3-Math.sqrt(5));for(var i=0;i<n;i++){var y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=g*i;p.push([Math.cos(a)*r,y,Math.sin(a)*r])}return p}
 function rot(p,ry,rx){var X=p[0]*Math.cos(ry)+p[2]*Math.sin(ry),Z=-p[0]*Math.sin(ry)+p[2]*Math.cos(ry),Y=p[1]*Math.cos(rx)-Z*Math.sin(rx);Z=p[1]*Math.sin(rx)+Z*Math.cos(rx);return[X,Y,Z]}
