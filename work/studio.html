@@ -148,7 +148,7 @@ html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;
 
 <header class="wrap" style="padding-top: 28px; padding-bottom: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
 <a href="../index.html" style="font-size: 16px; font-weight: 600; color: #222; text-decoration: none; letter-spacing: -0.01em">Suryansh Srivastava</a>
-<nav class="nav" style="display: flex; gap: 28px; align-items: center"><a href="../index.html#work">Work<span style="font-size:11px;opacity:.7;margin-left:4px;vertical-align:top;font-variant-numeric:tabular-nums">06</span></a><a href="../index.html#about">About</a><a href="../index.html#contact" class="btn btn-solid" style="color: #fff; height: 42px; padding: 0 20px">Get in touch</a></nav>
+<nav class="nav" style="display: flex; gap: 28px; align-items: center"><a href="../index.html#work">Work<span style="font-size:11px;opacity:.7;margin-left:4px;vertical-align:top;font-variant-numeric:tabular-nums">06</span></a><a href="../index.html#about">About</a><a href="../index.html#contact" class="btn btn-solid" style="color: #fff; height: 42px; padding: 0 20px">Get In Touch</a></nav>
 </header>
 
 <section class="wrap" style="padding-top: 72px">
@@ -171,7 +171,18 @@ html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;
 </section>
 
 <section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
-<style>.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.gl.two{grid-template-columns:repeat(2,1fr)}.gl>div{border-top:.5px solid #222;padding-top:18px}.gl b{display:block;font-size:13px;line-height:20px;font-weight:500;color:#6F6F6F;margin-bottom:10px}.gl p{margin:0!important;font-size:17px;line-height:27px;font-weight:300;max-width:none!important}@media(max-width:860px){.gl,.gl.two{grid-template-columns:1fr;row-gap:28px}}.nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms cubic-bezier(.16,1,.3,1);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>My two video engines work end to end, but they live inside a coding agent. There is nowhere to see the plan, judge a caption by eye, or learn why the agent said no.</p></div><div><b>What I built</b><p>Studio, one app around both engines: a plan you approve, caption styles chosen on your own frame, checks you can see, and a phone for quick decisions. Solo: visual system, interaction and motion.</p></div><div><b>What changed</b><p>The engines run today, and I have published 4 reels on Instagram with them. The app itself is a 24-screen clickable prototype, and its impact is not yet measured.</p></div></div></div></section><section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
+<style>.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.gl.two{grid-template-columns:repeat(2,1fr)}.gl>div{border-top:.5px solid #222;padding-top:18px}.gl b{display:block;font-size:13px;line-height:20px;font-weight:500;color:#6F6F6F;margin-bottom:10px}.gl p{margin:0!important;font-size:17px;line-height:27px;font-weight:300;max-width:none!important}@media(max-width:860px){.gl,.gl.two{grid-template-columns:1fr;row-gap:28px}}.nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms cubic-bezier(.16,1,.3,1);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}
+/* one shared button */
+.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:'Inter Tight',system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms cubic-bezier(.16,1,.3,1),color 400ms cubic-bezier(.16,1,.3,1)}
+.btn:hover,a.lk[href$="#contact"]:hover,.b:hover{background:#383838!important;opacity:1!important}
+.btn-line,.btn.ghost{background:transparent!important;color:#222!important}
+.btn-line:hover,.btn.ghost:hover{background:#222!important;color:#fff!important}
+.nc-btn,.btn.nc-btn,.nx .d b{background:transparent!important;color:#fff!important;border-color:#fff!important}
+.nc:hover .nc-btn,.nx:hover .d b{background:#fff!important;color:#222!important}
+.nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
+@media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
+@media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{transition:none!important}}
+</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>My two video engines work end to end, but they live inside a coding agent. There is nowhere to see the plan, judge a caption by eye, or learn why the agent said no.</p></div><div><b>What I built</b><p>Studio, one app around both engines: a plan you approve, caption styles chosen on your own frame, checks you can see, and a phone for quick decisions. Solo: visual system, interaction and motion.</p></div><div><b>What changed</b><p>The engines run today, and I have published 4 reels on Instagram with them. The app itself is a 24-screen clickable prototype, and its impact is not yet measured.</p></div></div></div></section><section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
 <div>
 <div class="kv"><span class="k">Role</span><span>Solo. Engines, visual system, interaction and motion</span></div>
 <div class="kv"><span class="k">Engine</span><span>Product Studio and Reel Maker, my open-source video agents</span></div>
@@ -316,7 +327,7 @@ html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;
 <section class="wrap block">
 <div class="dark" style="display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
 <p class="h5" style="max-width: 760px">Both engines are open source. The app is the face I would give them.</p>
-<a href="https://github.com/heysuryansh" class="btn" style="border: 0.5px solid #fff; color: #fff">See the engines on GitHub <span aria-hidden="true">→</span></a>
+<a href="https://github.com/heysuryansh" class="btn" style="border: 0.5px solid #fff; color: #fff">See The Engines On GitHub <span aria-hidden="true">→</span></a>
 </div>
 </section>
 
@@ -327,7 +338,7 @@ html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;
 <div style="font-weight: 600; font-size: clamp(42px, 7vw, 110px); line-height: 1; text-transform: uppercase; margin-top: 20px; letter-spacing: -0.02em">FlexCloud</div>
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 56px">
 <p style="margin: 0; font-size: 18px; line-height: 28px; max-width: 520px">A developer portal for InfoTrax Systems, designed at ValueLabs.</p>
-<a class="btn nc-btn" href="flexcloud.html">View case study <span aria-hidden="true">↗</span></a>
+<a class="btn nc-btn" href="flexcloud.html">View Case Study <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 <div class="nc-foot" style="margin-top: 52px; display: flex; justify-content: space-between; gap: 32px; padding-top: 20px; flex-wrap: wrap; font-size: 14px">
