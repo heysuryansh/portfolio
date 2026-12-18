@@ -1,0 +1,59 @@
+/* Theme tokens. Light is the default; dark is opt-in and remembered. */
+:root{
+  --bg:#F8F8F8; --surface:#ffffff; --ink:#222222; --mut:#6b6b6b;
+  --line:#dedede; --dot:#a7a7a7; --accent:#137099; --band:#141414;
+  --hair:rgba(34,34,34,.2); --onBand:#f8f8f8;
+  --ink2:#444444; --dim:#9d9d9d;
+  --vzbg:#f1f1f1; --vztile:#2b2b2b; --vza:#1556d4;
+}
+html[data-theme="dark"]{
+  --bg:#0F0F0F; --surface:#191919; --ink:#EDEDED; --mut:#9a9a9a;
+  --line:#2C2C2C; --dot:#3a3a3a; --accent:#60C8ED; --band:#1C1C1C;
+  --hair:rgba(237,237,237,.22); --onBand:#f0f0f0;
+  --ink2:#C4C4C4; --dim:#8f8f8f;
+  --vzbg:#1E1E1E; --vztile:#4A4A4A; --vza:#6E9BFF;
+  color-scheme:dark;
+}
+html{color-scheme:light}
+
+/* theme switch */
+.tsw{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
+ border:.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);
+ cursor:pointer;padding:0;flex:none;transition:background .3s,color .3s,border-color .3s}
+.tsw:hover{background:var(--ink);color:var(--bg)}
+.tsw:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tsw svg{width:17px;height:17px;display:block}
+.tsw .moon{display:none}
+html[data-theme="dark"] .tsw .sun{display:none}
+html[data-theme="dark"] .tsw .moon{display:block}
+@media print{.tsw{display:none!important}}
+
+/* profile links in the header */
+.socs{display:flex;gap:8px;align-items:center}
+.soc{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex:none;
+ border:.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;
+ line-height:1;transition:background .3s,color .3s,border-color .3s}
+.soc svg{width:17px;height:17px;display:block}
+.soc:hover{background:var(--ink);color:var(--bg)}
+.soc:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:1100px){.socs{display:none}}
+
+/* custom tooltips on the header icon buttons */
+.soc[data-tip],.tsw[data-tip]{position:relative}
+@media (hover:hover){
+ .soc[data-tip]::after,.tsw[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;
+  transform:translateX(-50%) translateY(-4px);background:var(--ink);color:var(--bg);
+  font:500 12px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.01em;padding:8px 10px;border-radius:8px;
+  white-space:nowrap;opacity:0;pointer-events:none;z-index:80;transition:opacity .2s ease-out,transform .25s cubic-bezier(.2,.7,.2,1)}
+ .soc[data-tip]::before,.tsw[data-tip]::before{content:"";position:absolute;top:calc(100% + 6px);left:50%;
+  width:8px;height:8px;background:var(--ink);border-radius:2px;
+  transform:translateX(-50%) translateY(-4px) rotate(45deg);opacity:0;pointer-events:none;z-index:80;
+  transition:opacity .2s ease-out,transform .25s cubic-bezier(.2,.7,.2,1)}
+ .soc[data-tip]:hover::after,.tsw[data-tip]:hover::after,
+ .soc[data-tip]:focus-visible::after,.tsw[data-tip]:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+ .soc[data-tip]:hover::before,.tsw[data-tip]:hover::before,
+ .soc[data-tip]:focus-visible::before,.tsw[data-tip]:focus-visible::before{opacity:1;transform:translateX(-50%) translateY(0) rotate(45deg)}
+}
+@media (prefers-reduced-motion:reduce){.soc[data-tip]::after,.soc[data-tip]::before,.tsw[data-tip]::after,.tsw[data-tip]::before{transition:none}}
+@media print{.soc[data-tip]::after,.soc[data-tip]::before,.tsw[data-tip]::after,.tsw[data-tip]::before{display:none!important}}
+@media print{.socs{display:none!important}}

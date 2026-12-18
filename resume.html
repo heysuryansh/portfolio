@@ -8,70 +8,82 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/theme.css">
+<script src="js/theme.js"></script>
 <style>
 *{box-sizing:border-box;min-width:0}
-html{color-scheme:light}
-body{margin:0;background:#F8F8F8;color:#222;font:16px/1.55 "Inter Tight","Inter",system-ui,sans-serif;overflow-x:clip}
-a{color:#222}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight","Inter",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ink)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px}
 .hdr{display:flex;justify-content:space-between;align-items:center;padding:24px 40px;max-width:1320px;margin:0 auto}
 .hdr .name{font-weight:600;text-decoration:none;font-size:15px}
 nav{display:flex;gap:28px;align-items:center}
 nav a{text-decoration:none;font-size:14px;font-weight:500}
 nav a[aria-current]{opacity:.55}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:#222;color:#fff!important;text-decoration:none;font-size:14px;font-weight:500;border:0;cursor:pointer}
-.btn:focus-visible,a:focus-visible{outline:2px solid #222;outline-offset:3px}
-.btn.ghost{background:none;color:#222!important;border:.5px solid #222}
-.top{padding:72px 0 48px;border-bottom:.5px solid #222;display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg)!important;text-decoration:none;font-size:14px;font-weight:500;border:0;cursor:pointer}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btn.ghost{background:none;color:var(--ink)!important;border:.5px solid var(--ink)}
+.top{padding:72px 0 48px;border-bottom:.5px solid var(--ink);display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
 h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.02em;font-weight:600;margin:0}
-.role{font-size:20px;margin:16px 0 0;color:#444}
+.role{font-size:20px;margin:16px 0 0;color:var(--ink2)}
 .contact{display:flex;flex-direction:column;gap:6px;font-size:15px;justify-self:end;text-align:right}
 .contact a{text-decoration:none}
+.contact>*{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px}
+.contact .ci{width:16px;height:16px;flex:none;fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .acts{display:flex;gap:12px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
 .sum{font-size:20px;line-height:1.5;max-width:860px;margin:40px 0 0}
-section.row{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:40px 0;border-bottom:.5px solid rgba(34,34,34,.35)}
-section.row>h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:#6B6B6B;margin:4px 0 0}
+section.row{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:40px 0;border-bottom:.5px solid var(--hair)}
+section.row>h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:4px 0 0}
 .job{padding:0 0 24px}.jh{display:flex;justify-content:space-between;gap:24px;align-items:baseline}
-.job+.job{padding-top:24px;border-top:1px dotted #A7A7A7}
+.job+.job{padding-top:24px;border-top:1px dotted var(--dot)}
 .job h3{font-size:18px;font-weight:600;margin:0}
-.job .co{color:#555}
-.job .yr{color:#6B6B6B;font-size:14px;white-space:nowrap;text-align:right}
-.job ul{margin:8px 0 0;padding-left:18px;color:#333}
+.job .co{color:var(--ink2);position:relative;display:flex;align-items:center;gap:10px}
+.job .lg{position:absolute;right:100%;margin-right:10px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:7px;border:.5px solid var(--hair);display:grid;place-items:center;overflow:hidden;font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--ink);flex:none;line-height:1}
+.job .lg img{width:100%;height:100%;object-fit:contain;padding:3px;display:block}
+.job .lg:has(img) i{display:none}
+.job .lg i{font-style:normal}
+html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
+.job .yr{color:var(--mut);font-size:14px;white-space:nowrap;text-align:right}
+.job ul{margin:8px 0 0;padding-left:18px;color:var(--ink2)}
 .job li{margin:4px 0}
-.job p{margin:6px 0 0;color:#333}
+.job p{margin:6px 0 0;color:var(--ink2)}
 .list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.list li{display:flex;justify-content:space-between;gap:24px;padding-bottom:10px;border-bottom:1px dotted #A7A7A7}
+.list li{display:flex;justify-content:space-between;gap:24px;padding-bottom:10px;border-bottom:1px dotted var(--dot)}
 .list li:last-child{border:0}
-.list .yr{color:#6B6B6B;font-size:14px}
+.list .yr{color:var(--mut);font-size:14px}
 .work{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;margin:0;padding:0;list-style:none}
 .work a{font-weight:600}
-.work span{display:block;color:#555;font-size:15px}
+.work span{display:block;color:var(--ink2);font-size:15px}
 .skills{display:grid;gap:8px}
-.skills div{display:flex;gap:12px}.skills b{flex:none;font-weight:500;color:#6B6B6B;font-size:14px;width:120px}
-.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:32px 0 48px;color:#6B6B6B;font-size:13px}
+.skills div{display:flex;gap:12px}.skills b{flex:none;font-weight:500;color:var(--mut);font-size:14px;width:120px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:32px 0 48px;color:var(--mut);font-size:13px}
 @media (max-width:860px){
  .wrap,.hdr{padding-left:20px;padding-right:20px}
  nav{gap:16px}
  .top{grid-template-columns:1fr;padding-top:40px}
- .contact{justify-self:start;text-align:left}.acts{justify-content:flex-start}
+ .contact{justify-self:start;text-align:left}.contact>*{justify-content:flex-start}.acts{justify-content:flex-start}
  section.row{grid-template-columns:1fr;gap:16px}
  .work{grid-template-columns:1fr}
+ .job .lg{position:static;transform:none;margin-right:0}
  .sum{font-size:18px}
  .skills div{display:block}.skills b{display:block;width:auto}
 }
 @page{size:A4;margin:11mm 13mm}
 @media print{
- body{background:#fff;font-size:9.5pt;line-height:1.36}
+ :root,html[data-theme="dark"]{--bg:#fff;--surface:#fff;--ink:#222;--ink2:#333;--mut:#6B6B6B;--line:#dedede;--dot:#A7A7A7;--hair:rgba(34,34,34,.35)}
+ body{background:#fff;color:#222;font-size:9.5pt;line-height:1.36}
  .hdr,.acts,.foot,.noprint{display:none!important}
  .wrap{padding:0;max-width:none}
  .top{padding:0 0 9pt;grid-template-columns:1.6fr 1fr;gap:16pt}
  h1{font-size:28pt}.role{font-size:12pt;margin-top:6pt}
- .contact{font-size:9.5pt;gap:2pt}
+ .contact{font-size:9.5pt;gap:2pt}.contact .ci{width:9pt;height:9pt}.contact>*{gap:5pt}
  .sum{font-size:10pt;margin:9pt 0 0}
  section.row{grid-template-columns:90pt 1fr;gap:16pt;padding:7pt 0}.job{break-inside:avoid}
  section.row>h2{font-size:8pt}
  .job{padding-bottom:5pt}.job+.job{padding-top:5pt}
  .job h3{font-size:10.5pt}.job .yr,.list .yr{font-size:9pt}
+ .job .co{gap:6pt}.job .lg{width:13pt;height:13pt;border-radius:3.5pt;font-size:6pt;margin-right:3pt}
+ .job .lg img{filter:none!important}
  .job ul{margin-top:3pt}.job li{margin:1pt 0}
  .list{gap:4pt}.list li{padding-bottom:4pt}
  .work{gap:6pt 16pt}.work span{font-size:9pt}
@@ -80,10 +92,10 @@ section.row>h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-sp
 }
 
 /* one shared button */
-.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:'Inter Tight',system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms cubic-bezier(.16,1,.3,1),color 400ms cubic-bezier(.16,1,.3,1)}
-.btn:hover,a.lk[href$="#contact"]:hover,.b:hover{background:#383838!important;opacity:1!important}
-.btn-line,.btn.ghost{background:transparent!important;color:#222!important}
-.btn-line:hover,.btn.ghost:hover{background:#222!important;color:#fff!important}
+.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:'Inter Tight',system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid var(--ink)!important;background:var(--ink)!important;color:var(--bg)!important;opacity:1!important;box-shadow:none!important;transition:background 400ms cubic-bezier(.16,1,.3,1),color 400ms cubic-bezier(.16,1,.3,1)}
+.btn:hover,a.lk[href$="#contact"]:hover,.b:hover{background:var(--ink2)!important;opacity:1!important}
+.btn-line,.btn.ghost{background:transparent!important;color:var(--ink)!important}
+.btn-line:hover,.btn.ghost:hover{background:var(--ink)!important;color:var(--bg)!important}
 .nc-btn,.btn.nc-btn,.nx .d b{background:transparent!important;color:#fff!important;border-color:#fff!important}
 .nc:hover .nc-btn,.nx:hover .d b{background:#fff!important;color:#222!important}
 .nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
@@ -93,11 +105,26 @@ section.row>h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-sp
 @media (max-width:440px){header.hdr nav a[aria-current="page"]{display:none!important}}
 @media (max-width:560px){html,body{overflow-x:clip}}
 </style>
-</head>
+<style>
+/* resume header: back control and page title */
+.hleft{display:flex;align-items:center;gap:14px;min-width:0}
+.hdr .back{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:.5px solid var(--ink);border-radius:999px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;background:transparent;transition:background .3s,color .3s}
+.hdr .back:hover{background:var(--ink);color:var(--bg)}
+@media print{.hdr .back,.hdr .tsw{display:none!important}}
+.hdr .back .bk{font-size:15px;line-height:1}
+.hdr .ptitle{font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
+@media (max-width:560px){.hdr .ptitle{font-size:20px}.hleft{gap:10px}}
+</style></head>
 <body>
 <header class="hdr">
-<a class="name" href="/">Suryansh Srivastava</a>
-<nav><a href="/#work">Work<span style="font-size:11px;opacity:.7;margin-left:4px;vertical-align:top;font-variant-numeric:tabular-nums">09</span></a><a href="/resume" aria-current="page">Resume</a><a class="btn" href="/#contact">Get In Touch</a></nav>
+<div class="hleft">
+<a class="back" href="/" aria-label="Back"><span class="bk" aria-hidden="true">&#8592;</span></a>
+<span class="ptitle">Resume</span>
+</div>
+<button class="tsw" type="button" aria-label="Switch theme" data-tip="Light or dark" aria-pressed="false">
+<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.8 12H5M19 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
+<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"/></svg>
+</button>
 </header>
 <main class="wrap">
 <div class="top">
@@ -107,12 +134,12 @@ section.row>h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-sp
 </div>
 <div>
 <div class="contact">
-<span>Bengaluru, India</span>
-<a href="mailto:heysuryansh@gmail.com">heysuryansh@gmail.com</a>
-<a href="tel:+919818139110">+91 98181 39110</a>
-<a href="https://heysuryansh.vercel.app">heysuryansh.vercel.app</a>
-<a href="https://www.linkedin.com/in/suryansh-srivastava">linkedin.com/in/suryansh-srivastava</a>
-<a href="https://github.com/heysuryansh">github.com/heysuryansh</a>
+<span><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bengaluru, India</span>
+<a href="mailto:heysuryansh@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>heysuryansh@gmail.com</a>
+<a href="tel:+919818139110"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+91 98181 39110</a>
+<a href="https://heysuryansh.vercel.app"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>heysuryansh.vercel.app</a>
+<a href="https://www.linkedin.com/in/suryansh-srivastava"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>linkedin.com/in/suryansh-srivastava</a>
+<a href="https://github.com/heysuryansh"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.2-6.3-2.7M15 21v-3.5a3 3 0 0 0-.9-2.4c2.9-.3 5.9-1.4 5.9-6.3a4.9 4.9 0 0 0-1.3-3.4 4.6 4.6 0 0 0-.1-3.4s-1.1-.3-3.5 1.3a12 12 0 0 0-6.3 0C6.4 2 5.3 2.3 5.3 2.3a4.6 4.6 0 0 0-.1 3.4A4.9 4.9 0 0 0 3.9 9.1c0 4.9 3 6 5.9 6.3A3 3 0 0 0 9 17.8V21"/></svg>github.com/heysuryansh</a>
 </div>
 <div class="acts"><a class="btn" href="resume.pdf" download="Suryansh-Srivastava-Resume.pdf">Download PDF</a></div>
 </div>
@@ -122,19 +149,19 @@ section.row>h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-sp
 <section class="row">
 <h2>Experience</h2>
 <div>
-<div class="job"><div class="jh"><h3>Product Designer</h3><span class="yr">Jan 2024 to now</span></div><div class="co">Raven, AI for manufacturing, Bengaluru</div>
+<div class="job"><div class="jh"><h3>Product Designer</h3><span class="yr">Jan 2024 to now</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/raven.svg" alt="" onerror="this.remove()"><i>R</i></span>Raven, AI for manufacturing, Bengaluru</div>
 <ul>
 <li>Built Raven's design system in React and MUI, now used by 4 products, with Storybook docs, Chromatic visual testing and an MCP server that connects it to AI tooling.</li>
 <li>Designed and built the near-miss reporting front-end for safety (HSE) teams, from chat and form reporting to analytics dashboards and PDF and Excel exports.</li>
 <li>Moved from Figma-first design to shipping production front-end with AI-assisted development; Figma stays for early exploration.</li>
 <li>Run pre-release QA across web and mobile so what ships matches what was designed.</li>
 </ul></div>
-<div class="job"><div class="jh"><h3>Digital Product Designer</h3><span class="yr">Oct 2022 to Jan 2024</span></div><div class="co">Raven, multi-channel notifications for developers, Bengaluru</div></div>
-<div class="job"><div class="jh"><h3>Senior Designer, earlier Senior Visual Designer</h3><span class="yr">Aug 2020 to Oct 2022</span></div><div class="co">ValueLabs, Hyderabad</div>
+<div class="job"><div class="jh"><h3>Digital Product Designer</h3><span class="yr">Oct 2022 to Jan 2024</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/raven.svg" alt="" onerror="this.remove()"><i>R</i></span>Raven, multi-channel notifications for developers, Bengaluru</div></div>
+<div class="job"><div class="jh"><h3>Senior Designer, earlier Senior Visual Designer</h3><span class="yr">Aug 2020 to Oct 2022</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/valuelabs.svg" alt="" onerror="this.remove()"><i>VL</i></span>ValueLabs, Hyderabad</div>
 <p>Work recognised at the VEGA Digital Awards and MUSE Creative Awards.</p></div>
-<div class="job"><div class="jh"><h3>Graduate Teaching Assistant</h3><span class="yr">Aug 2018 to Jul 2020</span></div><div class="co">Department of Design, IIT Hyderabad</div></div>
-<div class="job"><div class="jh"><h3>Visual Designer</h3><span class="yr">May to Jul 2019</span></div><div class="co">Svaya Robotics, brand identity and brand book</div></div>
-<div class="job"><div class="jh"><h3>Designer and illustrator</h3><span class="yr">2015 to 2017</span></div><div class="co">The Fantasy of Art Design Studio, New Delhi; digital comic artist for ICAI</div></div>
+<div class="job"><div class="jh"><h3>Graduate Teaching Assistant</h3><span class="yr">Aug 2018 to Jul 2020</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/iith.svg" alt="" onerror="this.remove()"><i>IIT</i></span>Department of Design, IIT Hyderabad</div></div>
+<div class="job"><div class="jh"><h3>Visual Designer</h3><span class="yr">May to Jul 2019</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/svaya.svg" alt="" onerror="this.remove()"><i>SR</i></span>Svaya Robotics, brand identity and brand book</div></div>
+<div class="job"><div class="jh"><h3>Designer and illustrator</h3><span class="yr">2015 to 2017</span></div><div class="co"><span class="lg" aria-hidden="true">FA</span>The Fantasy of Art Design Studio, New Delhi; digital comic artist for ICAI</div></div>
 </div>
 </section>
 
@@ -177,5 +204,6 @@ section.row>h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-sp
 <footer class="foot"><span>© 2026 Suryansh Srivastava</span><a href="/">Back to work</a></footer>
 </main>
 <script src="/js/loaders.js" defer></script>
+<script src="js/theme.js" defer></script>
 </body>
 </html>
