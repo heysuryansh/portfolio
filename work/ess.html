@@ -178,13 +178,47 @@ html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;
 @media (max-width:900px){.vstage{grid-template-columns:1fr;padding:24px;gap:28px;justify-items:center}.vphone2{width:100%;max-width:340px}.vhero,.vtwo{grid-template-columns:1fr!important;gap:28px!important}}
 @media (prefers-reduced-motion: reduce){.vstage .vline{animation:none}}
 </style>
-</head><body class="case"><script src="../js/loaders.js"></script><main class="cs fluid">
+<link rel="stylesheet" href="../css/theme.css"><script src="../js/theme.js"></script><style id="dark-case">
+html[data-theme="dark"],html[data-theme="dark"] body,html[data-theme="dark"] .pg{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] header a[href="/"],html[data-theme="dark"] header .nav a:not(.btn){color:var(--ink)!important}
+html[data-theme="dark"] .muted,html[data-theme="dark"] .kv .k,html[data-theme="dark"] .no b,html[data-theme="dark"] .gl b,html[data-theme="dark"] .stat .lab,html[data-theme="dark"] .fix .lab,html[data-theme="dark"] .fix .fb,html[data-theme="dark"] .fix .fb b,html[data-theme="dark"] .dnot,html[data-theme="dark"] .vmeta,html[data-theme="dark"] .vfield,html[data-theme="dark"] .vr i,html[data-theme="dark"] .ksn,html[data-theme="dark"] p[style*="#6B6B6B" i]{color:var(--mut)!important}
+html[data-theme="dark"] .dnot b,html[data-theme="dark"] .dline,html[data-theme="dark"] .no{color:var(--ink)}
+html[data-theme="dark"] .fix .fa b{color:var(--accent)}
+html[data-theme="dark"] .pg :focus-visible{outline-color:var(--ink)}
+html[data-theme="dark"] .tag{background:var(--ink);color:var(--bg)}
+html[data-theme="dark"] .chip{background:var(--surface);color:var(--ink)}
+html[data-theme="dark"] .chip[style*="border"]{background:transparent!important;border-color:var(--hair)!important}
+html[data-theme="dark"] .card,html[data-theme="dark"] .dcard,html[data-theme="dark"] .stat,html[data-theme="dark"] .fix{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .kv,html[data-theme="dark"] .kv:first-child,html[data-theme="dark"] .dot,html[data-theme="dark"] .row,html[data-theme="dark"] .dnot{border-color:var(--dot)}
+html[data-theme="dark"] .dark{background:var(--band)}
+html[data-theme="dark"] .media{background:var(--vzbg)!important}
+html[data-theme="dark"] .viz{background:var(--vzbg)}
+html[data-theme="dark"] .vr span{background:var(--vztile)}
+html[data-theme="dark"] .vr.on span{background:var(--vza)}
+html[data-theme="dark"] .vr.on i{color:var(--vza)}
+html[data-theme="dark"] .vt{background:var(--vztile)}
+html[data-theme="dark"] .vt::after{background:var(--ink)}
+html[data-theme="dark"] .vfield,html[data-theme="dark"] .vdesk,html[data-theme="dark"] .vbtn{border-color:var(--ink)}
+html[data-theme="dark"] .vphone{border-color:var(--vza)}
+html[data-theme="dark"] .vbtn.on{background:var(--vza);border-color:var(--vza);color:#0F0F0F}
+html[data-theme="dark"] .vstage,html[data-theme="dark"] .ehero .stg{background:var(--vzbg)}
+html[data-theme="dark"] .ehero .ttl{color:var(--ink)}
+html[data-theme="dark"] .ehero .intro b,html[data-theme="dark"] .ehero .ft a{border-bottom-color:var(--ink)}
+html[data-theme="dark"] .ehero .ft a{color:var(--ink)}
+html[data-theme="dark"] .ehero .meta .cp{border-color:var(--ink)}
+html[data-theme="dark"] .ks figcaption{border-top-color:var(--ink)}
+html[data-theme="dark"] :is(.btn,header.wrap .nav .btn,a.lk[href$="#contact"],.b):not(.nc-btn){background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+html[data-theme="dark"] :is(.btn,header.wrap .nav .btn).btn-line:not(.nc-btn){background:transparent!important;color:var(--ink)!important}
+html[data-theme="dark"] :is(.btn,header.wrap .nav .btn).btn-line:not(.nc-btn):hover{background:var(--ink)!important;color:var(--bg)!important}
+html[data-theme="dark"] section.wrap .dark a.btn.btn{background:transparent!important;color:#fff!important;border-color:#fff!important}
+html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!important;color:#222!important}
+</style></head><body class="case"><script src="../js/loaders.js"></script><main class="cs fluid">
 
 <main class="pg" style="width: 100%">
 
 <header class="wrap" style="padding-top: 28px; padding-bottom: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
 <a href="/" style="font-size: 16px; font-weight: 600; color: #222; text-decoration: none; letter-spacing: -0.01em">Suryansh Srivastava</a>
-<nav class="nav" style="display: flex; gap: 28px; align-items: center"><a href="/#work">Work<span style="font-size:11px;opacity:.7;margin-left:4px;vertical-align:top;font-variant-numeric:tabular-nums">09</span></a><a href="/#about">About</a><a href="/#contact" class="btn btn-solid" style="color: #fff; height: 42px; padding: 0 20px">Get In Touch</a></nav>
+<nav class="nav" style="display: flex; gap: 28px; align-items: center"><a href="/#work">Work<span style="font-size:11px;opacity:.7;margin-left:4px;vertical-align:top;font-variant-numeric:tabular-nums">09</span></a><a href="/#about">About</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg></button><a href="/#contact" class="btn btn-solid" style="color: #fff; height: 42px; padding: 0 20px">Get In Touch</a></nav>
 </header>
 
 <section class="wrap ehero" style="padding-top: 72px">
