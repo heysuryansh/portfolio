@@ -389,14 +389,20 @@ html.refract .hdr.is-glass { backdrop-filter: url("#lg-refract") blur(10px) satu
 .art .h3{color:#f8f8f8}
 .art-head{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(48px,6vw,96px);align-items:end;margin-bottom:clamp(48px,6vw,96px)}
 .art-head .lg{margin:0;color:#c9c9c9}
-.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,24px);grid-auto-flow:dense}
-.ai{margin:0}
-.a-wide{grid-column:span 2}
-.a-tall{grid-row:span 2}
-.am{border-radius:14px;overflow:hidden;height:100%;background:#222}
-.ai:not(.a-tall) .am{aspect-ratio:3/2;height:auto}
-.a-wide .am{aspect-ratio:2/1}
-.a-tall .am{height:calc(100% - 34px)}
+.agrid{display:flex;gap:clamp(12px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px}.agrid::-webkit-scrollbar{display:none}.agrid:focus-visible{outline:2px solid #f8f8f8;outline-offset:6px}
+.ai{margin:0;flex:none;scroll-snap-align:start}
+
+
+.agrid{--ah:clamp(240px,28vw,420px)}
+.am{border-radius:14px;overflow:hidden;background:#222;height:var(--ah);width:calc(var(--ah)*1.5)}
+.ai figcaption{max-width:calc(var(--ah)*1.5)}
+.a-wide .am,.a-wide figcaption{width:calc(var(--ah)*16/9);max-width:none}
+.a-tall .am,.a-tall figcaption{width:calc(var(--ah)*.8);max-width:none}
+.acar-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}
+.acar-b{width:44px;height:44px;border-radius:999px;border:.5px solid #f8f8f8;background:transparent;color:#f8f8f8;font:500 18px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.acar-b:hover:not(:disabled){background:#f8f8f8;color:#141414}
+.acar-b:disabled{opacity:.3;cursor:default}
+.acar-b:focus-visible{outline:2px solid #f8f8f8;outline-offset:3px}
 .am img{display:block;width:100%;height:118%;object-fit:cover;will-change:transform;transition:filter .4s}
 .ai:hover .am img{filter:brightness(1.08)}
 .ai figcaption{font-size:12px;font-weight:500;letter-spacing:.02em;color:#9a9a9a;padding-top:12px;line-height:1.4}
@@ -415,16 +421,16 @@ html.refract .hdr.is-glass { backdrop-filter: url("#lg-refract") blur(10px) satu
   .fact:nth-child(even){padding-left:16px;border-left:.5px solid #dedede}
   .fact:nth-child(odd){padding-left:0}
   .art-head{grid-template-columns:1fr;gap:24px}
-  .agrid{grid-template-columns:1fr 1fr}
-  .a-tall{grid-row:span 1}.a-tall .am{aspect-ratio:3/2;height:auto}
+  .agrid{--ah:52vw}
+  
 }
 @media (max-width:560px){
-  .agrid{grid-template-columns:1fr}.a-wide{grid-column:auto}.a-wide .am{aspect-ratio:3/2}
+  .agrid{--ah:53vw}
   .fact b{font-size:56px}
 }
 @media (prefers-reduced-motion:reduce){
   .track{animation:none}.strip{overflow-x:auto}
-  .am img{height:100%}
+  .am img{height:100%}.agrid{scroll-behavior:auto}
 }
 
 /* one shared button */
@@ -442,13 +448,12 @@ html.refract .hdr.is-glass { backdrop-filter: url("#lg-refract") blur(10px) satu
 </style></head><body class="home"><script src="js/loaders.js"></script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refract" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"></feTurbulence><feGaussianBlur in="n" stdDeviation="2" result="nb"></feGaussianBlur><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg><main class="pg">
 <header class="wrap hdr" style="padding-top: 28px; padding-bottom: 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
 <a href="#" style="font-size:16px;font-weight:600;color:#222;text-decoration:none;letter-spacing:-0.01em">Suryansh Srivastava</a>
-<nav class="nav" style="display:flex;gap:28px;align-items:center"><a href="#work">Work <span class="cnt">08</span></a><a href="/resume">Resume</a><a class="hide" href="#about">About</a><a class="btn btn-solid" href="#contact" style="color:#fff">Get In Touch</a></nav>
+<nav class="nav" style="display:flex;gap:28px;align-items:center"><a href="#work">Work <span class="cnt">09</span></a><a href="/resume">Resume</a><a class="hide" href="#about">About</a><a class="btn btn-solid" href="#contact" style="color:#fff">Get In Touch</a></nav>
 </header>
 <section class="wrap block">
 <p class="tag" style="margin:0 0 28px">Portfolio 2026</p>
 <h1 class="h1 px-hero">Senior Visual Designer<br>&amp; Design Engineer<span class="buddy" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="10" width="88" height="88" rx="28" fill="#3A9FC6"/><rect x="8" y="4" width="88" height="88" rx="28" fill="#60C8ED"/><g class="eyes"><ellipse cx="38" cy="42" rx="12" ry="13" fill="#f8f8f8"/><ellipse cx="68" cy="42" rx="12" ry="13" fill="#f8f8f8"/><g class="pup"><circle cx="38" cy="42" r="5.5" fill="#222"/><circle cx="68" cy="42" r="5.5" fill="#222"/></g></g><path class="brow" d="M60 24 Q68 20 77 24" fill="none" stroke="#222" stroke-width="3" stroke-linecap="round"/><path d="M44 70 Q53 75 63 68" fill="none" stroke="#222" stroke-width="3.2" stroke-linecap="round"/></svg></span></h1>
-<div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px;margin-top:56px;align-items:end">
-<p class="muted" style="margin:0;font-size:14px">Bengaluru, India<br>Working at <a href="https://startraven.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Raven</a>, AI for manufacturing plants</p>
+<div style="margin-top:56px">
 <p class="h5 hero-sub px-sub">I design visual systems and interfaces for AI products, and build them in code, from the component library to the screen.</p>
 </div>
 </section>
@@ -458,7 +463,7 @@ html.refract .hdr.is-glass { backdrop-filter: url("#lg-refract") blur(10px) satu
 <div class="fact"><b data-n="4">4</b><span>reels made and published with Studio, my own video agent</span></div>
 <div class="fact"><b data-n="2">2</b><span>degrees in art and design, from Delhi and IIT Hyderabad</span></div>
 </section><section id="work" class="wrap block">
-<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;gap:16px"><h2 class="h3">Selected work</h2><span class="num cnt">04</span></div>
+<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;gap:16px"><h2 class="h3">Selected work</h2><span class="num cnt">05</span></div>
 <div class="wgrid">
 <a class="wcard" href="/work/raven-design-system">
 <div class="media"><img src="media/raven-ui-cover.png" alt="Raven Design System case study cover" width="808" height="632"></div>
@@ -480,22 +485,27 @@ html.refract .hdr.is-glass { backdrop-filter: url("#lg-refract") blur(10px) satu
 <div class="wmeta"><span class="num">04</span><span class="ct">Studio</span><span class="tag">Agentic video app</span></div>
 <p class="wline">A desktop and phone app for two working video agents</p>
 <span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a>
+<a class="wcard" href="/work/ess">
+<div class="media"><img src="media/ess-cover.png" alt="ESS case study cover" width="808" height="632" loading="lazy"></div>
+<div class="wmeta"><span class="num">09</span><span class="ct">ESS</span><span class="tag">Employee suggestions</span></div>
+<p class="wline">A plant worker's idea, followed from submission to closure</p>
+<span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a>
 </div>
 </section>
 <section id="valuelabs" class="wrap block"><div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;gap:16px"><h2 class="h5">Work at ValueLabs, 2020 to 2022</h2><span class="num cnt">02</span></div><div class="wgrid"><a class="wcard vl" href="/work/flexcloud"><div class="media"><img src="media/flexcloud-cover.png" alt="FlexCloud Developer Portal case study cover" width="808" height="632" loading="lazy"></div><div class="wmeta"><span class="num">05</span><span class="ct">FlexCloud Developer Portal</span><span class="tag">Client work, InfoTrax</span></div><p class="wline">A door for the engineers who would build on a shared engine</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><a class="wcard vl" href="/work/design-inspire"><div class="media"><img src="media/design-inspire-cover.png" alt="Design Inspire case study cover" width="808" height="632" loading="lazy"></div><div class="wmeta"><span class="num">06</span><span class="ct">Design Inspire</span><span class="tag">Identity and event</span></div><p class="wline">One look for a talk series, its website and its online conference</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a></div></section><section id="personal" class="wrap block"><div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:48px;gap:16px"><h2 class="h5">Personal projects, 2026</h2><span class="num cnt">02</span></div><div class="wgrid"><a class="wcard" href="/work/valuater"><div class="media"><img src="media/valuater-cover.png" alt="Valuater case study cover" width="808" height="632" loading="lazy"></div><div class="wmeta"><span class="num">07</span><span class="ct">Valuater</span><span class="tag">Personal project</span></div><p class="wline">A camera-first web app that names a collectible and estimates its value</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><a class="wcard" href="/work/bhumicheck"><div class="media"><img src="media/bhumicheck-cover.png" alt="BhūmiCheck case study cover" width="808" height="632" loading="lazy"></div><div class="wmeta"><span class="num">08</span><span class="ct">BhūmiCheck</span><span class="tag">Personal project</span></div><p class="wline">A pin on a map of India becomes a property-buyer dossier from open data</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a></div></section><section id="art" class="art">
 <div class="wrap">
 <div class="art-head"><h2 class="h3">Ink, paper<br>and a camera</h2>
-<p class="lg">I studied fine art at the College of Art, Delhi, before I designed screens. Two of my own projects: a folktale I drew in ink, and a road trip through Spiti and Lahaul.</p></div>
-<div class="agrid">
-<figure class="ai a-wide"><div class="am"><img src="art/ink-shiva.jpg" alt="Ink drawing of Shiva in meditation, rays behind him" loading="lazy"></div><figcaption>Ramayana, Kannada folktale. Graphic narration, ink</figcaption></figure>
-<figure class="ai"><div class="am"><img src="art/ink-battle.jpg" alt="Ink drawing of Ravana in a horned helmet, mid battle" loading="lazy"></div><figcaption>Ravana, from the same story</figcaption></figure>
-<figure class="ai"><div class="am"><img src="art/ink-ravana.jpg" alt="Ink close-up of Ravana in pain" loading="lazy"></div><figcaption>Panel detail, ink and micron pen</figcaption></figure>
-<figure class="ai a-tall"><div class="am"><img src="art/spiti-monks.jpg" alt="Young monks in red robes climbing stone steps" loading="lazy"></div><figcaption>Spiti and Lahaul, photo series</figcaption></figure>
-<figure class="ai"><div class="am"><img src="art/spiti-peak.jpg" alt="Snow peak above a green meadow" loading="lazy"></div><figcaption>Snow peak, Spiti</figcaption></figure>
-<figure class="ai"><div class="am"><img src="art/spiti-prayer-lake.jpg" alt="Prayer flags on a stone cairn by a turquoise lake" loading="lazy"></div><figcaption>Prayer flags by a high lake</figcaption></figure>
-<figure class="ai a-wide"><div class="am"><img src="art/spiti-clouds.jpg" alt="Clouds rolling over forested hills at sunset" loading="lazy"></div><figcaption>Clouds over the hills</figcaption></figure>
+<p class="lg">I studied fine art at the College of Art, Delhi, before I designed screens. Two of my own projects: a road trip through Spiti and Lahaul, and a folktale I drew in ink.</p></div>
+<div class="agrid" id="agrid" role="region" aria-label="Spiti photos and ink drawings, scroll sideways" tabindex="0">
+<figure class="ai"><div class="am"><img src="art/spiti-monks.jpg" alt="Young monks in red robes climbing stone steps" decoding="async"></div><figcaption>Spiti and Lahaul, photo series</figcaption></figure>
+<figure class="ai"><div class="am"><img src="art/spiti-peak.jpg" alt="Snow peak above a green meadow" decoding="async"></div><figcaption>Snow peak, Spiti</figcaption></figure>
+<figure class="ai"><div class="am"><img src="art/spiti-prayer-lake.jpg" alt="Prayer flags on a stone cairn by a turquoise lake" decoding="async"></div><figcaption>Prayer flags by a high lake</figcaption></figure>
+<figure class="ai"><div class="am"><img src="art/spiti-clouds.jpg" alt="Clouds rolling over forested hills at sunset" decoding="async"></div><figcaption>Clouds over the hills</figcaption></figure>
+<figure class="ai a-wide"><div class="am"><img src="art/ink-shiva.jpg" alt="Ink drawing of Shiva in meditation, rays behind him" decoding="async"></div><figcaption>Ramayana, Kannada folktale. Graphic narration, ink</figcaption></figure>
+<figure class="ai"><div class="am"><img src="art/ink-battle.jpg" alt="Ink drawing of Ravana in a horned helmet, mid battle" decoding="async"></div><figcaption>Ravana, from the same story</figcaption></figure>
+<figure class="ai"><div class="am"><img src="art/ink-ravana.jpg" alt="Ink close-up of Ravana in pain" decoding="async"></div><figcaption>Panel detail, ink and micron pen</figcaption></figure>
 </div>
-<div class="art-links"><a class="lu" href="https://www.behance.net/gallery/78928461/Ramayana-Kannada-version-folktale-(Graphic-Narration)" rel="noopener">See the full ink story</a><a class="lu" href="https://www.behance.net/gallery/86296731/Spiti-and-Lahaul" rel="noopener">See the photo series</a></div>
+<div class="acar-nav"><button type="button" class="acar-b" data-d="-1" aria-label="Previous" aria-controls="agrid">←</button><button type="button" class="acar-b" data-d="1" aria-label="Next" aria-controls="agrid">→</button></div><div class="art-links"><a class="lu" href="https://www.behance.net/gallery/78928461/Ramayana-Kannada-version-folktale-(Graphic-Narration)" rel="noopener">See the full ink story</a><a class="lu" href="https://www.behance.net/gallery/86296731/Spiti-and-Lahaul" rel="noopener">See the photo series</a></div>
 </div></section><section id="about" class="wrap block">
 <div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px">
 <h2 class="h3">About</h2>
@@ -560,4 +570,4 @@ function tick(){const vh=innerHeight;
   const p=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);im.style.transform=`translate3d(0,${(-7.5+p*7.5).toFixed(2)}%,0)`});
  requestAnimationFrame(tick)}
 requestAnimationFrame(tick)})();
-</script><script>(()=>{const b=document.querySelector(".buddy");if(!b)return;const p=b.querySelector(".pup");const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm)return;if(!matchMedia("(hover:hover)").matches){b.classList.add("idle");return}addEventListener("pointermove",e=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300)*5;p.style.transform=`translate(${dx/d*k}px,${dy/d*k}px)`},{passive:true})})()</script></body></html>
+</script><script>(()=>{const b=document.querySelector(".buddy");if(!b)return;const p=b.querySelector(".pup");const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm)return;if(!matchMedia("(hover:hover)").matches){b.classList.add("idle");return}addEventListener("pointermove",e=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300)*5;p.style.transform=`translate(${dx/d*k}px,${dy/d*k}px)`},{passive:true})})()</script><script>(()=>{const g=document.getElementById('agrid');if(!g)return;const bs=[...document.querySelectorAll('.acar-b')];const R=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;const step=()=>{const f=g.querySelector('.ai');return f?f.getBoundingClientRect().width+(parseFloat(getComputedStyle(g).columnGap)||16):g.clientWidth*.8};bs.forEach(b=>b.addEventListener('click',()=>g.scrollBy({left:step()*+b.dataset.d,behavior:R()?'auto':'smooth'})));const up=()=>{bs[0].disabled=g.scrollLeft<4;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};g.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()})()</script></body></html>
