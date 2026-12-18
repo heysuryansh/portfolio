@@ -1,36 +1,46 @@
-# Suryansh Srivastava, portfolio
+# Suryansh Srivastava · Portfolio
 
-Senior Visual Designer and Design Engineer. This repo is the source of my portfolio site: a static site with four case studies.
+**Senior Visual Designer & Design Engineer**
 
-## Case studies
+The source repository for [heysuryansh.vercel.app](https://heysuryansh.vercel.app), a portfolio of visual design, digital products, design systems and work brought into production.
 
-1. [Raven Design System](work/raven-design-system.html): one visual language for four safety products (design system).
-2. [Near-miss reporting](work/near-miss-reporting.html): a reporting flow for plant floors, built on the same system.
-3. [Raven Copilot](work/raven-copilot.html): answers from a plant's own documents, with the page beside every claim.
-4. [Studio](work/studio.html): a desktop and phone app for my two open-source video agents, [product-studio](https://github.com/heysuryansh/product-studio) and [reel-maker](https://github.com/heysuryansh/reel-maker).
+**[View the portfolio](https://heysuryansh.vercel.app/) · [Résumé](https://heysuryansh.vercel.app/resume) · [Behance](https://www.behance.net/SuryanshSrivastava) · [Contact](mailto:heysuryansh@gmail.com)**
 
-Also on [Behance](https://www.behance.net/SuryanshSrivastava).
+## Selected work
 
-## About the content
+1. [Raven Design System](work/raven-design-system.html) · One visual language for four safety products.
+2. [Near-miss reporting](work/near-miss-reporting.html) · A reporting experience for plant floors, across desktop and mobile.
+3. [Raven Copilot](work/raven-copilot.html) · Answers from industrial documents, with the source page beside every claim.
+4. [Studio](work/studio.html) · A desktop and phone experience for two working video agents.
+5. [ESS](work/ess.html) · A plant worker's idea, followed from submission to closure.
 
-Client names, plants and data in the case studies are mock. No Raven source code or client data is in this repo. Outcomes are marked "Shipped, not yet measured" where nothing was measured.
+The portfolio also documents [FlexCloud](work/flexcloud.html), [Design Inspire](work/design-inspire.html), [Valuater](work/valuater.html) and [BhūmiCheck](work/bhumicheck.html).
 
-## How the three stay in sync
+## About the work
 
-This repo is the master copy. The website and Behance follow it.
+I bring a visual communication background to digital products: typography, colour, hierarchy, interaction and motion, supported by design systems and front-end implementation.
 
-1. Change a case study here first (the pages in `work/`, images in `media/`, Behance copy in `behance/`).
-2. The website on Vercel rebuilds from this repo on every push to `main`.
-3. For Behance, render fresh image modules with `tools/behance.js` (needs Node and Puppeteer), then update the post with the copy in `behance/<project>.md`.
+At Raven, I built a React and MUI design system now used across four products, with Storybook documentation and Chromatic visual testing. Earlier, I worked as a Senior Visual Designer at ValueLabs on products and brand-led digital experiences.
 
-## Run it
+Client names, plant names and data in the Raven case studies are mock. No Raven source code or client data is included. Outcomes are labelled as shipped but not yet measured wherever verified impact data is unavailable.
 
-Plain HTML, no build step. Open `index.html`, or serve the folder:
+## How this repository works
 
-```
+This repository is the master copy. The personal website deploys from `main` through the personal Vercel project. Behance follows the website and remains a separately published presentation.
+
+1. Update case studies in `work/`, images in `media/` and Behance copy in `behance/`.
+2. Review the local site before merging changes to `main`.
+3. The personal Vercel project rebuilds from `main` on push.
+4. For Behance, render image modules with `tools/behance.js` (Node and Puppeteer required), then publish the approved post.
+
+## Run locally
+
+Plain HTML, no build step:
+
+```bash
 python3 -m http.server 8000
 ```
 
-Deploys as a static site on Vercel with the default settings.
+Open [http://localhost:8000](http://localhost:8000).
 
 Built with AI-assisted development.
