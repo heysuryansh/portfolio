@@ -89,6 +89,11 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 .pg :focus-visible{outline:2px solid #222;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){.pg *{transition:none !important}a.media:hover img{transform:none}}
 @media (max-width:640px){.swg{grid-template-columns:1fr 1fr!important;gap:24px 16px!important}.swg .sw{height:88px!important}}
+
+/* Keep the paired phone mockups visually slender without changing the case-study layout. */
+.valuater-phones{display:flex;align-items:center;justify-content:center;overflow:hidden}
+.valuater-phones img{width:100%;height:auto;transform:scaleX(.88);transform-origin:center}
+@media(max-width:760px){.valuater-phones img{transform:scaleX(.94)}}
 </style>
 <style>html,body{margin:0;background:#F8F8F8}
 a.lk{color:inherit;text-decoration:none}
@@ -258,7 +263,7 @@ html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;
 
 <section class="wrap block">
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center" class="vtwo">
-<div class="media" style="background:#E9E9E9"><img src="../media/valuater/phones.png" alt="Two phone screens of the sample result: the poster's name, 95% match confidence, launch price, demand, rarity, current value of 1,326 rupees with a typical range, and a five-year trend chart"></div>
+<div class="media valuater-phones" style="background:#E9E9E9"><img src="../media/valuater/phones.png" alt="Two slim iPhone-style mockups showing the Valuater sample result, estimated value, condition filters and five-year trend chart"></div>
 <div>
 <span class="tag">The result</span>
 <h2 class="h3" style="margin-top: 24px">One screen, read top to bottom</h2>
