@@ -1,5 +1,5 @@
 /* Theme tokens. Light is the default; dark is opt-in and remembered. */
-:root{
+:root{--fs-label:13px;--fs-small:14px;--fs-body:16px;--fs-lead:18px;--r-xs:4px;--r-s:8px;--r-m:14px;--r-pill:999px;
   --bg:#F8F8F8; --surface:#ffffff; --ink:#222222; --mut:#6b6b6b;
   --line:#dedede; --dot:#a7a7a7; --accent:#137099; --band:#141414;
   --hair:rgba(34,34,34,.2); --onBand:#f8f8f8;
@@ -15,6 +15,8 @@ html[data-theme="dark"]{
   color-scheme:dark;
 }
 html{color-scheme:light}
+/* Embedded demos are light documents; matching their scheme keeps the iframe see-through in dark mode. */
+html[data-theme="dark"] iframe{color-scheme:light}
 
 /* theme switch */
 .tsw{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
