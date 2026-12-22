@@ -114,18 +114,9 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 .hdr .back .bk{font-size:15px;line-height:1}
 .hdr .ptitle{font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
 @media (max-width:560px){.hdr .ptitle{font-size:20px}.hleft{gap:10px}}
-</style></head>
+</style><link rel="stylesheet" href="css/site-header.css"></head>
 <body>
-<header class="hdr">
-<div class="hleft">
-<a class="back" href="/" aria-label="Back"><span class="bk" aria-hidden="true">&#8592;</span></a>
-<span class="ptitle">Resume</span>
-</div>
-<button class="tsw" type="button" aria-label="Switch theme" data-tip="Light or dark" aria-pressed="false">
-<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.2M12 19v2.2M4.3 4.3l1.6 1.6M18.1 18.1l1.6 1.6M2.8 12H5M19 12h2.2M4.3 19.7l1.6-1.6M18.1 5.9l1.6-1.6"/></svg>
-<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5z"/></svg>
-</button>
-</header>
+<header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-crumb" aria-label="Breadcrumb"><span aria-hidden="true">/</span><span aria-current="page">Resume</span></nav><nav class="sh-nav" aria-label="Main"><a href="/#work">Work <span class="sh-cnt">09</span></a><a class="sh-opt" href="/#about">About</a><a class="sh-opt" href="/resume.html" aria-current="page">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg></button><a class="sh-cta" href="/#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 <main class="wrap">
 <div class="top">
 <div>
@@ -144,21 +135,21 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 <div class="acts"><a class="btn" href="resume.pdf" download="Suryansh-Srivastava-Resume.pdf">Download PDF</a></div>
 </div>
 </div>
-<p class="sum">I design things that explain themselves, then I build them. Six years of turning complex products into clear, crafted interfaces and carrying them from design tools to front-end code, grounded in fine art and visual design.</p>
+<p class="sum">I design things that explain themselves, then I build them. Six years of turning complex products into clear, crafted interfaces and carrying them from design tools to front-end code, grounded in fine art and visual design. My title at Raven is Product Designer; the work is visual direction and the design system, built in code.</p>
 
 <section class="row">
 <h2>Experience</h2>
 <div>
 <div class="job"><div class="jh"><h3>Product Designer</h3><span class="yr">Jan 2024 to now</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/raven.svg" alt="" onerror="this.remove()"><i>R</i></span>Raven, AI for manufacturing, Bengaluru</div>
 <ul>
-<li>Built Raven's design system in React and MUI, now used by 4 products, with Storybook docs, Chromatic visual testing and an MCP server that connects it to AI tooling.</li>
-<li>Designed and built the near-miss reporting front-end for safety (HSE) teams, from chat and form reporting to analytics dashboards and PDF and Excel exports.</li>
+<li>Built Raven's design system in React and MUI, now used by 4 products (Copilot, NMMS, ESS and the P&amp;ID tool): 12 workflow states in 5 status colour families, a full theme from one base colour, and accessibility and screenshot checks on every pull request that cut accessibility issues from 628 to 0, and cut the bundle from 1.15 MB to 136 KB.</li><li>Made the system readable by AI agents: one MCP connection with three skills (Build, Check, Present), components and tokens as JSON, and shorter, corrected docs that gave agents 13 more right answers in testing.</li>
+<li>Designed and built the near-miss reporting front-end for safety (HSE) teams: 2 ways in, a guided chat on the phone and a full form at the desk, feeding 1 report and 1 review path, plus analytics dashboards and PDF and Excel exports.</li>
 <li>Moved from Figma-first design to shipping production front-end with AI-assisted development; Figma stays for early exploration.</li>
 <li>Run pre-release QA across web and mobile so what ships matches what was designed.</li>
 </ul></div>
 <div class="job"><div class="jh"><h3>Digital Product Designer</h3><span class="yr">Oct 2022 to Jan 2024</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/raven.svg" alt="" onerror="this.remove()"><i>R</i></span>Raven, multi-channel notifications for developers, Bengaluru</div></div>
 <div class="job"><div class="jh"><h3>Senior Designer, earlier Senior Visual Designer</h3><span class="yr">Aug 2020 to Oct 2022</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/valuelabs.svg" alt="" onerror="this.remove()"><i>VL</i></span>ValueLabs, Hyderabad</div>
-<p>Work recognised at the VEGA Digital Awards and MUSE Creative Awards.</p></div>
+<p>Work recognised with 18 MUSE Creative and Indigo Design Awards (7 for FlexCloud, 11 for Design Inspire) and at the VEGA Digital Awards.</p></div>
 <div class="job"><div class="jh"><h3>Graduate Teaching Assistant</h3><span class="yr">Aug 2018 to Jul 2020</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/iith.svg" alt="" onerror="this.remove()"><i>IIT</i></span>Department of Design, IIT Hyderabad</div></div>
 <div class="job"><div class="jh"><h3>Visual Designer</h3><span class="yr">May to Jul 2019</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/svaya.svg" alt="" onerror="this.remove()"><i>SR</i></span>Svaya Robotics, brand identity and brand book</div></div>
 <div class="job"><div class="jh"><h3>Designer and illustrator</h3><span class="yr">2015 to 2017</span></div><div class="co"><span class="lg" aria-hidden="true">FA</span>The Fantasy of Art Design Studio, New Delhi; digital comic artist for ICAI</div></div>
@@ -176,10 +167,10 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 <section class="row">
 <h2>Selected work</h2>
 <ul class="work">
-<li><a href="/work/raven-design-system">Raven Design System</a><span>One visual language for four safety products</span></li>
-<li><a href="/work/near-miss-reporting">Near-miss reporting</a><span>A reporting flow for plant floors, built on the same system</span></li>
-<li><a href="/work/raven-copilot">Raven Copilot</a><span>Answers from a plant’s own documents, with the page beside every claim</span></li>
-<li><a href="/work/studio">Studio</a><span>A desktop and phone app for two working video agents</span></li>
+<li><a href="/work/raven-design-system.html">Raven Design System</a><span>One visual language for four Raven products</span></li>
+<li><a href="/work/near-miss-reporting.html">Near-miss reporting</a><span>A reporting flow for plant floors, built on the same system</span></li>
+<li><a href="/work/raven-copilot.html">Raven Copilot</a><span>Answers from a plant’s own documents, with the page beside every claim</span></li>
+<li><a href="/work/studio.html">Studio</a><span>A desktop and phone app for two working video agents</span></li>
 </ul>
 </section>
 
@@ -187,7 +178,7 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 <h2>Skills</h2>
 <div class="skills">
 <div><b>Design</b>Visual design, design systems, interaction design, typography, motion, illustration</div>
-<div><b>Build</b>React, MUI, Storybook, Chromatic, MCP, AI-assisted development</div>
+<div><b>Build</b>React, MUI, Storybook, Playwright, MCP, AI-assisted development</div>
 <div><b>Tools</b>Figma, Adobe Illustrator, Photoshop, InDesign, After Effects, Premiere Pro</div>
 <div><b>Languages</b>English, Hindi</div>
 </div>
@@ -197,13 +188,13 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 <h2>Awards</h2>
 <ul class="list">
 <li><span>Mario Miranda Award, College of Art, Delhi University</span><span class="yr">2017</span></li>
-<li><span>VEGA Digital Awards and MUSE Creative Awards, for ValueLabs work</span><span class="yr">2020 to 2022</span></li>
+<li><span>18 MUSE Creative and Indigo Design Awards, and VEGA Digital Awards, for ValueLabs team work</span><span class="yr">2020 to 2022</span></li>
 </ul>
 </section>
 
-<footer class="foot"><span>© 2026 Suryansh Srivastava</span><a href="/">Back to work</a></footer>
+<footer class="foot"><span>© 2026 Suryansh Srivastava</span><a href="index.html">Back to work</a></footer>
 </main>
 <script src="/js/loaders.js" defer></script>
 <script src="js/theme.js" defer></script>
-</body>
+<script src="js/site-header.js"></script></body>
 </html>
