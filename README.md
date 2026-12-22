@@ -8,7 +8,7 @@ The source repository for [heysuryansh.vercel.app](https://heysuryansh.vercel.ap
 
 ## Selected work
 
-1. [Raven Design System](work/raven-design-system.html) · One visual language for four safety products.
+1. [Raven Design System](work/raven-design-system.html) · The design system for AI agents and humans, behind four Raven products.
 2. [Near-miss reporting](work/near-miss-reporting.html) · A reporting experience for plant floors, across desktop and mobile.
 3. [Raven Copilot](work/raven-copilot.html) · Answers from industrial documents, with the source page beside every claim.
 4. [Studio](work/studio.html) · A desktop and phone experience for two working video agents.
@@ -20,7 +20,7 @@ The portfolio also documents [FlexCloud](work/flexcloud.html), [Design Inspire](
 
 I bring a visual communication background to digital products: typography, colour, hierarchy, interaction and motion, supported by design systems and front-end implementation.
 
-At Raven, I built a React and MUI design system now used across four products, with Storybook documentation and Chromatic visual testing. Earlier, I worked as a Senior Visual Designer at ValueLabs on products and brand-led digital experiences.
+At Raven, I built a React and MUI design system now used across four products, with Storybook documentation and Playwright screenshot checks. Earlier, I worked as a Senior Visual Designer at ValueLabs on products and brand-led digital experiences.
 
 Client names, plant names and data in the Raven case studies are mock. No Raven source code or client data is included. Outcomes are labelled as shipped but not yet measured wherever verified impact data is unavailable.
 
