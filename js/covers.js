@@ -77,26 +77,29 @@ C['raven-copilot']={a:'#74bcff',at:'#10222e',tag:'AI interface',meta:'Visual and
 h:'Answers you can trace back to the page',
 s:'<div class="field"></div>'
 +'<div class="pane" style="left:2.6cqw;top:2.2cqw;width:56%;height:200%"><div class="pb">'
-+'<div class="fld" style="background:transparent">What is the isolation sequence for feed pump P-201B before seal replacement?</div>'
-+'<div style="display:flex;gap:.7cqw;align-items:center;margin:1.2cqw 0 .9cqw;font-size:1.15cqw">'
-+'<b style="font-weight:500">Raven Copilot</b><em style="font-style:normal;color:var(--mut);font-size:1cqw">Answered from 3 sources</em></div>'
-+'<div style="font-size:1.15cqw;margin-bottom:.7cqw">Follow these steps from the pump SOP:</div>'
-+'<div class="step"><i>1</i><span>Stop P-201B from the local panel <span class="ref" data-r="0">1</span></span></div>'
-+'<div class="step"><i>2</i><span>Lock out breaker MCC-2/14 and apply a personal danger tag <span class="ref" data-r="1">2</span></span></div>'
-+'<div class="step"><i>3</i><span>Close suction valve V-114, then discharge valve V-118 <span class="ref" data-r="1">2</span></span></div>'
-+'<div class="step"><i>4</i><span>Confirm zero pressure on PI-207, then open drain V-121 <span class="ref" data-r="2">3</span></span></div>'
-+'<div class="src" style="margin-top:1.1cqw;background:var(--fld)"><span class="kd" style="background:#b35300">NOTE</span><span>Lesson from NM-0877<em>A passing valve on P-201A. Check V-114 for leak-by before opening the casing.</em></span></div>'
-+'<div class="fld" style="margin-top:1cqw;color:var(--mut)">Ask a follow-up</div>'
++'<div class="fld" style="background:transparent">Which spares are at risk for the Unit 3 turnaround?</div>'
++'<div style="display:flex;gap:.7cqw;align-items:center;margin:1.2cqw 0 .2cqw;font-size:1.15cqw">'
++'<b style="font-weight:500">Raven Copilot</b><em style="font-style:normal;color:var(--mut);font-size:1cqw">Checked the worklist, 14 BOMs and stock</em></div>'
++'<div class="tiles" style="grid-template-columns:repeat(3,1fr)">'
++'<div class="tile"><b>12</b><span>Critical spares</span></div>'
++'<div class="tile"><b class="cpw">3</b><span>Below minimum</span></div>'
++'<div class="tile"><b>2</b><span>Long lead time</span></div></div>'
++'<div class="cptab"><div class="cprow hd"><span>Below minimum</span><span>Stock / min.</span><span>Lead time</span></div>'
++'<div class="cprow"><span>Mechanical seal, P-301A <span class="ref" data-r="0">1</span></span><span class="cpw">0 / 2</span><span>14 weeks</span></div>'
++'<div class="cprow"><span>Bearing kit, P-301A <span class="ref" data-r="1">2</span></span><span class="cpw">1 / 2</span><span>9 weeks</span></div>'
++'<div class="cprow"><span>Gasket set, FCV-3102 <span class="ref" data-r="2">3</span></span><span class="cpw">0 / 1</span><span>In stock nearby</span></div></div>'
++'<div class="src" style="margin-top:1cqw;background:var(--fld)"><span class="kd" style="background:#b35300">GAP</span><span>Seal has no material code<em>Listed in the vendor manual, missing from the BOM. Draft correction ready for SAP.</em></span></div>'
++'<div class="fld" style="margin-top:1cqw;color:var(--mut)">Ask a follow-up, or export to Excel</div>'
 +'</div></div>'
 +'<div class="pane" style="right:2.6cqw;top:2.2cqw;width:36%;height:200%">'
-+'<div class="pt"><b>Sources</b><span style="color:var(--mut)">View all</span></div><div class="pb">'
-+'<div class="src" data-s="0"><span class="kd">PDF</span><span>Feed pump isolation procedure<em>SOP-PU-031 &middot; page 4</em></span></div>'
-+'<div class="src" data-s="1"><span class="kd">PDF</span><span>Feed pumps P-201A/B<em>P&amp;ID 2-104 &middot; rev 6</em></span></div>'
-+'<div class="src" data-s="2"><span class="kd">PDF</span><span>Passing valve on P-201A suction<em>Incident NM-0877</em></span></div>'
++'<div class="pt"><b>Sources</b><span style="color:var(--mut)">3 of 3 cited</span></div><div class="pb">'
++'<div class="src cpd" data-s="0"><span style="display:block;width:100%"><svg class="cppid" viewBox="0 0 200 92" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><rect x="14" y="14" width="26" height="54" rx="13"/><text x="27" y="82" class="t">V-301</text><path d="M40 54h34"/><circle cx="86" cy="54" r="12" class="hot"/><path d="M80 60l12-12M86 42v-8h14" class="hot"/><text x="86" y="82" class="t hot">P-301A</text><path d="M98 54h30"/><path d="M128 46l16 16M128 62l16-16M128 46v16M144 46v16"/><path d="M136 54V36"/><path d="M129 36h14a7 7 0 0 0-14 0z"/><text x="136" y="82" class="t">FCV-3102</text><path d="M144 54h42" /><path d="M180 50l6 4-6 4"/><path d="M27 14V6h150" stroke-dasharray="3 3"/></svg><span class="cpcap"><span class="kd">P&amp;ID</span>Cooling water, 3-104 &middot; rev 6</span></span></div>'
++'<div class="src" data-s="1"><span class="kd">PDF</span><span>Pump P-301A, vendor manual<em>Spare parts list &middot; page 18</em></span></div>'
++'<div class="src" data-s="2"><span class="kd" style="background:#01579b">SAP</span><span>Material master and stock<em>Extract &middot; 14 Dec 2026</em></span></div>'
 +'</div></div>',
 steps:3,ms:1700,step:function(el,i){
  $$(el,'.ref').forEach(function(r){r.classList.toggle('lit',+r.dataset.r===i);});
- $$(el,'.src').forEach(function(s){s.classList.toggle('lit',+s.dataset.s===i);});}};
+ $$(el,'.src[data-s]').forEach(function(s){s.classList.toggle('lit',+s.dataset.s===i);});}};
 
 /* 04 */
 C['studio']={a:'#fa5d29',tag:'Studio',meta:'Working tool / Agentic video app / Desktop and phone',n:'04 / 09',
