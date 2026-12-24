@@ -240,7 +240,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 32px"><span class="tag" style="background: #60C8ED; color: #222">Case study 07</span><span class="chip" style="background: transparent; border: 0.5px solid #222">2026</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Working tool</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Visual and product design</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Front-end</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Solo</span></div>
 <h1 class="h1">Valuater</h1>
 <div class="vhero" style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; margin-top: 40px; align-items: end">
-<p class="h5">Point your phone at a collectible or an artwork. Valuater names it and estimates what it is worth today.</p>
+<p class="h5">Point your phone at a collectible, an artwork or any product. Valuater names it, estimates what it is worth today, and shows the sources behind the figure.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
 <a class="btn btn-solid" href="https://heysuryansh.github.io/valuater/">Try It Live <span aria-hidden="true">↗</span></a>
 <a class="btn btn-line" href="https://github.com/heysuryansh/valuater">Code On GitHub <span aria-hidden="true">↗</span></a>
@@ -287,14 +287,14 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 .nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
 @media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
 @media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{transition:none!important}}
-</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>Lens-style apps tell you what a thing is. They rarely tell a collector what it is worth, and when a value appears, it looks more certain than it is.</p></div><div><b>What I built</b><p>A camera-first web app that names an item, estimates its value with a range and a trend, and keeps a private collection in the browser.</p></div><div><b>What changed</b><p>It is live and free to try, with no install and no account. Shipped, not yet measured.</p></div></div></div></section>
+</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>Lens-style apps tell you what a thing is. They rarely tell a collector what it is worth, and when a value appears, it looks more certain than it is.</p></div><div><b>What I built</b><p>A camera-first web app that names an item, estimates its value with a range and a trend, shows the market evidence behind the figure, and keeps a private collection in the browser.</p></div><div><b>What changed</b><p>It is live and free to try, with no install and no account. Shipped, not yet measured.</p></div></div></div></section>
 
 <section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
 <div>
 <div class="kv"><span class="k">My contribution</span><span>End-to-end, solo ownership: product concept, product and visual design, interaction design, and front-end implementation using AI-assisted development.</span></div>
-<div class="kv"><span class="k">Built with</span><span>Plain HTML, CSS and JavaScript, the Gemini API through a small Vercel function, open product databases for barcodes</span></div>
+<div class="kv"><span class="k">Built with</span><span>Plain HTML, CSS and JavaScript, the Gemini API through a small Vercel function, open product databases for barcodes, TCGdex, Scryfall and YGOPRODeck for card prices, Wikidata for artists</span></div>
 <div class="kv"><span class="k">Platforms</span><span>Any phone or computer browser</span></div>
-<div class="kv"><span class="k">Features</span><span>Sample scan, camera scan, barcode check, AI chat, My Assets portfolios, rupees or dollars, English or Hindi</span></div>
+<div class="kv"><span class="k">Features</span><span>Sample scan, camera scan, market evidence, card prices on Home, price record import, barcode check, AI chat, My Assets portfolios, rupees or dollars, English or Hindi</span></div>
 <div class="kv"><span class="k">Status</span><span>Live and open source under MIT. Checked in Chrome</span></div>
 </div>
 </section>
@@ -309,12 +309,23 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 
 <section class="wrap block">
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center" class="vtwo">
-<div class="media valuater-phones" style="background:#E9E9E9"><div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vshot"><div class="vsb" aria-hidden="true"><span>9:41</span><span>5G</span></div><img src="../media/valuater/result-1.webp" alt="Valuater sample result on an iPhone 18 Pro Max: estimated value with its range and condition filters, then the item name, match confidence, launch price, demand and rarity" width="880" height="1736" fetchpriority="high"></div></div><div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vshot"><div class="vsb" aria-hidden="true"><span>9:41</span><span>5G</span></div><img src="../media/valuater/result-2.webp" alt="The same result scrolled down: price trend, a description of the item, other possible matches and details read from the photo" width="880" height="1736" loading="lazy"></div></div></div>
+<div class="media valuater-phones" style="background:#E9E9E9"><div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vshot"><div class="vsb" aria-hidden="true"><span>9:41</span><span>5G</span></div><img src="../media/valuater/home.webp" alt="Valuater home on an iPhone 18 Pro Max: the question What is it worth?, a viewfinder with one yellow Scan an item button, then Ask about an item and See a sample result" width="880" height="1736" fetchpriority="high"></div></div><div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vshot"><div class="vsb" aria-hidden="true"><span>9:41</span><span>5G</span></div><img src="../media/valuater/result-1.webp" alt="Valuater sample result: estimated value with its range and a switch by condition, then the item name, match confidence, launch price, demand, rarity and price trend" width="880" height="1736" loading="lazy"></div></div></div>
 <div>
-<span class="tag">The result</span>
-<h2 class="h3" style="margin-top: 24px">One screen, read top to bottom</h2>
-<p class="lg" style="margin: 24px 0 0">What it is and how sure the match is. Then launch price, demand and rarity. Then today's value with its range and a trend you can read by condition. The yellow note at the top says it is a sample and that values are AI estimates.</p>
+<span class="tag">Home and result</span>
+<h2 class="h3" style="margin-top: 24px">Scan first, value first</h2>
+<p class="lg" style="margin: 24px 0 0">Home asks one question and offers one yellow action: scan. A result opens on the value and its range, next to the photo, with a switch by condition. Then comes what it is and how sure the match is, then launch price, demand, rarity and the trend. The note at the top says it is a sample and that values are AI estimates.</p>
 </div>
+</div>
+</section>
+
+<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<h2 class="h3">Evidence under the value</h2>
+<div>
+<p class="lg" style="margin:0 0 24px">A value alone asks for trust. Under it, each result now lists what backs the figure and names every source it checked.</p>
+<div class="kv"><span class="k">Trading cards</span><span>Live market prices for Pokémon, Magic and Yu-Gi-Oh! cards. A market price replaces the estimate only when exactly one printing matches</span></div>
+<div class="kv"><span class="k">Art</span><span>The artist’s public record, with links to sold lots. Shown as context about the maker, not as a price for this work</span></div>
+<div class="kv"><span class="k">Your records</span><span>A price list or past sales imported as CSV. Matching rows appear first and can set the value. The file stays in the browser</span></div>
+<div class="kv"><span class="k">Nothing found</span><span>The result says so in plain words: “No public price record matched this item. The range above is an AI estimate.”</span></div>
 </div>
 </section>
 
@@ -324,15 +335,17 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <section id="work" class="wrap block">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 40px; flex-wrap: wrap">
 <h2 class="h1" style="font-size: clamp(42px, 5.38028px + 7.32394vw, 146px)">Decisions</h2>
-<p class="muted" style="margin: 0; max-width: 320px">Six choices, and what each one said no to.</p>
+<p class="muted" style="margin: 0; max-width: 320px">Eight choices, and what each one said no to.</p>
 </div>
 <div class="dgrid">
 <div class="dcard wide"><span class="num">01</span><div class="viz"><div class="vfield" style="width:auto;border-style:solid;justify-content:center;gap:14px;padding:0 18px"><span style="width:14px;height:14px;border-radius:50%;background:#222;display:inline-block"></span>Identify product</div></div><h3 class="ct" style="margin: 0">Camera first</h3><p class="dline">The scan screen is one viewfinder and one button. Everything else waits for a result.</p><p class="dnot"><b>Not</b>A home screen full of menus before you can point.</p></div>
 <div class="dcard"><span class="num">02</span><div class="viz"><span class="vbtn on">Sample scan</span></div><h3 class="ct" style="margin: 0">A result before a sign-up</h3><p class="dline">The sample shows the whole report with no key and no account.</p><p class="dnot"><b>Not</b>A login wall first.</p></div>
-<div class="dcard"><span class="num">03</span><div class="viz"><span class="vbtn" style="background:#FFF2A8;border-color:#FFF2A8">Estimate</span><span class="vbtn">Edit value</span></div><h3 class="ct" style="margin: 0">Say it is an estimate</h3><p class="dline">Values are labelled as AI estimates, and you can replace any of them with your own.</p><p class="dnot"><b>Not</b>A confident price with no source.</p></div>
+<div class="dcard"><span class="num">03</span><div class="viz"><span class="vbtn" style="background:#FFF2A8;border-color:#FFF2A8">Estimate</span><span class="vbtn">Edit value</span></div><h3 class="ct" style="margin: 0">Say it is an estimate, and show the evidence</h3><p class="dline">Values are labelled as AI estimates. Where a public source or your own records hold a price, the result lists it by name, and you can replace any value with your own.</p><p class="dnot"><b>Not</b>A confident price with no source.</p></div>
 <div class="dcard"><span class="num">04</span><div class="viz"><div class="vc"><span><em>✓</em>Barcode, verified</span><span class="x"><em>~</em>Model reading, 90%</span></div></div><h3 class="ct" style="margin: 0">Verify what can be verified</h3><p class="dline">A barcode is read on the device and matched against open databases. The rest shows a confidence figure.</p><p class="dnot"><b>Not</b>Every answer looking equally sure.</p></div>
 <div class="dcard"><span class="num">05</span><div class="viz" style="flex-direction: column; align-items: stretch; justify-content: center"><div class="vr on"><i>1</i><span></span></div><div class="vr on"><i>2</i><span style="max-width:70%"></span></div><div class="vr"><i>3</i><span style="max-width: 85%"></span></div></div><h3 class="ct" style="margin: 0">Fast answer first</h3><p class="dline">Name and value arrive first. Trend and similar items load after.</p><p class="dnot"><b>Not</b>A spinner until everything is ready.</p></div>
-<div class="dcard"><span class="num">06</span><div class="viz" style="gap:14px"><div class="vphone"></div><span class="vmeta2">Stays in your browser</span></div><h3 class="ct" style="margin: 0">Your collection stays with you</h3><p class="dline">Scans and portfolios live in the browser. The one server passes a scan to Gemini and stores nothing.</p><p class="dnot"><b>Not</b>An account that holds your collection.</p></div>
+<div class="dcard wide"><span class="num">06</span><div class="viz" style="gap:14px"><div class="vphone"></div><span class="vmeta2">Stays in your browser</span></div><h3 class="ct" style="margin: 0">Your collection stays with you</h3><p class="dline">Scans and portfolios live in the browser. The one server passes a scan to Gemini and stores nothing.</p><p class="dnot"><b>Not</b>An account that holds your collection.</p></div>
+<div class="dcard wide"><span class="num">07</span><div class="viz" style="flex-direction:column;gap:6px"><span style="font-size:30px;font-weight:600;line-height:1">₹1,393</span><span class="vmeta2">Typical range ₹929 to ₹1,858</span></div><h3 class="ct" style="margin: 0">Value first</h3><p class="dline">A result opens on the value and its range. Save and Scan another stay pinned at the bottom.</p><p class="dnot"><b>Not</b>The number buried under a description.</p></div>
+<div class="dcard wide"><span class="num">08</span><div class="viz" style="gap:14px"><span class="vmeta2">Removed from history</span><span class="vbtn on">Undo</span></div><h3 class="ct" style="margin: 0">Undo, not confirm</h3><p class="dline">Deleting a scan takes one tap and can be undone for six seconds.</p><p class="dnot"><b>Not</b>An “Are you sure?” before every delete.</p></div>
 </div>
 </section>
 
@@ -340,6 +353,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <h2 class="h3">Limits and what I would test next</h2>
 <div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">Values are estimates, not appraisals.</span> The app says so on every result. I would test whether people read the range or only the single number.</p></div>
+<div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">Evidence covers little so far.</span> Card prices cover three games, and there is no free, open database of art sale prices, so for most art the range is still an AI estimate.</p></div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">One shared free quota.</span> Scans can stop late in the day. Settings lets anyone add their own free key.</p></div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">Checked in Chrome only.</span> Safari and Firefox are next.</p></div>
 </div>
