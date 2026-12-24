@@ -13,7 +13,7 @@ const $=(r,s)=>r.querySelector(s),$$=(r,s)=>[...r.querySelectorAll(s)];
 async function type(el,txt,sp=34){el.textContent='';for(const c of txt){el.textContent+=c;await S(sp)}}
 function roll(t,i){t.style.transform=`translateY(${-i*t.firstElementChild.offsetHeight}px)`}
 const loops={
-async rdm1(w){const t=$(w,'.roll .t'),cols=['#4a148c','#01579b','#b35300','#1f4e5a'];const go=i=>{w.style.setProperty('--t',cols[i]);roll(t,i)};
+async rdm1(w){const t=$(w,'.roll .t'),cols=['#4a148c','#01579b','#b35300','#447839'];const go=i=>{w.style.setProperty('--t',cols[i]);roll(t,i)};
  if(RM){go(0);return}for(;;){for(let i=0;i<4;i++){go(i);await S(1800)}}},
 async rdm2(w){const b=$(w,'.base'),sw=$$(w,'.sw div');const P=[['Incident Reporting','#4A148C',['#311B92','#EFEAF5','#DBD0E8','#21093F']],['Raven Copilot','#01579B',['#013F70','#E8F0F6','#CCDDEB','#002746']]];
  const set=(p,show)=>{b.style.background=p[1];b.textContent=p[0]+' · '+p[1];sw.forEach((d,j)=>{const c=p[2][j];d.style.background=c;d.style.color=(j==1||j==2)?'#222':'#fff';$(d,'span').textContent=c;d.classList.toggle('in',show)})};
