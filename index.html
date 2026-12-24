@@ -517,7 +517,7 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 html[data-theme="dark"] .wtab[aria-selected="true"]{background:#242424;box-shadow:none;
  outline:.5px solid var(--line)}
 .wtab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.wcard[hidden]{display:none}
+.wcard[hidden],.wgrid .wcard[hidden]{display:none!important}
 .wcard.swap{opacity:0;transform:translateY(12px)}
 .wcard.swapin{transition:opacity .34s ease-out,transform .42s cubic-bezier(.2,.7,.2,1)}
 /* pinned scene sequence: scroll scrubs the scene and the moment inside it */
