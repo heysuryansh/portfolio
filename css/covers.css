@@ -233,3 +233,19 @@
 .cv .shut{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .16s ease-out}
 .cv .shut.flash{opacity:.55;transition-duration:.05s}
 .cv .ret{top:38%;width:50%}
+
+/* Copilot cover: an answer built from the plant's drawings, documents and records */
+.cv .cpw{color:#b3261e}
+html[data-theme="dark"] .cv .cpw{color:#ff8a80}
+.cv .cptab{margin-top:1cqw;border:.12cqw solid var(--ln);border-radius:.8cqw;overflow:hidden}
+.cv .cprow{display:grid;grid-template-columns:1.9fr 1fr 1.1fr;gap:.6cqw;align-items:center;padding:.62cqw .9cqw;font-size:1.08cqw;border-top:.12cqw solid var(--ln)}
+.cv .cprow.hd{border-top:0;background:var(--fld);color:var(--mut,#6b6b6b);font-size:.98cqw}
+.cv .cprow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv .cprow .ref{overflow:visible;vertical-align:middle;margin-left:.3cqw}
+.cv .src.cpd{padding:.7cqw}
+.cv .cppid{display:block;width:100%;height:auto;color:var(--mut,#6b6b6b);stroke-width:.9}
+.cv .cppid .t{font:500 6.5px "Inter Tight",system-ui,sans-serif;fill:currentColor;stroke:none;text-anchor:middle}
+.cv .cppid .hot{stroke:var(--ink,#222)}
+.cv .cppid text.hot{fill:var(--ink,#222);stroke:none}
+.cv .src.cpd.lit .cppid .hot{stroke:var(--cva)}
+.cv .cpcap{display:flex;align-items:center;gap:.6cqw;margin-top:.5cqw;font-size:1.02cqw;color:var(--mut,#6b6b6b)}
