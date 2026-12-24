@@ -1,9 +1,7 @@
 // Shared helpers for the Instagram feed. Files starting with "_" are not routes.
 // The token lives in a Vercel Global Config store (formerly Edge Config), under
-// the key "ig_token", so the weekly refresh can replace it without a redeploy.
-// IG_TOKEN is a fallback for first setup.
-
-const GRAPH = 'https://graph.instagram.com';
+// the key "ig_token", so it can be replaced without a redeploy. IG_TOKEN is a
+// fallback.
 
 function edgeConfig() {
   // The connection string looks like https://<host>/ecfg_xxx?token=yyy.
@@ -26,15 +24,4 @@ async function getToken() {
   return process.env.IG_TOKEN || null;
 }
 
-async function saveToken(token) {
-  const ec = edgeConfig();
-  if (!ec || !process.env.VERCEL_API_TOKEN) return false;
-  const r = await fetch(`https://api.vercel.com/v1/edge-config/${ec.id}/items`, {
-    method: 'PATCH',
-    headers: { Authorization: `Bearer ${process.env.VERCEL_API_TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ items: [{ operation: 'upsert', key: 'ig_token', value: token }] }),
-  });
-  return r.ok;
-}
-
-module.exports = { GRAPH, getToken, saveToken };
+module.exports = { getToken };
