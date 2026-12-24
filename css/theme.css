@@ -59,3 +59,11 @@ html[data-theme="dark"] .tsw .moon{display:block}
 @media (prefers-reduced-motion:reduce){.soc[data-tip]::after,.soc[data-tip]::before,.tsw[data-tip]::after,.tsw[data-tip]::before{transition:none}}
 @media print{.soc[data-tip]::after,.soc[data-tip]::before,.tsw[data-tip]::after,.tsw[data-tip]::before{display:none!important}}
 @media print{.socs{display:none!important}}
+
+/* iPhone 18 Pro Max frame for every phone mock. Body 78 x 163.4 mm, 6.9-inch screen (440 x 956 pt). Set --w to the body width. */
+.ip18{--w:320px;--ti:#8d8a83;position:relative;box-sizing:border-box;flex:none;width:var(--w);height:calc(var(--w)*2.095);padding:calc(var(--w)*.03);border-radius:calc(var(--w)*.165);background:#0b0b0c;box-shadow:inset 0 0 0 calc(var(--w)*.007) var(--ti),inset 0 0 0 calc(var(--w)*.012) #1c1c1e}
+.ip18>.ip18-scr{width:100%;height:100%;box-sizing:border-box;border-radius:calc(var(--w)*.136);overflow:hidden;position:relative}
+.ip18>.ip18-di{position:absolute;z-index:5;left:50%;top:calc(var(--w)*.054);width:calc(var(--w)*.22);height:calc(var(--w)*.066);transform:translateX(-50%);border-radius:999px;background:#050506}
+.ip18::before,.ip18::after{content:"";position:absolute;width:calc(var(--w)*.012);pointer-events:none}
+.ip18::before{left:calc(var(--w)*-.01);top:17%;height:21%;border-radius:2px 0 0 2px;background:linear-gradient(var(--ti) 0 17%,transparent 17% 31%,var(--ti) 31% 62%,transparent 62% 69%,var(--ti) 69% 100%)}
+.ip18::after{right:calc(var(--w)*-.01);top:26%;height:35%;border-radius:0 2px 2px 0;background:linear-gradient(var(--ti) 0 34%,transparent 34% 80%,var(--ti) 80% 100%)}
