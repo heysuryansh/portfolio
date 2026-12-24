@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Valuater · Suryansh Srivastava</title><meta name="description" content="Valuater: a camera-first web app that names a collectible or artwork and estimates its value. Case study by Suryansh Srivastava.">
 <meta property="og:title" content="Valuater · Suryansh Srivastava"><meta property="og:description" content="Valuater: a camera-first web app that names a collectible or artwork and estimates its value. Case study by Suryansh Srivastava."><meta property="og:image" content="https://heysuryansh.vercel.app/media/valuater/phones.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='2' y='10' width='88' height='88' rx='28' fill='%233A9FC6'/%3E%3Crect x='8' y='4' width='88' height='88' rx='28' fill='%2360C8ED'/%3E%3Cellipse cx='38' cy='42' rx='12' ry='13' fill='%23f8f8f8'/%3E%3Cellipse cx='68' cy='42' rx='12' ry='13' fill='%23f8f8f8'/%3E%3Ccircle cx='38' cy='42' r='5.5' fill='%23222'/%3E%3Ccircle cx='68' cy='42' r='5.5' fill='%23222'/%3E%3Cpath d='M44 70 Q53 75 63 68' fill='none' stroke='%23222' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><script src="../js/favicon.js" defer></script>
 <link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/inter-tight.woff2) format('woff2')}</style>
 
 
@@ -92,9 +92,14 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 @media (max-width:640px){.swg{grid-template-columns:1fr 1fr!important;gap:24px 16px!important}.swg .sw{height:88px!important}}
 
 /* Keep the paired phone mockups visually slender without changing the case-study layout. */
-.valuater-phones{display:flex;align-items:center;justify-content:center;overflow:hidden}
-.valuater-phones img{width:100%;height:auto;transform:scaleX(.88);transform-origin:center}
-@media(max-width:760px){.valuater-phones img{transform:scaleX(.94)}}
+.valuater-phones{display:flex;align-items:flex-start;justify-content:center;gap:clamp(12px,2vw,28px);padding:clamp(24px,4vw,56px) 12px;overflow:hidden;aspect-ratio:auto}
+.valuater-phones .ip18{--w:clamp(132px,17vw,236px)}
+.valuater-phones .ip18+.ip18{margin-top:calc(var(--w)*.3)}
+.vshot{background:#fff;display:flex;flex-direction:column}
+.vshot .vsb{flex:none;height:calc(var(--w)*.125);box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;padding:calc(var(--w)*.03) calc(var(--w)*.1) 0;background:#F8F8F8;color:#111;font:600 calc(var(--w)*.042)/1 'Inter Tight',system-ui,sans-serif}
+.vshot img{display:block;width:100%;height:auto}
+.vshot::after{content:"";position:absolute;left:33%;right:33%;bottom:calc(var(--w)*.02);height:calc(var(--w)*.013);border-radius:99px;background:#111}
+@media(max-width:900px){.valuater-phones .ip18{--w:clamp(120px,36vw,200px)}}
 </style>
 <style>html,body{margin:0;background:#F8F8F8}
 a.lk{color:inherit;text-decoration:none}
@@ -150,10 +155,10 @@ html.reflow main.fixed .nc-foot{flex-direction:column!important;gap:8px!importan
 html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;margin-top:2px}
 </style><style id="valuater">
 .vstage{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center;background:#EDEDED;border-radius:14px;padding:56px}
-.vphone2{width:320px;background:#fff;border-radius:28px;border:0.5px solid #DEDEDE;padding:16px;font-family:'Inter Tight',system-ui,sans-serif}
+.vstage .ip18{--w:320px}.vphone2{height:100%;box-sizing:border-box;background:#fff;padding:calc(var(--w)*.15) 16px 16px;display:flex;flex-direction:column;font-family:'Inter Tight',system-ui,sans-serif}
 .vbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:600;padding:4px 4px 12px}
 .vchip2{font-size:12px;font-weight:500;background:#FFF2A8;border-radius:999px;padding:4px 8px}
-.vview{position:relative;height:220px;border-radius:16px;background:#1C1D1F;overflow:hidden}
+.vview{position:relative;height:calc(var(--w)*.96);flex:none;border-radius:16px;background:#1C1D1F;overflow:hidden}
 .vart{position:absolute;left:50%;top:50%;width:120px;height:160px;transform:translate(-50%,-50%) scale(.9);border-radius:4px;background:radial-gradient(circle at 72% 22%,#F4D35E 0 9%,transparent 10%),radial-gradient(circle at 30% 30%,#9CC3E8 0 6%,transparent 7%),repeating-radial-gradient(circle at 50% 40%,#1E3A8A 0 6px,#2B59C3 6px 12px);transition:transform .6s ease}
 .vart::after{content:"";position:absolute;left:12px;bottom:0;width:22px;height:90px;background:#111;border-radius:50% 50% 0 0}
 .vview i{position:absolute;width:26px;height:26px;border:2.5px solid #fff;transition:all .5s ease}
@@ -178,9 +183,9 @@ html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;
 .vstage.s2 .vart{transform:translate(-50%,-50%) scale(1)}
 .vstage.s2 .vres>*{opacity:1;transform:none}
 .vstage.s2 .vres>*:nth-child(2){transition-delay:.1s}.vstage.s2 .vres>*:nth-child(3){transition-delay:.2s}.vstage.s2 .vres>*:nth-child(4){transition-delay:.25s}.vstage.s2 .vres>*:nth-child(5){transition-delay:.4s}
-.vstage.s2 .vfill{width:95%}
+.vstage.s2 .vfill{width:90%}
 @keyframes vscan{from{top:30px}to{top:188px}}
-@media (max-width:900px){.vstage{grid-template-columns:1fr;padding:24px;gap:28px;justify-items:center}.vphone2{width:100%;max-width:340px}.vhero,.vtwo{grid-template-columns:1fr!important;gap:28px!important}}
+@media (max-width:900px){.vstage{grid-template-columns:1fr;padding:24px;gap:28px;justify-items:center}.vstage .ip18{--w:min(320px,calc(100vw - 96px))}.vview{height:calc(var(--w)*.8)}.vhero,.vtwo{grid-template-columns:1fr!important;gap:28px!important}}
 @media (prefers-reduced-motion: reduce){.vstage .vline{animation:none}}
 </style>
 <style id="vdark">
@@ -245,7 +250,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 
 <section class="wrap block">
 <div class="vstage" aria-label="Animation: the camera finds a poster of The Starry Night, then the result card fills in name, confidence and value">
-<div class="vphone2">
+<div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vphone2">
 <div class="vbar"><span>Scan</span><span class="vchip2">Estimate</span></div>
 <div class="vview">
 <div class="vart" aria-hidden="true"></div>
@@ -257,14 +262,15 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <p class="vname">The Starry Night Museum-Shop Poster Print</p>
 <p class="vmeta">Art prints and posters · unframed 60 x 90 cm</p>
 <div class="vconf"><span class="vfill"></span></div>
-<p class="vmeta"><b class="vpct">95</b>% match confidence</p>
-<div class="vval"><span class="vmeta">Current market value (est.)</span><b class="vnum">₹1,326</b><span class="vmeta">Typical range ₹884 to ₹1,768</span></div>
+<p class="vmeta"><b class="vpct">90</b>% match confidence</p>
+<div class="vval"><span class="vmeta">Current market value (est.)</span><b class="vnum">₹1,393</b><span class="vmeta">Typical range ₹929 to ₹1,858</span></div>
+</div>
 </div>
 </div>
 <div class="vside">
 <p class="ct" style="margin:0 0 12px">One viewfinder, one button</p>
 <p style="margin:0 0 24px;line-height:1.6">The camera finds the item, the name and value arrive first, and the word Estimate stays on screen the whole time.</p>
-<p class="muted" style="margin:0;font-size:13px;line-height:1.5">Values from the app's real sample scan: a museum-shop poster of The Starry Night (public domain), saved on 17 Dec 2026.</p>
+<p class="muted" style="margin:0;font-size:13px;line-height:1.5">Values from the app's real sample scan: a museum-shop poster of The Starry Night (public domain), as the app showed it on 25 Dec 2026.</p>
 </div>
 </div>
 </section>
@@ -303,7 +309,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 
 <section class="wrap block">
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center" class="vtwo">
-<div class="media valuater-phones" style="background:#E9E9E9"><img src="../media/valuater/phones.webp" alt="Two slim iPhone-style mockups showing the Valuater sample result, estimated value, condition filters and five-year trend chart" width="1512" height="1383" fetchpriority="high"></div>
+<div class="media valuater-phones" style="background:#E9E9E9"><div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vshot"><div class="vsb" aria-hidden="true"><span>9:41</span><span>5G</span></div><img src="../media/valuater/result-1.webp" alt="Valuater sample result on an iPhone 18 Pro Max: estimated value with its range and condition filters, then the item name, match confidence, launch price, demand and rarity" width="880" height="1736" fetchpriority="high"></div></div><div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vshot"><div class="vsb" aria-hidden="true"><span>9:41</span><span>5G</span></div><img src="../media/valuater/result-2.webp" alt="The same result scrolled down: price trend, a description of the item, other possible matches and details read from the photo" width="880" height="1736" loading="lazy"></div></div></div>
 <div>
 <span class="tag">The result</span>
 <h2 class="h3" style="margin-top: 24px">One screen, read top to bottom</h2>
@@ -324,7 +330,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div class="dcard wide"><span class="num">01</span><div class="viz"><div class="vfield" style="width:auto;border-style:solid;justify-content:center;gap:14px;padding:0 18px"><span style="width:14px;height:14px;border-radius:50%;background:#222;display:inline-block"></span>Identify product</div></div><h3 class="ct" style="margin: 0">Camera first</h3><p class="dline">The scan screen is one viewfinder and one button. Everything else waits for a result.</p><p class="dnot"><b>Not</b>A home screen full of menus before you can point.</p></div>
 <div class="dcard"><span class="num">02</span><div class="viz"><span class="vbtn on">Sample scan</span></div><h3 class="ct" style="margin: 0">A result before a sign-up</h3><p class="dline">The sample shows the whole report with no key and no account.</p><p class="dnot"><b>Not</b>A login wall first.</p></div>
 <div class="dcard"><span class="num">03</span><div class="viz"><span class="vbtn" style="background:#FFF2A8;border-color:#FFF2A8">Estimate</span><span class="vbtn">Edit value</span></div><h3 class="ct" style="margin: 0">Say it is an estimate</h3><p class="dline">Values are labelled as AI estimates, and you can replace any of them with your own.</p><p class="dnot"><b>Not</b>A confident price with no source.</p></div>
-<div class="dcard"><span class="num">04</span><div class="viz"><div class="vc"><span><em>✓</em>Barcode, verified</span><span class="x"><em>~</em>Model reading, 95%</span></div></div><h3 class="ct" style="margin: 0">Verify what can be verified</h3><p class="dline">A barcode is read on the device and matched against open databases. The rest shows a confidence figure.</p><p class="dnot"><b>Not</b>Every answer looking equally sure.</p></div>
+<div class="dcard"><span class="num">04</span><div class="viz"><div class="vc"><span><em>✓</em>Barcode, verified</span><span class="x"><em>~</em>Model reading, 90%</span></div></div><h3 class="ct" style="margin: 0">Verify what can be verified</h3><p class="dline">A barcode is read on the device and matched against open databases. The rest shows a confidence figure.</p><p class="dnot"><b>Not</b>Every answer looking equally sure.</p></div>
 <div class="dcard"><span class="num">05</span><div class="viz" style="flex-direction: column; align-items: stretch; justify-content: center"><div class="vr on"><i>1</i><span></span></div><div class="vr on"><i>2</i><span style="max-width:70%"></span></div><div class="vr"><i>3</i><span style="max-width: 85%"></span></div></div><h3 class="ct" style="margin: 0">Fast answer first</h3><p class="dline">Name and value arrive first. Trend and similar items load after.</p><p class="dnot"><b>Not</b>A spinner until everything is ready.</p></div>
 <div class="dcard"><span class="num">06</span><div class="viz" style="gap:14px"><div class="vphone"></div><span class="vmeta2">Stays in your browser</span></div><h3 class="ct" style="margin: 0">Your collection stays with you</h3><p class="dline">Scans and portfolios live in the browser. The one server passes a scan to Gemini and stores nothing.</p><p class="dnot"><b>Not</b>An account that holds your collection.</p></div>
 </div>
@@ -367,7 +373,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function count(el,to,fmt,ms){var t0=null;function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms);el.textContent=fmt(Math.round(to*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 function inr(n){return '₹'+n.toLocaleString('en-IN')}
-function show(){st.className='vstage s2';count(pct,95,String,900);count(num,1326,inr,1100)}
+function show(){st.className='vstage s2';count(pct,90,String,900);count(num,1393,inr,1100)}
 if(rm){show();return}
 function loop(){st.className='vstage';pct.textContent='0';num.textContent='₹0';setTimeout(function(){st.className='vstage s1'},500);setTimeout(show,2600);setTimeout(loop,8000)}
 loop();})();</script>
