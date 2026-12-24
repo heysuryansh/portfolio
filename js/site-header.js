@@ -19,3 +19,16 @@ document.addEventListener('click',function(e){if(!m.contains(e.target))set(false
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
 m.addEventListener('focusout',function(e){if(!m.contains(e.relatedTarget)&&e.relatedTarget!==b)set(false)});
 })();
+/* Fetch the next page ahead of the click: on hover or touch, same-site links only */
+(function(){
+  var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
+  if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){
+    var s=document.createElement('script');s.type='speculationrules';
+    s.textContent=JSON.stringify({prefetch:[{where:{and:[{href_matches:'/*'},{not:{href_matches:'/*.pdf'}}]},eagerness:'moderate'}]});
+    document.head.appendChild(s);return}
+  var seen={};
+  function warm(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.hasAttribute('download')||/\.pdf$/.test(a.pathname))return;
+    var u=a.href.split('#')[0];if(seen[u]||u===location.href.split('#')[0])return;seen[u]=1;
+    var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l)}
+  document.addEventListener('mouseover',warm,{passive:true});document.addEventListener('touchstart',warm,{passive:true});
+})();

@@ -161,5 +161,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     b.addEventListener('click',function(){var on=im.getAttribute('src')===still;im.setAttribute('src',on?gif:still);b.textContent=on?'Pause animation':'Play animation'});
     im.insertAdjacentElement('afterend',b);
   });}
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',stills);else stills();
+  function vstills(){document.querySelectorAll('video[data-still]').forEach(function(v){
+    var b=document.createElement('button');v.removeAttribute('autoplay');v.removeAttribute('data-autoplay');v.pause();v.setAttribute('poster',v.getAttribute('data-still'));v.load();
+    b.type='button';b.textContent='Play animation';
+    b.style.cssText='display:inline-block;margin:10px 0 0;padding:6px 12px;font:inherit;font-size:13px;color:inherit;background:transparent;border:.5px solid currentColor;border-radius:999px;cursor:pointer';
+    b.addEventListener('click',function(){if(v.paused){v.play();b.textContent='Pause animation'}else{v.pause();v.load();b.textContent='Play animation'}});
+    v.insertAdjacentElement('afterend',b);
+  });}
+  function all(){stills();vstills()}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+})();
+/* Looping clips load and play only near the viewport, and pause when they leave it */
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  function go(){var vs=document.querySelectorAll('video[data-autoplay]');if(!vs.length)return;
+    if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.play()});return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;
+      if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else if(!v.paused)v.pause()})},{rootMargin:'300px 0px'});
+    vs.forEach(function(v){io.observe(v)});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
