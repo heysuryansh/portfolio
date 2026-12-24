@@ -148,27 +148,7 @@ steps:3,ms:1800,step:function(el,i){
 C['design-inspire']={a:'#c9a646',at:'#2a2206',tag:'ValueLabs',meta:'Identity / Website / Online conference',n:'06 / 09',
 h:'One look for a talk series, its website and conference',
 s:'<div class="field"></div>'
-+'<div class="pane kit" style="left:2.6cqw;top:2.2cqw;width:44%;height:200%"><div class="pb" style="padding:1.6cqw">'
-+'<div style="font-size:1.05cqw;color:var(--mut)">Edition</div>'
-+'<div class="scale" style="margin-top:.4cqw"><b class="ttl" style="font-size:3.4cqw;line-height:1.05">Design Inspire</b></div>'
-+'<div class="sub" style="font-size:1.2cqw;color:var(--mut);margin-top:.5cqw">A talk series on craft</div>'
-+'<div class="sws"><div></div><div></div><div></div><div></div></div>'
-+'<div style="margin-top:1.1cqw;font-size:1.05cqw;color:var(--mut)">Inter Tight &middot; 3 weights &middot; 8 pt grid</div>'
-+'</div></div>'
-+'<div class="pane" style="right:2.6cqw;top:2.2cqw;width:46%;height:200%">'
-+'<div class="pt"><b>Session</b><span class="dte" style="color:var(--mut)">12 March</span></div>'
-+'<div class="pb"><div class="drow"><span class="no">01</span><span class="tx">Opening keynote<em class="spk">Design systems at scale</em></span><span class="bdg live">LIVE</span></div>'
-+'<div class="drow"><span class="no">02</span><span class="tx">Panel<em>Craft under deadline</em></span><span class="bdg">45 min</span></div>'
-+'<div class="drow"><span class="no">03</span><span class="tx">Workshop<em>Type on the web</em></span><span class="bdg">90 min</span></div>'
-+'<div style="margin-top:.9cqw;font-size:1.05cqw;color:var(--mut)">Registration opens four weeks ahead.</div>'
-+'</div></div>',
-steps:3,ms:2000,step:function(el,i){
- var P=[['#c9a646','#2a2206','#efe3bd','#8a6f1f'],['#1f4e5a','#0d2026','#cfe2e6','#2f7d8f'],['#8e2b5e','#2b0c1b','#f0d4e2','#c04d86']];
- var T=['Design Inspire','Design Inspire 02','Design Inspire 03'],D=['12 March','18 June','09 October'];
- var k=$(el,'.kit');if(k){k.style.setProperty('--cva',P[i][0]);k.style.setProperty('--cvat',P[i][1]);}
- $$(el,'.sws div').forEach(function(d,j){d.style.background=P[i][j];});
- var t=$(el,'.ttl');if(t){t.textContent=T[i];t.style.color=P[i][0];}
- var d=$(el,'.dte');if(d)d.textContent=D[i];}};
++'<div class="cvartw"><div class="cvart" style="background-image:url(media/design-inspire/cover-art.webp)"></div></div>'};
 
 /* 07 */
 C['valuater']={a:'#fa5d29',tag:'Valuater',meta:'Personal project / Web app / Phone',n:'07 / 09',
