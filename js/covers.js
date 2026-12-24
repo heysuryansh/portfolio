@@ -172,20 +172,20 @@ steps:3,ms:2000,step:function(el,i){
 
 /* 07 */
 C['valuater']={a:'#fa5d29',tag:'Valuater',meta:'Personal project / Web app / Phone',n:'07 / 09',
-h:'Point. Capture. Know its value.',
+h:'What is it worth? Scan it, see the evidence.',
 s:'<div class="field"></div>'
 +'<div class="phone" style="left:4%;top:1cqw;width:28%"><div class="scr">'
 +'<div class="lens"></div><div class="coin"><s></s></div>'
 +'<div class="ret wide"><s></s><s></s><s></s><s></s></div>'
 +'<div class="notch"></div><div class="home"></div>'
 +'<div class="shut"></div>'
-+'<div class="hit hid"><b class="nm">One Rupee, 1947</b><span class="vl">Fine condition &middot; &#8377;2,400 to &#8377;3,100</span></div>'
++'<div class="hit hid"><b class="nm">One Rupee, 1947</b><span class="vl">AI estimate &middot; &#8377;2,400 to &#8377;3,100</span></div>'
 +'</div></div>'
 +'<div class="pane" style="right:2.6cqw;top:2.2cqw;width:62%;height:200%">'
-+'<div class="pt"><b>Recent finds</b><span style="color:var(--mut)">Saved</span></div><div class="pb">'
-+'<div class="drow"><span class="no">01</span><span class="tx">One Rupee, 1947<em>Fine &middot; estimated from 38 sales</em></span><span class="bdg">&#8377;2,750</span></div>'
-+'<div class="drow"><span class="no">02</span><span class="tx">Brass oil lamp<em>Good &middot; estimated from 12 sales</em></span><span class="bdg">&#8377;1,100</span></div>'
-+'<div class="drow"><span class="no">03</span><span class="tx">Tin wind-up car<em>Fair &middot; estimated from 7 sales</em></span><span class="bdg">&#8377;900</span></div>'
++'<div class="pt"><b>Market evidence</b><span style="color:var(--mut)">Sources checked</span></div><div class="pb">'
++'<div class="drow"><span class="no">01</span><span class="tx">Trading cards<em>Live market prices, three card games</em></span><span class="bdg">Market</span></div>'
++'<div class="drow"><span class="no">02</span><span class="tx">Art<em>The artist&rsquo;s public record, as context</em></span><span class="bdg">Context</span></div>'
++'<div class="drow"><span class="no">03</span><span class="tx">Your price records<em>Imported CSV, shown first</em></span><span class="bdg">Yours</span></div>'
 +'</div></div>',
 steps:5,ms:900,step:function(el,i){
  var r=$(el,'.ret'),h=$(el,'.hit'),sh=$(el,'.shut');
