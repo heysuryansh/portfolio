@@ -245,3 +245,7 @@ html[data-theme="dark"] .cv .cpw{color:#ff8a80}
 .cv .cppid text.hot{fill:var(--ink,#222);stroke:none}
 .cv .src.cpd.lit .cppid .hot{stroke:var(--cva)}
 .cv .cpcap{display:flex;align-items:center;gap:.6cqw;margin-top:.5cqw;font-size:1.02cqw;color:var(--mut,#6b6b6b)}
+/* a cover that shows the real artwork, whole and uncropped at the sides: centred on the field
+   when there is room, and running off the bottom edge when the heading leaves less */
+.cv .cvartw{position:absolute;left:3.2%;right:3.2%;top:2.85cqw;bottom:2.85cqw;display:flex;align-items:safe center}
+.cv .cvart{flex:none;width:100%;aspect-ratio:679/357;background:#000 top center/cover no-repeat;border-radius:1cqw}
