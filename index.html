@@ -683,7 +683,22 @@ html[data-theme="dark"] .agrid:focus-visible{outline-color:#EDEDED}
  .wtab[aria-selected="true"]{border-color:var(--hair)}
  html[data-theme="dark"] .wtab[aria-selected="true"]{outline:0;border-color:var(--hair)}
 }
-</style><link rel="stylesheet" href="css/site-header.css"></head><body class="home"><script src="js/loaders.js"></script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refract" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"></feTurbulence><feGaussianBlur in="n" stdDeviation="2" result="nb"></feGaussianBlur><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg><main class="pg">
+</style><link rel="stylesheet" href="css/site-header.css"><style>
+/* Work cards use the coded covers, not PNGs: sharp at any width, and they follow the theme. */
+.wcard .media,html[data-theme="dark"] .wcard .media{aspect-ratio:auto;background:none;padding:0;border:.5px solid var(--line)}
+.wcard .media .cv{width:100%;transition:filter .3s}
+.wcard:hover .media .cv{filter:brightness(96%)}
+/* Small covers (phones): the label and headline scale up so they stay readable. */
+@container (max-width:460px){
+ .wcard .cv .cvin{padding:5.4cqw 5.4cqw 0}
+ .wcard .cv .cvmeta{font-size:2.9cqw;gap:2cqw}
+ .wcard .cv .cvtag{font-size:2.7cqw;padding:.8cqw 1.8cqw;border-radius:1cqw}
+ .wcard .cv h3{font-size:6.2cqw;margin-top:2.4cqw}
+ .wcard .cv .stage{margin-top:3.6cqw}
+}
+@media (prefers-reduced-motion:reduce){.wcard .media .cv{transition:none}}
+</style>
+</head><body class="home"><script src="js/loaders.js"></script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refract" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"></feTurbulence><feGaussianBlur in="n" stdDeviation="2" result="nb"></feGaussianBlur><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg><main class="pg">
 <header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-nav" aria-label="Main"><a href="#work">Work <span class="sh-cnt">09</span></a><a class="sh-opt" href="#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg></button><a class="sh-cta" href="#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 <section class="wrap block hero-intro"><div class="hero-grid"><div class="hero-text">
 <p class="hero-kicker">Senior Visual Designer &amp; Design Engineer in Bengaluru, designing and shipping AI products end to end</p>
@@ -729,27 +744,27 @@ html[data-theme="dark"] .agrid:focus-visible{outline-color:#EDEDED}
 </div>
 <div class="wgrid">
 <a class="wcard deep" data-cat="system" href="/work/raven-design-system.html">
-<div class="media"><img src="media/raven-ui-cover.png" alt="Raven Design System case study cover" width="808" height="632"></div>
+<div class="media"><div class="cv" data-cover="raven-ui"></div></div>
 <div class="wmeta"><span class="num">01</span><span class="ct">Raven Design System</span><span class="tag">Design system, web</span></div>
 <p class="wline">The design system for AI agents and humans, behind Raven’s products</p>
 <span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a>
 <a class="wcard deep" data-cat="safety" href="/work/near-miss-reporting.html">
-<div class="media"><img src="media/near-miss-reporting-cover.png" alt="Near-miss reporting case study cover" width="808" height="632"></div>
+<div class="media"><div class="cv" data-cover="near-miss-reporting"></div></div>
 <div class="wmeta"><span class="num">02</span><span class="ct">Near-miss reporting</span><span class="tag">Safety reporting, web and mobile</span></div>
 <p class="wline">A reporting flow for plant floors, built on the same system</p>
 <span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a>
 <a class="wcard deep" data-cat="ai" href="/work/raven-copilot.html">
-<div class="media"><img src="media/raven-copilot-cover.png" alt="Raven Copilot case study cover" width="808" height="632"></div>
+<div class="media"><div class="cv" data-cover="raven-copilot"></div></div>
 <div class="wmeta"><span class="num">03</span><span class="ct">Raven Copilot</span><span class="tag">AI assistant, web</span></div>
 <p class="wline">Answers from a plant’s own documents, with the page beside every claim</p>
 <span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a>
 <a class="wcard deep" data-cat="ai" href="/work/studio.html">
-<div class="media"><img src="media/studio-cover.png" alt="Studio case study cover" width="808" height="632"></div>
+<div class="media"><div class="cv" data-cover="studio"></div></div>
 <div class="wmeta"><span class="num">04</span><span class="ct">Studio</span><span class="tag">Agentic video, desktop and phone</span></div>
 <p class="wline">A desktop and phone app for two working video agents</p>
 <span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a>
-<a class="wcard vl" data-cat="client" href="/work/flexcloud.html"><div class="media"><img src="media/flexcloud-cover.png" alt="FlexCloud Developer Portal case study cover" width="808" height="632" loading="lazy"></div><div class="wmeta"><span class="num">05</span><span class="ct">FlexCloud Developer Portal</span><span class="tag">Client work, web</span></div><p class="wline">A door for the engineers who would build on a shared engine</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><a class="wcard vl" data-cat="client" href="/work/design-inspire.html"><div class="media"><img src="media/design-inspire-cover.png" alt="Design Inspire case study cover" width="808" height="632" loading="lazy"></div><div class="wmeta"><span class="num">06</span><span class="ct">Design Inspire</span><span class="tag">Identity, web and event</span></div><p class="wline">One look for a talk series, its website and its online conference</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><a class="wcard" data-cat="personal" href="/work/valuater.html"><div class="media"><img src="media/valuater-cover.png" alt="Valuater case study cover" width="808" height="632" loading="lazy"></div><div class="wmeta"><span class="num">07</span><span class="ct">Valuater</span><span class="tag">Personal, mobile web</span></div><p class="wline">A camera-first web app that names a collectible and estimates its value</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><a class="wcard" data-cat="personal" href="/work/bhumicheck.html"><div class="media"><img src="media/bhumicheck-cover.png" alt="BhūmiCheck case study cover" width="808" height="632" loading="lazy"></div><div class="wmeta"><span class="num">08</span><span class="ct">BhūmiCheck</span><span class="tag">Personal, web</span></div><p class="wline">A pin on a map of India becomes a property-buyer dossier from open data</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><a class="wcard" data-cat="safety" href="/work/ess.html">
-<div class="media"><img src="media/ess-cover.png" alt="ESS case study cover" width="808" height="632" loading="lazy"></div>
+<a class="wcard vl" data-cat="client" href="/work/flexcloud.html"><div class="media"><div class="cv" data-cover="flexcloud"></div></div><div class="wmeta"><span class="num">05</span><span class="ct">FlexCloud Developer Portal</span><span class="tag">Client work, web</span></div><p class="wline">A door for the engineers who would build on a shared engine</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><a class="wcard vl" data-cat="client" href="/work/design-inspire.html"><div class="media"><div class="cv" data-cover="design-inspire"></div></div><div class="wmeta"><span class="num">06</span><span class="ct">Design Inspire</span><span class="tag">Identity, web and event</span></div><p class="wline">One look for a talk series, its website and its online conference</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><a class="wcard" data-cat="personal" href="/work/valuater.html"><div class="media"><div class="cv" data-cover="valuater"></div></div><div class="wmeta"><span class="num">07</span><span class="ct">Valuater</span><span class="tag">Personal, mobile web</span></div><p class="wline">A camera-first web app that names a collectible and estimates its value</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><a class="wcard" data-cat="personal" href="/work/bhumicheck.html"><div class="media"><div class="cv" data-cover="bhumicheck"></div></div><div class="wmeta"><span class="num">08</span><span class="ct">BhūmiCheck</span><span class="tag">Personal, web</span></div><p class="wline">A pin on a map of India becomes a property-buyer dossier from open data</p><span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><a class="wcard" data-cat="safety" href="/work/ess.html">
+<div class="media"><div class="cv" data-cover="ess"></div></div>
 <div class="wmeta"><span class="num">09</span><span class="ct">ESS</span><span class="tag">Suggestions, web and mobile</span></div>
 <p class="wline">A plant worker's idea, followed from submission to closure</p>
 <span class="lu wgo">View Case Study <span aria-hidden="true">↗</span></span></a><div class="wfill"><div class="wfill-box"><p class="wfill-h">Short on time?</p><p class="wfill-p">The resume has every role, award and tool on one page.</p><div class="cbtns"><a class="btn btn-solid" href="/resume.html">Read the resume</a><a class="btn btn-line" href="#contact">Get in touch</a></div></div></div></div></section><section id="art" class="art">
