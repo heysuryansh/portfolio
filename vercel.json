@@ -3,5 +3,8 @@
   "redirects": [
     { "source": "/work/raven-ui", "destination": "/work/raven-design-system", "permanent": true },
     { "source": "/work/raven-ui.html", "destination": "/work/raven-design-system", "permanent": true }
+  ],
+  "crons": [
+    { "path": "/api/ig-refresh", "schedule": "17 3 * * 1" }
   ]
 }
