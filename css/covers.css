@@ -35,7 +35,7 @@
 .cv .search kbd{font:inherit;font-size:1.02cqw}
 .cv .nav{margin-top:1.2cqw;display:grid;gap:.15cqw}
 .cv .nav i{font-style:normal;display:flex;justify-content:space-between;align-items:center;padding:.72cqw .8cqw;border-radius:.7cqw;color:var(--mut,#6b6b6b)}
-.cv .nav i.on{background:color-mix(in srgb,var(--cva) 11%,transparent);color:var(--cva);font-weight:500}
+.cv .nav i.on{background:color-mix(in srgb,var(--cva) 11%,transparent);color:var(--cvx);font-weight:500}
 .cv .nav i u{text-decoration:none;font-size:1.16cqw;opacity:1}
 .cv .vh{font-size:1.05cqw;color:var(--mut,#6b6b6b);margin:1.5cqw 0 .5cqw .8cqw}
 .cv .nav i s{text-decoration:none;width:.6cqw;height:.6cqw;border-radius:.15cqw;flex:none;margin-right:.6cqw}
@@ -54,7 +54,7 @@
 .cv .tabs{display:flex;gap:1.5cqw;margin:1.5cqw 0 0;font-size:1.34cqw;color:color-mix(in srgb,var(--ink,#222) 66%,transparent);border-bottom:.12cqw solid var(--ln)}
 .cv .tabs span{padding-bottom:.8cqw;display:flex;gap:.5cqw;align-items:center}
 .cv .tabs span u{text-decoration:none;font-size:1.18cqw;opacity:1;color:var(--mut,#6b6b6b)}
-.cv .tabs span.on{color:var(--cva);box-shadow:inset 0 -.22cqw 0 var(--cva);font-weight:500}
+.cv .tabs span.on{color:var(--cvx);box-shadow:inset 0 -.22cqw 0 var(--cva);font-weight:500}
 .cv .filters{display:flex;gap:.7cqw;margin:1.2cqw 0;font-size:1.1cqw;color:var(--mut,#6b6b6b)}
 .cv .filters span{border:.12cqw solid var(--ln);border-radius:.6cqw;padding:.4cqw .8cqw}
 .cv .filters .r{margin-left:auto;border:0}
@@ -63,7 +63,7 @@
 .cv td{padding:.85cqw .8cqw;border-bottom:.12cqw solid var(--ln);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;vertical-align:middle}
 .cv td em{display:block;font-style:normal;color:var(--mut,#6b6b6b);font-size:1.02cqw;margin-top:.1cqw}
 .cv tr.lit td:first-child{box-shadow:inset .25cqw 0 0 var(--cva)}
-.cv .pill{display:inline-flex;align-items:center;gap:.5cqw;border-radius:999px;padding:.25cqw .75cqw;font-size:1.05cqw;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
+.cv .pill{display:inline-flex;align-items:center;gap:.5cqw;border-radius:999px;padding:.25cqw .75cqw;font-size:1.05cqw;background:color-mix(in srgb,var(--c) 13%,transparent);color:color-mix(in srgb,var(--c) 75%,#000)}
 .cv .pill::before{content:"";width:.6cqw;height:.6cqw;border-radius:50%;background:var(--c)}
 .cv .sev{display:inline-flex;align-items:flex-end;gap:.6cqw}
 .cv .sev i{display:flex;align-items:flex-end;gap:.14cqw;height:1.1cqw}
@@ -84,7 +84,7 @@
 .cv .scene .t{flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cv .scene .s{color:var(--mut,#6b6b6b);font-size:1.12cqw;flex:none}
 .cv .scene.on{border-color:var(--cva)}
-.cv .scene.on .s{color:var(--cva);font-weight:500}
+.cv .scene.on .s{color:var(--cvx);font-weight:500}
 .cv .ask{display:flex;gap:.8cqw;margin-top:.9cqw;background:var(--fld);border-radius:.8cqw;padding:.9cqw 1cqw;font-size:1.15cqw;line-height:1.35}
 .cv .ask::before{content:"";width:.8cqw;height:.8cqw;border-radius:50%;background:var(--cva);flex:none;margin-top:.35cqw}
 
@@ -249,3 +249,7 @@ html[data-theme="dark"] .cv .cpw{color:#ff8a80}
    when there is room, and running off the bottom edge when the heading leaves less */
 .cv .cvartw{position:absolute;left:3.2%;right:3.2%;top:2.85cqw;bottom:2.85cqw;display:flex;align-items:safe center}
 .cv .cvart{flex:none;width:100%;aspect-ratio:679/357;background:#000 top center/cover no-repeat;border-radius:1cqw}
+/* WCAG AA contrast: the accent as a text colour is darkened on light and lightened on dark */
+.cv{--cvx:color-mix(in srgb,var(--cva,#522dd8) 60%,#000)}
+html[data-theme="dark"] .cv{--cvx:color-mix(in srgb,var(--cva,#522dd8) 50%,#fff)}
+html[data-theme="dark"] .cv .pill{color:color-mix(in srgb,var(--c) 45%,#fff)}
