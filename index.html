@@ -756,10 +756,24 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 .wgrid.lineup .wfill-h{font-size:clamp(24px,2.1vw,34px);line-height:1.1}
 .wgrid.lineup .wfill-p{margin:0;flex:1 1 18em;max-width:none}
 .wgrid.lineup .wfill .cbtns{margin:0}
+/* hover on a cell: an accent bar draws across the top, the screen eases in a touch, the link underlines and its arrow steps up and right */
+.wgrid.lineup .wcard{position:relative}
+.wgrid.lineup .wcard::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;z-index:3;background:var(--a);
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out;pointer-events:none}
+.wgrid.lineup .wcard .media{overflow:hidden}
+.wgrid.lineup .wcard .media .cv{transition:transform .5s ease-out}
+.lineup .wgo>span{display:inline-block;transition:transform .2s ease-out}
+.wgrid.lineup .wcard:focus-visible::before{transform:scaleX(1)}
+@media (hover:hover){
+.wgrid.lineup .wcard:hover::before{transform:scaleX(1)}
+.wgrid.lineup .wcard:hover .media .cv{transform:scale(1.03);filter:none}
+.wgrid.lineup .wcard:hover .lu::before{background-position:0 50%}
+.wgrid.lineup .wcard:hover .wgo>span{transform:translate(2px,-2px)}
+}
 @media (max-width:1400px){.wgrid.lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.wgrid.lineup{grid-template-columns:minmax(0,1fr)}}
 html.reflow .wgrid.lineup{gap:0}
-@media (prefers-reduced-motion:reduce){.wgrid.lineup .wcard{transition:none}}
+@media (prefers-reduced-motion:reduce){.wgrid.lineup .wcard,.wgrid.lineup .wcard::before,.wgrid.lineup .wcard .media .cv,.lineup .wgo>span{transition:none}.wgrid.lineup .wcard:hover .media .cv{transform:none}}
 </style>
 </head><body class="home"><script src="js/loaders.js"></script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refract" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"></feTurbulence><feGaussianBlur in="n" stdDeviation="2" result="nb"></feGaussianBlur><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg><main class="pg">
 <header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-nav" aria-label="Main"><a href="#work">Work <span class="sh-cnt">09</span></a><a class="sh-opt" href="#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg></button><a class="sh-cta" href="#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
