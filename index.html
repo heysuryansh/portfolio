@@ -783,7 +783,7 @@ html.reflow .wgrid.lineup{gap:0}
 <span class="seqtag seqswap"></span>
 <h3 class="seqh seqswap"></h3>
 <p class="seqp seqswap"></p>
-<div class="seqacts"><a class="lu seqlink seqswap" href="/work/raven-design-system.html">View case study <span aria-hidden="true">&#8599;</span></a><button type="button" class="seqreplay" aria-label="Replay this scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 12a8.2 8.2 0 1 1-2.5-5.9"/><path d="M20.2 4.6v5.3h-5.3"/></svg></button></div>
+<div class="seqacts"><a class="lu seqlink seqswap" href="/work/raven-design-system.html">View case study <span aria-hidden="true">&#8599;</span></a><button type="button" class="seqreplay" aria-label="Replay this scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
 <div class="seqdock" aria-hidden="true"><span data-t="figma">Figma</span><span data-t="react">React</span><span data-t="storybook">Storybook</span><span data-t="mui">MUI</span><span data-t="web">Web</span><span data-t="mobile">Mobile</span></div>
 </div>
 <div class="seqstage">
@@ -796,8 +796,8 @@ html.reflow .wgrid.lineup{gap:0}
 </div></div></div>
 </section>
 <section id="work" class="wrap block">
-<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:16px"><h2 class="h3 wr">Selected work</h2><span class="num cnt" id="wcount">09</span></div>
-<div class="wtabs" role="tablist" aria-label="Filter work">
+<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:16px"><h2 class="h3 wr">Work</h2><span class="num cnt" id="wcount">09</span></div>
+<div class="wtabs" role="tablist" aria-label="Filter work" hidden style="display:none">
 <button class="wtab" role="tab" aria-selected="true" data-cat="all"><b>All</b><span>Nine case studies</span></button>
 <button class="wtab" role="tab" aria-selected="false" data-cat="system"><b>Design system</b><span>One language, four products</span></button>
 <button class="wtab" role="tab" aria-selected="false" data-cat="safety"><b>Plant floor</b><span>Reporting and workflow</span></button>
@@ -806,7 +806,7 @@ html.reflow .wgrid.lineup{gap:0}
 <button class="wtab" role="tab" aria-selected="false" data-cat="personal"><b>Personal</b><span>Built in 2026</span></button>
 </div>
 <div class="wgrid lineup">
-<a class="wcard deep" data-cat="system" href="/work/raven-design-system.html" style="--a:#522dd8;--on:#fff">
+<a class="wcard deep" data-cat="system" href="/work/raven-design-system.html" style="--a:#01579b;--on:#fff">
 <div class="lhd"><span class="lno">01</span><span class="lkind">Design system</span></div>
 <div class="media"><div class="cv" data-cover="raven-ui"></div></div>
 <div class="lbody"><h3 class="lname">Raven Design System</h3>
@@ -1136,4 +1136,4 @@ const upd=()=>{raf=0;const h=innerHeight,r=fig.getBoundingClientRect();
  labels.forEach((t,i)=>{const o=Math.min(1,Math.max(0,p*labels.length*0.8-i*0.5));
   t.style.setProperty('--o',o.toFixed(3));});};
 const req3=()=>{if(!raf)raf=requestAnimationFrame(upd)};
-addEventListener('scroll',req3,{passive:true});addEventListener('resize',req3);upd()})();</script><script src="js/site-header.js"></script></body></html>
+addEventListener('scroll',req3,{passive:true});addEventListener('resize',req3);upd()})();</script><script src="js/rail.js" defer></script><script src="js/site-header.js"></script></body></html>
