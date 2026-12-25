@@ -102,7 +102,7 @@ steps:3,ms:1700,step:function(el,i){
  $$(el,'.src[data-s]').forEach(function(s){s.classList.toggle('lit',+s.dataset.s===i);});}};
 
 /* 04 */
-C['studio']={a:'#fa5d29',tag:'Studio',meta:'Working tool / Agentic video app / Desktop and phone',n:'04 / 09',
+C['studio']={a:'#fa5d29',at:'#2a1206',tag:'Studio',meta:'Working tool / Agentic video app / Desktop and phone',n:'04 / 09',
 h:'A sentence in, a checked and finished video out',
 s:'<div class="field"></div>'
 +'<div class="plan"><div class="ph"><b>Plan</b><span>5 scenes &middot; 0:35 - 9:18</span></div>'
@@ -128,7 +128,7 @@ s:'<div class="field"></div><div class="app">'
 +'<i class="v" data-e="0">Orders</i><i class="v" data-e="1">Commissions</i><i class="v" data-e="2">Distributors</i></div></div>'
 +'<div class="body"><div class="crumb"><span>Endpoints &rsaquo; <b class="ep">Orders</b></span>'
 +'<span style="color:var(--mut)">v3</span></div>'
-+'<div class="inr"><div class="bh"><span><b class="ep">Orders</b><em>Read and create orders for a distributor</em></span></div>'
++'<div class="inr"><div class="bh"><span><b class="ep">Orders</b><em>Read and create records for a distributor</em></span></div>'
 +'<div style="display:flex;gap:.7cqw;align-items:center;margin:1.3cqw 0 .9cqw">'
 +'<span class="mth">GET</span><span style="font-family:ui-monospace,Menlo,monospace;font-size:1.1cqw" class="path">/v3/orders</span></div>'
 +'<div class="code"><s>curl</s> https://api.flexcloud.io<span class="path">/v3/orders</span> \\<br>'
@@ -151,7 +151,7 @@ s:'<div class="field"></div>'
 +'<div class="cvartw"><div class="cvart" style="background-image:url(media/design-inspire/cover-art.webp)"></div></div>'};
 
 /* 07 */
-C['valuater']={a:'#fa5d29',tag:'Valuater',meta:'Personal project / Web app / Phone',n:'07 / 09',
+C['valuater']={a:'#fa5d29',at:'#2a1206',tag:'Valuater',meta:'Personal project / Web app / Phone',n:'07 / 09',
 h:'What is it worth? Scan it, see the evidence.',
 s:'<div class="field"></div>'
 +'<div class="phone" style="left:4%;top:1cqw;width:28%"><div class="scr">'
@@ -238,7 +238,7 @@ function build(el){
    +'<div class="cvmeta"><span class="cvtag">'+d.tag+'</span>'+d.meta+'</div>'
    +'<h3>'+d.h+'</h3><div class="stage">'+d.s+'</div></div>';
   el.setAttribute('role','img');
-  el.setAttribute('aria-label',d.tag+'. '+d.h+'.');
+  el.setAttribute('aria-label',d.tag+'. '+d.h.replace(/[.?!]+$/,'')+'.');
   if(!d.step)return;
   if(RM){d.step(el,d.steps-1);return;}
   el.__d=d;el.__i=-1;
