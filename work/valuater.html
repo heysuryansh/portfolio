@@ -242,7 +242,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div class="vhero" style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; margin-top: 40px; align-items: end">
 <p class="h5">Point your phone at a collectible, an artwork or any product. Valuater names it, estimates what it is worth today, and shows the sources behind the figure.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a class="btn btn-solid" href="https://heysuryansh.github.io/valuater/">Try It Live <span aria-hidden="true">↗</span></a>
+<a class="btn btn-solid" href="https://valuater.vercel.app/">Try It Live <span aria-hidden="true">↗</span></a>
 <a class="btn btn-line" href="https://github.com/heysuryansh/valuater">Code On GitHub <span aria-hidden="true">↗</span></a>
 </div>
 </div>
@@ -275,6 +275,31 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 </div>
 </section>
 
+<section class="wrap block">
+<style>
+.vfilm{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#F7F7F7;border:.5px solid var(--hair,rgba(0,0,0,.14));border-radius:14px}
+.vfilm:focus-visible{outline:2px solid var(--ink,#222);outline-offset:3px}
+.vboards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;margin-top:40px}
+.vboards figure,.vboard{margin:0}
+.vboards img,.vboard img,.vlaunch img{display:block;width:100%;height:auto;border-radius:14px}
+.vboards img,.vboard img{border:.5px solid var(--hair,rgba(0,0,0,.14))}
+.vboards figcaption,.vboard figcaption{margin-top:16px;max-width:60ch;font-size:16px;line-height:1.55}
+.vboards b{display:block;font-weight:600}
+.vlaunch{display:grid;grid-template-columns:1fr 1.4fr;gap:64px;align-items:start}
+.vlaunch .vbadge{display:block;width:296px;max-width:100%;margin-top:32px;border-radius:16px;transition:opacity .2s}.vlaunch .vbadge img{border-radius:0}.vlaunch .vbadge:hover{opacity:.85}.vlaunch .vbadge:focus-visible{outline:2px solid var(--ink,#222);outline-offset:3px}
+.vlaunch .vpair{display:grid;grid-template-columns:1.905fr 1fr;gap:16px;align-items:start}
+.vlaunch .vpair img:first-child{aspect-ratio:1200/630}
+.vtry{position:relative;margin-bottom:24px}.vtry a{display:block;border-radius:14px}.vtry .vtry-g{position:absolute;left:30.4%;top:78.6%;width:15.1%;height:8.3%;border-radius:8px}
+.vtry img{display:block;width:100%;height:auto;border-radius:14px;border:.5px solid var(--hair,rgba(0,0,0,.14))}
+.vtry a:focus-visible{outline:2px solid var(--ink,#222);outline-offset:3px}
+@media(max-width:900px){.vboards,.vlaunch{grid-template-columns:1fr}.vlaunch{gap:32px}}
+@media(max-width:640px){.vlaunch .vpair{grid-template-columns:1fr}}
+</style>
+<h2 class="h3">See it work in 22 seconds</h2>
+<p class="lg" style="margin:24px 0 40px;max-width:760px">One photo of a watch, then its value, the sold prices behind it, the receipt, and a page for the insurer.</p>
+<video class="vfilm" controls muted playsinline preload="none" poster="../media/valuater/demo-poster.webp" width="1920" height="1080" aria-label="Valuater demo, 22 seconds, no sound: a watch is scanned, valued at $12,000 with a range, three auction results appear, a receipt is added, and an insurance record is made"><source src="../media/valuater/demo.mp4" type="video/mp4"><a href="../media/valuater/demo.mp4">Watch the demo</a></video>
+</section>
+
 <section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
 <style>.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.gl.two{grid-template-columns:repeat(2,1fr)}.gl b{display:block;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#6B6B6B;margin-bottom:8px}.gl p{margin:0;font-size:16px;line-height:1.55}@media (max-width:900px){.gl,.gl.two{grid-template-columns:1fr;gap:28px}}.nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms cubic-bezier(.16,1,.3,1);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}
 /* one shared button */
@@ -287,14 +312,14 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 .nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
 @media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
 @media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{transition:none!important}}
-</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>Lens-style apps tell you what a thing is. They rarely tell a collector what it is worth, and when a value appears, it looks more certain than it is.</p></div><div><b>What I built</b><p>A camera-first web app that names an item, estimates its value with a range and a trend, shows the market evidence behind the figure, and keeps a private collection in the browser.</p></div><div><b>What changed</b><p>It is live and free to try, with no install and no account. Shipped, not yet measured.</p></div></div></div></section>
+</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>Lens-style apps tell you what a thing is. They rarely tell a collector what it is worth, and when a value appears, it looks more certain than it is.</p></div><div><b>What I built</b><p>A camera-first web app that names an item, estimates its value with a range and a trend, shows the sold prices behind the figure, and keeps a private collection in the browser.</p></div><div><b>What changed</b><p>It is live and free, with nothing to install. Anyone can browse; a Google sign-in is needed only to scan. In my own test on 228 artworks, the real sale price fell inside the range shown 55% of the time, against 21% for the AI alone.</p></div></div></div></section>
 
 <section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
 <div>
 <div class="kv"><span class="k">My contribution</span><span>End-to-end, solo ownership: product concept, product and visual design, interaction design, and front-end implementation using AI-assisted development.</span></div>
-<div class="kv"><span class="k">Built with</span><span>Plain HTML, CSS and JavaScript, the Gemini API through a small Vercel function, open product databases for barcodes, TCGdex, Scryfall and YGOPRODeck for card prices, Wikidata for artists</span></div>
+<div class="kv"><span class="k">Built with</span><span>Plain HTML, CSS and JavaScript, the Gemini API through a small Vercel function, PandorLabs auction results for sold prices, open product databases for barcodes, and free public price lists for five card games</span></div>
 <div class="kv"><span class="k">Platforms</span><span>Any phone or computer browser</span></div>
-<div class="kv"><span class="k">Features</span><span>Sample scan, camera scan, market evidence, card prices on Home, price record import, barcode check, AI chat, My Assets portfolios, rupees or dollars, English or Hindi</span></div>
+<div class="kv"><span class="k">Features</span><span>Sample results, camera scan, market evidence, Explore, price record import, barcode check, AI chat, My Assets, insurance record, shareable results, rupees or dollars, English or Hindi</span></div>
 <div class="kv"><span class="k">Status</span><span>Live and open source under MIT. Checked in Chrome</span></div>
 </div>
 </section>
@@ -324,10 +349,19 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div class="vcards"><div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vshot"><div class="vsb" aria-hidden="true"><span>9:41</span><span>5G</span></div><img src="../media/valuater/cards.webp" onerror="this.onerror=null;this.src='../media/valuater/cards-text.webp'" alt="Valuater home scrolled to Collectible cards: Charizard at ₹94,717, Black Lotus at ₹20,94,669 and Blastoise at ₹21,772, with the note that these are TCGplayer market prices through TCGdex and Scryfall" width="880" height="1736" loading="lazy"></div></div><p class="muted" style="font-size:13px;line-height:20px">Real names and prices from the app on 25 Dec 2026. The card pictures are left out here.</p></div></div>
 <div>
 <p class="lg" style="margin:0 0 24px">A value alone asks for trust. Under it, each result now lists what backs the figure and names every source it checked.</p>
-<div class="kv"><span class="k">Trading cards</span><span>Live market prices for Pokémon, Magic and Yu-Gi-Oh! cards. A market price replaces the estimate only when exactly one printing matches</span></div>
-<div class="kv"><span class="k">Art</span><span>The artist’s public record, with links to sold lots. Shown as context about the maker, not as a price for this work</span></div>
+<div class="kv"><span class="k">Trading cards</span><span>Live market prices for five card games. A market price replaces the estimate only when exactly one printing matches</span></div>
+<div class="kv"><span class="k">Art</span><span>What the artist’s works of the same kind sold for, with a link to each lot. These prices move the estimate, and the result says what the AI said on its own</span></div>
+<div class="kv"><span class="k">Watches and bags</span><span>Sold lots by the same maker, counted half and half with the AI’s reading of the photo</span></div>
 <div class="kv"><span class="k">Your records</span><span>A price list or past sales imported as CSV. Matching rows appear first and can set the value. The file stays in the browser</span></div>
 <div class="kv"><span class="k">Nothing found</span><span>The result says so in plain words: “No public price record matched this item. The range above is an AI estimate.”</span></div>
+</div>
+</section>
+
+<section class="wrap block">
+<figure class="vboard"><img src="../media/valuater/board-sources.webp" alt="See what it sold for: a Rolex Submariner valued at $12,000, with three auction results listed under it by date, price and auction house" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Real auction results sit next to the estimate. Every price names its source and links to it.</figcaption></figure>
+<div class="vboards">
+<figure><img src="../media/valuater/board-explore.webp" alt="Browse before you scan: the Explore section on Home, showing paintings and watches with the prices they sold for" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Explore</b>18 kinds of collectibles to browse, each item with a price and a source. No sign-in needed.</figcaption></figure>
+<figure><img src="../media/valuater/board-record.webp" alt="Ready for your insurer: an insurance record for a collection of three items, and one for a single watch" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Insurance record</b>What you paid, the receipt and the value, on pages you can print or save as a PDF. It is a record, not an appraisal.</figcaption></figure>
 </div>
 </section>
 
@@ -345,7 +379,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div class="dcard"><span class="num">03</span><div class="viz"><span class="vbtn" style="background:#FFF2A8;border-color:#FFF2A8">Estimate</span><span class="vbtn">Edit value</span></div><h3 class="ct" style="margin: 0">Say it is an estimate, and show the evidence</h3><p class="dline">Values are labelled as AI estimates. Where a public source or your own records hold a price, the result lists it by name, and you can replace any value with your own.</p><p class="dnot"><b>Not</b>A confident price with no source.</p></div>
 <div class="dcard"><span class="num">04</span><div class="viz"><div class="vc"><span><em>✓</em>Barcode, verified</span><span class="x"><em>~</em>Model reading, 90%</span></div></div><h3 class="ct" style="margin: 0">Verify what can be verified</h3><p class="dline">A barcode is read on the device and matched against open databases. The rest shows a confidence figure.</p><p class="dnot"><b>Not</b>Every answer looking equally sure.</p></div>
 <div class="dcard"><span class="num">05</span><div class="viz" style="flex-direction: column; align-items: stretch; justify-content: center"><div class="vr on"><i>1</i><span></span></div><div class="vr on"><i>2</i><span style="max-width:70%"></span></div><div class="vr"><i>3</i><span style="max-width: 85%"></span></div></div><h3 class="ct" style="margin: 0">Fast answer first</h3><p class="dline">Name and value arrive first. Trend and similar items load after.</p><p class="dnot"><b>Not</b>A spinner until everything is ready.</p></div>
-<div class="dcard wide"><span class="num">06</span><div class="viz" style="gap:14px"><div class="vphone"></div><span class="vmeta2">Stays in your browser</span></div><h3 class="ct" style="margin: 0">Your collection stays with you</h3><p class="dline">Scans and portfolios live in the browser. The one server passes a scan to Gemini and stores nothing.</p><p class="dnot"><b>Not</b>An account that holds your collection.</p></div>
+<div class="dcard wide"><span class="num">06</span><div class="viz" style="gap:14px"><div class="vphone"></div><span class="vmeta2">Stays in your browser</span></div><h3 class="ct" style="margin: 0">Your collection stays with you</h3><p class="dline">Scans and portfolios live in the browser. The one server checks the sign-in, passes a scan to Gemini and stores neither.</p><p class="dnot"><b>Not</b>An account that holds your collection.</p></div>
 <div class="dcard wide"><span class="num">07</span><div class="viz" style="flex-direction:column;gap:6px"><span style="font-size:30px;font-weight:600;line-height:1">₹1,393</span><span class="vmeta2">Typical range ₹929 to ₹1,858</span></div><h3 class="ct" style="margin: 0">Value first</h3><p class="dline">A result opens on the value and its range. Save and Scan another stay pinned at the bottom.</p><p class="dnot"><b>Not</b>The number buried under a description.</p></div>
 <div class="dcard wide"><span class="num">08</span><div class="viz" style="gap:14px"><span class="vmeta2">Removed from history</span><span class="vbtn on">Undo</span></div><h3 class="ct" style="margin: 0">Undo, not confirm</h3><p class="dline">Deleting a scan takes one tap and can be undone for six seconds.</p><p class="dnot"><b>Not</b>An “Are you sure?” before every delete.</p></div>
 </div>
@@ -355,26 +389,32 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <h2 class="h3">Limits and what I would test next</h2>
 <div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">Values are estimates, not appraisals.</span> The app says so on every result. I would test whether people read the range or only the single number.</p></div>
-<div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">Evidence covers little so far.</span> Card prices cover three games, and there is no free, open database of art sale prices, so for most art the range is still an AI estimate.</p></div>
+<div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">The range still misses almost half the time.</span> Sold prices run from May to November 2026 and are mostly European and American sales. For an artist’s very best works the estimate is usually far too low.</p></div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">One shared free quota.</span> Scans can stop late in the day. Settings lets anyone add their own free key.</p></div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">Checked in Chrome only.</span> Safari and Firefox are next.</p></div>
 </div>
 </section>
 
+<section class="wrap block vlaunch">
+<div><h2 class="h3">Launched on Peerlist</h2><p class="lg" style="margin:24px 0 0">Valuater went live on Peerlist Launchpad in December 2026.</p><a class="vbadge" href="https://peerlist.io/heysuryansh/project/valuater"><img src="../media/valuater/peerlist-badge.svg" alt="Valuater on Peerlist Launchpad, 42 upvotes" width="296" height="72" loading="lazy"></a></div>
+<div class="vpair"><img src="../media/valuater/peerlist-live.webp" alt="Peerlist card: Valuater, live on Peerlist Launchpad" width="1200" height="630" loading="lazy" decoding="async"><img src="../media/valuater/peerlist-thanks.webp" alt="Peerlist card thanking the people who supported Valuater" width="1200" height="1200" loading="lazy" decoding="async"></div>
+</section>
+
 <section class="wrap block">
+<div class="vtry"><a class="vtry-a" href="https://valuater.vercel.app/"><img src="../media/valuater/board-cover.webp" alt="Open Valuater in your browser: What is it worth?" width="1920" height="1080" loading="lazy" decoding="async"></a><a class="vtry-g" href="https://github.com/heysuryansh/valuater" aria-label="Valuater source code on GitHub"></a></div>
 <div class="dark" style="display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
 <p class="h5" style="max-width: 760px">Valuater is open source and runs in your browser.</p>
-<a href="https://heysuryansh.github.io/valuater/" class="btn" style="border: 0.5px solid #fff; color: #fff">Try It Live <span aria-hidden="true">↗</span></a>
+<a href="https://valuater.vercel.app/" class="btn" style="border: 0.5px solid #fff; color: #fff">Try It Live <span aria-hidden="true">↗</span></a>
 </div>
 </section>
 
 <footer id="contact" class="wrap" style="padding-bottom: 52px">
-<p class="muted" style="margin: 0 0 40px; max-width: 900px">Design and code by Suryansh Srivastava. Screens show the app's real sample scan.</p>
-<div class="nc" style="--nc-img:url(../media/bhumicheck-cover.webp);background: #222; border-radius: 8px; padding: 56px 56px 52px; color: #fff">
+<p class="muted" style="margin: 0 0 40px; max-width: 900px">Design and code by Suryansh Srivastava. Screens show the app's real sample scans.</p>
+<div class="nc" style="--nc-img:url(../media/bhumicheck/board-cover.webp);background: #222; border-radius: 8px; padding: 56px 56px 52px; color: #fff">
 <div style="font-size: 14px; color: #A7A7A7">Next case study, 08 of 09</div>
 <div style="font-weight: 600; font-size: clamp(42px, 7vw, 110px); line-height: 1; text-transform: uppercase; margin-top: 20px; letter-spacing: -0.02em">BhūmiCheck</div>
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 56px">
-<p style="margin: 0; font-size: 18px; line-height: 28px; max-width: 520px">A pin on a map of India becomes a property-buyer dossier from open data.</p>
+<p style="margin: 0; font-size: 18px; line-height: 28px; max-width: 520px">Check a home or plot in India before you buy or rent, using open data.</p>
 <a class="btn nc-btn" href="/work/bhumicheck.html">View Case Study <span aria-hidden="true">↗</span></a>
 </div>
 </div>

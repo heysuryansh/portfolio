@@ -1,21 +1,22 @@
 /* Shared header: glass on scroll, and on case pages a Work menu listing every case study. */
 (function(){var h=document.querySelector('.sh');if(!h)return;
 function f(){h.classList.toggle('glass',scrollY>24)}f();addEventListener('scroll',f,{passive:true});
-if(!h.querySelector('.sh-crumb')||!/\/work\//.test(location.pathname))return;
 var C=[['raven-design-system','Raven Design System','Design system'],['near-miss-reporting','Near-miss reporting','Safety reporting'],
  ['raven-copilot','Raven Copilot','AI assistant'],['studio','Studio','Agentic video'],['flexcloud','FlexCloud','Client work'],
  ['design-inspire','Design Inspire','Identity and event'],['valuater','Valuater','Personal'],['bhumicheck','BhūmiCheck','Personal'],['ess','ESS','Suggestions']];
 var link=h.querySelector('.sh-nav a[href$="#work"]');if(!link)return;
+var cs=/\/work\//.test(location.pathname)&&h.querySelector('.sh-crumb'); /* case pages list every case; other pages get the menu on phones only */
 var here=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
 var b=document.createElement('button');b.type='button';b.className='sh-work';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','sh-menu');
-b.innerHTML='Work <span class="sh-cnt">09</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
-link.replaceWith(b);
-var m=document.createElement('nav');m.className='sh-menu';m.id='sh-menu';m.setAttribute('aria-label','Case studies');
-m.innerHTML=C.map(function(c,i){return '<a href="/work/'+c[0]+'.html"'+(c[0]===here?' aria-current="page"':'')+'><i>0'+(i+1)+'</i><b>'+c[1]+'</b><em>'+(c[0]===here?'You are here':c[2])+'</em></a>'}).join('')+'<a class="all" href="/#work">All work, with filters</a>';
+b.innerHTML=(cs?'<span class="sh-l">Work <span class="sh-cnt">09</span></span>':'')+'<span class="sh-s">Menu</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>';
+if(cs)link.replaceWith(b);else{b.className+=' sh-ph';link.classList.add('sh-wk');link.before(b)}
+var m=document.createElement('nav');m.className='sh-menu';m.id='sh-menu';m.setAttribute('aria-label',cs?'Case studies':'Menu');if(!cs)m.className+=' sh-ph';
+var about=h.querySelector('.sh-nav a[href$="#about"]'),more='<div class="sh-more"><a href="'+(about?about.getAttribute('href'):'/#about')+'">About</a><a href="/resume.html"'+(here==='resume'?' aria-current="page"':'')+'>Resume</a></div>';
+m.innerHTML=cs?C.map(function(c,i){return '<a href="/work/'+c[0]+'.html"'+(c[0]===here?' aria-current="page"':'')+'><i>0'+(i+1)+'</i><b>'+c[1]+'</b><em>'+(c[0]===here?'You are here':c[2])+'</em></a>'}).join('')+'<a class="all" href="/#work">All work, with filters</a>'+more:'<a class="sh-one" href="'+link.getAttribute('href')+'">Work</a>'+more;
 h.appendChild(m);
 function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
 b.addEventListener('click',function(e){e.stopPropagation();var o=!m.classList.contains('open');set(o);if(o){var a=m.querySelector('a');a&&a.focus({preventScroll:true})}});
-document.addEventListener('click',function(e){if(!m.contains(e.target))set(false)});
+document.addEventListener('click',function(e){if(!m.contains(e.target)||e.target.closest('a'))set(false)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
 m.addEventListener('focusout',function(e){if(!m.contains(e.relatedTarget)&&e.relatedTarget!==b)set(false)});
 })();

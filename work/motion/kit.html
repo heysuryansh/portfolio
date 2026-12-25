@@ -105,9 +105,9 @@ const W={
  G.style.justifyContent='flex-start';G.appendChild(rg);const ar=rg.querySelector('#ar'),n=rg.querySelector('#n');
  const q=['Title deed seen','Encumbrance certificate','RERA number','Khata status'];const box=h('div','',null);box.style.cssText='display:flex;flex-direction:column;gap:6px;margin-top:10px';G.appendChild(box);
  let k=0;for(const x of q){await sl(650);if(id!==run)return;const r=h('div','row',' <span class="dot ok"></span><span>'+x+'</span><span class="r">Done</span>');box.appendChild(r);if(box.children.length>2)box.firstElementChild.remove();k++;n.textContent=k;ar.style.strokeDashoffset=327-327*k/8}}},
-'bc-label':{t:'Three words of honesty',b:'Every value says how it was got',s:'Live, inference or a known gap',async run(id){
- const v=[['Elevation','<span class="tag lv">LIVE</span>','921 m'],['Air quality','<span class="tag inf">INFERENCE</span>','Moderate'],['Flood history','<span class="tag">VERIFIED-GAP</span>','No open data'],['Nearest hospital','<span class="tag lv">LIVE</span>','1.2 km']];
- for(const x of v){await sl(700);if(id!==run)return;const r=row(x[0],'<span class="sk" style="width:56px;display:inline-block"></span>');await sl(600);if(id!==run)return;r.querySelector('.r').innerHTML=x[2]+' '+x[1]}}},
+'bc-label':{t:'What it cannot tell you',b:'It says what is missing',s:'And where to ask instead',async run(id){
+ const v=[['Past floods','Ask 3 neighbours'],['Zoning of the plot','Planning office'],['RERA record','State portal'],['Land title','Papers to ask for']];
+ for(const x of v){await sl(700);if(id!==run)return;const r=row(x[0],'<span class="sk" style="width:56px;display:inline-block"></span>');await sl(600);if(id!==run)return;r.querySelector('.r').textContent=x[1]}}},
 'bc-near':{t:'Nearest first',b:'Within 2.5 km',s:'Sorted by distance from the pin',async run(id){
  const it=[['Metro station','1.8 km',1.8],['School','0.6 km',.6],['Hospital','1.2 km',1.2],['Bank','0.3 km',.3]];const rs=it.map(x=>row(x[0],x[1],'<span class="dot wa"></span>'));
  await sl(1200);if(id!==run)return;const sorted=[...it.keys()].sort((a,b)=>it[a][2]-it[b][2]);

@@ -577,7 +577,7 @@ html[data-theme="dark"] .seqstage .cv{border-color:var(--hair)}
 .seqacts{gap:22px;margin-top:28px}
 .seqdock{gap:14px 18px;margin-top:22px}
 .seqdock span{border:0;padding:0;background:none;font-size:var(--fs-label);letter-spacing:.01em;
- color:var(--dim);transition:color .34s ease-out}
+ color:var(--mut);transition:color .34s ease-out}
 .seqdock span::before{display:none}
 .seqdock span.on{color:var(--ink);border:0}
 .seqreplay{border:0;background:transparent;color:var(--mut);height:auto;padding:0;
@@ -668,6 +668,13 @@ html[data-theme="dark"] .acar-b:focus-visible{outline-color:#EDEDED}
  .avatar .av-f img{border-radius:0;transform-origin:50% 0;transform:translateX(calc(var(--px,0)*-4.5%)) scale(calc(1.1 + var(--ps,0)*.04));will-change:transform} /* pinned to its top edge, so the hair is never cut */
 }
 @media (max-width:760px){.avatar img{border-radius:var(--r-m)}}
+/* pop-out: the blue frame is a back plate; the portrait sits in front of it, grows from its bottom edge so the head rises past the top, and floats on its own depth */
+.avatar .av-f{position:relative;overflow:visible;background:none;clip-path:inset(-45% 0 0 0 round 0 0 var(--r-m) var(--r-m))}
+.avatar .av-f::before{content:"";position:absolute;inset:0;border-radius:var(--r-m);background:#E8F3FA}
+.avatar .av-f img,.avatar img{position:relative;background:none;border-radius:0;transform-origin:50% 100%;transform:scale(1.12);clip-path:none}
+@media (prefers-reduced-motion:no-preference){
+ .avatar .av-f img{transform-origin:50% 100%;transform:translateX(calc(var(--px,0)*-5%)) scale(calc(1.12 + var(--ps,0)*.04));filter:drop-shadow(calc(var(--px,0)*-10px) 14px 16px rgba(0,0,0,.22))}
+}
 @media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:8px}.avatar{order:-1;width:148px}}
 /* work tabs: hidden on phones, where all nine cases show in one column */
 @media (max-width:640px){
@@ -738,7 +745,7 @@ html[data-theme="dark"] .acar-b:focus-visible{outline-color:#EDEDED}
 .lineup .ltags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .lineup .ltags .lt{font-size:12px;font-weight:500;line-height:1;letter-spacing:.02em;padding:6px 8px;border-radius:var(--r-xs);
   border:1px solid var(--line);color:var(--ink2)}
-.lineup .ltags .lt.la{border-color:color-mix(in srgb,var(--a) 45%,var(--line));color:color-mix(in srgb,var(--a) 62%,var(--ink))}
+.lineup .ltags .lt.la{border-color:color-mix(in srgb,var(--a) 45%,var(--line));color:color-mix(in srgb,var(--a) 45%,var(--ink))}
 .lineup .wgo{align-self:flex-start;margin-top:auto;padding-top:22px}
 /* the frame stays still: no scroll drift on the screens */
 .wgrid.lineup .wcard .media{transform:none!important;will-change:auto}
@@ -811,25 +818,6 @@ html.reflow .wgrid.lineup{gap:0}
 <div class="fact"><b data-n="9">9</b><span>case studies, from plant floors to video agents</span></div>
 <div class="fact"><b data-n="14">14</b><span>reels made and published with Studio, my own video agent</span></div>
 </section>
-<section id="deep" class="seq" aria-label="Four case studies in depth">
-<div class="seqtrack"><div class="seqpin"><div class="wrap seqgrid">
-<div class="seqrail" aria-hidden="true"><i><s></s><b>01</b></i><i><s></s><b>02</b></i><i><s></s><b>03</b></i><i><s></s><b>04</b></i></div>
-<div class="seqcol">
-<span class="seqtag seqswap"></span>
-<h3 class="seqh seqswap"></h3>
-<p class="seqp seqswap"></p>
-<div class="seqacts"><a class="lu seqlink seqswap" href="/work/raven-design-system.html">View case study <span aria-hidden="true">&#8599;</span></a><button type="button" class="seqreplay" aria-label="Replay this scene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></button></div>
-<div class="seqdock" aria-hidden="true"><span data-t="figma">Figma</span><span data-t="react">React</span><span data-t="storybook">Storybook</span><span data-t="mui">MUI</span><span data-t="web">Web</span><span data-t="mobile">Mobile</span></div>
-</div>
-<div class="seqstage">
-<span class="seqedge b"></span><span class="seqedge a"></span>
-<div class="cv" data-driven data-cover="raven-ui"></div>
-<div class="cv" data-driven data-cover="near-miss-reporting"></div>
-<div class="cv" data-driven data-cover="raven-copilot"></div>
-<div class="cv" data-driven data-cover="studio"></div>
-</div>
-</div></div></div>
-</section>
 <section id="work" class="wrap block">
 <div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:16px"><h2 class="h3 wr">Work</h2><span class="num cnt" id="wcount">09</span></div>
 <div class="wtabs" role="tablist" aria-label="Filter work" hidden style="display:none">
@@ -887,11 +875,11 @@ html.reflow .wgrid.lineup{gap:0}
 <div class="lbody"><h3 class="lname">Valuater</h3>
 <p class="wline">A camera-first web app that names a collectible, estimates its value and shows the evidence</p>
 <div class="ltags"><span class="lt la">Personal project</span></div><div class="ltags"><span class="lt">Web app</span><span class="lt">Phone</span></div>
-<span class="lu wgo">View case study <span aria-hidden="true">↗</span></span></div></a><a class="wcard" data-cat="personal" href="/work/bhumicheck.html" style="--a:#60C8ED;--on:#0c2630">
+<span class="lu wgo">View case study <span aria-hidden="true">↗</span></span></div></a><a class="wcard" data-cat="personal" href="/work/bhumicheck.html" style="--a:#7AF1B7;--on:#1B0529">
 <div class="lhd"><span class="lno">08</span><span class="lkind">Web app</span></div>
 <div class="media"><div class="cv" data-cover="bhumicheck"></div></div>
 <div class="lbody"><h3 class="lname">BhūmiCheck</h3>
-<p class="wline">A pin on a map of India becomes a property-buyer dossier from open data</p>
+<p class="wline">Check a home or plot in India before you buy or rent, using open data</p>
 <div class="ltags"><span class="lt la">Personal project</span><span class="lt la">Open data</span></div><div class="ltags"><span class="lt">Web</span></div>
 <span class="lu wgo">View case study <span aria-hidden="true">↗</span></span></div></a><a class="wcard" data-cat="safety" href="/work/ess.html" style="--a:#b35300;--on:#fff">
 <div class="lhd"><span class="lno">09</span><span class="lkind">Suggestions</span></div>
@@ -906,7 +894,7 @@ html.reflow .wgrid.lineup{gap:0}
 <style>
 /* the framed carousel: a plain framed image, with the lit 3D version (js/art-print.js) fading in on top */
 .art{overflow-x:clip}
-.print{--h:clamp(420px,46vw,760px);position:relative;width:100vw;margin-left:calc(50% - 50vw);height:var(--h);display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.print{--h:clamp(630px,69vw,min(1140px,94vh));position:relative;width:100vw;margin-left:calc(50% - 50vw);height:var(--h);display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .print-f{--p:clamp(18px,3.1vw,52px);--b:clamp(8px,1.1vw,17px);padding:var(--p);background:#f3f1ec;border:var(--b) solid #17130f;outline:1px solid rgba(237,237,237,.16);pointer-events:none}
 .print-f img{display:block;width:auto;height:auto;max-width:calc(86vw - 2*(var(--p) + var(--b)));max-height:calc(var(--h)*.8 - 2*(var(--p) + var(--b)))}
 .print canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
@@ -934,30 +922,32 @@ html.reflow .wgrid.lineup{gap:0}
 @media (max-width:600px){.print{--h:112vw}}
 </style>
 <div class="print-w" role="group" aria-roledescription="carousel" aria-label="Artwork">
-<div class="print" id="print"><div class="print-f"><img src="art/frame/battle.webp" alt="Ink drawing of Ravana in a horned helmet, mid battle" decoding="async" width="1700" height="1197" loading="lazy"></div></div>
-<div class="print-bar"><button type="button" class="acar-b" data-d="-1" aria-label="Previous picture">←</button><p class="print-cap" aria-live="polite"><b>Ravana in battle</b><span>Ink. Ramayana folktale. 1 of 12</span></p><button type="button" class="acar-b" data-d="1" aria-label="Next picture">→</button></div>
+<div class="print" id="print"><div class="print-f"><img src="art/frame/peak.webp" alt="Snow peak above a green meadow" decoding="async" width="1400" height="933" loading="lazy"></div></div>
+<div class="print-bar"><button type="button" class="acar-b" data-d="-1" aria-label="Previous picture">←</button><p class="print-cap" aria-live="polite"><b>Snow peak, Spiti</b><span>Photo. Spiti and Lahaul. 1 of 7</span></p><button type="button" class="acar-b" data-d="1" aria-label="Next picture">→</button></div>
 <p class="print-tip">Move your pointer to light the picture.</p>
-<div class="print-tabs" role="group" aria-label="Choose a set"><button type="button" data-set="0" aria-pressed="true">Ink and Spiti</button><button type="button" data-set="1" aria-pressed="false">Latest from @coolcom.in</button></div>
+<div class="print-tabs" role="group" aria-label="Choose a set"><button type="button" data-set="0" aria-pressed="true">Spiti and Lahaul</button><button type="button" data-set="1" aria-pressed="false">Latest from @coolcom.in</button><button type="button" data-set="2" aria-pressed="false">Ramayana in ink</button></div>
 <ul class="print-th">
-<li><button type="button" data-src="art/frame/battle.webp" data-alt="Ink drawing of Ravana in a horned helmet, mid battle" data-name="Ravana in battle" data-ink aria-label="Ravana in battle" aria-current="true"><img src="art/frame/battle-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/peak.webp" data-alt="Snow peak above a green meadow" data-name="Snow peak, Spiti" aria-current="true" aria-label="Snow peak, Spiti"><img src="art/frame/peak-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
 <li><button type="button" data-src="art/frame/monks.webp" data-alt="Young monks in red robes climbing stone steps" data-name="Monks on the stone steps" aria-label="Monks on the stone steps"><img src="art/frame/monks-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
-<li><button type="button" data-src="art/frame/shiva.webp" data-alt="Ink drawing of Shiva in meditation, rays behind him" data-name="Shiva in meditation" data-ink aria-label="Shiva in meditation"><img src="art/frame/shiva-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
-<li><button type="button" data-src="art/frame/peak.webp" data-alt="Snow peak above a green meadow" data-name="Snow peak, Spiti" aria-label="Snow peak, Spiti"><img src="art/frame/peak-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
-<li><button type="button" data-src="art/frame/lanka.webp" data-alt="Ink drawing of guards with raised swords at the gates of Lanka" data-name="The gates of Lanka" data-ink aria-label="The gates of Lanka"><img src="art/frame/lanka-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
 <li><button type="button" data-src="art/frame/flags.webp" data-alt="Prayer flags on a stone cairn by a turquoise lake" data-name="Prayer flags by a high lake" aria-label="Prayer flags by a high lake"><img src="art/frame/flags-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
-<li><button type="button" data-src="art/frame/mango.webp" data-alt="Ink drawing of Ravana in his horned helmet biting into a mango" data-name="Ravana and the mango" data-ink aria-label="Ravana and the mango"><img src="art/frame/mango-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
-<li><button type="button" data-src="art/frame/monk.webp" data-alt="Monk in dark red robes sitting on a chair beside a wooden door" data-name="Monk by a wooden door" aria-label="Monk by a wooden door"><img src="art/frame/monk-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
 <li><button type="button" data-src="art/frame/valley.webp" data-alt="Sunlight falling on a river valley between dark mountains" data-name="Light in the valley" aria-label="Light in the valley"><img src="art/frame/valley-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
-<li><button type="button" data-src="art/frame/ravana.webp" data-alt="Ink close-up of Ravana in pain" data-name="Ravana, close up" data-ink aria-label="Ravana, close up"><img src="art/frame/ravana-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/monk.webp" data-alt="Monk in dark red robes sitting on a chair beside a wooden door" data-name="Monk by a wooden door" aria-label="Monk by a wooden door"><img src="art/frame/monk-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
 <li><button type="button" data-src="art/frame/road.webp" data-alt="Motorcyclist riding out from under a rock overhang" data-name="Road under the rock" aria-label="Road under the rock"><img src="art/frame/road-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
 <li><button type="button" data-src="art/frame/clouds.webp" data-alt="Clouds rolling over forested hills at sunset" data-name="Clouds over the hills" aria-label="Clouds over the hills"><img src="art/frame/clouds-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
 </ul>
 <ul class="print-th" hidden></ul>
+<ul class="print-th" hidden>
+<li><button type="button" data-src="art/frame/battle.webp" data-alt="Ink drawing of Ravana in a horned helmet, mid battle" data-name="Ravana in battle" data-ink aria-label="Ravana in battle"><img src="art/frame/battle-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/shiva.webp" data-alt="Ink drawing of Shiva in meditation, rays behind him" data-name="Shiva in meditation" data-ink aria-label="Shiva in meditation"><img src="art/frame/shiva-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/lanka.webp" data-alt="Ink drawing of guards with raised swords at the gates of Lanka" data-name="The gates of Lanka" data-ink aria-label="The gates of Lanka"><img src="art/frame/lanka-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/mango.webp" data-alt="Ink drawing of Ravana in his horned helmet biting into a mango" data-name="Ravana and the mango" data-ink aria-label="Ravana and the mango"><img src="art/frame/mango-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/ravana.webp" data-alt="Ink close-up of Ravana in pain" data-name="Ravana, close up" data-ink aria-label="Ravana, close up"><img src="art/frame/ravana-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+</ul>
 </div>
 <script>
 (function(){
   var box=document.getElementById('print'),w=box.parentNode,img=box.querySelector('img'),cap=w.querySelector('.print-cap'),
-      lists=w.querySelectorAll('.print-th'),tabs=w.querySelectorAll('.print-tabs button'),set=0,at=[0,0],feed,c=navigator.connection;
+      lists=w.querySelectorAll('.print-th'),tabs=w.querySelectorAll('.print-tabs button'),set=0,at=[0,0,0],feed,c=navigator.connection;
   function all(){return lists[set].querySelectorAll('button')}
   function line(b,k,n){
     cap.firstChild.textContent=b.dataset.name;
@@ -965,13 +955,19 @@ html.reflow .wgrid.lineup{gap:0}
     s.textContent=(b.dataset.url?'Instagram. ':'ink' in b.dataset?'Ink. Ramayana folktale. ':'Photo. Spiti and Lahaul. ')+(k+1)+' of '+n;
     if(b.dataset.url){a=document.createElement('a');a.href=b.dataset.url;a.target='_blank';a.rel='noopener';a.textContent='Open post';s.append('. ',a)}
   }
+  /* the arrows run through all three sets in order: photos, posts, ink, then round again */
+  function near(d){
+    var l=all(),k=at[set]+d,j=set,i;if(l[k])return[set,k];
+    for(i=0;i<3;i++){j=(j+d+3)%3;l=lists[j].querySelectorAll('button');if(l.length)return[j,d>0?0:l.length-1]}
+  }
+  function step(d){var t=near(d);if(t[0]===set)go(t[1]);else{at[t[0]]=t[1];pick(t[0])}}
   function go(k){
-    var l=all(),n=l.length;if(!n)return;k=(k+n)%n;var b=l[k];
+    var l=all(),n=l.length;if(!n)return;k=(k+n)%n;var b=l[k],t2;
     if(b.dataset.src===box.now.src)return;
     [].forEach.call(l,function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true');at[set]=k;
     img.src=b.dataset.src;img.alt=b.dataset.alt;line(b,k,n);
     var t=lists[set];t.scrollLeft=b.offsetLeft-t.offsetLeft-(t.clientWidth-b.offsetWidth)/2; /* moves the row only, never the page */
-    box.now={src:b.dataset.src,ink:'ink' in b.dataset,next:l[(k+1)%n].dataset.src};
+    box.now={src:b.dataset.src,ink:'ink' in b.dataset,next:(t2=near(1),lists[t2[0]].querySelectorAll('button')[t2[1]].dataset.src)};
     box.dispatchEvent(new CustomEvent('print:show',{detail:box.now}));
   }
   /* the latest posts: from the live feed, or the saved copy when the feed cannot be reached */
@@ -991,14 +987,14 @@ html.reflow .wgrid.lineup{gap:0}
     set=k;[].forEach.call(tabs,function(t,i){t.setAttribute('aria-pressed',i===k)});
     [].forEach.call(lists,function(l,i){l.hidden=i!==k});go(at[k]);
   }
-  [].forEach.call(tabs,function(t,k){t.addEventListener('click',function(){k?posts().then(function(){pick(1)}):pick(0)})});
+  [].forEach.call(tabs,function(t,k){t.addEventListener('click',function(){k===1?posts().then(function(){pick(1)}):pick(k)})});
   [].forEach.call(lists,function(l){l.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go([].indexOf.call(all(),b))})});
-  [].forEach.call(w.querySelectorAll('.acar-b'),function(b){b.addEventListener('click',function(){go(at[set]+ +b.dataset.d)})});
+  [].forEach.call(w.querySelectorAll('.acar-b'),function(b){b.addEventListener('click',function(){step(+b.dataset.d)})});
   w.addEventListener('keydown',function(e){
-    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();go(at[set]+(e.key==='ArrowLeft'?-1:1));
-    if(lists[set].contains(document.activeElement))all()[at[set]].focus({preventScroll:true});
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();var th=e.target.closest('.print-th');step(e.key==='ArrowLeft'?-1:1);
+    if(th)all()[at[set]].focus({preventScroll:true});
   });
-  box.now={src:all()[0].dataset.src,ink:true,next:all()[1].dataset.src};
+  box.now={src:all()[0].dataset.src,ink:false,next:all()[1].dataset.src};
   if(!window.IntersectionObserver)return;
   var flat=matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData);
   if(!matchMedia('(hover:hover)').matches)w.querySelector('.print-tip').textContent='Slide your finger to light the picture.';
@@ -1008,7 +1004,7 @@ html.reflow .wgrid.lineup{gap:0}
   },{rootMargin:'900px 0px'}).observe(box);
 })();
 </script>
-<div class="art-links"><a class="lu" href="https://www.behance.net/gallery/78928461/Ramayana-Kannada-version-folktale-(Graphic-Narration)" rel="noopener">See the full ink story</a><a class="lu" href="https://www.behance.net/gallery/86296731/Spiti-and-Lahaul" rel="noopener">See the photo series</a></div>
+<div class="art-links"><a class="lu" href="https://www.behance.net/gallery/86296731/Spiti-and-Lahaul" rel="noopener">See the photo series</a><a class="lu" href="https://www.behance.net/gallery/78928461/Ramayana-Kannada-version-folktale-(Graphic-Narration)" rel="noopener">See the full ink story</a></div>
 <style>
 .ig{margin-top:clamp(72px,9vw,128px);padding-top:clamp(40px,5vw,64px);border-top:.5px solid rgba(237,237,237,.22)}
 .ig-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
@@ -1045,8 +1041,8 @@ html.reflow .wgrid.lineup{gap:0}
 </section>
 <section id="contact" class="wrap block">
 <h2 class="h3 wr" style="margin-bottom:36px">Let's talk</h2>
-<p class="cline sx">Open to Senior Visual Designer and Design Engineer roles. Email or call me.</p>
-<div class="cbtns"><a class="btn btn-solid" href="mailto:heysuryansh@gmail.com">Email Me <span aria-hidden="true">↗</span></a><a class="btn btn-line" href="tel:+919818139110">Call +91 98181 39110</a><a class="btn btn-line" href="/resume.html">Resume</a></div>
+<p class="cline sx">Open to Senior Visual Designer and Design Engineer roles. Email me, or message me on LinkedIn.</p>
+<div class="cbtns"><a class="btn btn-solid" href="mailto:heysuryansh@gmail.com">Email Me <span aria-hidden="true">↗</span></a><a class="btn btn-line" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a><a class="btn btn-line" href="/resume.html">Resume</a></div>
 <div class="links" style="margin-top:36px"><a class="lu" href="https://www.behance.net/SuryanshSrivastava" rel="noopener">Behance</a><a class="lu" href="https://github.com/heysuryansh" rel="noopener">GitHub</a><a class="lu" href="https://www.linkedin.com/in/suryansh-srivastava" rel="noopener">LinkedIn</a></div>
 </section>
 <footer class="foot"><span>© 2026 Suryansh Srivastava</span></footer>
