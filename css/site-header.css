@@ -53,3 +53,23 @@ html[data-theme="dark"] .sh.glass .sh-in{background:rgba(25,25,25,.8)}
 }
 @media (max-width:380px){.sh-in{gap:6px;padding:0 6px 0 12px}.sh-nav{gap:8px}.sh-work svg{display:none}.sh-work{padding:0 2px}}
 @media (max-width:340px){.sh-name{font-size:14px}.sh-nav{gap:6px}.sh .sh-cta{padding:0 10px}}
+/* Skip link: first thing the keyboard reaches, hidden until then */
+.skip{position:fixed;left:16px;top:16px;z-index:200;padding:12px 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:500 14px/1.2 "Inter Tight",system-ui,sans-serif;text-decoration:none;transform:translateY(-80px)}
+.skip:focus{transform:none;outline:2px solid var(--bg);outline-offset:-5px}
+[tabindex="-1"]:focus{outline:none}
+/* Tap targets: 44px tall without changing how the text looks */
+.sh-name{display:inline-flex;align-items:center;min-height:44px}
+.tap44{display:inline-flex;align-items:center;min-height:44px}
+/* Contact at the end of every case study */
+.endc{box-sizing:border-box;width:100%;max-width:1400px;margin:120px auto 64px;padding:0 clamp(20px,3.7vw,52px);display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink)}
+.endc p{margin:0;max-width:21em;font-size:clamp(24px,2.4vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.endc-b{display:flex;gap:10px;flex-wrap:wrap}
+.endc .endc-a{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 20px;box-sizing:border-box;border:.5px solid var(--ink);border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:14px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .25s}
+.endc .endc-a:hover{opacity:.82}
+.endc .endc-l{background:transparent;color:var(--ink)}
+.endc .endc-a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* inside the two ValueLabs pages the page already sets the side margin and a wide gap before the next project */
+.w>.endc{padding:0}.w>.endc+.nx{margin-top:64px}
+:where(h1.hero-title){margin:0}
+@media (max-width:640px){.endc{margin:72px auto 40px}}
+@media print{.skip,.endc{display:none}.tap44,.sh-name{min-height:0}.contact a{min-height:0!important}}

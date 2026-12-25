@@ -235,16 +235,16 @@ html[data-theme="dark"] :is(.btn,.nc-btn).btn:not(.nc-btn):not(.line):hover{opac
 html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line){background:transparent!important;color:var(--ink)!important;border-color:var(--ink)!important}
 html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var(--ink)!important;color:var(--bg)!important}
 </style><link rel="stylesheet" href="../css/site-header.css"></head>
-<body><script src="../js/loaders.js"></script>
+<body><a class="skip" href="#main">Skip to content</a><script src="../js/loaders.js"></script>
 
 <header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-crumb" aria-label="Breadcrumb"><span aria-hidden="true">/</span><a href="/#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">BhūmiCheck</span></nav><nav class="sh-nav" aria-label="Main"><a href="/#work">Work <span class="sh-cnt">09</span></a><a class="sh-opt" href="/#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg></button><a class="sh-cta" href="/#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 
-<section class="wrap" style="padding-top:64px">
+<section class="wrap" style="padding-top:64px" id="main" tabindex="-1">
 <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:32px"><span class="tag" style="background:#7AF1B7;color:#1B0529">Case study 08</span><span class="chip">2026</span><span class="chip">Open-source tool</span><span class="chip">Product and visual design</span><span class="chip">Front end</span><span class="chip">Solo</span></div>
 <h1 class="h1 h1-logo"><img src="../media/bhumicheck/logo.svg" alt="" width="96" height="96">BhūmiCheck</h1>
 <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:64px;margin-top:40px;align-items:end" class="herogrid">
 <p class="h5">Check a place before you decide. BhūmiCheck shows what public data says about any home or plot in India, then helps you check the rest yourself.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="https://heysuryansh.github.io/bhumicheck/">Try It Live</a><a class="btn line" href="https://github.com/heysuryansh/bhumicheck">Code On GitHub</a></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="https://heysuryansh.github.io/bhumicheck/">Try it live</a><a class="btn line" href="https://github.com/heysuryansh/bhumicheck">Code on GitHub</a></div>
 </div>
 </section>
 
@@ -375,7 +375,7 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 .bbs img,.btry img{display:block;width:100%;height:auto;border-radius:14px}
 .bbs figcaption{margin-top:16px;max-width:60ch;font-size:16px;line-height:1.55}.bbs b{display:block;font-weight:600}
 .btry{position:relative}.btry a{display:block;border-radius:14px}.btry a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.btry .btry-g{position:absolute;left:29.4%;top:78.7%;width:14.2%;height:7.8%;border-radius:8px}
+.btry .btry-g::after{content:"";position:absolute;inset:50% 0 auto;height:max(100%,44px);transform:translateY(-50%)}.btry-g{position:absolute;left:29.4%;top:78.7%;width:14.2%;height:7.8%;border-radius:8px}
 .bbs .w2{grid-column:1/-1}
 @media(max-width:900px){.bbs{grid-template-columns:1fr}}
 </style>
@@ -473,13 +473,14 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 
 <section class="wrap block"><div class="btry"><a href="https://heysuryansh.github.io/bhumicheck/"><img src="../media/bhumicheck/board-cover.webp" alt="Open BhūmiCheck in your browser: check a place before you decide" width="1920" height="1080" loading="lazy" decoding="async"></a><a class="btry-g" href="https://github.com/heysuryansh/bhumicheck" aria-label="BhūmiCheck source code on GitHub"></a></div></section>
 
+<section class="endc" aria-label="Contact"><p>I'm open to Senior Visual Designer and Design Engineer roles.</p><div class="endc-b"><a class="endc-a" href="mailto:heysuryansh@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="endc-a endc-l" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a></div></section>
 <section class="wrap block">
 <div class="nc" style="--nc-img:url(../media/ess-cover.webp);background: #222; border-radius: 8px; padding: 56px 56px 52px; color: #fff">
 <div style="font-size: 14px; color: #A7A7A7">Next case study, 09 of 09</div>
 <div style="font-weight: 600; font-size: clamp(42px, 7vw, 110px); line-height: 1; text-transform: uppercase; margin-top: 20px; letter-spacing: -0.02em">ESS</div>
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 56px">
 <p style="margin: 0; font-size: 18px; line-height: 28px; max-width: 520px">A plant worker's idea, followed from submission to closure.</p>
-<a class="btn nc-btn" href="/work/ess.html">View Case Study <span aria-hidden="true">↗</span></a>
+<a class="btn nc-btn" href="/work/ess.html">View case study <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
