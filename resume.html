@@ -25,7 +25,8 @@ nav a[aria-current]{opacity:.72}
 h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.02em;font-weight:600;margin:0}
 .role{font-size:20px;margin:16px 0 0;color:var(--ink2)}
 .contact{display:flex;flex-direction:column;gap:6px;font-size:15px;justify-self:end;text-align:right}
-.contact a{text-decoration:none}
+.contact a{text-decoration:none;min-height:24px}
+@media screen and (max-width:900px),screen and (pointer:coarse){.contact a{min-height:44px}.contact{gap:0}}
 .contact>*{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px}
 .contact .ci{width:16px;height:16px;flex:none;fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .acts{display:flex;gap:12px;margin-top:20px;justify-content:flex-end;flex-wrap:wrap}
@@ -113,9 +114,9 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 .hdr .ptitle{font-weight:600;font-size:26px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
 @media (max-width:560px){.hdr .ptitle{font-size:20px}.hleft{gap:10px}}
 </style><link rel="stylesheet" href="css/site-header.css"></head>
-<body>
+<body><a class="skip" href="#main">Skip to content</a>
 <header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-crumb" aria-label="Breadcrumb"><span aria-hidden="true">/</span><span aria-current="page">Resume</span></nav><nav class="sh-nav" aria-label="Main"><a href="/#work">Work <span class="sh-cnt">09</span></a><a class="sh-opt" href="/#about">About</a><a class="sh-opt" href="/resume.html" aria-current="page">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg></button><a class="sh-cta" href="/#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
-<main class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 <div class="top">
 <div>
 <h1>Suryansh Srivastava</h1>
@@ -189,7 +190,7 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 </ul>
 </section>
 
-<footer class="foot"><span>© 2026 Suryansh Srivastava</span><a href="index.html">Back to work</a></footer>
+<footer class="foot"><span>© 2026 Suryansh Srivastava</span><a class="tap44" href="index.html#work">Back to work</a></footer>
 </main>
 <script src="/js/loaders.js" defer></script>
 <script src="js/theme.js" defer></script>

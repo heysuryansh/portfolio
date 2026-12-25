@@ -12,7 +12,7 @@ b.innerHTML=(cs?'<span class="sh-l">Work <span class="sh-cnt">09</span></span>':
 if(cs)link.replaceWith(b);else{b.className+=' sh-ph';link.classList.add('sh-wk');link.before(b)}
 var m=document.createElement('nav');m.className='sh-menu';m.id='sh-menu';m.setAttribute('aria-label',cs?'Case studies':'Menu');if(!cs)m.className+=' sh-ph';
 var about=h.querySelector('.sh-nav a[href$="#about"]'),more='<div class="sh-more"><a href="'+(about?about.getAttribute('href'):'/#about')+'">About</a><a href="/resume.html"'+(here==='resume'?' aria-current="page"':'')+'>Resume</a></div>';
-m.innerHTML=cs?C.map(function(c,i){return '<a href="/work/'+c[0]+'.html"'+(c[0]===here?' aria-current="page"':'')+'><i>0'+(i+1)+'</i><b>'+c[1]+'</b><em>'+(c[0]===here?'You are here':c[2])+'</em></a>'}).join('')+'<a class="all" href="/#work">All work, with filters</a>'+more:'<a class="sh-one" href="'+link.getAttribute('href')+'">Work</a>'+more;
+m.innerHTML=cs?C.map(function(c,i){return '<a href="/work/'+c[0]+'.html"'+(c[0]===here?' aria-current="page"':'')+'><i>0'+(i+1)+'</i><b>'+c[1]+'</b><em>'+(c[0]===here?'You are here':c[2])+'</em></a>'}).join('')+'<a class="all" href="/#work">All work</a>'+more:'<a class="sh-one" href="'+link.getAttribute('href')+'">Work</a>'+more;
 h.appendChild(m);
 function set(o){m.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o))}
 b.addEventListener('click',function(e){e.stopPropagation();var o=!m.classList.contains('open');set(o);if(o){var a=m.querySelector('a');a&&a.focus({preventScroll:true})}});

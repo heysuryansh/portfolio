@@ -230,20 +230,20 @@ html[data-theme="dark"] :is(.btn,header.wrap .nav .btn).btn-line:not(.nc-btn){ba
 html[data-theme="dark"] :is(.btn,header.wrap .nav .btn).btn-line:not(.nc-btn):hover{background:var(--ink)!important;color:var(--bg)!important}
 html[data-theme="dark"] section.wrap .dark a.btn.btn{background:transparent!important;color:#fff!important;border-color:#fff!important}
 html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!important;color:#222!important}
-</style><link rel="stylesheet" href="../css/site-header.css"></head><body class="case"><script src="../js/loaders.js"></script><main class="cs fluid">
+</style><link rel="stylesheet" href="../css/site-header.css"></head><body class="case"><a class="skip" href="#main">Skip to content</a><script src="../js/loaders.js"></script><main class="cs fluid">
 
 <main class="pg" style="width: 100%">
 
 <header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-crumb" aria-label="Breadcrumb"><span aria-hidden="true">/</span><a href="/#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">Valuater</span></nav><nav class="sh-nav" aria-label="Main"><a href="/#work">Work <span class="sh-cnt">09</span></a><a class="sh-opt" href="/#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg></button><a class="sh-cta" href="/#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 
-<section class="wrap" style="padding-top: 72px">
+<section class="wrap" style="padding-top: 72px" id="main" tabindex="-1">
 <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 32px"><span class="tag" style="background: #60C8ED; color: #222">Case study 07</span><span class="chip" style="background: transparent; border: 0.5px solid #222">2026</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Working tool</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Visual and product design</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Front-end</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Solo</span></div>
 <h1 class="h1">Valuater</h1>
 <div class="vhero" style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; margin-top: 40px; align-items: end">
 <p class="h5">Point your phone at a collectible, an artwork or any product. Valuater names it, estimates what it is worth today, and shows the sources behind the figure.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a class="btn btn-solid" href="https://valuater.vercel.app/">Try It Live <span aria-hidden="true">↗</span></a>
-<a class="btn btn-line" href="https://github.com/heysuryansh/valuater">Code On GitHub <span aria-hidden="true">↗</span></a>
+<a class="btn btn-solid" href="https://valuater.vercel.app/">Try it live <span aria-hidden="true">↗</span></a>
+<a class="btn btn-line" href="https://github.com/heysuryansh/valuater">Code on GitHub <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -289,7 +289,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 .vlaunch .vbadge{display:block;width:296px;max-width:100%;margin-top:32px;border-radius:16px;transition:opacity .2s}.vlaunch .vbadge img{border-radius:0}.vlaunch .vbadge:hover{opacity:.85}.vlaunch .vbadge:focus-visible{outline:2px solid var(--ink,#222);outline-offset:3px}
 .vlaunch .vpair{display:grid;grid-template-columns:1.905fr 1fr;gap:16px;align-items:start}
 .vlaunch .vpair img:first-child{aspect-ratio:1200/630}
-.vtry{position:relative;margin-bottom:24px}.vtry a{display:block;border-radius:14px}.vtry .vtry-g{position:absolute;left:30.4%;top:78.6%;width:15.1%;height:8.3%;border-radius:8px}
+.vtry{position:relative;margin-bottom:24px}.vtry a{display:block;border-radius:14px}.vtry .vtry-g::after{content:"";position:absolute;inset:50% 0 auto;height:max(100%,44px);transform:translateY(-50%)}.vtry-g{position:absolute;left:30.4%;top:78.6%;width:15.1%;height:8.3%;border-radius:8px}
 .vtry img{display:block;width:100%;height:auto;border-radius:14px;border:.5px solid var(--hair,rgba(0,0,0,.14))}
 .vtry a:focus-visible{outline:2px solid var(--ink,#222);outline-offset:3px}
 @media(max-width:900px){.vboards,.vlaunch{grid-template-columns:1fr}.vlaunch{gap:32px}}
@@ -404,10 +404,11 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div class="vtry"><a class="vtry-a" href="https://valuater.vercel.app/"><img src="../media/valuater/board-cover.webp" alt="Open Valuater in your browser: What is it worth?" width="1920" height="1080" loading="lazy" decoding="async"></a><a class="vtry-g" href="https://github.com/heysuryansh/valuater" aria-label="Valuater source code on GitHub"></a></div>
 <div class="dark" style="display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
 <p class="h5" style="max-width: 760px">Valuater is open source and runs in your browser.</p>
-<a href="https://valuater.vercel.app/" class="btn" style="border: 0.5px solid #fff; color: #fff">Try It Live <span aria-hidden="true">↗</span></a>
+<a href="https://valuater.vercel.app/" class="btn" style="border: 0.5px solid #fff; color: #fff">Try it live <span aria-hidden="true">↗</span></a>
 </div>
 </section>
 
+<section class="endc" aria-label="Contact"><p>I'm open to Senior Visual Designer and Design Engineer roles.</p><div class="endc-b"><a class="endc-a" href="mailto:heysuryansh@gmail.com">Email me <span aria-hidden="true">↗</span></a><a class="endc-a endc-l" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a></div></section>
 <footer id="contact" class="wrap" style="padding-bottom: 52px">
 <p class="muted" style="margin: 0 0 40px; max-width: 900px">Design and code by Suryansh Srivastava. Screens show the app's real sample scans.</p>
 <div class="nc" style="--nc-img:url(../media/bhumicheck/board-cover.webp);background: #222; border-radius: 8px; padding: 56px 56px 52px; color: #fff">
@@ -415,7 +416,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div style="font-weight: 600; font-size: clamp(42px, 7vw, 110px); line-height: 1; text-transform: uppercase; margin-top: 20px; letter-spacing: -0.02em">BhūmiCheck</div>
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 56px">
 <p style="margin: 0; font-size: 18px; line-height: 28px; max-width: 520px">Check a home or plot in India before you buy or rent, using open data.</p>
-<a class="btn nc-btn" href="/work/bhumicheck.html">View Case Study <span aria-hidden="true">↗</span></a>
+<a class="btn nc-btn" href="/work/bhumicheck.html">View case study <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 <div class="nc-foot" style="margin-top: 52px; display: flex; justify-content: space-between; gap: 32px; padding-top: 20px; flex-wrap: wrap; font-size: 14px">
