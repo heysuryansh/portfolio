@@ -6,8 +6,10 @@
       where the current section sits large and the passed ones stack small.
       The first name is "Suryansh": its letters leave the name in the header as
       you start to scroll and land as the first name in the top right.
-   3. A soft blurred patch of the page colour sits behind each stack, and the
-      letters carry a glow of the page colour, so they stay readable over content.
+   3. Behind each stack the content fades into the colour of the section it is on,
+      so on an empty background nothing shows. The Art section is always dark, so the
+      ruler and the fades are drawn twice, light and dark, and cut at that section's
+      edges; each letter takes the colours of the section it is over.
    Hidden on small or touch screens. With reduced motion the names step, they do not fly. */
 (function(){
   var SECTIONS=[['.hero-intro','Intro'],['#deep','In depth'],['#work','Work'],['#art','Art'],['#about','About'],['#contact','Contact']];
@@ -29,21 +31,22 @@
   }
   var css=document.createElement('style');
   css.textContent='.rl{position:fixed;top:0;bottom:0;right:0;width:52px;z-index:40;cursor:crosshair;overflow:hidden;touch-action:none}'
-  +'.rl-bg{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 62%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(to left,#000 40%,transparent);mask-image:linear-gradient(to left,#000 40%,transparent)}'
+  +':root{--rlb:#1D4ED8}html[data-theme="dark"]{--rlb:#8FB4FF}'
+  +'.rl-skin{position:absolute;inset:0}'
+  +'.rl-d{--bg:#141414;--ink:#EDEDED;--mut:#A6A6A6;--rlb:#8FB4FF}html[data-theme="dark"] .rl-d{--bg:#1C1C1C}'
+  +'.rl-bg{position:absolute;inset:0;background:linear-gradient(to left,var(--bg) 40%,transparent)}'
   +'.rl-ruler{position:absolute;left:0;right:0;top:0;will-change:transform}'
   +'.rl-t{position:absolute;right:0;height:1px;width:9px;background:var(--ink);opacity:.38}'
   +'.rl-t.maj{width:18px;opacity:.75}'
   +'.rl-n{position:absolute;right:23px;transform:translateY(-50%);font:500 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:var(--mut)}'
   +'.rl-now{position:absolute;left:0;right:0;top:0;height:0;will-change:transform}'
-  +'.rl-now i{position:absolute;left:0;right:0;top:0;height:1.5px;background:#1D4ED8}'
-  +'html[data-theme="dark"] .rl-now i{background:#8FB4FF}'
-  +'.rl-now b{position:absolute;right:3px;top:5px;font:600 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:#1D4ED8;font-variant-numeric:tabular-nums}'
-  +'html[data-theme="dark"] .rl-now b{color:#8FB4FF}'
+  +'.rl-now i{position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--rlb)}'
+  +'.rl-now b{position:absolute;right:3px;top:5px;font:600 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--rlb);font-variant-numeric:tabular-nums}'
   +'.rl-names{position:fixed;inset:0;z-index:39;pointer-events:none}'
   +'.rl-pads{position:fixed;inset:0;z-index:38;pointer-events:none}'
-  +'.rl-pads i{position:absolute;right:0;background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);will-change:opacity}'
-  +'.rl-pads i.rl-pt{top:0;-webkit-mask-image:radial-gradient(100% 100% at 100% 0%,#000 38%,rgba(0,0,0,.82) 56%,rgba(0,0,0,.48) 72%,rgba(0,0,0,.2) 86%,rgba(0,0,0,.05) 94%,transparent 97%);mask-image:radial-gradient(100% 100% at 100% 0%,#000 38%,rgba(0,0,0,.82) 56%,rgba(0,0,0,.48) 72%,rgba(0,0,0,.2) 86%,rgba(0,0,0,.05) 94%,transparent 97%)}'
-  +'.rl-pads i.rl-pb{bottom:0;-webkit-mask-image:radial-gradient(100% 100% at 100% 100%,#000 38%,rgba(0,0,0,.82) 56%,rgba(0,0,0,.48) 72%,rgba(0,0,0,.2) 86%,rgba(0,0,0,.05) 94%,transparent 97%);mask-image:radial-gradient(100% 100% at 100% 100%,#000 38%,rgba(0,0,0,.82) 56%,rgba(0,0,0,.48) 72%,rgba(0,0,0,.2) 86%,rgba(0,0,0,.05) 94%,transparent 97%)}'
+  +'.rl-pads i{position:absolute;right:0;background:color-mix(in srgb,var(--bg) 94%,transparent);will-change:opacity}'
+  +'.rl-pads i.rl-pt{top:0;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 72px),rgba(0,0,0,.5) calc(100% - 34px),transparent),linear-gradient(to bottom,#000 calc(100% - 72px),rgba(0,0,0,.5) calc(100% - 34px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,#000 calc(100% - 72px),rgba(0,0,0,.5) calc(100% - 34px),transparent),linear-gradient(to bottom,#000 calc(100% - 72px),rgba(0,0,0,.5) calc(100% - 34px),transparent);mask-composite:intersect}'
+  +'.rl-pads i.rl-pb{bottom:0;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 72px),rgba(0,0,0,.5) calc(100% - 34px),transparent),linear-gradient(to top,#000 calc(100% - 72px),rgba(0,0,0,.5) calc(100% - 34px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to left,#000 calc(100% - 72px),rgba(0,0,0,.5) calc(100% - 34px),transparent),linear-gradient(to top,#000 calc(100% - 72px),rgba(0,0,0,.5) calc(100% - 34px),transparent);mask-composite:intersect}'
   +'.rl-names span{position:absolute;left:0;top:0;white-space:pre;font-weight:600;font-size:30px;line-height:1;color:var(--mut);text-shadow:0 0 4px var(--bg),0 0 10px var(--bg);will-change:transform}'
   +'@media print{.rl,.rl-names,.rl-pads{display:none}}';
   document.head.appendChild(css);
@@ -53,33 +56,30 @@
   rail.setAttribute('role','scrollbar');rail.setAttribute('aria-label','Page position');
   rail.setAttribute('aria-orientation','vertical');rail.setAttribute('aria-valuemin','0');rail.setAttribute('aria-valuemax','100');
   if(document.querySelector('main')){var m=document.querySelector('main');if(!m.id)m.id='main';rail.setAttribute('aria-controls',m.id)}
-  var h='<div class="rl-bg" aria-hidden="true"></div><div class="rl-ruler" aria-hidden="true">';
+  var h='<div class="rl-bg"></div><div class="rl-ruler">';
   for(var i=0;i<=100;i++)h+='<span class="rl-t'+(i%5?'':' maj')+'" style="top:'+i+'%"></span>'+(i%10?'':'<span class="rl-n" style="top:'+i+'%">'+i+'</span>');
-  h+='</div><div class="rl-now" aria-hidden="true"><i></i><b>0%</b></div>';
-  rail.innerHTML=h;document.body.appendChild(rail);
-  var ruler=rail.querySelector('.rl-ruler'),now=rail.querySelector('.rl-now'),pct=now.querySelector('b');
+  h+='</div>';
+  rail.innerHTML='<div class="rl-skin" aria-hidden="true">'+h+'</div><div class="rl-skin rl-d" aria-hidden="true">'+h+'</div><div class="rl-now" aria-hidden="true"><i></i><b>0%</b></div>';document.body.appendChild(rail);
+  var rulers=rail.querySelectorAll('.rl-ruler'),dark=document.querySelector('#art'),now=rail.querySelector('.rl-now'),pct=now.querySelector('b');
 
   /* names, one span per letter */
   var BIG=30,SMALLPX=15,LINE=19,TOP=104,PAD=64,EDGE=30,MAXW=330,FF='"Inter Tight",system-ui,sans-serif',H=BIG,LS=0;
-  var pads=document.createElement('div');pads.className='rl-pads';pads.setAttribute('aria-hidden','true');pads.innerHTML='<i class="rl-pt"></i><i class="rl-pb"></i>';document.body.appendChild(pads);
-  var padT=pads.firstChild,padB=pads.lastChild;
+  var pads=document.createElement('div');pads.className='rl-pads';pads.setAttribute('aria-hidden','true');var ph='<i class="rl-pt"></i><i class="rl-pb"></i>';pads.innerHTML='<div class="rl-skin">'+ph+'</div><div class="rl-skin rl-d">'+ph+'</div>';document.body.appendChild(pads);
+  var padT=pads.querySelectorAll('.rl-pt'),padB=pads.querySelectorAll('.rl-pb');
+  var skins=[].slice.call(rail.querySelectorAll('.rl-skin')).concat([].slice.call(pads.querySelectorAll('.rl-skin')));
+  function each(l,f){for(var q=0;q<l.length;q++)f(l[q])}
   var layer=document.createElement('div');layer.className='rl-names';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
   var cv=document.createElement('canvas').getContext('2d');
   function measure(){
     if(hero){var cs=getComputedStyle(hero);FF=cs.fontFamily;H=parseFloat(cs.fontSize)||BIG;LS=parseFloat(cs.letterSpacing)||0}
     layer.style.fontFamily=FF;
     cv.font='600 '+BIG+'px '+FF;
-    var wide=0;
     secs.forEach(function(s){
       var x=0;s.off=[];
       s.letters.forEach(function(sp,j){var w=cv.measureText(s.name[j]).width+BIG*.01;s.off.push(x+w/2);x+=w});
       s.w=x;s.big=Math.max(SMALLPX,BIG*Math.min(1,MAXW/x));s.base=s.fly?H:BIG;
       if(s.fly)s.letters.forEach(function(sp){sp.style.fontSize=H+'px'});
-      wide=Math.max(wide,x*s.big/BIG);
     });
-    var n=secs.length,pw=Math.round(wide+PAD+130);
-    padT.style.width=padB.style.width=pw+'px';
-    padT.style.height=(TOP+n*LINE+100)+'px';padB.style.height=(n*LINE+110)+'px';
   }
   secs.forEach(function(s){
     s.letters=s.name.split('').map(function(ch){var sp=document.createElement('span');sp.textContent=ch;layer.appendChild(sp);return sp});
@@ -98,8 +98,13 @@
     var sh=document.documentElement.scrollHeight,max=Math.max(1,sh-vh),y=window.scrollY,p=clamp(y/max);
     /* ruler: the tick for the current percentage always sits under the line */
     var lineY=60+p*(vh-96);
-    ruler.style.height=sh+'px';
-    ruler.style.transform='translate3d(0,'+(lineY-p*sh).toFixed(1)+'px,0)';
+    each(rulers,function(e){e.style.height=sh+'px';e.style.transform='translate3d(0,'+(lineY-p*sh).toFixed(1)+'px,0)'});
+    /* where the dark section sits in the window: dt to db */
+    var dr=dark?dark.getBoundingClientRect():{top:vh,bottom:vh},dt=Math.min(vh,Math.max(0,dr.top)),db=Math.min(vh,Math.max(dt,dr.bottom));
+    var cutD='inset('+dt+'px 0 '+(vh-db)+'px 0)',cutL=db<=dt?'none':'polygon(0 0,100% 0,100% '+dt+'px,0 '+dt+'px,0 '+db+'px,100% '+db+'px,100% 100%,0 100%)';
+    skins.forEach(function(e){e.style.clipPath=e.classList.contains('rl-d')?cutD:cutL});
+    function skin(e,yy){var d=yy>=dt&&yy<db;if(e._d!==d){e._d=d;e.classList.toggle('rl-d',d)}}
+    skin(now,lineY);
     now.style.transform='translate3d(0,'+lineY.toFixed(1)+'px,0)';
     var pc=Math.round(p*100);pct.textContent=pc+'%';rail.setAttribute('aria-valuenow',pc);
 
@@ -110,7 +115,14 @@
       else t=clamp((vh*.92-s.el.getBoundingClientRect().top)/(vh*.52));
       return RM?(t>.5?1:0):t;
     });
-    padT.style.opacity=T[0].toFixed(3);padB.style.opacity=(1-T[n-1]).toFixed(3);
+    /* the fades are only as big as the names they sit behind, plus a 72px soft edge */
+    var up=0,wT=0,wB=0;
+    secs.forEach(function(s,i){
+      var t=T[i],cur=t*(1-(i+1<n?T[i+1]:0));up+=t;
+      wT=Math.max(wT,s.w/BIG*(SMALLPX+(s.big-SMALLPX)*cur)*t);wB=Math.max(wB,s.w/BIG*SMALLPX*(1-t));
+    });
+    each(padT,function(e){e.style.opacity=T[0].toFixed(3);e.style.width=(PAD+wT+76).toFixed(0)+'px';e.style.height=(TOP+up*LINE+BIG*.5+72).toFixed(0)+'px'});
+    each(padB,function(e){e.style.opacity=clamp((n-up)*2).toFixed(3);e.style.width=(PAD+wB+76).toFixed(0)+'px';e.style.height=(34+(n-up)*LINE+72).toFixed(0)+'px'});
     var right=vw-PAD;
     secs.forEach(function(s,i){
       var t=T[i],cur=t*(1-(i+1<n?T[i+1]:0));            /* 1 while this is the current name */
@@ -132,6 +144,7 @@
             px=H+(pe-H)*tj;x=sx+(xt-sx)*tj;yy=sy+(yt-sy)*tj;
             paint(sp,'color-mix(in srgb,'+src.c+' '+Math.round((1-tj)*100)+'%,'+tint(cur)+')');
           }else{px=pe;x=xt;yy=yt;paint(sp,tint(cur))}
+          skin(sp,yy);
           sp.style.opacity=tj<.2?(tj*5).toFixed(2):1;               /* fades in as it leaves the header */
           sp.style.transform='translate3d('+x.toFixed(1)+'px,'+yy.toFixed(1)+'px,0) translate(-50%,-50%) scale('+(px/H).toFixed(4)+')';
         }
@@ -145,7 +158,7 @@
         var arc=Math.sin(Math.PI*tj);                    /* 0 at both ends, 1 mid flight */
         x=xb+(xt-xb)*tj;x+=(vw-EDGE-x)*arc;              /* swing out to the edge on the way up */
         yy=yb+(yt-yb)*tj-(j-(L-1)/2)*arc*SMALLPX*.62;    /* strung out along the edge */
-        sp=s.letters[j];paint(sp,col);
+        sp=s.letters[j];paint(sp,col);skin(sp,yy);
         sp.style.transform='translate3d('+x.toFixed(1)+'px,'+yy.toFixed(1)+'px,0) translate(-50%,-50%) rotate('+(-90*arc).toFixed(1)+'deg) scale('+(px/BIG).toFixed(3)+')';
       }
     });
