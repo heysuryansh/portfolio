@@ -40,7 +40,7 @@
   +'.rl-t.maj{width:18px;opacity:.75}'
   +'.rl-n{position:absolute;right:23px;transform:translateY(-50%);font:500 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:var(--mut)}'
   +'.rl-now{position:absolute;left:0;right:0;top:0;height:0;will-change:transform}'
-  +'.rl-now i{position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--rlb)}'
+  +'.rl-now i{display:none}'
   +'.rl-now b{position:absolute;right:3px;top:5px;font:600 9px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;color:var(--rlb);font-variant-numeric:tabular-nums}'
   +'.rl-names{position:fixed;inset:0;z-index:39;pointer-events:none}'
   +'.rl-pads{position:fixed;inset:0;z-index:38;pointer-events:none}'
@@ -56,8 +56,7 @@
   rail.setAttribute('role','scrollbar');rail.setAttribute('aria-label','Page position');
   rail.setAttribute('aria-orientation','vertical');rail.setAttribute('aria-valuemin','0');rail.setAttribute('aria-valuemax','100');
   if(document.querySelector('main')){var m=document.querySelector('main');if(!m.id)m.id='main';rail.setAttribute('aria-controls',m.id)}
-  var h='<div class="rl-bg"></div><div class="rl-ruler">';
-  for(var i=0;i<=100;i++)h+='<span class="rl-t'+(i%5?'':' maj')+'" style="top:'+i+'%"></span>'+(i%10?'':'<span class="rl-n" style="top:'+i+'%">'+i+'</span>');
+  var h='<div class="rl-ruler">';
   h+='</div>';
   rail.innerHTML='<div class="rl-skin" aria-hidden="true">'+h+'</div><div class="rl-skin rl-d" aria-hidden="true">'+h+'</div><div class="rl-now" aria-hidden="true"><i></i><b>0%</b></div>';document.body.appendChild(rail);
   var rulers=rail.querySelectorAll('.rl-ruler'),dark=document.querySelector('#art'),now=rail.querySelector('.rl-now'),pct=now.querySelector('b');

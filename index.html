@@ -360,13 +360,14 @@ html.refract .hdr.is-glass { backdrop-filter: url("#lg-refract") blur(10px) satu
 .buddy{display:inline-block;width:.74em;height:.74em;margin-left:.16em;vertical-align:-.02em;position:relative;transform:rotate(6deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .buddy svg{display:block;width:100%;height:100%;overflow:visible}
 .h1:hover .buddy{transform:rotate(-4deg) scale(1.06)}
-.buddy .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
-@keyframes blink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+.buddy .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite,dart 5.6s cubic-bezier(.3,0,.1,1) infinite}
+@keyframes blink{0%,14%,18%,50%,54%,56%,60%,86%,90%,100%{transform:none}16%,52%,58%,88%{transform:scaleY(.08)}}
+@keyframes dart{0%,8%,100%{translate:0 0}12%,26%{translate:-8px 0}30%,44%{translate:8px -2px}48%,60%{translate:0 6px}64%,76%{translate:-7px -3px}80%,93%{translate:8px 3px}}
 .buddy .brow{transform-box:fill-box;transform-origin:center;animation:brow 7s infinite}
 @keyframes brow{0%,60%,72%,100%{transform:none}64%,68%{transform:translateY(-3px) rotate(-6deg)}}
 .buddy .pup{transition:transform .25s ease-out}
-.buddy.idle .pup{animation:look 6s ease-in-out infinite}
-@keyframes look{0%,20%,100%{transform:none}30%,45%{transform:translate(-4px,1px)}55%,70%{transform:translate(4px,-2px)}80%{transform:translate(0,3px)}}
+.buddy.idle .pup{animation:look 5.6s cubic-bezier(.3,0,.1,1) infinite}
+@keyframes look{0%,8%,100%{transform:none}11%,26%{transform:translate(-7px,0)}29%,44%{transform:translate(6px,-3.5px)}47%,60%{transform:translate(0,7px)}63%,76%{transform:translate(-5px,-5px)}79%,93%{transform:translate(6.5px,2.5px)}}
 @media (prefers-reduced-motion:reduce){.buddy .eyes,.buddy .brow,.buddy.idle .pup{animation:none}}
 
 /* moving strip under the hero */
@@ -392,23 +393,12 @@ html.refract .hdr.is-glass { backdrop-filter: url("#lg-refract") blur(10px) satu
 .art .h3{color:var(--onBand)}
 .art-head{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(48px,6vw,96px);align-items:end;margin-bottom:clamp(48px,6vw,96px)}
 .art-head .lg{margin:0;color:#c9c9c9}
-.agrid{display:flex;gap:clamp(12px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:4px}.agrid::-webkit-scrollbar{display:none}.agrid:focus-visible{outline:2px solid var(--onBand);outline-offset:6px}
-.ai{margin:0;flex:none;scroll-snap-align:start}
 
 
-.agrid{--ah:clamp(240px,28vw,420px)}
-.am{border-radius:var(--r-m);overflow:hidden;background:var(--ink);height:var(--ah);width:calc(var(--ah)*1.5)}
-.ai figcaption{max-width:calc(var(--ah)*1.5)}
-.a-wide .am,.a-wide figcaption{width:calc(var(--ah)*16/9);max-width:none}
-.a-tall .am,.a-tall figcaption{width:calc(var(--ah)*.8);max-width:none}
-.acar-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}
 .acar-b{width:44px;height:44px;border-radius:var(--r-pill);border:.5px solid var(--onBand);background:transparent;color:var(--onBand);font:500 18px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
 .acar-b:hover:not(:disabled){background:var(--onBand);color:#141414}
 .acar-b:disabled{opacity:.3;cursor:default}
 .acar-b:focus-visible{outline:2px solid var(--onBand);outline-offset:3px}
-.am img{display:block;width:100%;height:118%;object-fit:cover;will-change:transform;transition:filter .4s}
-.ai:hover .am img{filter:brightness(1.08)}
-.ai figcaption{font-size:var(--fs-label);font-weight:500;letter-spacing:.02em;color:#9a9a9a;padding-top:12px;line-height:1.4}
 .art-links{display:flex;gap:32px;margin-top:48px;flex-wrap:wrap}
 .art .lu{color:var(--onBand)}
 .art .lu::before{background:linear-gradient(to right,var(--onBand) 45%,rgba(248,248,248,.3) 55%) 100% 50%/220% 100%}
@@ -424,16 +414,13 @@ html.refract .hdr.is-glass { backdrop-filter: url("#lg-refract") blur(10px) satu
   .fact:nth-child(even){padding-left:16px;border-left:.5px solid var(--line)}
   .fact:nth-child(odd){padding-left:0}
   .art-head{grid-template-columns:1fr;gap:24px}
-  .agrid{--ah:52vw}
   
 }
 @media (max-width:560px){
-  .agrid{--ah:53vw}
   .fact b{font-size:56px}
 }
 @media (prefers-reduced-motion:reduce){
   .track{animation:none}.strip{overflow-x:auto}
-  .am img{height:100%}.agrid{scroll-behavior:auto}
 }
 
 /* one shared button */
@@ -629,7 +616,6 @@ html[data-theme="dark"] .art .lu::before{background:linear-gradient(to right,#ED
 html[data-theme="dark"] .acar-b{border-color:#EDEDED;color:#EDEDED}
 html[data-theme="dark"] .acar-b:hover:not(:disabled){background:#EDEDED;color:var(--band)}
 html[data-theme="dark"] .acar-b:focus-visible{outline-color:#EDEDED}
-html[data-theme="dark"] .agrid:focus-visible{outline-color:#EDEDED}
 @supports (color:color-mix(in srgb,#EDEDED 50%,#999)){html[data-theme="dark"] .art .sx{color:color-mix(in srgb,#EDEDED calc(var(--lit)*100%),#787878)}}
 </style><style>
 /* platform line under each work card, and the review rubric section */
@@ -657,9 +643,8 @@ html[data-theme="dark"] .agrid:focus-visible{outline-color:#EDEDED}
 .tag,.seqtag{font-size:var(--fs-label)}
 .kv .k{font-size:var(--fs-label)}
 .kv{font-size:var(--fs-body);font-weight:400}
-.wtab span,.foot,.seqdock span,.ai figcaption{font-size:var(--fs-small)}
+.wtab span,.foot,.seqdock span{font-size:var(--fs-small)}
 .wline,.fact span,.seqp,.wtab span,.foot{font-weight:400}
-.ai figcaption{color:#a8a8a8}
 @supports (color:color-mix(in srgb,var(--ink) 50%,#999)){
  .sx{color:color-mix(in srgb,var(--ink) calc(var(--lit)*100%),var(--mut))}
  .wr .w{color:color-mix(in srgb,var(--ink) calc(var(--l,0)*100%),var(--mut))}
@@ -669,10 +654,19 @@ html[data-theme="dark"] .agrid:focus-visible{outline-color:#EDEDED}
 }
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,27vw,400px);gap:clamp(24px,4vw,64px);align-items:center}
 .hero-intro > .hero-grid{margin-top:0!important}
+/* the opening fills the first screen, so the numbers row starts after a scroll */
+.hero-intro{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 72px - clamp(12px,2vw,24px));min-height:calc(100svh - 72px - clamp(12px,2vw,24px))}
 .hero-grid .px-hero{font-size:clamp(40px,6.2vw,104px);margin-left:-.05em}
 .hero-acts{margin-top:clamp(24px,3vw,36px)}
 .avatar{margin:0}
 .avatar img{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:var(--r-m);background:#E8F3FA}
+/* portrait parallax: the frame turns to the pointer while the photo slides the other way inside it */
+.avatar{perspective:900px}
+.avatar .av-f{display:block;overflow:hidden;border-radius:var(--r-m);background:#E8F3FA}
+@media (prefers-reduced-motion:no-preference){
+ .avatar .av-f{transform:rotateX(calc(var(--py,0)*-9deg)) rotateY(calc(var(--px,0)*11deg));will-change:transform}
+ .avatar .av-f img{border-radius:0;transform-origin:50% 0;transform:translateX(calc(var(--px,0)*-4.5%)) scale(calc(1.1 + var(--ps,0)*.04));will-change:transform} /* pinned to its top edge, so the hair is never cut */
+}
 @media (max-width:760px){.avatar img{border-radius:var(--r-m)}}
 @media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:8px}.avatar{order:-1;width:148px}}
 /* work tabs: hidden on phones, where all nine cases show in one column */
@@ -779,10 +773,37 @@ html.reflow .wgrid.lineup{gap:0}
 <header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-nav" aria-label="Main"><a href="#work">Work <span class="sh-cnt">09</span></a><a class="sh-opt" href="#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg></button><a class="sh-cta" href="#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 <section class="wrap block hero-intro"><div class="hero-grid"><div class="hero-text">
 <p class="hero-kicker">Senior Visual Designer &amp; Design Engineer, Bengaluru</p>
-<h1 class="h1 px-hero">Drawn by hand.<br><span class="acc">Built in code.</span><span class="buddy" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="10" width="88" height="88" rx="28" fill="#3A9FC6"/><rect x="8" y="4" width="88" height="88" rx="28" fill="#60C8ED"/><g class="eyes"><ellipse cx="38" cy="42" rx="12" ry="13" fill="#F8F8F8"/><ellipse cx="68" cy="42" rx="12" ry="13" fill="#F8F8F8"/><g class="pup"><circle cx="38" cy="42" r="5.5" fill="#222222"/><circle cx="68" cy="42" r="5.5" fill="#222222"/></g></g><path class="brow" d="M60 24 Q68 20 77 24" fill="none" stroke="#222222" stroke-width="3" stroke-linecap="round"/><path d="M44 70 Q53 75 63 68" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/></svg></span></h1>
+<h1 class="h1 px-hero">Drawn by hand.<br><span class="acc">Built in code.</span><span class="buddy" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="10" width="88" height="88" rx="28" fill="#3A9FC6"/><rect x="8" y="4" width="88" height="88" rx="28" fill="#60C8ED"/><g class="eyes"><ellipse cx="38" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><ellipse cx="68" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><g class="pup"><circle cx="38" cy="42" r="6.5" fill="#222222"/><circle cx="68" cy="42" r="6.5" fill="#222222"/></g></g><path class="brow" d="M60 24 Q68 20 77 24" fill="none" stroke="#222222" stroke-width="3" stroke-linecap="round"/><path d="M44 70 Q53 75 63 68" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/></svg></span></h1>
 <p class="hero-deck px-sub">I set the visual direction for complex products, then build the design system behind them in production code.</p>
 <div class="hero-acts"><a class="btn btn-solid" href="#contact">Get in touch</a><a class="btn btn-line" href="#work">See the work</a></div>
-</div><figure class="avatar"><img src="media/home/portrait.webp" alt="Portrait of Suryansh Srivastava" width="800" height="800" fetchpriority="high"></figure></div>
+</div><figure class="avatar"><span class="av-f"><img src="media/home/portrait.webp" alt="Portrait of Suryansh Srivastava" width="800" height="800" fetchpriority="high"></span></figure></div>
+<script>
+/* portrait parallax: follows the pointer across the hero, and the scroll on every screen */
+(function(){
+  var f=document.querySelector('.avatar'),h=f&&f.closest('.hero-intro');
+  if(!h||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var to={x:0,y:0,s:0},at={x:0,y:0,s:0},raf=0;
+  function lim(v,a,b){return Math.max(a,Math.min(b,v))}
+  function step(){
+    raf=0;var left=0;
+    ['x','y','s'].forEach(function(k){
+      var d=to[k]-at[k];if(Math.abs(d)<.002)at[k]=to[k];else{at[k]+=d*.1;left=1}
+      f.style.setProperty('--p'+k,at[k].toFixed(4));
+    });
+    if(left)wake();
+  }
+  function wake(){if(!raf)raf=requestAnimationFrame(step)}
+  h.addEventListener('pointermove',function(e){
+    var r=f.getBoundingClientRect();
+    to.x=lim((e.clientX-r.left-r.width/2)/(r.width*.9),-1,1);
+    to.y=lim((e.clientY-r.top-r.height/2)/(r.height*.7),-1,1);wake();
+  },{passive:true});
+  function rest(){to.x=to.y=0;wake()}
+  h.addEventListener('pointerleave',rest);h.addEventListener('pointercancel',rest);
+  function scr(){to.s=lim(scrollY/(innerHeight*.7),0,1);wake()}
+  addEventListener('scroll',scr,{passive:true});scr();
+})();
+</script>
 </section>
 <section class="wrap facts" aria-label="In numbers">
 <div class="fact"><b data-n="87">87</b><span>components in the design system I built for Raven’s products</span></div>
@@ -882,16 +903,112 @@ html.reflow .wgrid.lineup{gap:0}
 <div class="wrap">
 <div class="art-head"><h2 class="h3 wr">Ink, paper<br>and a camera</h2>
 <p class="lg sx">I studied fine art at the College of Art, Delhi, before I designed screens. Two of my own projects: a road trip through Spiti and Lahaul, and a folktale I drew in ink.</p></div>
-<div class="agrid" id="agrid" role="region" aria-label="Spiti photos and ink drawings, scroll sideways" tabindex="0">
-<figure class="ai"><div class="am"><img src="art/spiti-monks.jpg" alt="Young monks in red robes climbing stone steps" decoding="async" width="1200" height="795" loading="lazy"></div><figcaption>Spiti and Lahaul, photo series</figcaption></figure>
-<figure class="ai"><div class="am"><img src="art/spiti-peak.jpg" alt="Snow peak above a green meadow" decoding="async" width="1200" height="795" loading="lazy"></div><figcaption>Snow peak, Spiti</figcaption></figure>
-<figure class="ai"><div class="am"><img src="art/spiti-prayer-lake.jpg" alt="Prayer flags on a stone cairn by a turquoise lake" decoding="async" width="1200" height="795" loading="lazy"></div><figcaption>Prayer flags by a high lake</figcaption></figure>
-<figure class="ai"><div class="am"><img src="art/spiti-clouds.jpg" alt="Clouds rolling over forested hills at sunset" decoding="async" width="1200" height="795" loading="lazy"></div><figcaption>Clouds over the hills</figcaption></figure>
-<figure class="ai a-wide"><div class="am"><img src="art/ink-shiva.jpg" alt="Ink drawing of Shiva in meditation, rays behind him" decoding="async" width="1000" height="507" loading="lazy"></div><figcaption>Ramayana, Kannada folktale. Graphic narration, ink</figcaption></figure>
-<figure class="ai"><div class="am"><img src="art/ink-battle.jpg" alt="Ink drawing of Ravana in a horned helmet, mid battle" decoding="async" width="1000" height="697" loading="lazy"></div><figcaption>Ravana, from the same story</figcaption></figure>
-<figure class="ai"><div class="am"><img src="art/ink-ravana.jpg" alt="Ink close-up of Ravana in pain" decoding="async" width="1000" height="421" loading="lazy"></div><figcaption>Panel detail, ink and micron pen</figcaption></figure>
+<style>
+/* the framed carousel: a plain framed image, with the lit 3D version (js/art-print.js) fading in on top */
+.art{overflow-x:clip}
+.print{--h:clamp(420px,46vw,760px);position:relative;width:100vw;margin-left:calc(50% - 50vw);height:var(--h);display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.print-f{--p:clamp(18px,3.1vw,52px);--b:clamp(8px,1.1vw,17px);padding:var(--p);background:#f3f1ec;border:var(--b) solid #17130f;outline:1px solid rgba(237,237,237,.16);pointer-events:none}
+.print-f img{display:block;width:auto;height:auto;max-width:calc(86vw - 2*(var(--p) + var(--b)));max-height:calc(var(--h)*.8 - 2*(var(--p) + var(--b)))}
+.print canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+.print canvas.on{opacity:1}
+.print:has(canvas) .print-f{opacity:0}
+.print-bar{display:flex;align-items:center;justify-content:center;gap:clamp(16px,3vw,40px);margin-top:20px}
+.print-cap{width:min(420px,60vw);margin:0;text-align:center;font-size:14px;line-height:1.5;color:#a6a6a6}
+.print-cap b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-body);font-weight:500;color:#EDEDED}
+.print-cap a{color:#EDEDED;text-underline-offset:3px}
+.print-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:32px}
+.print-tabs button{height:44px;padding:0 20px;border:.5px solid rgba(237,237,237,.5);border-radius:var(--r-pill);background:none;color:#EDEDED;font:500 14px/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.print-tabs [aria-pressed="false"]:hover{background:rgba(237,237,237,.12)}
+.print-tabs [aria-pressed="true"]{background:#EDEDED;color:#141414}
+.print-tabs button:focus-visible{outline:2px solid #EDEDED;outline-offset:3px}
+.print-tip{margin:8px 0 0;text-align:center;font-size:14px;line-height:1.5;color:#a6a6a6;visibility:hidden}
+.print-w:has(canvas) .print-tip{visibility:visible}
+.print-th{list-style:none;display:flex;gap:8px;width:fit-content;max-width:100%;margin:16px auto 0;padding:4px;overflow-x:auto;scrollbar-width:none}
+.print-th[hidden]{display:none}
+.print-th::-webkit-scrollbar{display:none}
+.print-th button{display:block;width:72px;padding:0;border:0;background:none;border-radius:var(--r-s);cursor:pointer;opacity:.5;transition:opacity .3s}
+.print-th img{display:block;width:72px;height:48px;object-fit:cover;border-radius:inherit}
+.print-th button:hover,.print-th [aria-current]{opacity:1}
+.print-th [aria-current]{box-shadow:0 0 0 2px #EDEDED}
+.print-th button:focus-visible{outline:2px solid #EDEDED;outline-offset:3px;opacity:1}
+@media (max-width:600px){.print{--h:112vw}}
+</style>
+<div class="print-w" role="group" aria-roledescription="carousel" aria-label="Artwork">
+<div class="print" id="print"><div class="print-f"><img src="art/frame/battle.webp" alt="Ink drawing of Ravana in a horned helmet, mid battle" decoding="async" width="1700" height="1197" loading="lazy"></div></div>
+<div class="print-bar"><button type="button" class="acar-b" data-d="-1" aria-label="Previous picture">←</button><p class="print-cap" aria-live="polite"><b>Ravana in battle</b><span>Ink. Ramayana folktale. 1 of 12</span></p><button type="button" class="acar-b" data-d="1" aria-label="Next picture">→</button></div>
+<p class="print-tip">Move your pointer to light the picture.</p>
+<div class="print-tabs" role="group" aria-label="Choose a set"><button type="button" data-set="0" aria-pressed="true">Ink and Spiti</button><button type="button" data-set="1" aria-pressed="false">Latest from @coolcom.in</button></div>
+<ul class="print-th">
+<li><button type="button" data-src="art/frame/battle.webp" data-alt="Ink drawing of Ravana in a horned helmet, mid battle" data-name="Ravana in battle" data-ink aria-label="Ravana in battle" aria-current="true"><img src="art/frame/battle-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/monks.webp" data-alt="Young monks in red robes climbing stone steps" data-name="Monks on the stone steps" aria-label="Monks on the stone steps"><img src="art/frame/monks-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/shiva.webp" data-alt="Ink drawing of Shiva in meditation, rays behind him" data-name="Shiva in meditation" data-ink aria-label="Shiva in meditation"><img src="art/frame/shiva-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/peak.webp" data-alt="Snow peak above a green meadow" data-name="Snow peak, Spiti" aria-label="Snow peak, Spiti"><img src="art/frame/peak-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/lanka.webp" data-alt="Ink drawing of guards with raised swords at the gates of Lanka" data-name="The gates of Lanka" data-ink aria-label="The gates of Lanka"><img src="art/frame/lanka-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/flags.webp" data-alt="Prayer flags on a stone cairn by a turquoise lake" data-name="Prayer flags by a high lake" aria-label="Prayer flags by a high lake"><img src="art/frame/flags-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/mango.webp" data-alt="Ink drawing of Ravana in his horned helmet biting into a mango" data-name="Ravana and the mango" data-ink aria-label="Ravana and the mango"><img src="art/frame/mango-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/monk.webp" data-alt="Monk in dark red robes sitting on a chair beside a wooden door" data-name="Monk by a wooden door" aria-label="Monk by a wooden door"><img src="art/frame/monk-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/valley.webp" data-alt="Sunlight falling on a river valley between dark mountains" data-name="Light in the valley" aria-label="Light in the valley"><img src="art/frame/valley-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/ravana.webp" data-alt="Ink close-up of Ravana in pain" data-name="Ravana, close up" data-ink aria-label="Ravana, close up"><img src="art/frame/ravana-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/road.webp" data-alt="Motorcyclist riding out from under a rock overhang" data-name="Road under the rock" aria-label="Road under the rock"><img src="art/frame/road-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+<li><button type="button" data-src="art/frame/clouds.webp" data-alt="Clouds rolling over forested hills at sunset" data-name="Clouds over the hills" aria-label="Clouds over the hills"><img src="art/frame/clouds-t.webp" alt="" width="144" height="96" loading="lazy" decoding="async"></button></li>
+</ul>
+<ul class="print-th" hidden></ul>
 </div>
-<div class="acar-nav"><button type="button" class="acar-b" data-d="-1" aria-label="Previous" aria-controls="agrid">←</button><button type="button" class="acar-b" data-d="1" aria-label="Next" aria-controls="agrid">→</button></div><div class="art-links"><a class="lu" href="https://www.behance.net/gallery/78928461/Ramayana-Kannada-version-folktale-(Graphic-Narration)" rel="noopener">See the full ink story</a><a class="lu" href="https://www.behance.net/gallery/86296731/Spiti-and-Lahaul" rel="noopener">See the photo series</a></div>
+<script>
+(function(){
+  var box=document.getElementById('print'),w=box.parentNode,img=box.querySelector('img'),cap=w.querySelector('.print-cap'),
+      lists=w.querySelectorAll('.print-th'),tabs=w.querySelectorAll('.print-tabs button'),set=0,at=[0,0],feed,c=navigator.connection;
+  function all(){return lists[set].querySelectorAll('button')}
+  function line(b,k,n){
+    cap.firstChild.textContent=b.dataset.name;
+    var s=cap.lastChild,a;
+    s.textContent=(b.dataset.url?'Instagram. ':'ink' in b.dataset?'Ink. Ramayana folktale. ':'Photo. Spiti and Lahaul. ')+(k+1)+' of '+n;
+    if(b.dataset.url){a=document.createElement('a');a.href=b.dataset.url;a.target='_blank';a.rel='noopener';a.textContent='Open post';s.append('. ',a)}
+  }
+  function go(k){
+    var l=all(),n=l.length;if(!n)return;k=(k+n)%n;var b=l[k];
+    if(b.dataset.src===box.now.src)return;
+    [].forEach.call(l,function(x){x.removeAttribute('aria-current')});b.setAttribute('aria-current','true');at[set]=k;
+    img.src=b.dataset.src;img.alt=b.dataset.alt;line(b,k,n);
+    var t=lists[set];t.scrollLeft=b.offsetLeft-t.offsetLeft-(t.clientWidth-b.offsetWidth)/2; /* moves the row only, never the page */
+    box.now={src:b.dataset.src,ink:'ink' in b.dataset,next:l[(k+1)%n].dataset.src};
+    box.dispatchEvent(new CustomEvent('print:show',{detail:box.now}));
+  }
+  /* the latest posts: from the live feed, or the saved copy when the feed cannot be reached */
+  function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(!d.posts||!d.posts.length)throw 0;return d})}
+  function posts(){
+    return feed=feed||get('/api/instagram').catch(function(){return get('art/ig/saved.json')}).then(function(d){
+      if(d.count)[].forEach.call(document.querySelectorAll('.ig-c'),function(e){e.textContent=d.count.toLocaleString('en-IN')});
+      d.posts.slice(0,12).forEach(function(p){
+        var li=document.createElement('li'),b=document.createElement('button'),t=new Image(),name=p.alt||'Post from @coolcom.in';
+        b.type='button';b.dataset.src=p.img;b.dataset.alt=b.dataset.name=name;b.dataset.url=p.url;b.setAttribute('aria-label',name);
+        t.crossOrigin='anonymous';t.alt='';t.width=144;t.height=96;t.loading='lazy';t.decoding='async';t.onerror=function(){li.remove()};t.src=p.thumb||p.img;
+        b.appendChild(t);li.appendChild(b);lists[1].appendChild(li);
+      });
+    }).catch(function(){tabs[1].hidden=true});
+  }
+  function pick(k){
+    set=k;[].forEach.call(tabs,function(t,i){t.setAttribute('aria-pressed',i===k)});
+    [].forEach.call(lists,function(l,i){l.hidden=i!==k});go(at[k]);
+  }
+  [].forEach.call(tabs,function(t,k){t.addEventListener('click',function(){k?posts().then(function(){pick(1)}):pick(0)})});
+  [].forEach.call(lists,function(l){l.addEventListener('click',function(e){var b=e.target.closest('button');if(b)go([].indexOf.call(all(),b))})});
+  [].forEach.call(w.querySelectorAll('.acar-b'),function(b){b.addEventListener('click',function(){go(at[set]+ +b.dataset.d)})});
+  w.addEventListener('keydown',function(e){
+    if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();go(at[set]+(e.key==='ArrowLeft'?-1:1));
+    if(lists[set].contains(document.activeElement))all()[at[set]].focus({preventScroll:true});
+  });
+  box.now={src:all()[0].dataset.src,ink:true,next:all()[1].dataset.src};
+  if(!window.IntersectionObserver)return;
+  var flat=matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData);
+  if(!matchMedia('(hover:hover)').matches)w.querySelector('.print-tip').textContent='Slide your finger to light the picture.';
+  new IntersectionObserver(function(e,o){ /* the feed and the 3D version load only when the section is near */
+    if(!e[0].isIntersecting)return;o.disconnect();posts();if(flat)return;
+    var s=document.createElement('script');s.src='js/art-print.js';document.body.appendChild(s);
+  },{rootMargin:'900px 0px'}).observe(box);
+})();
+</script>
+<div class="art-links"><a class="lu" href="https://www.behance.net/gallery/78928461/Ramayana-Kannada-version-folktale-(Graphic-Narration)" rel="noopener">See the full ink story</a><a class="lu" href="https://www.behance.net/gallery/86296731/Spiti-and-Lahaul" rel="noopener">See the photo series</a></div>
 <style>
 .ig{margin-top:clamp(72px,9vw,128px);padding-top:clamp(40px,5vw,64px);border-top:.5px solid rgba(237,237,237,.22)}
 .ig-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
@@ -899,56 +1016,15 @@ html.reflow .wgrid.lineup{gap:0}
 .ig-t a{color:inherit;text-decoration:none}
 .ig-t a:hover{text-decoration:underline;text-underline-offset:4px}
 .ig-n{margin:8px 0 0;font-size:var(--fs-body);color:#a6a6a6}
-.ig-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.ig-grid li{position:relative;aspect-ratio:1;border-radius:var(--r-s);overflow:hidden;background:#222}
-/* a hairline frame on every post, drawn over the image, so posts with a dark margin still read as the same square */
-.ig-grid li::after{content:"";position:absolute;inset:0;border:1px solid rgba(237,237,237,.18);border-radius:inherit;pointer-events:none}
-.ig-grid li.ld{animation:igp 1.6s ease-in-out infinite}
-@keyframes igp{50%{background:#2b2b2b}}
-.ig-grid a{position:relative;display:block;width:100%;height:100%}
-.ig-grid img{display:block;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
-.ig-grid a:hover img{opacity:.82}
-.ig-grid a:focus-visible{outline:2px solid #EDEDED;outline-offset:3px}
-.ig-grid .k{position:absolute;top:8px;right:8px;width:22px;height:22px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
-.ig-cta{display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin-top:40px}
+.ig-cta{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
 .ig-follow{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:var(--r-pill);background:#EDEDED;color:#141414;font:500 14px/1 "Inter Tight",system-ui,sans-serif;text-decoration:none;transition:background .3s}
 .ig-follow:hover{background:#fff}
 .ig-follow:focus-visible{outline:2px solid #EDEDED;outline-offset:3px}
-.ig.off .ig-grid{display:none}
-.ig.off .ig-cta{margin-top:0}
-@media (max-width:900px){.ig-grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:560px){.ig-grid{grid-template-columns:repeat(2,1fr);gap:8px}}
-@media (prefers-reduced-motion:reduce){.ig-grid li.ld{animation:none}.ig-grid img{transition:none}}
 </style>
 <div class="ig" id="ig">
-<div class="ig-head"><div><h3 class="ig-t">Latest from <a href="https://www.instagram.com/coolcom.in/" rel="noopener">@coolcom.in</a></h3><p class="ig-n">My art account, <span class="ig-c">695</span> posts and counting.</p></div></div>
-<ul class="ig-grid" id="ig-grid" aria-label="Latest Instagram posts" aria-busy="true"></ul>
+<div class="ig-head"><div><h3 class="ig-t"><a href="https://www.instagram.com/coolcom.in/" rel="noopener">@coolcom.in</a> on Instagram</h3><p class="ig-n">My art account, <span class="ig-c">695</span> posts and counting.</p></div></div>
 <div class="ig-cta"><a class="ig-follow" href="https://www.instagram.com/coolcom.in/" rel="noopener">Follow @coolcom.in</a><a class="lu" href="https://www.instagram.com/coolcom.in/" rel="noopener">See all <span class="ig-c">695</span> posts on Instagram</a></div>
 </div>
-<script>
-(function(){
-  var box=document.getElementById('ig'),grid=document.getElementById('ig-grid');
-  if(!box||!grid)return;
-  for(var i=0;i<12;i++){var li=document.createElement('li');li.className='ld';grid.appendChild(li);}
-  var icon={VIDEO:'<svg class="k" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>',
-    CAROUSEL_ALBUM:'<svg class="k" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="7" width="13" height="13" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>'};
-  function off(){box.classList.add('off');grid.setAttribute('aria-busy','false');}
-  fetch('/api/instagram').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-    if(!d||!d.posts||!d.posts.length)return off();
-    if(d.count){[].forEach.call(box.querySelectorAll('.ig-c'),function(n){n.textContent=d.count.toLocaleString('en-IN');});}
-    grid.innerHTML='';
-    d.posts.slice(0,12).forEach(function(p){
-      var li=document.createElement('li'),a=document.createElement('a'),img=document.createElement('img');
-      a.href=p.url;a.rel='noopener';a.target='_blank';
-      img.src=p.img;img.loading='lazy';img.decoding='async';img.alt=p.alt||'Post from @coolcom.in';
-      img.onerror=function(){li.remove();};
-      a.appendChild(img);if(icon[p.type])a.insertAdjacentHTML('beforeend',icon[p.type]);
-      li.appendChild(a);grid.appendChild(li);
-    });
-    grid.setAttribute('aria-busy','false');
-  }).catch(off);
-})();
-</script>
 </div></section><section id="about" class="wrap block">
 <div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px">
 <h2 class="h3 wr">About</h2>
@@ -1005,15 +1081,8 @@ if(!R){nums.forEach(b=>b.textContent='0');
   const b=e.target,n=+b.dataset.n,t0=performance.now(),d=900;
   const f=t=>{const p=Math.min(1,(t-t0)/d),k=1-Math.pow(1-p,3);b.textContent=String(Math.round(n*k));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
  nums.forEach(b=>io.observe(b));}
-// slow parallax inside the art frames
-if(R)return;
-const ims=[...document.querySelectorAll('.am img')];
-function tick(){const vh=innerHeight;
- ims.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
-  const p=((r.top+r.height/2)-vh/2)/(vh/2+r.height/2);im.style.transform=`translate3d(0,${(-7.5+p*7.5).toFixed(2)}%,0)`});
- requestAnimationFrame(tick)}
-requestAnimationFrame(tick)})();
-</script><script>(()=>{const b=document.querySelector(".buddy");if(!b)return;const p=b.querySelector(".pup");const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm)return;if(!matchMedia("(hover:hover)").matches){b.classList.add("idle");return}addEventListener("pointermove",e=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300)*5;p.style.transform=`translate(${dx/d*k}px,${dy/d*k}px)`},{passive:true})})()</script><script>(()=>{const g=document.getElementById('agrid');if(!g)return;const bs=[...document.querySelectorAll('.acar-b')];const R=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;const step=()=>{const f=g.querySelector('.ai');return f?f.getBoundingClientRect().width+(parseFloat(getComputedStyle(g).columnGap)||16):g.clientWidth*.8};bs.forEach(b=>b.addEventListener('click',()=>g.scrollBy({left:step()*+b.dataset.d,behavior:R()?'auto':'smooth'})));const up=()=>{bs[0].disabled=g.scrollLeft<4;bs[1].disabled=g.scrollLeft+g.clientWidth>=g.scrollWidth-4};g.addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()})()</script><script>(()=>{const els=[...document.querySelectorAll('.sx')];if(!els.length)return;
+})();
+</script><script>(()=>{const b=document.querySelector(".buddy");if(!b)return;const p=b.querySelector(".pup");const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;if(rm)return;if(!matchMedia("(hover:hover)").matches){b.classList.add("idle");return}addEventListener("pointermove",e=>{const r=b.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300)*5;p.style.transform=`translate(${dx/d*k}px,${dy/d*k}px)`},{passive:true})})()</script><script>(()=>{const els=[...document.querySelectorAll('.sx')];if(!els.length)return;
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(e=>e.style.setProperty('--lit','1'));return}
 let raf=0;
 const upd=()=>{raf=0;const h=innerHeight;

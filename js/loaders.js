@@ -181,3 +181,77 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     vs.forEach(function(v){io.observe(v)});}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();
+/* Case study mockups turn in 3D to face the cursor, or the finger on a touch screen, and lift forward.
+   Nearer layers turn and lift more, so the phone stands out from the desktop behind it.
+   Runs as an added animation, so any transform or animation already on the element stays. */
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  if(!Element.prototype.animate||!window.KeyframeEffect||!KeyframeEffect.prototype.setKeyframes||!('composite' in KeyframeEffect.prototype))return;
+  var MOCK='.ip18,.tcur,[style*="rgba(16,24,40"],[style*="rgba(34,34,34,.28)"]',PANEL='main.fixed [style*="background:#E9E9E9"]';
+  var all=[],raf=0,last=0;
+  function list(r,s){return [].slice.call(r.querySelectorAll(s))}
+  function add(stage,els,depth){
+    if(!stage||!els.length)return;
+    var S={x:0,y:0,z:0,tx:0,ty:0,tz:0,k:1,moving:false,els:els.map(function(el,i){return{el:el,d:depth[Math.min(i,depth.length-1)]}})};
+    function aim(cx,cy){
+      var r=stage.getBoundingClientRect();if(!r.width||!r.height)return;
+      S.k=Math.max(.5,Math.min(1,r.width/900));
+      S.tx=Math.max(-1,Math.min(1,(cx-r.left)/r.width*2-1));S.ty=Math.max(-1,Math.min(1,(cy-r.top)/r.height*2-1));S.tz=1;wake(S);
+    }
+    function rest(){S.tx=S.ty=S.tz=0;wake(S)}
+    function touch(e){var t=e.touches[0];if(t)aim(t.clientX,t.clientY)}
+    stage.addEventListener('pointermove',function(e){if(e.pointerType!=='touch')aim(e.clientX,e.clientY)});
+    stage.addEventListener('pointerleave',function(e){if(e.pointerType!=='touch')rest()});
+    stage.addEventListener('touchstart',touch,{passive:true});stage.addEventListener('touchmove',touch,{passive:true});
+    stage.addEventListener('touchend',rest);stage.addEventListener('touchcancel',rest);
+    /* a live widget keeps the cursor to itself, so listen inside it too */
+    els.forEach(function(f){
+      if(f.tagName!=='IFRAME')return;
+      function hook(){try{f.contentWindow.addEventListener('pointermove',function(e){
+        if(e.pointerType==='touch')return;var r=f.getBoundingClientRect();
+        aim(r.left+e.clientX*r.width/(f.clientWidth||1),r.top+e.clientY*r.height/(f.clientHeight||1));
+      })}catch(e){}}
+      f.addEventListener('load',hook);
+      try{if(f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentDocument.URL!=='about:blank')hook()}catch(e){}
+    });
+  }
+  function wake(S){if(!S.moving){S.moving=true;all.push(S)}if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}}
+  /* d is the layer's depth: it sets the turn, the lift towards the viewer and a small shift */
+  function pose(el,S,d){
+    if(!S.x&&!S.y&&!S.z){if(el._tilt){el._tilt.cancel();el._tilt=null}return}
+    var t='perspective(1400px) translate3d('+(S.x*d*S.k*.35).toFixed(2)+'px,'+(S.y*d*S.k*.35).toFixed(2)+'px,'+(S.z*d*S.k*2.5).toFixed(2)+'px) rotateX('+(-S.y*d*.35).toFixed(3)+'deg) rotateY('+(S.x*d*.5).toFixed(3)+'deg)',k=[{transform:t},{transform:t}];
+    if(el._tilt)el._tilt.effect.setKeyframes(k);
+    else{el._tilt=el.animate(k,{duration:1000,fill:'both',composite:'add'});el._tilt.pause()}
+  }
+  function frame(now){
+    raf=0;var f=1-Math.exp(-Math.min(.05,Math.max(0,now-last)/1000)*7);last=now;
+    all=all.filter(function(S){
+      S.x+=(S.tx-S.x)*f;S.y+=(S.ty-S.y)*f;S.z+=(S.tz-S.z)*f;
+      var done=Math.abs(S.tx-S.x)+Math.abs(S.ty-S.y)+Math.abs(S.tz-S.z)<.004;if(done){S.x=S.tx;S.y=S.ty;S.z=S.tz;S.moving=false}
+      S.els.forEach(function(l){pose(l.el,S,l.d)});
+      return !done;
+    });
+    if(all.length)raf=requestAnimationFrame(frame); /* nothing runs once the mockups are still */
+  }
+  function go(){
+    if(!document.querySelector('.sh-crumb'))return;
+    /* heroes: desktop behind, phone or document in front */
+    list(document,'.hero-stage').forEach(function(s){
+      if(s.classList.contains('hero-stack'))add(s,list(s,'.hero-show>div>div'),[6,10,14,18]);
+      else add(s,[].slice.call(s.children).filter(function(c){return c.tagName==='DIV'}),[10,20]);
+    });
+    list(document,'.ehero .stg').forEach(function(s){add(s,list(s,'.dsk,.ph'),[10,20])});
+    list(document,'a.hero').forEach(function(s){add(s,list(s,'img,svg'),[8])});
+    /* mockups on the grey panels further down */
+    list(document,PANEL).forEach(function(p){
+      if(p.closest('.hero-stage,.ip18')||p.parentElement.closest('[style*="background:#E9E9E9"]'))return;
+      var els=[].slice.call(p.children).filter(function(c){return c.matches(MOCK)||c.querySelector(MOCK)});
+      add(p,els,p.querySelector('.tcur')?[10]:[8,13]);
+    });
+    [['.vstage','.ip18',[14]],['.valuater-phones','.ip18',[9,16]],['.vcards','.ip18',[10]],['.stage','.app',[10]],
+     ['.cpstage','.cv',[8]],['.lm .tile','.w',[8]],['.kg','iframe',[7,11,7,11]],['.dm .xcell','.xk,iframe',[8]],['.ks','.ksf',[10]]
+    ].forEach(function(q){list(document,q[0]).forEach(function(s){add(s,list(s,q[1]),q[2])})});
+    list(document,'.block>video.img,.media:not(.valuater-phones)').forEach(function(m){add(m.parentElement,[m],[9])});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
