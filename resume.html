@@ -17,11 +17,11 @@ a{color:var(--ink)}
 .hdr .name{font-weight:600;text-decoration:none;font-size:15px}
 nav{display:flex;gap:28px;align-items:center}
 nav a{text-decoration:none;font-size:14px;font-weight:500}
-nav a[aria-current]{opacity:.55}
+nav a[aria-current]{opacity:.72}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg)!important;text-decoration:none;font-size:14px;font-weight:500;border:0;cursor:pointer}
 .btn:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .btn.ghost{background:none;color:var(--ink)!important;border:.5px solid var(--ink)}
-.top{padding:72px 0 48px;border-bottom:.5px solid var(--ink);display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:end}
+.top{padding:72px 0 48px;border-bottom:.5px solid var(--ink);display:grid;grid-template-columns:1.5fr 1fr;gap:40px;align-items:start}
 h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.02em;font-weight:600;margin:0}
 .role{font-size:20px;margin:16px 0 0;color:var(--ink2)}
 .contact{display:flex;flex-direction:column;gap:6px;font-size:15px;justify-self:end;text-align:right}
@@ -32,7 +32,7 @@ h1{font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-.02em;font-weigh
 .sum{font-size:20px;line-height:1.5;max-width:860px;margin:40px 0 0}
 section.row{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:40px 0;border-bottom:.5px solid var(--hair)}
 section.row>h2{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:4px 0 0}
-.job{padding:0 0 24px}.jh{display:flex;justify-content:space-between;gap:24px;align-items:baseline}
+.job{padding:0 0 24px}.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 24px;align-items:baseline}
 .job+.job{padding-top:24px;border-top:1px dotted var(--dot)}
 .job h3{font-size:18px;font-weight:600;margin:0}
 .job .co{color:var(--ink2);position:relative;display:flex;align-items:center;gap:10px}
@@ -48,7 +48,7 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 .list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .list li{display:flex;justify-content:space-between;gap:24px;padding-bottom:10px;border-bottom:1px dotted var(--dot)}
 .list li:last-child{border:0}
-.list .yr{color:var(--mut);font-size:14px}
+.list .yr{flex:none;color:var(--mut);font-size:14px;white-space:nowrap}
 .work{display:grid;grid-template-columns:1fr 1fr;gap:16px 32px;margin:0;padding:0;list-style:none}
 .work a{font-weight:600}
 .work span{display:block;color:var(--ink2);font-size:15px}
@@ -125,7 +125,6 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 <div class="contact">
 <span><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Bengaluru, India</span>
 <a href="mailto:heysuryansh@gmail.com"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>heysuryansh@gmail.com</a>
-<a href="tel:+919818139110"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>+91 98181 39110</a>
 <a href="https://heysuryansh.vercel.app"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>heysuryansh.vercel.app</a>
 <a href="https://www.linkedin.com/in/suryansh-srivastava"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.2v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/></svg>linkedin.com/in/suryansh-srivastava</a>
 <a href="https://github.com/heysuryansh"><svg class="ci" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.2-6.3-2.7M15 21v-3.5a3 3 0 0 0-.9-2.4c2.9-.3 5.9-1.4 5.9-6.3a4.9 4.9 0 0 0-1.3-3.4 4.6 4.6 0 0 0-.1-3.4s-1.1-.3-3.5 1.3a12 12 0 0 0-6.3 0C6.4 2 5.3 2.3 5.3 2.3a4.6 4.6 0 0 0-.1 3.4A4.9 4.9 0 0 0 3.9 9.1c0 4.9 3 6 5.9 6.3A3 3 0 0 0 9 17.8V21"/></svg>github.com/heysuryansh</a>

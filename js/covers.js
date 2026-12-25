@@ -174,21 +174,21 @@ steps:5,ms:900,step:function(el,i){
  if(h)h.classList.toggle('hid',i<2);}};
 
 /* 08 */
-C['bhumicheck']={a:'#60C8ED',at:'#0c2630',tag:'Bh\u016bmiCheck',meta:'Personal project / Web app / Open data',n:'08 / 09',
-h:'A pin on the map becomes a buyer\u2019s dossier',
+C['bhumicheck']={a:'#7AF1B7',at:'#1B0529',tag:'Bh\u016bmiCheck',meta:'Personal project / Web app / Open data',n:'08 / 09',
+h:'Check a place before you decide',
 s:'<div class="field"></div><div class="app" style="display:block">'
-+'<div class="crumb"><span><b>BH\u016aMICHECK</b> &nbsp;<span style="color:var(--mut);font-size:1.05cqw">Location insights for first-time buyers &middot; India</span></span>'
-+'<span style="color:var(--mut);font-size:1cqw">SHEET 12.97N-77.64E</span></div>'
++'<div class="crumb"><span style="display:flex;align-items:center;gap:.8cqw"><img src="'+(/\/work\//.test(location.pathname)?'../':'')+'media/bhumicheck/logo.svg" alt="" style="display:block;flex:none;width:2.2cqw;height:2.2cqw;margin:0;position:static;transform:none"><b style="line-height:1">BH\u016aMICHECK</b><span style="color:var(--mut);font-size:1.05cqw;line-height:1">Check a place before you decide</span></span>'
++'<span lang="hi" style="font-size:1.1cqw">\u0939\u093f\u0928\u094d\u0926\u0940</span></div>'
 +'<div class="inr" style="display:grid;grid-template-columns:38% 1fr;gap:1.2cqw">'
 +'<div><div style="display:flex;gap:.6cqw"><div class="fld" style="flex:1">Indiranagar, Bengaluru</div>'
 +'<span class="ab pri" style="display:grid;place-items:center">Search</span></div>'
 +'<div class="map" style="height:22cqw;margin-top:.8cqw"><i></i></div></div>'
-+'<div>'+drow('01','Location identity','Indiranagar, Bengaluru &middot; 560038','LIVE',1)
-+drow('02','Environment','AQI 74 &middot; PM2.5 19 &middot; 15 to 29&deg;','INFERENCE',0)
-+drow('03','Risk flags','No flood record since 2005','LIVE',1)
-+drow('04','Amenities','11 schools, 6 clinics within 2 km','LIVE',1)
-+drow('05','Zoning','Residential, main road frontage','INFERENCE',0)
-+drow('06','RERA','4 registered projects nearby','LIVE',1)
++'<div>'+drow('01','Risks to check','Low ground, dips, heavy rain','Warnings',0)
++drow('02','What&rsquo;s nearby','Hospitals, schools, banks, stations','Nearest first',0)
++drow('03','Air and weather','Moderately polluted','175',1)
++drow('04','RERA registration','Karnataka portal, what to check on it','0 of 5',0)
++drow('05','Price and full cost','Stamp duty, registration and tax','12 states',0)
++drow('06','Documents to collect','Papers to ask the seller for','0 of 19',0)
 +'</div></div></div>',
 steps:6,ms:700,step:function(el,i){
  $$(el,'.drow').forEach(function(d,j){d.classList.toggle('hid',j>i);});}};

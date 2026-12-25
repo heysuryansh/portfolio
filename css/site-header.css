@@ -42,3 +42,14 @@ html[data-theme="dark"] .sh.glass .sh-in{background:rgba(25,25,25,.8)}
 .sh-menu a[aria-current] {background:color-mix(in srgb,var(--ink) 6%,transparent)}
 .sh-menu .all{display:block;margin-top:6px;border-top:.5px solid var(--line);border-radius:0 0 var(--r-s) var(--r-s);padding-top:14px;font-weight:500}
 @media (prefers-reduced-motion:reduce){.sh-menu,.sh-work svg{transition:none}}
+/* phones: one Menu button on every page, so About and Resume are never out of reach */
+.sh-s,.sh-ph,.sh-more{display:none}
+@media (max-width:640px){
+ .sh-l,.sh-nav>a.sh-wk{display:none}.sh-s{display:inline}.sh-work{height:44px;padding:0 4px}.sh-work.sh-ph{display:inline-flex}.sh-menu.sh-ph{display:block}
+ .sh-menu{max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto}
+ .sh-more{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px;padding-top:6px;border-top:.5px solid var(--line)}
+ .sh-menu .sh-more a,.sh-menu .sh-one{display:block;padding:12px;font-weight:500}
+ .sh-menu.sh-ph .sh-more{display:block;margin:0;padding:0;border:0}
+}
+@media (max-width:380px){.sh-in{gap:6px;padding:0 6px 0 12px}.sh-nav{gap:8px}.sh-work svg{display:none}.sh-work{padding:0 2px}}
+@media (max-width:340px){.sh-name{font-size:14px}.sh-nav{gap:6px}.sh .sh-cta{padding:0 10px}}

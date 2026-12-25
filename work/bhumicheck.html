@@ -3,11 +3,11 @@
 <title>BhūmiCheck · Suryansh Srivastava</title>
 <link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><script src="../js/favicon.js" defer></script>
 <meta property="og:title" content="BhūmiCheck · Suryansh Srivastava">
-<meta property="og:description" content="BhūmiCheck: mark a point in India and get an honest property-buyer dossier from official and open data. Case study by Suryansh Srivastava.">
-<meta property="og:image" content="https://heysuryansh.vercel.app/media/bhumicheck-cover.png">
+<meta property="og:description" content="BhūmiCheck: a free tool for anyone buying, renting or verifying a home or plot in India, built on official and open data. Case study by Suryansh Srivastava.">
+<meta property="og:image" content="https://heysuryansh.vercel.app/media/bhumicheck/og.png">
 <meta name="twitter:card" content="summary_large_image">
 
-<meta name="description" content="BhūmiCheck: an honest, open-data location dossier for Indian property buyers. Case study by Suryansh Srivastava.">
+<meta name="description" content="BhūmiCheck: a free tool for anyone buying, renting or verifying a home or plot in India, built on official and open data. Case study by Suryansh Srivastava.">
 <link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/inter-tight.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:light;--ink:#222;--soft:#6B6B6B;--bg:#F8F8F8;--line:#DEDEDE;--dot:#A7A7A7;--acc:#60C8ED;--io:cubic-bezier(.65,0,.35,1)}
@@ -49,16 +49,16 @@ header.top nav a{text-decoration:none}
 .stage{background:#ECECEC;border-radius:14px;padding:clamp(14px,3vw,48px)}
 .app{position:relative;background:var(--bg);border:.5px solid #CFCFCF;border-radius:10px;overflow:hidden}
 .tb{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#fff;border-bottom:.5px solid var(--line)}
-.mark{width:34px;height:34px;border:.5px solid #222;border-radius:6px;display:grid;place-items:center;font-weight:600;font-size:15px}
+.mark{width:36px;height:36px;display:block}
 .tb .tbn{margin:0;font-size:15px;font-weight:600;letter-spacing:.04em}
 .tb small{display:block;font-size:11px;color:var(--soft);line-height:1.3}
-.meta{margin-left:auto;text-align:right;font-size:11px;line-height:1.5;color:var(--soft);font-variant-numeric:tabular-nums}
+.meta{margin-left:auto;border:1px solid #857B8C;border-radius:6px;padding:6px 9px;font-size:12px;font-weight:600;line-height:1;color:#1F1526}
 .meta b{color:#222;font-weight:600}
 .body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;padding:16px}
 .search{display:flex;gap:8px;margin-bottom:10px}
 .search .in{flex:1;height:34px;border:.5px solid var(--line);background:#fff;border-radius:6px;font-size:12px;display:flex;align-items:center;padding:0 10px;color:#222;white-space:nowrap;overflow:hidden}
 .search .in i{display:inline-block;width:1px;height:14px;background:#222;margin-left:1px;animation:blink 1s steps(1) infinite}
-.search .go{height:34px;padding:0 12px;border-radius:6px;background:#222;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center}
+.search .go{height:34px;padding:0 12px;border-radius:6px;background:#1B0529;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center}
 .map{position:relative;aspect-ratio:1/1;border:.5px solid var(--line);border-radius:6px;overflow:hidden;background:#F1F0EC}
 .map svg:not(.pin){position:absolute;inset:0;width:100%;height:100%}
 .pin{position:absolute;left:52%;top:46%;width:26px;height:34px;margin:-34px 0 0 -13px;opacity:0;transform:translateY(-60px)}
@@ -67,8 +67,8 @@ header.top nav a{text-decoration:none}
 .ring.on{animation:ring 1.2s var(--io) .45s forwards}
 .coord{display:flex;justify-content:space-between;gap:8px;margin-top:10px;background:#fff;border:.5px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11px;font-variant-numeric:tabular-nums}
 .coord span{color:var(--soft)}.coord b{color:#222;font-weight:600}
-.rep{display:flex;flex-direction:column;gap:6px}
-.sec{background:#fff;border:.5px solid var(--line);border-radius:6px;padding:9px 12px;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12.5px;line-height:1.35;opacity:.35;transition:opacity .45s var(--io),transform .45s var(--io)}
+.rep,#rep{display:flex;flex-direction:column;gap:6px}.sum{background:#1B0529;color:#fff;border-radius:8px;padding:14px 16px;display:grid;gap:2px;font-size:12.5px;line-height:1.35;opacity:.35;transition:opacity .45s var(--io)}.sum.on{opacity:1}.sum b{font-size:17px;font-weight:600}.sum span{color:#DCD0E6}.sum i{justify-self:start;margin-top:8px;padding:6px 10px;border-radius:6px;background:#7AF1B7;color:#1B0529;font-style:normal;font-weight:600;font-size:12px}.lbl.cnt{border:0;padding:0;font-size:11px;font-weight:400;letter-spacing:0;color:var(--soft)}
+.sec{background:#fff;border:.5px solid var(--line);border-radius:6px;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12.5px;line-height:1.35;opacity:.35;transition:opacity .45s var(--io),transform .45s var(--io)}
 .sec.on{opacity:1}
 .sec .n{font-size:10px;font-weight:600;background:#222;color:#fff;border-radius:3px;padding:2px 4px;text-align:center}
 .sec .t b{display:block;font-weight:600;font-size:12.5px}
@@ -240,10 +240,10 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-crumb" aria-label="Breadcrumb"><span aria-hidden="true">/</span><a href="/#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">BhūmiCheck</span></nav><nav class="sh-nav" aria-label="Main"><a href="/#work">Work <span class="sh-cnt">09</span></a><a class="sh-opt" href="/#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg></button><a class="sh-cta" href="/#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 
 <section class="wrap" style="padding-top:64px">
-<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:32px"><span class="tag">Case study 08</span><span class="chip">2026</span><span class="chip">Open-source tool</span><span class="chip">Product and visual design</span><span class="chip">Front end</span><span class="chip">Solo</span></div>
-<h1 class="h1">BhūmiCheck</h1>
+<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:32px"><span class="tag" style="background:#7AF1B7;color:#1B0529">Case study 08</span><span class="chip">2026</span><span class="chip">Open-source tool</span><span class="chip">Product and visual design</span><span class="chip">Front end</span><span class="chip">Solo</span></div>
+<h1 class="h1 h1-logo"><img src="../media/bhumicheck/logo.svg" alt="" width="96" height="96">BhūmiCheck</h1>
 <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:64px;margin-top:40px;align-items:end" class="herogrid">
-<p class="h5">Mark a point anywhere in India and get an honest dossier on it, built only from official and open data, and clear about what nobody can know for free.</p>
+<p class="h5">Check a place before you decide. BhūmiCheck shows what public data says about any home or plot in India, then helps you check the rest yourself.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="https://heysuryansh.github.io/bhumicheck/">Try It Live</a><a class="btn line" href="https://github.com/heysuryansh/bhumicheck">Code On GitHub</a></div>
 </div>
 </section>
@@ -252,8 +252,8 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <section class="wrap block" aria-label="Live product moment">
 <div class="stage">
 <div class="app" id="app">
- <div class="tb"><div class="mark">भू</div><div><div class="tbn">BHŪMICHECK</div><small>Location insights and first-time buyer dossier · India</small></div>
-  <div class="meta">SHEET <b id="sheet">—</b><br>DATUM <b>WGS-84</b></div></div>
+ <div class="tb"><img class="mark" src="../media/bhumicheck/logo.svg" alt="" width="36" height="36"><div><div class="tbn">BHŪMICHECK</div><small>Check a place before you decide</small></div>
+  <span class="meta" lang="hi">हिन्दी</span></div>
  <div class="body">
   <div>
    <div class="search"><div class="in"><span id="q"></span><i></i></div><div class="go">Search</div></div>
@@ -276,19 +276,27 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
      <text x="60" y="296" font-size="10" fill="#8C8C8C" font-family="Inter Tight">Park</text>
     </svg>
     <div class="ring" id="ring"></div>
-    <svg class="pin" id="pin" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 33s-11-10-11-19a11 11 0 1122 0c0 9-11 19-11 19z" fill="#60C8ED" stroke="#222" stroke-width=".5"/><circle cx="13" cy="13" r="4" fill="#fff"/></svg>
+    <svg class="pin" id="pin" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 33s-11-10-11-19a11 11 0 1122 0c0 9-11 19-11 19z" fill="#1B0529"/><circle cx="13" cy="13" r="4" fill="#7AF1B7"/></svg>
    </div>
    <div class="coord"><span>LAT <b id="lat">—</b></span><span>LON <b id="lon">—</b></span><span>ELEV <b id="elv">—</b></span></div>
   </div>
-  <div class="rep" id="rep"></div>
+  <div class="rep"><div class="sum" id="sum"><b>Indiranagar</b><span>Bengaluru, Karnataka 560038</span><i>Next: read the risks, then plan a visit</i></div><div id="rep"></div></div>
  </div>
  <svg class="cursor" id="cur" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l5 14 2-6 6-2z" fill="#222" stroke="#fff" stroke-width=".8"/></svg>
 </div>
-<div class="bar"><p class="muted">Live moment. A pin drops, and each section of the report loads on its own. Amenities time out, and Try again brings them back without reloading the rest. Values are from one sample run at Indiranagar, Bengaluru.</p><button class="replay" id="replay" type="button">Replay</button></div>
+<div class="bar"><p class="muted">Live moment. A pin drops, and each part of the report loads on its own. The nearby places time out, and Try again brings them back without reloading the rest. Drawn for this page; the air reading is from the app at Indiranagar on 25 December 2026.</p><button class="replay" id="replay" type="button">Replay</button></div>
 </div>
 </section>
 
-<section class="wrap block" aria-label="More live moments"><h2 class="h3">Four more moments from the report</h2><p class="muted" style="max-width:760px">The checklist score, the honesty labels, the nearest places and the readings at the pin.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=bc-score&amp;t=dark" title="Buyer checklist, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-label&amp;t=light" title="Three words of honesty, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-near&amp;t=light" title="Nearest first, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-air&amp;t=dark" title="At the pin, right now, live widget" loading="lazy"></iframe></div><p class="muted" style="font-size:14px">Live widgets drawn for this page with mock data. Tap one to replay it.</p></section>
+<!-- DEMO -->
+<section class="wrap block">
+<style>.bfilm{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1B0529;border-radius:14px}.bfilm:focus-visible{outline:2px solid var(--ink);outline-offset:3px}</style>
+<h2 class="h3">See it work in 27 seconds</h2>
+<p class="lg" style="max-width:760px;margin:24px 0 40px">One place in Bhopal: what is there, what it really costs, which papers to ask for, and how it compares with another.</p>
+<video class="bfilm" controls muted playsinline preload="none" poster="../media/bhumicheck/demo-poster.webp" width="1920" height="1080" aria-label="BhūmiCheck demo, 27 seconds, no sound: a buyer searches for Arera Colony, reads the warnings, nearby places and air, works out the full cost, ticks a document, and compares it with Kharadi"><source src="../media/bhumicheck/demo.mp4" type="video/mp4"><a href="../media/bhumicheck/demo.mp4">Watch the demo</a></video>
+</section>
+
+<section class="wrap block" aria-label="More live moments"><h2 class="h3">Four more moments from the report</h2><p class="muted" style="max-width:760px">The checklist score, what it cannot tell you, the nearest places and the readings at the pin.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=bc-score&amp;t=dark" title="Buyer checklist, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-label&amp;t=light" title="What it cannot tell you, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-near&amp;t=light" title="Nearest first, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-air&amp;t=dark" title="At the pin, right now, live widget" loading="lazy"></iframe></div><p class="muted" style="font-size:14px">Live widgets drawn for this page with mock data. Tap one to replay it.</p></section>
 
 <!-- 01 -->
 <section class="wrap block">
@@ -296,13 +304,14 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <h2 class="h3" style="max-width:1100px;margin-bottom:48px">A first home is the biggest purchase most people make. The facts about the land are scattered, paid, or missing.</h2>
 <div class="cols3">
  <div class="card"><p class="lab">The problem</p><p>Before visiting a plot, a buyer cannot easily see its air, flood exposure, zoning, RERA status or the papers to ask for. Listing sites show the flat, not the ground under it.</p></div>
- <div class="card"><p class="lab">What I built</p><p>A free browser tool. Drop a pin, get an eight-section dossier and a print-grade PDF. Every figure says where it came from and how sure it is.</p></div>
- <div class="card acc"><p class="lab">What changed</p><p>One point on a map now gives a buyer a starting brief and a checklist in a few seconds, with no login, key or server, and with the gaps named instead of filled in.</p></div>
+ <div class="card"><p class="lab">What I built</p><p>A free browser tool. Say why you are checking, find the place, and get its risks, its air, what is nearby and your next checks. Keep it as a PDF, send it on WhatsApp, or compare up to three places.</p></div>
+ <div class="card acc"><p class="lab">What changed</p><p>One place on a map now gives a buyer or a renter a starting brief and a checklist, with no login, key or server, and with the gaps named instead of filled in.</p></div>
 </div>
 <div style="margin-top:48px">
  <div class="kv"><span class="k">Role</span><span>Solo, end to end: research, data sourcing, product and visual design, and the React front end, built with AI-assisted development</span></div>
- <div class="kv"><span class="k">Built with</span><span>React 18, Vite, Leaflet, jsPDF. No backend, no API keys, no tracking</span></div>
- <div class="kv"><span class="k">Data</span><span>OpenStreetMap, Open-Meteo with CAMS, Overpass, ISRO Bhuvan, community master-plan sheets, 25 state RERA portals</span></div>
+ <div class="kv"><span class="k">Built with</span><span>React 19, Vite, Leaflet, Three.js, jsPDF. No backend, no API keys, no tracking</span></div>
+ <div class="kv"><span class="k">Data</span><span>OpenStreetMap, Open-Meteo with CAMS, Overpass, ISRO Bhuvan, community master-plan sheets, 26 state and union territory RERA portals</span></div>
+ <div class="kv"><span class="k">Languages</span><span>English and Hindi. The PDF is in English</span></div>
  <div class="kv"><span class="k">Status</span><span>Live on GitHub Pages and open source under MIT, 2026</span></div>
 </div>
 </section>
@@ -326,10 +335,10 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <div style="margin-top:72px">
  <div class="split" style="margin-bottom:28px"><p class="ct">What a buyer can know for free, at a point</p><p class="muted" style="margin:0">How much of each question an open, key-less source can answer at the pin. Solid is live data, hatched is partial, a blue outline is a verified gap.</p></div>
  <div class="gaps" id="gaps">
-  <div class="g"><span class="nm">Air, weather, elevation</span><div class="track"><i data-w="100"></i></div><small>Live from Open-Meteo. Air is a model estimate, labelled as inference.</small></div>
+  <div class="g"><span class="nm">Air, weather, elevation</span><div class="track"><i data-w="100"></i></div><small>Live from Open-Meteo. Air is a model estimate, and the report says so.</small></div>
   <div class="g"><span class="nm">Schools, hospitals, transit</span><div class="track"><i data-w="82"></i></div><small>Live from OpenStreetMap within 2.5 km. Best effort: coverage varies.</small></div>
   <div class="g"><span class="nm">Zoning at the plot</span><div class="track"><i class="half" data-w="45"></i></div><small>Plan sheets overlaid for 4 cities, linked out for 27 more. Tens of metres of error.</small></div>
-  <div class="g"><span class="nm">RERA registration</span><div class="track gapt"><i data-w="0"></i></div><small>No public API. The report names your state's portal out of 25 and says what to check.</small></div>
+  <div class="g"><span class="nm">RERA registration</span><div class="track gapt"><i data-w="0"></i></div><small>No public API. The report opens your state's portal, out of 26, and says what to check.</small></div>
   <div class="g"><span class="nm">Land title</span><div class="track gapt"><i data-w="0"></i></div><small>Not readable by anyone online for free. Turned into a checklist of papers instead.</small></div>
  </div>
 </div>
@@ -339,18 +348,43 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <section class="wrap block">
 <div class="secno"><b>03</b><span>What I built</span></div>
 <div class="split" style="margin-bottom:48px">
- <h2 class="h3">Eight sections, one sheet</h2>
- <p class="lg" style="margin:0">The report reads like a surveyor's drawing sheet: a title block with the sheet reference, date and datum, then numbered sections, each tagged with its source. It prints, and it exports a PDF that carries your ticked documents with it.</p>
+ <h2 class="h3">One report, shaped by why you are checking</h2>
+ <p class="lg" style="margin:0">The first question is why: buying, renting, verifying details, or just exploring. The report then shows only the parts that help. A buyer gets these eleven. A renter gets the risks, the air, what is nearby, the site visit and a tenant’s checklist.</p>
 </div>
 <div class="eight">
- <div><b>01</b><h3>Location identity</h3><p>Place, ward, pin code, coordinates, elevation.</p></div>
- <div><b>02</b><h3>Environment</h3><p>Air quality, PM2.5, PM10, temperature, 7-day rain.</p></div>
- <div><b>03</b><h3>Risk flags</h3><p>Low-lying terrain, heavy rain ahead, possible coastal zone.</p></div>
- <div><b>04</b><h3>Amenities</h3><p>Nearest hospital, school, bank, pharmacy, station.</p></div>
- <div><b>05</b><h3>Zoning</h3><p>Land use at the pin and the master-plan sheet for the city.</p></div>
- <div><b>06</b><h3>RERA</h3><p>Your state's portal and five things to verify on it.</p></div>
- <div><b>07</b><h3>Documents</h3><p>18 papers for residents and 12 for NRI buyers.</p></div>
- <div><b>08</b><h3>Sources</h3><p>Every source, its licence, and what it cannot tell you.</p></div>
+ <div><h3>Risks</h3><p>Low ground, dips in the land, the sea nearby, heavy rain.</p></div>
+ <div><h3>Nearby</h3><p>Hospitals, schools, banks, pharmacies and stations, nearest first.</p></div>
+ <div><h3>Air</h3><p>India’s own scale, from the last 24 hours of model data.</p></div>
+ <div><h3>Zoning</h3><p>The planning office to ask, and the plan sheet where one exists.</p></div>
+ <div><h3>RERA</h3><p>Your state’s portal and five things to check on it.</p></div>
+ <div><h3>Builder</h3><p>Four public records to look up before you pay.</p></div>
+ <div><h3>Cost</h3><p>Stamp duty, registration and tax, filled in for 12 states.</p></div>
+ <div><h3>Documents</h3><p>19 papers for residents and 12 for NRI or OCI buyers.</p></div>
+ <div><h3>Site visit</h3><p>21 checks, from before you go to the people who live there.</p></div>
+ <div><h3>Agreement</h3><p>14 things to look for in the builder’s draft.</p></div>
+ <div><h3>After booking</h3><p>13 steps, while it is being built and after.</p></div>
+ <div><h3>Sources</h3><p>Every source, its licence, and what it cannot tell you.</p></div>
+</div>
+</section>
+
+<!-- BOARDS -->
+<section class="wrap block">
+<style>
+.h1-logo{display:flex;align-items:center;gap:.22em}.h1-logo img{flex:none;width:.86em;height:.86em}
+.bbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;margin-top:40px}.bbs figure{margin:0}
+.bbs img,.btry img{display:block;width:100%;height:auto;border-radius:14px}
+.bbs figcaption{margin-top:16px;max-width:60ch;font-size:16px;line-height:1.55}.bbs b{display:block;font-weight:600}
+.btry{position:relative}.btry a{display:block;border-radius:14px}.btry a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btry .btry-g{position:absolute;left:29.4%;top:78.7%;width:14.2%;height:7.8%;border-radius:8px}
+.bbs .w2{grid-column:1/-1}
+@media(max-width:900px){.bbs{grid-template-columns:1fr}}
+</style>
+<h2 class="h3">What a map cannot tell you</h2>
+<p class="lg" style="max-width:760px;margin:24px 0 0">Public data covers the place. The papers, the builder and the full price are on the buyer, so the tool walks them through it.</p>
+<div class="bbs">
+<figure><img src="../media/bhumicheck/board-checklists.webp" alt="Know which papers to ask for: the documents checklist with two of nineteen collected, and the site visit checklist with 21 checks" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Checklists</b>For the papers, the site visit, the builder’s agreement and what comes after booking. Ticks stay on your device.</figcaption></figure>
+<figure><img src="../media/bhumicheck/board-cost.webp" alt="Know the full cost first: a home priced at 85 lakh comes to 95,62,500 rupees with stamp duty at 9.5% and registration at 3%" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Full cost</b>Stamp duty, registration and tax on top of the price. Where sources disagree, the app says so and uses the higher rate.</figcaption></figure>
+<figure class="w2"><img src="../media/bhumicheck/board-compare.webp" alt="Compare places side by side: Arera Colony and Kharadi compared on warnings, nearest hospital, school and station, air and full cost" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Compare</b>Up to three places side by side. Then save the report as a PDF, or send it to family on WhatsApp.</figcaption></figure>
 </div>
 </section>
 
@@ -361,13 +395,13 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <p class="muted" style="margin:0;max-width:320px">Seven choices, and what each one said no to.</p>
 </div>
 <div class="dgrid">
- <div class="dcard wide"><span class="num">01</span><div class="viz"><span class="vk" style="background:#222;color:#fff">LIVE</span><span class="vk">INFERENCE</span><span class="vk" style="border-color:#60C8ED;color:#137099">VERIFIED-GAP</span></div><h3 class="ct">Every figure says how sure it is</h3><p class="dline">Three labels across the whole report: measured, estimated, or known to be missing.</p><p class="dnot"><b>Not</b>A single livability score that hides where the numbers came from.</p></div>
+ <div class="dcard wide"><span class="num">01</span><div class="viz"><span class="vk">Low ground</span><span class="vk">A dip in the land</span><span class="vk">Heavy rain</span></div><h3 class="ct">Warn, never reassure</h3><p class="dline">The report flags what the data supports: low ground, a dip, the sea nearby, heavy rain. It never says a place is safe.</p><p class="dnot"><b>Not</b>A green tick, or one livability score.</p></div>
  <div class="dcard"><span class="num">02</span><div class="viz"><span class="vk">No login</span><span class="vk">No key</span><span class="vk">No server</span></div><h3 class="ct">Open data only</h3><p class="dline">Every request goes from your browser to a public source.</p><p class="dnot"><b>Not</b>Paid listing data, or an account to see your own report.</p></div>
- <div class="dcard"><span class="num">03</span><div class="viz" style="flex-direction:column;align-items:stretch"><div class="vrow ok">01<span></span></div><div class="vrow" style="opacity:.6">04<span style="background:repeating-linear-gradient(90deg,#D6D6D6 0 6px,transparent 6px 10px)"></span></div><div class="vrow ok">06<span></span></div></div><h3 class="ct">One slow source never blocks the rest</h3><p class="dline">Each section loads alone. A failed one offers Try again.</p><p class="dnot"><b>Not</b>One spinner for the whole page.</p></div>
- <div class="dcard"><span class="num">04</span><div class="viz"><span class="vk" style="border-color:#60C8ED;color:#137099">RERA · no API</span><span style="font-size:18px">→</span><span class="vk">K-RERA portal</span></div><h3 class="ct">Show the gap, then the door</h3><p class="dline">I checked the Karnataka portal live: search is a form post with no API. So the report names the gap and links the right portal.</p><p class="dnot"><b>Not</b>Scraping a portal, or a made-up "registered" tick.</p></div>
- <div class="dcard"><span class="num">05</span><div class="viz"><div style="width:64px;height:80px;background:#fff;border:.5px solid #222;border-radius:3px;display:grid;place-items:center;font-size:8px;letter-spacing:.1em;color:#A7A7A7;transform:rotate(-4deg)">SPECIMEN</div></div><h3 class="ct">Show the paper, never a fake one</h3><p class="dline">Seven key documents open as watermarked specimens with blanked values.</p><p class="dnot"><b>Not</b>A filled-in sample a buyer could mistake for real.</p></div>
- <div class="dcard"><span class="num">06</span><div class="viz"><div style="font-size:11px;line-height:1.6;text-align:right;font-variant-numeric:tabular-nums">SHEET <b>12.97N-77.64E</b><br>DATUM <b>WGS-84</b></div></div><h3 class="ct">A drawing sheet, not a listing</h3><p class="dline">A title block borrowed from survey maps makes the report feel like a record you keep.</p><p class="dnot"><b>Not</b>A property-portal page full of ads.</p></div>
- <div class="dcard"><span class="num">07</span><div class="viz"><span class="vk" style="background:#222;color:#fff">Resident</span><span class="vk">NRI / OCI</span></div><h3 class="ct">Two buyers, two checklists</h3><p class="dline">The NRI list adds what only they face: what they may buy, how money moves, power of attorney, tax.</p><p class="dnot"><b>Not</b>One generic list with footnotes.</p></div>
+ <div class="dcard"><span class="num">03</span><div class="viz" style="flex-direction:column;align-items:stretch"><div class="vrow ok">01<span></span></div><div class="vrow">04<span style="opacity:.6;background:repeating-linear-gradient(90deg,#D6D6D6 0 6px,transparent 6px 10px)"></span></div><div class="vrow ok">06<span></span></div></div><h3 class="ct">One slow source never blocks the rest</h3><p class="dline">Each section loads alone. A failed one offers Try again.</p><p class="dnot"><b>Not</b>One spinner for the whole page.</p></div>
+ <div class="dcard"><span class="num">04</span><div class="viz"><span class="vk" style="border-color:#60C8ED;color:#137099">RERA, no API</span><span style="font-size:18px">→</span><span class="vk">K-RERA portal</span></div><h3 class="ct">Show the gap, then the door</h3><p class="dline">I checked the Karnataka portal live: search is a form post with no API. So the report names the gap and links the right portal.</p><p class="dnot"><b>Not</b>Scraping a portal, or a made-up "registered" tick.</p></div>
+ <div class="dcard"><span class="num">05</span><div class="viz"><div style="width:64px;height:80px;background:#fff;border:.5px solid #222;border-radius:3px;display:grid;place-items:center;font-size:8px;letter-spacing:.1em;color:#6F6F6F;transform:rotate(-4deg)">SPECIMEN</div></div><h3 class="ct">Show the paper, never a fake one</h3><p class="dline">Seven key documents open as watermarked specimens with blanked values.</p><p class="dnot"><b>Not</b>A filled-in sample a buyer could mistake for real.</p></div>
+ <div class="dcard"><span class="num">06</span><div class="viz"><span class="vk">An area</span><span style="font-size:18px">→</span><span class="vk">The exact spot</span></div><h3 class="ct">An area is not a plot</h3><p class="dline">Searching an area, a road or a PIN code gives a rough pin. The report says so until you tap the exact spot.</p><p class="dnot"><b>Not</b>A precise answer to a vague address.</p></div>
+ <div class="dcard"><span class="num">07</span><div class="viz"><span class="vk" style="background:#222;color:#fff">Living in India</span><span class="vk">NRI or OCI</span></div><h3 class="ct">Two buyers, two checklists</h3><p class="dline">The NRI list adds what only they face: what they may buy, how money moves, power of attorney, tax.</p><p class="dnot"><b>Not</b>One generic list with footnotes.</p></div>
 </div>
 </section>
 
@@ -377,13 +411,13 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
  <div>
   <span class="tag" style="background:#222;color:#fff">Try it</span>
   <h2 class="h3" style="margin-top:24px">A checklist that keeps score</h2>
-  <p class="lg" style="margin:24px 0 0">Ticks stay in your browser and travel into the PDF. Critical papers are marked, because a missing Occupancy Certificate or a broken title chain is a reason to walk away, not a footnote. Switch buyer to see how the list changes.</p>
-  <p class="muted" style="margin:20px 0 0;font-size:13.5px">A slice of the real lists: 6 of 18 resident papers and 6 of 12 NRI papers. General guidance, not legal advice.</p>
+  <p class="lg" style="margin:24px 0 0">Ticks stay in your browser and travel into the PDF. Must-have papers are marked, because a missing Occupancy Certificate or a broken title chain is a reason to walk away, not a footnote. Switch buyer to see how the list changes.</p>
+  <p class="muted" style="margin:20px 0 0;font-size:13.5px">A slice of the real lists: 6 of 19 resident papers and 6 of 12 NRI papers. General guidance, not legal advice.</p>
  </div>
  <div class="panel">
-  <div class="tabs" role="tablist"><button role="tab" id="tRes" aria-selected="true" type="button">Resident buyer</button><button role="tab" id="tNri" aria-selected="false" type="button">NRI buyer</button></div>
+  <div class="tabs" role="tablist"><button role="tab" id="tRes" aria-selected="true" type="button">Living in India</button><button role="tab" id="tNri" aria-selected="false" type="button">NRI or OCI</button></div>
   <div class="prog"><i id="pf"></i></div>
-  <div class="plab"><span id="pl">0 of 6 collected</span><span id="pk">Resident · India</span></div>
+  <div class="plab"><span id="pl">0 of 6 collected</span><span id="pk">Living in India</span></div>
   <div id="list" role="group" aria-label="Documents"></div>
  </div>
 </div>
@@ -392,13 +426,13 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <!-- LABELS -->
 <section class="wrap block">
 <div class="split" style="margin-bottom:40px">
- <h2 class="h3">Three words of honesty</h2>
- <p class="lg" style="margin:0">The labels are the product's voice. They sit beside the figure they describe, in the same place in every section, so a buyer learns them once and reads every section the same way.</p>
+ <h2 class="h3">Three labels became plain words</h2>
+ <p class="lg" style="margin:0">The first version tagged every figure with one of three labels. The current one drops the labels and says the same thing in a sentence, right beside the figure.</p>
 </div>
 <div class="legend">
- <div class="card"><span class="lbl live">LIVE</span><p class="ct">Measured, right now</p><p style="margin:0" class="muted">Fetched from an open source when you drop the pin. Place, weather, elevation, amenities.</p></div>
- <div class="card"><span class="lbl inf">INFERENCE</span><p class="ct">Worked out, not measured</p><p style="margin:0" class="muted">Air from a model grid, not a station. Flood exposure from elevation and rain. Early signals, not a ruling.</p></div>
- <div class="card"><span class="lbl gap">VERIFIED-GAP</span><p class="ct">Known to be missing</p><p style="margin:0" class="muted">I checked, and no free public source exists. RERA records and title. The section says so and links the official door.</p></div>
+ <div class="card"><span class="lbl live">LIVE</span><p class="ct" style="margin:16px 0 8px">“Checked on 25 December 2026.”</p><p class="muted" style="margin:0">The date sits under the name of the place, so a reader knows how fresh the report is.</p></div>
+ <div class="card"><span class="lbl inf">INFERENCE</span><p class="ct" style="margin:16px 0 8px">“A model estimate for the wider area.”</p><p class="muted" style="margin:0">Said beside the air reading, with a link to the pollution board to compare.</p></div>
+ <div class="card"><span class="lbl gap">VERIFIED-GAP</span><p class="ct" style="margin:16px 0 8px">“Cannot tell whether the plot floods.”</p><p class="muted" style="margin:0">Followed by what to do instead: ask three neighbours, and open the ISRO flood map.</p></div>
 </div>
 </section>
 
@@ -407,20 +441,20 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <div class="secno"><b>04</b><span>What changed</span></div>
 <h2 class="h3" style="margin-bottom:48px">What the tool changes, and for whom</h2>
 <div class="aud">
- <div class="card"><h3>For a first-time buyer</h3><p>A starting brief on any locality in seconds, and a list of papers to ask for before paying anyone.</p></div>
+ <div class="card"><h3>For a first-time buyer</h3><p>A starting brief on any place, the full cost, and a list of papers to ask for before paying anyone.</p></div>
  <div class="card"><h3>For an NRI buyer</h3><p>The rules that apply only to them, in one list, ready to share as a PDF with family or a lawyer back home.</p></div>
  <div class="card"><h3>For me as a designer</h3><p>Proof that a careful product can be built from public data alone, and that saying "we don't know" can be designed well.</p></div>
 </div>
 <div class="stats">
- <div class="stat"><span class="big">8</span><p>sections in one report, each loading on its own.</p></div>
- <div class="stat acc"><span class="big">25</span><p>state RERA portals mapped by hand, so a buyer lands on the right one.</p></div>
- <div class="stat"><span class="big">30</span><p>documents across resident and NRI lists, 16 marked critical.</p></div>
+ <div class="stat"><span class="big">11</span><p>parts in a buyer’s report, each loading on its own.</p></div>
+ <div class="stat acc"><span class="big">26</span><p>RERA portals mapped by hand, covering 30 of 36 states and union territories.</p></div>
+ <div class="stat"><span class="big">96</span><p>checks across papers, builder, site visit, agreement and renting.</p></div>
  <div class="stat"><span class="big">0</span><p>logins, keys or servers. Nothing about you is stored.</p></div>
 </div>
 <div style="margin-top:40px">
  <div class="kv"><span class="k">Status</span><span>Live and open source</span></div>
  <div class="kv"><span class="k">Impact</span><span>Not measured. The tool has no analytics by design, so there are no usage claims here</span></div>
- <div class="kv"><span class="k">First thing to measure</span><span>Whether buyers who use the checklist ask for the critical papers earlier</span></div>
+ <div class="kv"><span class="k">First thing to measure</span><span>Whether buyers who use the checklist ask for the must-have papers earlier</span></div>
 </div>
 </section>
 
@@ -430,12 +464,14 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <div class="split">
  <h2 class="h3">What I would do next</h2>
  <div class="lg">
-  <p class="p">Watch five buyers use it on a locality they are really considering, and see which label they trust least. If INFERENCE reads as "wrong", the word needs work.</p>
-  <p class="p">Add flood-hazard and storm-drain layers where a state publishes them, and Hindi and Kannada versions of the checklist.</p>
+  <p class="p">Watch five people use it on a place they are really considering, and see which warning they trust least.</p>
+  <p class="p">Have someone who knows property terms in Hindi check the translation, legal items first. Add flood-hazard and storm-drain layers where a state publishes them.</p>
   <p style="margin:0">Keep the rule that built it: if a source cannot be read honestly, show the gap and the door.</p>
  </div>
 </div>
 </section>
+
+<section class="wrap block"><div class="btry"><a href="https://heysuryansh.github.io/bhumicheck/"><img src="../media/bhumicheck/board-cover.webp" alt="Open BhūmiCheck in your browser: check a place before you decide" width="1920" height="1080" loading="lazy" decoding="async"></a><a class="btry-g" href="https://github.com/heysuryansh/bhumicheck" aria-label="BhūmiCheck source code on GitHub"></a></div></section>
 
 <section class="wrap block">
 <div class="nc" style="--nc-img:url(../media/ess-cover.webp);background: #222; border-radius: 8px; padding: 56px 56px 52px; color: #fff">
@@ -457,39 +493,39 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- live report ---------- */
 const S=[
- ['01','Location identity','Indiranagar, Bengaluru · 560038','live','LIVE',600],
- ['02','Environment','US AQI 74 · PM2.5 19 · 15–29°','inf','INFERENCE',1100],
- ['03','Risk flags','Elevated terrain, 903 m · lower flood exposure','inf','INFERENCE',1500],
- ['04','Amenities','Hospitals, schools, banks, station · nearest first','live','LIVE',0],
- ['05','Zoning','Bengaluru RMP 2015 sheet over the pin','inf','INFERENCE',1900],
- ['06','RERA','K-RERA · search by project, no API','gap','VERIFIED-GAP',2300],
- ['07','Documents','18 resident · 12 NRI papers to tick','none','',2600],
- ['08','Sources','Every source, its licence and its limits','none','',2900]];
+ ['01','Risks to check','Ask three neighbours how high the water came','none','',600],
+ ['02','What\'s nearby','Hospitals, schools, banks, stations · nearest first','none','',0],
+ ['03','Air and weather','Moderately polluted (175) · PM2.5 27','none','',1100],
+ ['04','Zoning and land use','Bengaluru master plan 2015 over the map','none','',1500],
+ ['05','RERA registration','Karnataka portal · what to check on it','cnt','0 of 5',1900],
+ ['06','The builder','Public records to look up','cnt','0 of 4',2300],
+ ['07','Price and full cost','Stamp duty, registration and tax','none','',2600],
+ ['08','Documents to collect','Papers to ask the seller for','cnt','0 of 19',2900]];
 const rep=$('rep');
-rep.innerHTML=S.map(s=>`<div class="sec" id="s${s[0]}"><span class="n">${s[0]}</span><span class="t"><b>${s[1]}</b><em><span class="sk"></span></em></span><span class="lbl ${s[3]}">${s[4]}</span></div>`).join('');
+rep.innerHTML=S.map(s=>`<div class="sec" id="s${s[0]}"><span class="t"><b>${s[1]}</b><em><span class="sk"></span></em></span><span class="lbl ${s[3]}">${s[4]}</span></div>`).join('');
 let T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));
 const q='Indiranagar, Bengaluru';
 function count(el,to,dec,ms){const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 function fill(id,txt){const e=document.querySelector('#s'+id+' em');e.style.opacity=0;setTimeout(()=>{e.textContent=txt;e.style.opacity=1},180);document.getElementById('s'+id).classList.add('on')}
-function reset(){T.forEach(clearTimeout);T=[];$('q').textContent='';['sheet','lat','lon','elv'].forEach(i=>$(i).textContent='—');$('pin').classList.remove('on');$('ring').classList.remove('on');
+function reset(){T.forEach(clearTimeout);T=[];$('q').textContent='';['lat','lon','elv'].forEach(i=>$(i).textContent='—');$('sum').classList.remove('on');$('pin').classList.remove('on');$('ring').classList.remove('on');
  S.forEach(s=>{const el=$('s'+s[0]);el.classList.remove('on');el.querySelector('em').innerHTML='<span class="sk"></span>'});
  const c=$('cur');c.style.opacity=0}
-function final(){S.forEach(s=>fill(s[0],s[2]));$('q').textContent=q;$('pin').classList.add('on');$('pin').style.opacity=1;$('pin').style.transform='none';$('lat').textContent='12.97329';$('lon').textContent='77.64047';$('elv').textContent='903 m';$('sheet').textContent='12.97N-77.64E'}
+function final(){S.forEach(s=>fill(s[0],s[2]));$('q').textContent=q;$('pin').classList.add('on');$('pin').style.opacity=1;$('pin').style.transform='none';$('lat').textContent='12.97329';$('lon').textContent='77.64047';$('elv').textContent='903 m';$('sum').classList.add('on')}
 function play(){
  reset();if(reduce){final();return}
  [...q].forEach((ch,i)=>at(40*i,()=>$('q').textContent+=ch));
  at(q.length*40+250,()=>{$('pin').classList.add('on');$('ring').classList.add('on')});
  const b=q.length*40+700;
- at(b,()=>{count($('lat'),12.97329,5,700);count($('lon'),77.64047,5,700);$('sheet').textContent='12.97N-77.64E'});
+ at(b,()=>{count($('lat'),12.97329,5,700);count($('lon'),77.64047,5,700);$('sum').classList.add('on')});
  at(b+900,()=>{count($('elv'),903,0,600);setTimeout(()=>$('elv').textContent='903 m',650)});
  S.forEach(s=>{if(s[5])at(b+s[5],()=>fill(s[0],s[2]))});
  // amenities: time out, then retry with a visible cursor press
- at(b+1700,()=>{const e=document.querySelector('#s04 em');e.innerHTML='Timed out, the map service is busy<button class="retry" id="rt" type="button" tabindex="-1">Try again</button>';$('s04').classList.add('on');$('s04').querySelector('.lbl').style.opacity=0});
+ at(b+1700,()=>{const e=document.querySelector('#s02 em');e.innerHTML='Timed out, the map service is busy<button class="retry" id="rt" type="button" tabindex="-1">Try again</button>';$('s02').classList.add('on');$('s02').querySelector('.lbl').style.opacity=0});
  at(b+3300,()=>{const app=$('app').getBoundingClientRect(),r=$('rt').getBoundingClientRect(),c=$('cur');c.style.transition='none';c.style.transform=`translate(${app.width*.85}px,${app.height*.95}px)`;c.style.opacity=1;
   requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition='';c.style.transform=`translate(${r.left-app.left+r.width/2-3}px,${r.top-app.top+r.height/2-3}px)`}))});
  at(b+4400,()=>$('rt').classList.add('press'));
- at(b+4650,()=>{document.querySelector('#s04 em').innerHTML='<span class="sk"></span>';$('cur').style.opacity=0});
- at(b+5500,()=>{$('s04').querySelector('.lbl').style.opacity='';fill('04',S[3][2])});
+ at(b+4650,()=>{document.querySelector('#s02 em').innerHTML='<span class="sk"></span>';$('cur').style.opacity=0});
+ at(b+5500,()=>{$('s02').querySelector('.lbl').style.opacity='';fill('02',S[1][2])});
  at(b+11000,play);
 }
 $('replay').onclick=play;
@@ -503,14 +539,14 @@ go.observe($('gaps'));
 
 /* ---------- checklist ---------- */
 const L={
- res:{k:'Resident · India',items:[
+ res:{k:'Living in India',items:[
   ['Encumbrance Certificate','From the Sub-Registrar, showing no hidden mortgage, lien or case.',1],
   ['Khata, Property Card, 7/12 or Patta','Mutation record in the seller\'s name. Khata A, not B, in Karnataka.',1],
   ['Occupancy Certificate','Confirms the building matches the sanctioned plan. Its absence is a major red flag.',1],
   ['RERA registration of the project','Mandatory above 500 sq m or 8 units. Check the number on the state portal.',1],
   ['Latest property-tax receipts','Up-to-date municipal tax with no arrears.',0],
   ['Society no-dues and transfer NOC','From the owners\' association, for a resale flat.',0]]},
- nri:{k:'NRI / OCI',items:[
+ nri:{k:'NRI or OCI',items:[
   ['FEMA eligibility confirmed','Residential and commercial are allowed. Agricultural land and farmhouses are not, except by inheritance or gift.',1],
   ['Passport and visa, OCI or PIO card','Proof of status for KYC and registration.',1],
   ['PAN card','Needed for registration and any tax filing in India.',1],
@@ -519,7 +555,7 @@ const L={
   ['Overseas and Indian address proof','For KYC with the bank, builder and registrar.',0]]}};
 const st={res:{},nri:{}};let tab='res';
 function draw(){const d=L[tab];
- $('list').innerHTML=d.items.map((it,i)=>`<button class="item" type="button" role="checkbox" aria-checked="${!!st[tab][i]}" data-i="${i}"><span class="bx">✓</span><span><b>${it[0]}</b>${it[2]?'<span class="crit" style="display:inline">CRITICAL</span>':''}<span>${it[1]}</span></span></button>`).join('');
+ $('list').innerHTML=d.items.map((it,i)=>`<button class="item" type="button" role="checkbox" aria-checked="${!!st[tab][i]}" data-i="${i}"><span class="bx">✓</span><span><b>${it[0]}</b>${it[2]?'<span class="crit" style="display:inline">Must have</span>':''}<span>${it[1]}</span></span></button>`).join('');
  const n=Object.values(st[tab]).filter(Boolean).length,t=d.items.length;
  $('pf').style.width=(n/t*100)+'%';$('pl').textContent=`${n} of ${t} collected · ${Math.round(n/t*100)}%`;$('pk').textContent=d.k}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;const i=b.dataset.i;st[tab][i]=!st[tab][i];draw()});
