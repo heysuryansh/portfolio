@@ -9,7 +9,7 @@
   /* movement */
   --ease-out:cubic-bezier(.2,.7,.2,1);--ease-soft:cubic-bezier(.16,1,.3,1);
   --ink-hover:#383838;--marker:#1d4ed8;
-  --fs-label:13px;--fs-small:14px;--fs-body:16px;--fs-lead:18px;--r-xs:4px;--r-s:8px;--r-m:14px;--r-pill:999px;
+  --fs-label:13px;--fs-small:14px;--fs-body:16px;--fs-lead:18px;--r-xs:4px;--r-s:8px;--r-m:14px;--r-button:15px;--r-pill:999px;
   --bg:#F8F8F8; --surface:#ffffff; --ink:#222222; --mut:#6b6b6b;
   --line:#dedede; --dot:#a7a7a7; --accent:#137099; --band:#141414;
   --hair:rgba(34,34,34,.2); --onBand:#f8f8f8;
@@ -33,11 +33,34 @@ html{color-scheme:light}
 /* Embedded demos are light documents; matching their scheme keeps the iframe see-through in dark mode. */
 html[data-theme="dark"] iframe{color-scheme:light}
 
+/* Buttons follow the Coolcom Design System: its corner, its spacing and a small press. No outlines, a soft fill for the second action. */
+html :is(a.btn,.replay,.acts .btn,.sh-cta,.endc-a,.ig-follow,.acar-b,.print-tabs button,.tsw,.skip,.nc-btn,.nx .d b){border-radius:var(--r-button)!important;letter-spacing:-.012em!important}
+html .sh-in{border-radius:calc(var(--r-button)*1.4)}
+@supports (corner-shape:superellipse(1.6)){
+ html :is(a.btn,.replay,.acts .btn,.sh-cta,.endc-a,.ig-follow,.acar-b,.print-tabs button,.tsw,.skip,.nc-btn,.nx .d b){border-radius:999px!important;corner-shape:superellipse(1.6)}
+ html .sh-in{border-radius:999px;corner-shape:superellipse(1.6)}
+}
+/* The case studies grew their own button rules over time. :not(#x) puts these above all of them, so there is one place to change. */
+html :is(.btn,.nc-btn,.nx .d b,.replay):not(#x){border:1px solid transparent!important}
+html :is(.btn-line,.btn.line,.btn.ghost,.replay):not(#x){background:color-mix(in srgb,var(--ink) 8%,transparent)!important;color:var(--ink)!important}
+html :is(.btn-line,.btn.line,.btn.ghost,.replay):not(#x):hover{background:color-mix(in srgb,var(--ink) 14%,transparent)!important}
+html .btn.solid:not(#x){background:var(--ink)!important;color:var(--bg)!important}
+html .btn.solid:not(#x):hover{background:var(--ink-hover)!important}
+html .btn-dk:not(#x){background:rgb(255 255 255/.14)!important;color:#fff!important}
+html .btn-dk:not(#x):hover{background:rgb(255 255 255/.24)!important}
+html :is(.nc-btn,.nx .d b):not(#x){background:#fff!important;color:#222!important}
+html :is(.nc:hover .nc-btn,.nx:hover .d b):not(#x){background:#cfcfcf!important}
+@media (prefers-reduced-motion:no-preference){
+ html :is(a.btn,.replay,.acts .btn,.sh-cta,.endc-a,.ig-follow,.acar-b,.print-tabs button,.tsw){transition:background .15s var(--ease-soft),transform .15s var(--ease-soft)!important}
+ html :is(a.btn,.replay,.acts .btn,.sh-cta,.endc-a,.ig-follow,.acar-b:not(:disabled),.print-tabs button,.tsw):active{transform:scale(.98)}
+}
+
 /* theme switch */
-.tsw{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
- border:.5px solid var(--ink);border-radius:var(--r-pill);background:transparent;color:var(--ink);
+.tsw{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;
+ border:1px solid transparent;border-radius:var(--r-button);background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);
  cursor:pointer;padding:0;flex:none;transition:background .3s,color .3s,border-color .3s}
-.tsw:hover{background:var(--ink);color:var(--bg)}
+.tsw:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
+@media (max-width:640px){.tsw{width:36px;height:36px}}
 .tsw:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .tsw svg{width:20px;height:20px;display:block}
 .tsw .moon{display:none}

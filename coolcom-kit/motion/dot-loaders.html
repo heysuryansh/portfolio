@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Dot loaders, by Coolcom</title>
+<script>
+/* #move: the visitor asked to see the movement even though their device asks for less of it */
+if(location.hash==='#move'){(function(){var q=/prefers-reduced-motion/,m=window.matchMedia;window.matchMedia=function(s){return q.test(s)?{matches:false,media:s,addEventListener:function(){},removeEventListener:function(){}}:m.call(window,s)};
+function free(){[].forEach.call(document.styleSheets,function(s){try{for(var i=s.cssRules.length-1;i>=0;i--){var r=s.cssRules[i];if(r.media&&/reduce\)/.test(r.media.mediaText)&&q.test(r.media.mediaText))s.deleteRule(i)}}catch(e){}})}
+document.addEventListener('DOMContentLoaded',free);addEventListener('load',free)})()}
+</script>
 <link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
 <style>body{display:grid;place-items:center;min-height:100vh;padding:28px;box-sizing:border-box}main{width:100%}</style></head>
 <body><main>
@@ -27,7 +33,7 @@ document.querySelectorAll('[data-loader]').forEach(function(e){Coolcom.loader(e,
 
 </main>
 <script>
-document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-fade');s.style.transition='none';s.classList.add('is-waiting');s.offsetWidth;s.style.transition='';setTimeout(function(){s.classList.remove('is-waiting')},120)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-rise');s.classList.add('is-waiting');setTimeout(function(){s.classList.remove('is-waiting')},160)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
 new MutationObserver(function(){document.querySelectorAll('[data-loader]').forEach(function(e){e.replaceChildren();Coolcom.loader(e,e.dataset.loader,small?{width:130,height:78}:{})})}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
 </script></body></html>

@@ -1,26 +1,65 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Button press, by Coolcom</title>
+<script>
+/* #move: the visitor asked to see the movement even though their device asks for less of it */
+if(location.hash==='#move'){(function(){var q=/prefers-reduced-motion/,m=window.matchMedia;window.matchMedia=function(s){return q.test(s)?{matches:false,media:s,addEventListener:function(){},removeEventListener:function(){}}:m.call(window,s)};
+function free(){[].forEach.call(document.styleSheets,function(s){try{for(var i=s.cssRules.length-1;i>=0;i--){var r=s.cssRules[i];if(r.media&&/reduce\)/.test(r.media.mediaText)&&q.test(r.media.mediaText))s.deleteRule(i)}}catch(e){}})}
+document.addEventListener('DOMContentLoaded',free);addEventListener('load',free)})()}
+</script>
 <link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
 <style>body{display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:100%}</style></head>
 <body><main>
 <style>
-.m-press{display:inline-flex;align-items:center;min-height:44px;margin:0 6px 6px 0;padding:0 20px;border:1px solid transparent;border-radius:15px;background:var(--ink,#232323);color:var(--bg,#fff);font:500 .875rem/1.2 Figtree,system-ui,sans-serif;cursor:pointer;transition:background .15s cubic-bezier(.16,1,.3,1),transform .15s cubic-bezier(.16,1,.3,1)}
-.m-press:hover{background:var(--ink-hover,#383838)}
-.m-press:active{transform:scale(.98)}
+@property --spread{syntax:"<length>";inherits:true;initial-value:-4px}
+.m-press{position:relative;isolation:isolate;display:inline-flex;align-items:center;min-height:44px;margin:0 10px 12px 0;padding:0 20px;border:1px solid transparent;border-radius:15px;background:var(--ink,#232323);color:var(--bg,#fff);font:500 .875rem/1.2 Figtree,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 0 #1798b4;transition:--spread .6s cubic-bezier(.45,.2,.6,1),color .25s,box-shadow .2s,transform .45s cubic-bezier(.3,1.9,.5,1)}
+/* Cyan ink. It spreads from where the pointer came in, with an edge of printed dots. */
+.m-press::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;corner-shape:inherit;background:#1fcbf0;--at:circle at var(--x,50%) var(--y,50%);mask:radial-gradient(var(--at),#000 calc(var(--spread) - 48px),#0000 0) 0 0/100% 100%,radial-gradient(circle,#000 3.3px,#0000 3.8px) 0 0/7px 7px,radial-gradient(var(--at),#000 calc(var(--spread) - 24px),#0000 0) 0 0/100% 100%,radial-gradient(circle,#000 1.6px,#0000 2.1px) 0 0/7px 7px,radial-gradient(var(--at),#000 var(--spread),#0000 0) 0 0/100% 100%;mask-composite:add,intersect,add,intersect}
+/* Keeps the pointer on the button while it lifts. */
+.m-press::after{content:"";position:absolute;inset:0 0 -9px;z-index:-2}
+.m-press i{position:absolute;left:50%;top:50%;z-index:-2;width:10px;height:10px;margin:-5px;border-radius:50%;background:#1fcbf0;pointer-events:none}
+.m-press:focus-visible{--spread:var(--reach,260px);color:#232323;transform:translateY(-4px);box-shadow:0 5px 0 #1798b4}
+@media (hover:hover){.m-press:hover{--spread:var(--reach,260px);color:#232323;transform:translateY(-4px) rotate(-1.5deg);box-shadow:0 5px 0 #1798b4}}
+.m-press:active{--spread:var(--reach,260px);color:#232323;transform:translateY(2px) scale(.95,.88);box-shadow:0 0 0 #1798b4;transition-duration:.3s,.1s,.08s,.08s}
 .m-press--soft{background:color-mix(in srgb,var(--ink,#232323) 8%,transparent);color:var(--ink,#232323)}
-.m-press--soft:hover{background:color-mix(in srgb,var(--ink,#232323) 14%,transparent)}
 @supports (corner-shape:superellipse(1.6)){.m-press{border-radius:999px;corner-shape:superellipse(1.6)}}
-@media (prefers-reduced-motion:reduce){.m-press{transition:none}.m-press:active{transform:none}}
+@media (prefers-reduced-motion:reduce){.m-press{transition:none}.m-press:is(:hover,:focus-visible,:active){transform:none;box-shadow:none}}
 </style>
 <div>
 <button class="m-press" type="button">Get in touch</button>
 <button class="m-press m-press--soft" type="button">See the work</button>
 </div>
+<script>
+document.querySelectorAll('.m-press').forEach(function(b){
+  var calm=matchMedia('(prefers-reduced-motion: reduce)');
+  function from(e){
+    var r=b.getBoundingClientRect();
+    b.style.setProperty('--x',e.clientX-r.left+'px');
+    b.style.setProperty('--y',e.clientY-r.top+'px');
+    b.style.setProperty('--reach',r.width+70+'px');
+  }
+  b.addEventListener('pointerenter',from);
+  b.addEventListener('pointerleave',from);
+  /* The burst: big and small dots fly out of the edge, then shrink away. */
+  b.addEventListener('click',function(){
+    if(calm.matches)return;
+    var w=b.offsetWidth/2,h=b.offsetHeight/2;
+    Array.from({length:20}).forEach(function(_,n){
+      var a=n/20*Math.PI*2,big=n%2===0,far=big?36:22,x=Math.cos(a),y=Math.sin(a),d=document.createElement('i');
+      if(!big)d.style.background='#1798b4';
+      b.appendChild(d);
+      d.animate([
+        {transform:'translate('+x*w*.85+'px,'+y*h*.7+'px) scale('+(big?1.1:.6)+')'},
+        {transform:'translate('+x*(w+far)+'px,'+y*(h+far)+'px) scale(0)'}
+      ],{duration:big?650:480,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).onfinish=function(){d.remove()};
+    });
+  });
+});
+</script>
 
 </main>
 <script>
-document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-fade');s.style.transition='none';s.classList.add('is-waiting');s.offsetWidth;s.style.transition='';setTimeout(function(){s.classList.remove('is-waiting')},120)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-rise');s.classList.add('is-waiting');setTimeout(function(){s.classList.remove('is-waiting')},160)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
 
 new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
 </script></body></html>

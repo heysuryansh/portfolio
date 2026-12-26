@@ -13,8 +13,8 @@ html[data-theme="dark"] .sh.glass .sh-in{background:color-mix(in srgb,var(--surf
 .sh-nav>a:not(.sh-cta):hover{opacity:.65}
 .sh-nav>a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .sh-cnt{color:var(--mut);font-size:var(--fs-tag);margin-left:2px;font-variant-numeric:tabular-nums}
-.sh .sh-cta{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .25s}
-.sh .sh-cta:hover{opacity:.82}
+.sh .sh-cta{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .25s}
+.sh .sh-cta:hover{background:var(--ink-hover)!important}
 /* keep the CTA label readable whatever page styles or theme sit around it */
 .sh .sh-cta{background:var(--ink)!important;border:0!important}
 .sh .sh-cta,.sh .sh-cta span{color:var(--bg)!important;-webkit-text-fill-color:var(--bg)}
@@ -23,7 +23,7 @@ html[data-theme="dark"] .sh.glass .sh-in{background:color-mix(in srgb,var(--surf
 .sh .sh-cta>span{margin:0!important;padding:0!important;border:0!important;grid-template-columns:none!important}
 .sh a:focus-visible,.sh button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:900px){.sh-crumb{display:none}}
-@media (max-width:640px){.sh{top:8px;padding:0 4px}.sh-in{margin:0;height:52px;padding-left:15px;gap:10px}.sh-nav{gap:14px}.sh-opt{display:none}.sh .sh-cta{height:36px;padding:0 14px;font-size:var(--fs-label)}}
+@media (max-width:640px){.sh{top:8px;padding:0 4px}.sh-in{margin:0;height:52px;padding-left:15px;gap:10px}.sh-nav{gap:14px}.sh-opt{display:none}.sh .sh-cta{height:44px;padding:0 14px;font-size:var(--fs-label)}}
 .sh-cta .s{display:none}
 @media (max-width:480px){.sh-in{padding:0 8px 0 15px}.sh-nav{gap:12px}.sh-cnt{display:none}.sh-name{font-size:var(--fs-body)}.sh-cta .l{display:none}.sh-cta .s{display:inline}.sh .sh-cta{padding:0 12px}}
 @media print{.sh{display:none}}
@@ -64,9 +64,10 @@ html[data-theme="dark"] .sh.glass .sh-in{background:color-mix(in srgb,var(--surf
 .endc{box-sizing:border-box;width:100%;max-width:1400px;margin:120px auto 64px;padding:0 clamp(20px,3.7vw,52px);display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;font-family:Figtree,system-ui,sans-serif;color:var(--ink)}
 .endc p{margin:0;max-width:21em;font-size:var(--t-statement);line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .endc-b{display:flex;gap:10px;flex-wrap:wrap}
-.endc .endc-a{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 20px;box-sizing:border-box;border:.5px solid var(--ink);border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .25s}
-.endc .endc-a:hover{opacity:.82}
-.endc .endc-l{background:transparent;color:var(--ink)}
+.endc .endc-a{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 20px;box-sizing:border-box;border:1px solid transparent;border-radius:var(--r-button);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .25s}
+.endc .endc-a:hover{background:var(--ink-hover)}
+.endc .endc-l{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.endc .endc-l:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .endc .endc-a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* inside the two ValueLabs pages the page already sets the side margin and a wide gap before the next project */
 .w>.endc{padding:0}.w>.endc+.nx{margin-top:64px}

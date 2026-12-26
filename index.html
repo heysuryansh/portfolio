@@ -123,8 +123,8 @@ img { max-width: 100%; }
 .art{padding:clamp(80px,10vw,160px) 0;margin-bottom:clamp(96px,12vw,200px)}
 .art-head{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(48px,6vw,96px);align-items:end;margin-bottom:clamp(48px,6vw,96px)}
 .art-head .lg{margin:0}
-.acar-b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r-pill);border:.5px solid var(--ink);background:transparent;color:var(--ink);font:500 var(--fs-lead)/1 Figtree,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
-.acar-b:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.acar-b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r-pill);border:1px solid transparent;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:500 var(--fs-lead)/1 Figtree,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.acar-b:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .acar-b:disabled{opacity:.3;cursor:default}
 .acar-b:focus-visible{outline:2px solid var(--onBand);outline-offset:3px}
 .art-links{display:flex;gap:32px;margin-top:48px;flex-wrap:wrap}
@@ -143,11 +143,10 @@ img { max-width: 100%; }
   .track{animation:none}
 }
 /* one shared button */
-.btn,header.wrap .nav .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:var(--r-pill)!important;font-family:Figtree,system-ui,sans-serif!important;font-size:var(--fs-small)!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid var(--ink)!important;background:var(--ink)!important;color:var(--bg)!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--ease-soft),color 400ms var(--ease-soft)}
+.btn,header.wrap .nav .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:var(--r-pill)!important;font-family:Figtree,system-ui,sans-serif!important;font-size:var(--fs-small)!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:1px solid transparent!important;background:var(--ink)!important;color:var(--bg)!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--ease-soft),color 400ms var(--ease-soft)}
 .btn:hover{background:var(--ink-hover)!important;opacity:1!important}
-.btn-line{background:transparent!important;color:var(--ink)!important}
-.btn-line:hover{background:var(--ink)!important;color:var(--bg)!important}
-@media (max-width:900px){.btn,header.wrap .nav .btn{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:var(--fs-label)!important}}
+.btn-line{background:color-mix(in srgb,var(--ink) 8%,transparent)!important;color:var(--ink)!important}
+.btn-line:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)!important;color:var(--ink)!important}
 @media (prefers-reduced-motion:reduce){.btn{transition:none!important}}
 @media (max-width:560px){header.wrap nav.nav{gap:14px!important}header.wrap nav.nav .btn,header nav.nav a.btn{height:36px!important;min-height:36px!important;padding:0 12px!important}header nav.nav a.hide,header nav.nav a[href$="#about"]{display:none!important}}
 @media (max-width:440px){header nav.nav a[href="/resume.html"]{display:none!important}}
@@ -191,10 +190,6 @@ html[data-theme="dark"] .wcard .media img{border-radius:var(--r-s)}
 html[data-theme="dark"] header .nav a.btn.btn-solid,
 html[data-theme="dark"] a.btn.btn-solid,
 html[data-theme="dark"] .btn.btn-solid{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
-html[data-theme="dark"] a.btn.btn-line,html[data-theme="dark"] .btn.btn-line{background:transparent!important;color:var(--ink)!important;border-color:var(--ink)!important}
-html[data-theme="dark"] a.btn.btn-line:hover{background:var(--ink)!important;color:var(--bg)!important}
-html[data-theme="dark"] .btn-line{border-color:var(--ink);color:var(--ink)}
-html[data-theme="dark"] .btn-line:hover{background:var(--ink);color:var(--bg)}
 html[data-theme="dark"] .fact b{color:var(--accent)}
 /* tab group over the work grid */
 .wtabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 44px}
@@ -443,7 +438,7 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 <div class="lhd"><span class="lno">01</span><span class="lkind">Brand and design system</span></div>
 <div class="media"><div class="cv" data-cover="coolcom"></div></div>
 <div class="lbody"><h3 class="lname">Coolcom</h3>
-<p class="wline">A brand from 2019, turned into a design system anyone can use</p>
+<p class="wline">A brand of my own, turned into a design system anyone can use</p>
 <div class="ltags"><span class="lt la">Brand kit</span><span class="lt la">Design system</span><span class="lt la">Solo</span></div><div class="ltags"><span class="lt">Web</span></div>
 <span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
 <a class="wcard deep" data-cat="system" href="/work/raven-design-system.html" style="--a:#01579b;--on:#fff">
@@ -522,8 +517,8 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 .print-cap b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-body);font-weight:500;color:var(--ink)}
 .print-cap a{color:var(--ink);text-underline-offset:3px}
 .print-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:32px}
-.print-tabs button{height:44px;padding:0 20px;border:.5px solid color-mix(in srgb,var(--ink) 50%,transparent);border-radius:var(--r-pill);background:none;color:var(--ink);font:500 var(--fs-small)/1 Figtree,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
-.print-tabs [aria-pressed="false"]:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.print-tabs button{height:44px;padding:0 20px;border:1px solid transparent;border-radius:var(--r-button);background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:500 var(--fs-small)/1 Figtree,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.print-tabs [aria-pressed="false"]:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .print-tabs [aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .print-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .print-tip{margin:8px 0 0;text-align:center;font-size:var(--fs-small);line-height:1.5;color:var(--mut);visibility:hidden}
@@ -658,7 +653,7 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 </section>
 <section id="contact" class="wrap block">
 <h2 class="h3 wr" style="margin-bottom:36px">Let's talk</h2>
-<p class="cline sx">Open to Senior Visual Designer and Design Engineer roles. Email me, or message me on LinkedIn.</p>
+<p class="cline sx">I'm a Senior Visual Designer and Design Engineer. Email me, or message me on LinkedIn.</p>
 <div class="cbtns"><a class="btn btn-solid" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="btn btn-line" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a><a class="btn btn-line" href="/resume.html">Resume</a></div>
 <div class="links" style="margin-top:36px"><a class="lu" href="https://www.behance.net/SuryanshSrivastava" rel="noopener">Behance</a><a class="lu" href="https://github.com/heysuryansh" rel="noopener">GitHub</a><a class="lu" href="https://www.linkedin.com/in/suryansh-srivastava" rel="noopener">LinkedIn</a></div>
 </section>

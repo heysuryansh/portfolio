@@ -11,10 +11,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:16px;pa
 .nm{font-size:var(--fs-body);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 nav{display:flex;gap:28px;align-items:center;font-size:var(--fs-small);font-weight:500}
 nav a:hover{opacity:.7}
-.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;border:.5px solid var(--ink);transition:background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;border:1px solid transparent;transition:background .2s}
 .btn:hover{background:var(--ink-hover);opacity:1}
-.btn.ln{background:transparent;color:var(--ink)}
-.btn.ln:hover{background:var(--ink);color:var(--bg)}
+.btn.ln{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.btn.ln:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 main{padding-top:clamp(72px,14vh,160px);padding-bottom:120px}
 .tag{margin:0 0 24px;font-size:var(--fs-label);font-weight:500;color:var(--mut);letter-spacing:.02em}
 h1{margin:0;font-size:var(--t-display);font-weight:700;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}

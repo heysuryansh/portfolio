@@ -1,33 +1,66 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Face turns, by Coolcom</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Face turns in 3D, by Coolcom</title>
+<script>
+/* #move: the visitor asked to see the movement even though their device asks for less of it */
+if(location.hash==='#move'){(function(){var q=/prefers-reduced-motion/,m=window.matchMedia;window.matchMedia=function(s){return q.test(s)?{matches:false,media:s,addEventListener:function(){},removeEventListener:function(){}}:m.call(window,s)};
+function free(){[].forEach.call(document.styleSheets,function(s){try{for(var i=s.cssRules.length-1;i>=0;i--){var r=s.cssRules[i];if(r.media&&/reduce\)/.test(r.media.mediaText)&&q.test(r.media.mediaText))s.deleteRule(i)}}catch(e){}})}
+document.addEventListener('DOMContentLoaded',free);addEventListener('load',free)})()}
+</script>
 <link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
 <style>body{display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:100%}</style></head>
 <body><main>
 <style>
-.m-face{width:120px;height:120px;transform:rotate(6deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.m-face:hover{transform:rotate(-4deg) scale(1.06)}
-.m-face svg{display:block;width:100%;height:100%;overflow:visible}
-.m-face .pup{transition:transform .25s ease-out}
-.m-face .eyes{transform-box:fill-box;transform-origin:center;animation:m-blink 5s infinite}
-@keyframes m-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
-@media (prefers-reduced-motion:reduce){.m-face,.m-face .pup{transition:none}.m-face:hover{transform:rotate(6deg)}.m-face .eyes{animation:none}}
+.m-face{position:relative;width:250px;height:200px;perspective:620px;cursor:pointer;touch-action:pan-y}
+.m-face *{transform-style:preserve-3d}
+.m-face-in,.m-face-head,.m-face-ring{position:absolute;left:50%;top:50%;width:0;height:0}
+.m-face-head>*{position:absolute;box-sizing:border-box}
+.m-face-head u{left:-52px;top:-52px;width:104px;height:104px;border-radius:34px;background:#1798b4}
+.m-face-head u:last-of-type{background:radial-gradient(circle at 34% 24%,#6fe2fa,#1fcbf0 46%)}
+.m-face-head b{top:-26px;width:35px;height:36px;border-radius:50%;background:#f8f8f8;animation:m-blink 5s infinite}
+.m-face-head b::after{content:"";position:absolute;left:9.5px;top:10px;width:16px;height:16px;border-radius:50%;background:#232323;transform:translate(var(--ex,0),var(--ey,0))}
+.m-face-head svg{left:-52px;top:-52px;width:104px;height:104px;overflow:visible}
+.m-face-ring span{position:absolute;left:-10px;top:-10px;width:20px;color:var(--ink,#232323);font:700 1.0625rem/20px "Red Hat Text",Figtree,system-ui,sans-serif;text-align:center}
+@keyframes m-blink{0%,94%,100%{scale:1 1}97%{scale:1 .08}}
+@media (prefers-reduced-motion:reduce){.m-face-head b{animation:none}}
 </style>
-<div class="m-face" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="10" width="88" height="88" rx="28" fill="#1798B4"/><rect x="8" y="4" width="88" height="88" rx="28" fill="#1FCBF0"/><g class="eyes"><ellipse cx="38" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><ellipse cx="68" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><g class="pup"><circle cx="38" cy="42" r="6.5" fill="#232323"/><circle cx="68" cy="42" r="6.5" fill="#232323"/></g></g><path d="M60 24 Q68 20 77 24" fill="none" stroke="#232323" stroke-width="3" stroke-linecap="round"/><path d="M44 70 Q53 75 63 68" fill="none" stroke="#232323" stroke-width="3.2" stroke-linecap="round"/></svg></div>
+<div class="m-face" aria-hidden="true" data-words="Hello. I am looking at you. Hello. I am looking at you. "><div class="m-face-in"><div class="m-face-head"></div><div class="m-face-ring"></div></div></div>
 <script>
 document.querySelectorAll('.m-face').forEach(function(f){
-  var p=f.querySelector('.pup'),calm=matchMedia('(prefers-reduced-motion: reduce)');
-  addEventListener('pointermove',function(e){
-    if(calm.matches){p.style.transform='';return}
-    var r=f.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.hypot(x,y)||1,k=Math.min(1,d/180)*6;
-    p.style.transform='translate('+x/d*k+'px,'+y/d*k+'px)';
-  },{passive:true});
+  var head=f.querySelector('.m-face-head'),ring=f.querySelector('.m-face-ring'),calm=matchMedia('(prefers-reduced-motion: reduce)'),i,h='';
+  /* The head is a stack of thin slices. The eyes stand a little in front, so they slide as it turns. */
+  for(i=-24;i<=24;i+=3)h+='<u style="transform:translateZ('+i+'px)"></u>';
+  h+='<b style="left:-30px;transform:translateZ(31px)"></b><b style="left:3px;transform:translateZ(31px)"></b><svg viewBox="0 0 100 100" style="transform:translateZ(33px)" fill="none" stroke="#232323" stroke-width="3.4" stroke-linecap="round"><path d="M58 17Q66 12 76 17"/><path d="M38 71Q48 78 60 69"/></svg>';
+  head.innerHTML=h;
+  var words=Array.from(f.dataset.words);
+  words.forEach(function(ch,n){var s=document.createElement('span');s.textContent=ch;s.style.transform='rotateY('+n*360/words.length+'deg) translateZ(112px)';ring.append(s)});
+  var x=0,y=0,tx=0,ty=0,spin=0,want=0,hop=0,fall=0,turn=0,ex=0,ey=0,raf=0,last=0,seen=false;
+  function damp(a,b,lambda,dt){return a+(b-a)*(1-Math.exp(-lambda*dt))}
+  function draw(now){
+    raf=0;var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+    if(calm.matches){x=y=ex=ey=spin=hop=0;turn=0}
+    else{
+      x=damp(x,tx,6,dt);y=damp(y,ty,6,dt);ex=damp(ex,tx,10,dt);ey=damp(ey,ty,10,dt);spin=damp(spin,want,4.5,dt);
+      fall+=900*dt;hop+=fall*dt;if(hop>0){hop=0;fall=0}
+      turn+=dt*.15*57.3+Math.abs(want-spin)*dt*1.2;
+    }
+    head.style.transform='translateY('+hop+'px) rotateX('+-y*24+'deg) rotateY('+(x*34+spin)+'deg) rotateZ('+(6-x*5)+'deg)';
+    f.style.setProperty('--ex',ex*7+'px');f.style.setProperty('--ey',ey*7+'px');
+    ring.style.transform='translateY(9px) rotateX(-22deg) rotateZ(-7deg) rotateY('+-turn+'deg)';
+    if(!calm.matches)kick();
+  }
+  function kick(){if(!raf&&seen)raf=requestAnimationFrame(draw)}
+  addEventListener('pointermove',function(e){var r=f.getBoundingClientRect(),a=e.clientX-r.left-r.width/2,b=e.clientY-r.top-r.height/2;tx=Math.max(-1,Math.min(1,a/190));ty=Math.max(-1,Math.min(1,b/150))},{passive:true});
+  document.addEventListener('pointerleave',function(){tx=ty=0});
+  f.addEventListener('click',function(){if(calm.matches)return;want+=360;fall=-260});
+  calm.addEventListener('change',kick);
+  new IntersectionObserver(function(e){seen=e[0].isIntersecting;kick()}).observe(f);
 });
 </script>
 
 </main>
 <script>
-document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-fade');s.style.transition='none';s.classList.add('is-waiting');s.offsetWidth;s.style.transition='';setTimeout(function(){s.classList.remove('is-waiting')},120)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-rise');s.classList.add('is-waiting');setTimeout(function(){s.classList.remove('is-waiting')},160)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
 
 new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
 </script></body></html>

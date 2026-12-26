@@ -1,19 +1,33 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Menu opens, by Coolcom</title>
+<script>
+/* #move: the visitor asked to see the movement even though their device asks for less of it */
+if(location.hash==='#move'){(function(){var q=/prefers-reduced-motion/,m=window.matchMedia;window.matchMedia=function(s){return q.test(s)?{matches:false,media:s,addEventListener:function(){},removeEventListener:function(){}}:m.call(window,s)};
+function free(){[].forEach.call(document.styleSheets,function(s){try{for(var i=s.cssRules.length-1;i>=0;i--){var r=s.cssRules[i];if(r.media&&/reduce\)/.test(r.media.mediaText)&&q.test(r.media.mediaText))s.deleteRule(i)}}catch(e){}})}
+document.addEventListener('DOMContentLoaded',free);addEventListener('load',free)})()}
+</script>
 <link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
 <style>body{display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:100%}</style></head>
 <body><main>
 <style>
-.m-menu{position:relative;width:230px;height:190px;font:500 1rem/1.3 Figtree,system-ui,sans-serif}
-.m-menu button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ink,#232323);font:inherit;cursor:pointer}
-.m-menu svg{transition:transform .25s}
+.m-menu{--spring:cubic-bezier(.34,1.56,.64,1);position:relative;width:230px;height:190px;font:500 1rem/1.3 Figtree,system-ui,sans-serif}
+.m-menu button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--ink,#232323);font:inherit;cursor:pointer;transition:scale .5s var(--spring)}
+@supports (transition-timing-function:linear(0,1)){.m-menu{--spring:linear(0,.032 2.5%,.116 5%,.373 10%,.657 15%,.898 20%,1.061 25%,1.144 30%,1.162 35%,1.139 40%,1.095 45%,1.049 50%,.987 60%,.974 70%,.986 80%,.999 90%,1)}}
+.m-menu button:active{scale:.94}
+.m-menu svg{transition:transform .7s var(--spring)}
 .m-menu [aria-expanded="true"] svg{transform:rotate(180deg)}
-.m-menu ul{position:absolute;left:0;right:0;top:50px;margin:0;padding:8px;list-style:none;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--surface,#fff);box-shadow:0 18px 48px -20px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s,visibility .2s}
-.m-menu [aria-expanded="true"]+ul{opacity:1;visibility:visible;transform:none}
+.m-menu ul{position:absolute;left:0;right:0;top:50px;margin:0;padding:8px;list-style:none;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--surface,#fff);box-shadow:0 18px 48px -20px rgba(0,0,0,.35);overflow:hidden;transform-origin:28px 0;opacity:0;visibility:hidden;translate:0 -12px;scale:1 .5;transform:scaleX(.78);transition:opacity .14s,translate .16s ease-in,scale .16s ease-in,transform .16s ease-in,visibility .16s}
+/* Height and width spring at different speeds, so the panel stretches and settles. */
+.m-menu [aria-expanded="true"]+ul{opacity:1;visibility:visible;translate:none;scale:1 1;transform:none;transition:opacity .12s,translate .7s var(--spring),scale .75s var(--spring),transform .55s var(--spring),visibility 0s}
+.m-menu li{position:relative;opacity:0;translate:0 -18px;transition:opacity .1s,translate .16s}
+.m-menu li:nth-child(2){--d:.05s}
+.m-menu li:nth-child(n+3){--d:.1s}
+.m-menu [aria-expanded="true"]+ul li{opacity:1;translate:none;transition:opacity .2s var(--d,0s),translate .7s var(--spring) var(--d,0s)}
+.m-menu ul::before{content:"";position:absolute;left:8px;right:8px;top:0;height:40px;border-radius:8px;background:color-mix(in srgb,var(--ink,#232323) 8%,transparent);opacity:0;translate:0 var(--y,8px);transition:opacity .15s}
+.m-menu ul.is-on::before{opacity:1;transition:opacity .15s,translate .55s var(--spring)}
 .m-menu a{display:flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;color:var(--ink,#232323);text-decoration:none}
-.m-menu a:hover{background:color-mix(in srgb,var(--ink,#232323) 6%,transparent)}
-@media (prefers-reduced-motion:reduce){.m-menu ul,.m-menu svg{transition:none}}
+@media (prefers-reduced-motion:reduce){.m-menu *,.m-menu ul::before{transition:none!important}.m-menu button:active{scale:none}}
 </style>
 <div class="m-menu">
 <button type="button" aria-expanded="false">Work <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6l6 -6"/></svg></button>
@@ -21,7 +35,12 @@
 </div>
 <script>
 document.querySelectorAll('.m-menu').forEach(function(m){
-  var b=m.querySelector('button');
+  var b=m.querySelector('button'),u=m.querySelector('ul');
+  /* The highlight slides to the link you point at or tab to. */
+  function show(e){var a=e.target.closest('a');if(a){u.style.setProperty('--y',a.parentNode.offsetTop+'px');u.offsetWidth;u.classList.add('is-on')}}
+  function hide(e){if(!u.contains(e.relatedTarget))u.classList.remove('is-on')}
+  u.addEventListener('pointerover',show);u.addEventListener('focusin',show);
+  u.addEventListener('pointerleave',hide);u.addEventListener('focusout',hide);
   function set(on){b.setAttribute('aria-expanded',String(on))}
   b.addEventListener('click',function(){set(b.getAttribute('aria-expanded')!=='true')});
   document.addEventListener('click',function(e){if(!m.contains(e.target)||e.target.closest('a'))set(false)});
@@ -31,7 +50,7 @@ document.querySelectorAll('.m-menu').forEach(function(m){
 
 </main>
 <script>
-document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-fade');s.style.transition='none';s.classList.add('is-waiting');s.offsetWidth;s.style.transition='';setTimeout(function(){s.classList.remove('is-waiting')},120)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-rise');s.classList.add('is-waiting');setTimeout(function(){s.classList.remove('is-waiting')},160)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
 
 new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
 </script></body></html>
