@@ -290,9 +290,6 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 @media (prefers-reduced-motion:no-preference){
  .avatar .av-f img{transform-origin:50% 100%;transform:translateX(calc(var(--px,0)*-5%)) scale(calc(1.12 + var(--ps,0)*.04));filter:drop-shadow(calc(var(--px,0)*-10px) 14px 16px rgba(0,0,0,.22))}
 }
-/* the points of the portrait: the same place and movement as the photo, with a quarter of room on each side */
-.avatar .av-c{position:absolute;left:-25%;top:-25%;width:150%;height:150%;pointer-events:none;transform-origin:50% 83.333%;transform:scale(1.12)}
-@media (prefers-reduced-motion:no-preference){.avatar .av-c{transform:translateX(calc(var(--px,0)*-3.333%)) scale(calc(1.12 + var(--ps,0)*.04))}}
 @media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:8px}.avatar{order:-1;width:148px}}
 /* work tabs: hidden on phones, where all ten cases show in one column */
 @media (max-width:640px){
@@ -805,4 +802,4 @@ const upd=()=>{raf=0;const h=innerHeight;
    w.style.setProperty('--l',l.toFixed(3));});});};
 const req2=()=>{if(!raf)raf=requestAnimationFrame(upd)};
 addEventListener('scroll',req2,{passive:true});addEventListener('resize',req2);upd()})();</script>
-<script src="js/rail.js" defer></script><script src="js/site-header.js"></script><script src="js/portrait.js" defer></script><script src="js/points.js" defer></script></body></html>
+<script src="js/rail.js" defer></script><script src="js/site-header.js"></script><script src="js/points.js" defer></script></body></html>
