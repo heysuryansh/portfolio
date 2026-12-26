@@ -77,6 +77,10 @@ for p in posts: p['min'] = max(1, round(len(strip(p['body']).split()) / 220)) if
 def meta(p): return f'<b>{SRC[p["src"]]}{p["src"]}</b><span>{E(p["topic"])}</span><time datetime="{p["date"]}">{when(p["date"])}</time>' + (f'<span>{p["min"]} min read</span>' if p['min'] else '<span>Preview</span>')
 # the picture from the post itself. Under it sits the source's icon, which shows if there is no picture or it cannot load
 def thumb(p): return f'<span class="th" aria-hidden="true">{SRC[p["src"]]}' + (f'<img src="{E(p["img"])}" alt="" width="480" height="360" loading="lazy" decoding="async" onerror="this.remove()">' if p['img'] else '') + '</span>'
+BACK = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12H3M3 12L11.5 3.5M3 12L11.5 20.5"/></svg>'
+def back(href, text): return f'<a class="b-back" href="{href}">{BACK}{text}</a>'
+# LinkedIn text has no pictures of its own, so its cover opens the post. A Medium preview shows the full cover
+def cover(p): return f'<figure class="cov cov-s"><img src="{p["img"]}" alt="" width="480" height="360" decoding="async"></figure>' if p['src'] == 'LinkedIn' and p['img'] else ''
 def row(p, base): return f'<li data-src="{p["src"]}" data-id="{p["id"]}"><a class="b-r" href="{base}{p["slug"]}.html">{thumb(p)}<span class="t">{E(p["title"], quote=False)}</span><span class="m">{meta(p)}</span><span class="go" aria-hidden="true">{NEXT}</span></a></li>'
 
 resume = (ROOT/'work/studio.html').read_text()
@@ -104,16 +108,16 @@ for f in out.glob('*.html'): f.unlink()
 for i, p in enumerate(posts):
     cta = f'Read it on {p["src"]}' if p['body'] else f'Read the full article on {p["src"]}'; btn = f'<a class="btn" href="{E(p["url"])}" rel="noopener">{cta} {ARROW}</a>'
     short = p['src'] == 'LinkedIn' and p['min'] < 3; more = [q for q in posts if q is not p and q['topic'] == p['topic']][:3]; more += [q for q in posts if q is not p and q not in more][:3 - len(more)]
-    body = f'<header class="bp-top"><p class="m">{meta(p)}</p><h1>{E(p["title"], quote=False)}</h1>' + (f'<p class="deck">{E(p["deck"], quote=False)}</p>' if p['deck'] else '') + btn + '</header>'
-    if p['body']: body += f'\n<article class="bp">{p["body"].replace("<p>", chr(60)+"p>") if not short else p["body"]}</article>\n<div class="bp-end"><p>First published on {p["src"]}. Comments are open there.</p>{btn}</div>'
-    else: body = body.replace('<header class="bp-top">', '<header class="bp-top bp-pre">') + '\n<p class="b-note">Medium shares only a preview of this one. The full article is there.</p>'
+    body = f'<header class="bp-top">{back("/blog/index.html", "All posts")}<p class="m">{meta(p)}</p><h1>{E(p["title"], quote=False)}</h1>' + (f'<p class="deck">{E(p["deck"], quote=False)}</p>' if p['deck'] else '') + btn + '</header>'
+    if p['body']: body += f'\n<article class="bp">{cover(p)}{p["body"].replace("<p>", chr(60)+"p>") if not short else p["body"]}</article>\n<div class="bp-end"><p>First published on {p["src"]}. Comments are open there.</p>{btn}</div>'
+    else: body = body.replace('<header class="bp-top">', '<header class="bp-top bp-pre">') + (f'\n<div class="bp bp-cov"><figure class="cov"><img src="{E(p["img"].replace("/max/640/", "/max/1200/"))}" alt="" decoding="async"></figure></div>' if p['img'] else '') + '\n<p class="b-note">Medium shares only a preview of this one. The full article is there.</p>'
     body += '\n<section class="b-more"><h2 class="b-h">More to read</h2><ul class="b-l">' + ''.join(row(q, '/blog/') for q in more) + '</ul></section>'
     body += '\n<script>/* a picture that cannot load leaves no hole */document.querySelectorAll(".bp img").forEach(function(i){function f(){i.closest("figure").hidden=true}i.addEventListener("error",f);if(i.complete&&!i.naturalWidth&&i.loading!=="lazy")f()})</script>'
     desc = (p['deck'] or strip(p['body']))[:155]
     (out/f'{p["slug"]}.html').write_text(page(p['title'], desc, crumb(('Blog', '/blog/index.html'), (p['title'], None)), body, f'<link rel="canonical" href="{E(p["url"])}">' if p['src'] == 'Medium' else ''))
 
 n = lambda s: sum(p['src'] == s for p in posts)
-body = f'''<header class="b-top"><h1>Blog</h1><p>Notes on design systems, AI and the things I collect. First published on Medium and LinkedIn.</p></header>
+body = f'''<header class="b-top">{back("/", "Home")}<h1>Blog</h1><p>Notes on design systems, AI and the things I collect. First published on Medium and LinkedIn.</p></header>
 <div class="b-f" role="group" aria-label="Filter by source"><button type="button" aria-pressed="true" data-f="">All<sup>{len(posts)}</sup></button><button type="button" aria-pressed="false" data-f="Medium">Medium<sup>{n("Medium")}</sup></button><button type="button" aria-pressed="false" data-f="LinkedIn">LinkedIn<sup>{n("LinkedIn")}</sup></button></div>
 <ul class="b-l" id="posts" style="margin-bottom:clamp(56px,7vw,104px)">
 ''' + '\n'.join(row(p, '/blog/') for p in posts) + '''
