@@ -241,6 +241,9 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 </style><style>
 /* platform line under each work card, and the review rubric section */
 </style><style>
+/* where the point objects sit */
+.pts-in{display:block}.ab-l{display:flex;flex-direction:column}.ab-l .pts-in{flex:none;height:min(38vw,520px)}#contact{position:relative}#contact .pts-in{position:absolute;right:12%;top:0;bottom:0;width:min(34vw,520px);pointer-events:none}
+@media (max-width:760px){.ab-l .pts-in{height:0}#contact .pts-in{right:0;top:-40px;bottom:auto;width:46vw;height:190px}}
 /* final pass: hero, filler card, type floor, readable reveal */
 .hero-kicker{margin:0 0 26px;font-size:var(--fs-body);font-weight:500;line-height:1.4;color:var(--ink)}
 .h1 .acc{color:var(--accent)}
@@ -642,7 +645,7 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 </div>
 </div></section><section id="about" class="wrap block">
 <div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px">
-<h2 class="h3 wr">About</h2>
+<div class="ab-l"><h2 class="h3 wr">About</h2><i class="pts-in" data-points="pencil"></i></div>
 <div>
 <div class="lg">
 <p class="p sx">I'm a Product Designer at Raven, where we build AI products for manufacturing, and I work as a visual designer and design engineer. I craft the experience of those products, from how they work to how they look and feel, so they are usable and intuitive. I build the design system behind them in React and run QA before release, so the design and the shipped screen stay one thing.</p>
@@ -658,7 +661,7 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 </div>
 </div>
 </section>
-<section id="contact" class="wrap block">
+<section id="contact" class="wrap block"><i class="pts-in" data-points="plane"></i>
 <h2 class="h3 wr" style="margin-bottom:36px">Let's talk</h2>
 <p class="cline sx">I'm a Senior Visual Designer and Design Engineer. Email me, or message me on LinkedIn.</p>
 <div class="cbtns"><a class="btn btn-solid" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="btn btn-line" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a><a class="btn btn-line" href="/resume.html">Resume</a></div>
@@ -757,4 +760,4 @@ const upd=()=>{raf=0;const h=innerHeight;
    w.style.setProperty('--l',l.toFixed(3));});});};
 const req2=()=>{if(!raf)raf=requestAnimationFrame(upd)};
 addEventListener('scroll',req2,{passive:true});addEventListener('resize',req2);upd()})();</script>
-<script src="js/rail.js" defer></script><script src="js/site-header.js"></script></body></html>
+<script src="js/rail.js" defer></script><script src="js/site-header.js"></script><script src="js/points.js" data-shape="brush" data-at=".avatar" defer></script></body></html>
