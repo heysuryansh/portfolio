@@ -131,7 +131,7 @@ body = f'''<header class="b-top"><h1>Blog</h1><p>Notes on design systems, AI and
   }).catch(function(){});
 })();
 </script>'''
-(out/'index.html').write_text(page('Blog', 'Notes on design systems, AI and collecting, from Medium and LinkedIn.', crumb(('Blog', None)), body, shape='<script src="../js/points.js" data-shape="quote" defer></script>'))
+(out/'index.html').write_text(page('Blog', 'Notes on design systems, AI and collecting, from Medium and LinkedIn.', crumb(('Blog', None)), body, shape='<script src="../js/points.js" data-shape="quote" data-scale=".8" data-soft=".6" data-alpha=".6" defer></script>'))
 
 sec = '<!-- blog: made by tools/blog.py -->\n<section id="blog" class="wrap block"><div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><h2 class="h3 wr">Blog</h2>\n<div><p class="b-in">Notes on design systems, AI and the things I collect.</p><a class="btn btn-solid" href="/blog/index.html">See all posts</a></div></div></section>\n<!-- /blog -->\n'
 for f, end in (('index.html', '<section id="contact"'), ('work/index.html', '</main>')):
