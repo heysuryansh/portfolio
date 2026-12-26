@@ -1,6 +1,6 @@
 /* Points: one object per page, made of a few thousand points that you can push with the pointer.
-   <script src="js/points.js" data-shape="pin" data-tint="#7cf5b2" defer></script>
-     data-shape  pin, mic, bulb, door, helmet, page, cubes, clap, coin, quote, plane, pencil, lost
+   <script src="js/points.js" data-shape="quote" defer></script>
+     data-shape  quote, plane, pencil, lost
      data-at     what it sits beside (default: the page's h1); data-tint, data-tint-dark: its second colour
    More than one on a page: add <i data-points="plane"></i> where it should go. data-scale=".8" draws it at 80%. data-soft=".6" makes it lighter and slower. data-alpha=".6" only makes it lighter.
    Every point is pulled to its place by a spring and pushed by the pointer, so the object breaks and heals.
@@ -17,20 +17,12 @@ function ease(v){v=v<0?0:v>1?1:v;return v*v*(3-2*v)}
 /* ---------- shapes: flat drawings on a 200 x 200 sheet, cut out and given thickness ---------- */
 function P(d){return new Path2D(d)}
 var DRAW={
- pin:function(g){g.fill(P('M100 188C70 146 40 116 40 78A60 60 0 0 1 160 78C160 116 130 146 100 188ZM100 104A27 27 0 1 0 100 50A27 27 0 0 0 100 104Z'),'evenodd')},
- mic:function(g){g.beginPath();g.roundRect(70,14,60,104,30);g.fill();g.lineWidth=13;g.lineCap='round';g.stroke(P('M46 88A54 54 0 0 0 154 88M100 142V180M68 182H132'));g.globalCompositeOperation='destination-out';g.lineWidth=6;g.stroke(P('M84 46H116M84 64H116M84 82H116'))},
- bulb:function(g){g.fill(P('M100 14C62 14 36 42 36 76C36 104 54 116 64 136H136C146 116 164 104 164 76C164 42 138 14 100 14Z'));g.beginPath();g.roundRect(68,146,64,14,6);g.roundRect(76,168,48,14,7);g.fill();g.globalCompositeOperation='destination-out';g.lineWidth=7;g.lineCap=g.lineJoin='round';g.stroke(P('M82 130V94L70 78M118 130V94L130 78M82 94H118'))},
- door:function(g){g.lineWidth=12;g.lineJoin='round';g.stroke(P('M46 184V18H154V184'));g.fill(P('M60 30L124 50V196L60 184Z'));g.stroke(P('M22 184H46M154 184H178'));g.globalCompositeOperation='destination-out';g.beginPath();g.arc(108,120,7,0,TAU);g.fill()},
- helmet:function(g){g.fill(P('M34 132C34 84 60 48 100 48C140 48 166 84 166 132Z'));g.beginPath();g.roundRect(14,140,172,20,10);g.fill();g.beginPath();g.roundRect(84,32,32,72,10);g.fill();g.globalCompositeOperation='destination-out';g.lineWidth=6;g.lineCap='round';g.stroke(P('M78 52V104M122 52V104M58 72V112M142 72V112'))},
- page:function(g){g.fill(P('M44 14H122L160 52V186H44Z'));g.globalCompositeOperation='destination-out';g.lineWidth=8;g.lineCap='round';g.lineJoin='round';g.stroke(P('M122 14V52H160M66 84H138M66 108H138M66 132H112'));g.globalCompositeOperation='source-over';g.beginPath();g.arc(142,150,34,0,TAU);g.globalCompositeOperation='destination-out';g.fill();g.globalCompositeOperation='source-over';g.lineWidth=10;g.beginPath();g.arc(140,148,22,0,TAU);g.stroke();g.stroke(P('M157 165L180 188'))},
- clap:function(g){g.beginPath();g.roundRect(22,84,156,100,14);g.fill();g.save();g.translate(24,78);g.rotate(-.24);g.beginPath();g.roundRect(0,-30,158,30,8);g.fill();g.globalCompositeOperation='destination-out';g.lineWidth=11;g.stroke(P('M34 -36L18 6M74 -36L58 6M114 -36L98 6M154 -36L138 6'));g.restore();g.globalCompositeOperation='destination-out';g.lineJoin='round';g.lineWidth=6;g.fill(P('M84 110L128 134L84 158Z'));g.stroke(P('M84 110L128 134L84 158Z'))},
- coin:function(g){g.beginPath();g.arc(100,100,50,0,TAU);g.fill();g.globalCompositeOperation='destination-out';g.lineWidth=5;g.beginPath();g.arc(100,100,39,0,TAU);g.stroke();g.fill(P('M100 74L107 92L126 93L111 105L116 124L100 113L84 124L89 105L74 93L93 92Z'));g.globalCompositeOperation='source-over';g.lineWidth=12;g.lineCap=g.lineJoin='round';g.stroke(P('M16 52V34A18 18 0 0 1 34 16H52M148 16H166A18 18 0 0 1 184 34V52M184 148V166A18 18 0 0 1 166 184H148M52 184H34A18 18 0 0 1 16 166V148'))},
  quote:function(g){var q='M88 44C52 54 26 84 26 124C26 146 40 160 58 160C76 160 90 147 90 130C90 113 78 101 62 101C64 82 76 68 94 60Z';g.fill(P(q));g.translate(86,0);g.fill(P(q))},
  plane:function(g){g.lineJoin='round';g.fill(P('M12 92L188 18L132 182L92 122Z'));g.globalCompositeOperation='destination-out';g.lineWidth=6;g.stroke(P('M188 18L92 122'))},
  pencil:function(g){g.translate(100,100);g.rotate(.7);g.beginPath();g.roundRect(-20,-92,40,26,8);g.fill();g.fillRect(-20,-60,40,96);g.fill(P('M-20 42H20L0 92Z'));g.globalCompositeOperation='destination-out';g.lineWidth=4;g.stroke(P('M-7 -60V36M7 -60V36'))},
  lost:function(g){g.font='700 104px "Red Hat Text",Figtree,system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('404',100,104)}
 };
-var DEPTH={quote:.13,pin:.16,mic:.16,helmet:.2,coin:.07,plane:.05,page:.06,door:.07,clap:.1,pencil:.12,lost:.12,bulb:.17};
+var DEPTH={quote:.13,plane:.05,pencil:.12,lost:.12};
 function cut(name){
   var c=document.createElement('canvas'),S=200;c.width=c.height=S;var g=c.getContext('2d',{willReadFrequently:true});DRAW[name](g);
   var a=g.getImageData(0,0,S,S).data,inn=[],edge=[],x,y;
@@ -39,7 +31,6 @@ function cut(name){
   return{inn:inn,edge:edge};
 }
 function solid(name,n){
-  if(name==='cubes')return cubes(n);
   var c=cut(name),o=new Float32Array(n*3),d=DEPTH[name]||.1,i,l,j,z;
   for(i=0;i<n;i++){
     var rim=i%20<9;l=rim?c.edge:c.inn;j=(Math.random()*l.length/2|0)*2;
@@ -48,17 +39,6 @@ function solid(name,n){
   }
   return o;
 }
-/* eight parts that make one block */
-function cubes(n){
-  var o=new Float32Array(n*3),h=.27,i,k;
-  for(i=0;i<n;i++){
-    var p=[rnd(-h,h),rnd(-h,h),rnd(-h,h)],q=i%8,ax=Math.random()*3|0,s=Math.random()<.5?-h:h;p[ax]=s;
-    if(i%5<3){var b=(ax+1+(Math.random()*2|0))%3;p[b]=Math.random()<.5?-h:h}
-    for(k=0;k<3;k++)o[i*3+k]=p[k]+((q>>k)&1?.36:-.36);
-  }
-  return o;
-}
-
 /* ---------- drawing ---------- */
 var VS='attribute vec3 p;attribute float s;uniform vec2 c,u;uniform float z;varying float l;varying vec2 q;void main(){float f=3.2/(3.2-p.z);vec2 a=p.xy*f;gl_Position=vec4(c+a*u,0.,1.);q=gl_Position.xy*.5+.5;l=clamp(.5+.42*(p.y*.6-p.x)+p.z*.5+(s-.5)*.35,0.,1.);gl_PointSize=z*f*(.62+s*.9);}';
 var FS='precision mediump float;varying float l;varying vec2 q;uniform vec3 h,t;uniform float a;uniform vec4 w[4];void main(){vec2 d=gl_PointCoord-.5;float k=smoothstep(.5,.34,length(d));float o=k*a*mix(.45,1.,l);for(int i=0;i<4;i++){vec4 e=w[i];if(q.x>e.x&&q.x<e.z&&q.y>e.y&&q.y<e.w)o*=.3;}gl_FragColor=vec4(mix(t,h,l)*o,o);}';

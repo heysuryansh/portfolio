@@ -16,7 +16,7 @@ h1,.b-h,.bp h2,.bp h3{font-family:'Red Hat Text',Figtree,system-ui,sans-serif;fo
 .b-r .m{grid-column:1;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;color:var(--mut);font-size:var(--fs-small);line-height:1.5;font-weight:400}.b-r .m b{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-weight:500}
 .b-r .go{grid-column:2;grid-row:1/3;width:44px;height:44px;display:grid;place-items:center;border-radius:var(--r-button);background:color-mix(in srgb,var(--ink) 8%,transparent)}.b-r .go svg{width:18px;height:18px}
 .src{width:16px;height:16px;flex:none}
-@media (prefers-reduced-motion:no-preference){.b-r .t,.b-r .m{transition:transform .35s cubic-bezier(.16,1,.3,1)}.b-r .go{transition:background .2s,color .2s,transform .35s cubic-bezier(.16,1,.3,1)}.b-r:hover :is(.t,.m){transform:translateX(14px)}.b-r:hover .go{transform:translateX(6px)}}
+@media (prefers-reduced-motion:no-preference){.b-r .t,.b-r .m{transition:transform .35s var(--spring-calm)}.b-r .go{transition:background .2s,color .2s,transform .35s var(--spring-calm)}.b-r:hover :is(.t,.m){transform:translateX(14px)}.b-r:hover .go{transform:translateX(6px)}}
 .b-r:hover .go{background:var(--ink);color:var(--bg)}
 /* reading page */
 .bp-top{padding:clamp(48px,7vw,104px) 0 clamp(28px,3.4vw,48px);border-bottom:1px solid var(--line)}.bp-top h1{margin:14px 0 0;max-width:19ch;font-size:var(--t-heading);line-height:1.04}.bp-top .deck{margin:22px 0 0;max-width:44ch;font-size:var(--t-deck);line-height:1.4;font-weight:400}

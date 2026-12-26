@@ -206,7 +206,7 @@
 .cv .coin{position:absolute;left:50%;top:40%;width:42%;aspect-ratio:1;transform:translate(-50%,-50%);
   border-radius:50%;background:radial-gradient(40% 40% at 38% 32%,#d8d2c2,#8d8678 70%,#6d6758)}
 .cv .ret{position:absolute;left:50%;top:40%;width:54%;aspect-ratio:1;transform:translate(-50%,-50%);
-  transition:transform .52s cubic-bezier(.34,1.42,.64,1),opacity .34s ease-out}
+  transition:transform .52s var(--spring-settle),opacity .34s ease-out}
 .cv .ret s{position:absolute;width:22%;height:22%;border:.35cqw solid #fff;text-decoration:none}
 .cv .ret s:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
 .cv .ret s:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}

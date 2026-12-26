@@ -99,13 +99,13 @@ img { max-width: 100%; }
 .buddy{display:inline-block;width:.74em;height:.74em;margin-left:.16em;vertical-align:-.02em;position:relative;transform:rotate(6deg);transition:transform .5s var(--ease-out)}
 .buddy svg{display:block;width:100%;height:100%;overflow:visible}
 .h1:hover .buddy{transform:rotate(-4deg) scale(1.06)}
-.buddy .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite,dart 5.6s cubic-bezier(.3,0,.1,1) infinite}
+.buddy .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite,dart 5.6s var(--spring-calm) infinite}
 @keyframes blink{0%,14%,18%,50%,54%,56%,60%,86%,90%,100%{transform:none}16%,52%,58%,88%{transform:scaleY(.08)}}
 @keyframes dart{0%,8%,100%{translate:0 0}12%,26%{translate:-8px 0}30%,44%{translate:8px -2px}48%,60%{translate:0 6px}64%,76%{translate:-7px -3px}80%,93%{translate:8px 3px}}
 .buddy .brow{transform-box:fill-box;transform-origin:center;animation:brow 7s infinite}
 @keyframes brow{0%,60%,72%,100%{transform:none}64%,68%{transform:translateY(-3px) rotate(-6deg)}}
 .buddy .pup{transition:transform .25s ease-out}
-.buddy.idle .pup{animation:look 5.6s cubic-bezier(.3,0,.1,1) infinite}
+.buddy.idle .pup{animation:look 5.6s var(--spring-calm) infinite}
 @keyframes look{0%,8%,100%{transform:none}11%,26%{transform:translate(-7px,0)}29%,44%{transform:translate(6px,-3.5px)}47%,60%{transform:translate(0,7px)}63%,76%{transform:translate(-5px,-5px)}79%,93%{transform:translate(6.5px,2.5px)}}
 @media (prefers-reduced-motion:reduce){.buddy .eyes,.buddy .brow,.buddy.idle .pup{animation:none}}
 /* moving strip under the hero */
@@ -368,7 +368,7 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 .print-f img{box-shadow:0 0 0 2px #fffdf8,0 0 0 3px rgba(60,50,40,.35),-1px -2px 3px 1px rgba(60,50,40,.35)}
 .print-f::after{content:"";position:absolute;inset:calc(-1*var(--b));background:radial-gradient(circle at var(--fx,24%) var(--fy,10%),rgba(255,240,214,.5),rgba(255,240,214,.12) 26%,transparent 44%),radial-gradient(ellipse 88% 105% at var(--fx,24%) var(--fy,10%),transparent 22%,rgba(12,9,6,.2) 60%,rgba(12,9,6,.56))}
 /* ink soak: drops spread and join until the picture is whole */
-.print-f img.soak{animation:soak 1.5s cubic-bezier(.3,.6,.4,1);--k:#000 84%,transparent;-webkit-mask-image:var(--ink-m);mask-image:var(--ink-m);--ink-m:radial-gradient(ellipse var(--soak) var(--soak) at 50% 50%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.8) calc(var(--soak)*.7) at 33% 41%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.7) calc(var(--soak)*.85) at 67% 61%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.65) calc(var(--soak)*.75) at 61% 29%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.75) calc(var(--soak)*.65) at 39% 73%,var(--k))}
+.print-f img.soak{animation:soak 1.5s var(--spring-calm);--k:#000 84%,transparent;-webkit-mask-image:var(--ink-m);mask-image:var(--ink-m);--ink-m:radial-gradient(ellipse var(--soak) var(--soak) at 50% 50%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.8) calc(var(--soak)*.7) at 33% 41%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.7) calc(var(--soak)*.85) at 67% 61%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.65) calc(var(--soak)*.75) at 61% 29%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.75) calc(var(--soak)*.65) at 39% 73%,var(--k))}
 @keyframes soak{from{--soak:1%}to{--soak:95%}}
 @media (prefers-reduced-motion:reduce){.print-f{transform:none;transition:none}.print-f img.soak{animation:none;-webkit-mask-image:none;mask-image:none}}
 .print:has(canvas)::before{opacity:0}
