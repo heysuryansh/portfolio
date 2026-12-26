@@ -1,5 +1,15 @@
 /* Theme tokens. Light is the default; dark is opt-in and remembered. */
-:root{--fs-label:13px;--fs-small:14px;--fs-body:16px;--fs-lead:18px;--r-xs:4px;--r-s:8px;--r-m:14px;--r-pill:999px;
+:root{
+  /* type: the design system's scale. Fluid sizes grow with the window between two limits. */
+  --t-display:clamp(40px,6.2vw,104px);--t-heading:clamp(36px,15.58px + 4.08vw,94px);--t-statement:clamp(24px,2.4vw,34px);--t-card:clamp(24px,2.1vw,34px);
+  --t-deck:clamp(19px,1.75vw,26px);--t-lead:clamp(18px,1.6vw,22px);--t-intro:clamp(18px,17.3px + .14vw,20px);
+  --fs-tag:12px;
+  /* colours that are the same in both themes */
+  --sky:#60c8ed;--sky-deep:#3a9fc6;--sky-tint:#e8f3fa;--on-sky:#222222;
+  /* movement */
+  --ease-out:cubic-bezier(.2,.7,.2,1);--ease-soft:cubic-bezier(.16,1,.3,1);
+  --ink-hover:#383838;--marker:#1d4ed8;
+  --fs-label:13px;--fs-small:14px;--fs-body:16px;--fs-lead:18px;--r-xs:4px;--r-s:8px;--r-m:14px;--r-pill:999px;
   --bg:#F8F8F8; --surface:#ffffff; --ink:#222222; --mut:#6b6b6b;
   --line:#dedede; --dot:#a7a7a7; --accent:#137099; --band:#141414;
   --hair:rgba(34,34,34,.2); --onBand:#f8f8f8;
@@ -10,21 +20,26 @@ html[data-theme="dark"]{
   --bg:#0F0F0F; --surface:#191919; --ink:#EDEDED; --mut:#9a9a9a;
   --line:#2C2C2C; --dot:#3a3a3a; --accent:#60C8ED; --band:#1C1C1C;
   --hair:rgba(237,237,237,.22); --onBand:#f0f0f0;
-  --ink2:#C4C4C4; --dim:#8f8f8f;
+  --ink2:#C4C4C4; --dim:#8f8f8f; --ink-hover:#cfcfcf; --marker:#8fb4ff;
   --vzbg:#1E1E1E; --vztile:#4A4A4A; --vza:#6E9BFF;
   color-scheme:dark;
 }
 html{color-scheme:light}
+@media (max-width:640px){:root{--t-display:clamp(40px,11vw,64px)}}
+/* Icons: Iconoir (iconoir.com, MIT), drawn in the text colour and a little heavier beside words */
+.ico{flex:none;display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;stroke-width:2}
+/* A dark section inside either theme: the same names, with their dark values */
+.on-band{--bg:var(--band);--surface:#191919;--ink:#ededed;--ink2:#c4c4c4;--mut:#9a9a9a;--line:#2c2c2c;--dot:#3a3a3a;--hair:rgba(237,237,237,.22);--marker:#8fb4ff;background:var(--band);color:var(--ink)}
 /* Embedded demos are light documents; matching their scheme keeps the iframe see-through in dark mode. */
 html[data-theme="dark"] iframe{color-scheme:light}
 
 /* theme switch */
 .tsw{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;
- border:.5px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);
+ border:.5px solid var(--ink);border-radius:var(--r-pill);background:transparent;color:var(--ink);
  cursor:pointer;padding:0;flex:none;transition:background .3s,color .3s,border-color .3s}
 .tsw:hover{background:var(--ink);color:var(--bg)}
 .tsw:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.tsw svg{width:17px;height:17px;display:block}
+.tsw svg{width:20px;height:20px;display:block}
 .tsw .moon{display:none}
 html[data-theme="dark"] .tsw .sun{display:none}
 html[data-theme="dark"] .tsw .moon{display:block}
@@ -33,7 +48,7 @@ html[data-theme="dark"] .tsw .moon{display:block}
 /* profile links in the header */
 .socs{display:flex;gap:8px;align-items:center}
 .soc{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;flex:none;
- border:.5px solid var(--ink);border-radius:999px;color:var(--ink);text-decoration:none;
+ border:.5px solid var(--ink);border-radius:var(--r-pill);color:var(--ink);text-decoration:none;
  line-height:1;transition:background .3s,color .3s,border-color .3s}
 .soc svg{width:17px;height:17px;display:block}
 .soc:hover{background:var(--ink);color:var(--bg)}
@@ -45,12 +60,12 @@ html[data-theme="dark"] .tsw .moon{display:block}
 @media (hover:hover){
  .soc[data-tip]::after,.tsw[data-tip]::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;
   transform:translateX(-50%) translateY(-4px);background:var(--ink);color:var(--bg);
-  font:500 12px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.01em;padding:8px 10px;border-radius:8px;
-  white-space:nowrap;opacity:0;pointer-events:none;z-index:80;transition:opacity .2s ease-out,transform .25s cubic-bezier(.2,.7,.2,1)}
+  font:500 var(--fs-tag)/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.01em;padding:8px 10px;border-radius:var(--r-s);
+  white-space:nowrap;opacity:0;pointer-events:none;z-index:80;transition:opacity .2s ease-out,transform .25s var(--ease-out)}
  .soc[data-tip]::before,.tsw[data-tip]::before{content:"";position:absolute;top:calc(100% + 6px);left:50%;
   width:8px;height:8px;background:var(--ink);border-radius:2px;
   transform:translateX(-50%) translateY(-4px) rotate(45deg);opacity:0;pointer-events:none;z-index:80;
-  transition:opacity .2s ease-out,transform .25s cubic-bezier(.2,.7,.2,1)}
+  transition:opacity .2s ease-out,transform .25s var(--ease-out)}
  .soc[data-tip]:hover::after,.tsw[data-tip]:hover::after,
  .soc[data-tip]:focus-visible::after,.tsw[data-tip]:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
  .soc[data-tip]:hover::before,.tsw[data-tip]:hover::before,

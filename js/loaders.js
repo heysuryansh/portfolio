@@ -42,7 +42,7 @@ var DRAW={
 
 /* One animation loop for every loader on the page; hidden or off-screen loaders are not drawn. */
 var live=[],raf=0;
-function paint(L,now){var x=L.x;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,L.c.width,L.c.height);x.setTransform(L.dpr*L.s,0,0,L.dpr*L.s,L.dpr*L.ox,L.dpr*L.oy);RSF=L.rf;INK=L.inv?237:34;DRAW[L.kind](x,(now-L.t0)/1000)}
+function paint(L,now){var x=L.x;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,L.c.width,L.c.height);x.setTransform(L.dpr*L.s,0,0,L.dpr*L.s,L.dpr*L.ox,L.dpr*L.oy);RSF=L.rf;INK=L.inv?237:34;DRAW[L.kind](x,Math.max(0,now-L.t0)/1000)}
 function kick(){if(!RM&&!raf)raf=requestAnimationFrame(tick)}
 function tick(now){raf=0;var any=false;live=live.filter(function(L){return L.c.isConnected});live.forEach(function(L){if(L.vis&&!document.hidden){paint(L,now);any=true}});if(any)kick()}
 document.addEventListener('visibilitychange',kick);
@@ -77,7 +77,7 @@ function firstVisit(){
 
 /* 02 Connecting: case to case, only if the next page takes over 300ms */
 function caseToCase(){
-  var NAMES={'raven-design-system':'Raven Design System','near-miss-reporting':'Near-miss reporting','raven-copilot':'Raven Copilot','studio':'Studio','flexcloud':'FlexCloud','design-inspire':'Design Inspire','valuater':'Valuater','bhumicheck':'BhūmiCheck'};
+  var NAMES={'coolcom-design-system':'Coolcom','raven-design-system':'Raven Design System','near-miss-reporting':'Near-miss reporting','raven-copilot':'Raven Copilot','studio':'Studio','flexcloud':'FlexCloud','design-inspire':'Design Inspire','valuater':'Valuater','bhumicheck':'BhūmiCheck','ess':'ESS'};
   document.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a.nx,a.nc-btn');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
     var key=(a.getAttribute('href')||'').replace(/[?#].*/,'').replace(/\.html$/,'').split('/').pop();if(!NAMES[key])return;
@@ -128,7 +128,7 @@ function resumeDownload(){
 
 /* 07 Searching: the 404 page, above the heading */
 function notFound(){var tag=document.querySelector('main .tag');if(!tag||!/404/.test(tag.textContent))return;style();
-  var h=document.createElement('div');h.className='dl-404';tag.parentNode.insertBefore(h,tag);var w=innerWidth<500?160:200;mount(h,'search',w,Math.round(w*.6))}
+  var h=document.createElement('div');h.className='dl-404';tag.parentNode.insertBefore(h,tag);var w=innerWidth<500?160:200;mount(h,'search',w,Math.round(w*.6),document.documentElement.getAttribute('data-theme')==='dark')}
 
 /* 08 Syncing, ended by 09: a chip while the network is offline */
 function netChip(){var chip=null,L=null,txt=null,tm=0;

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="kit.css"><script src="../coolcom.js"></script><meta charset="utf-8"><title>Choice</title></head>
+<body>
+<div class="cc-pad" id="root">
+<div class="cc-form"><fieldset class="cc-choices">
+<legend>What is it about?</legend>
+<label class="cc-choice"><input type="radio" name="about" value="job" checked> A job</label>
+<label class="cc-choice"><input type="radio" name="about" value="project"> A project</label>
+<label class="cc-choice"><input type="radio" name="about" value="hello"> Just saying hello</label>
+</fieldset><label class="cc-choice"><input type="checkbox" name="copy" checked> Send me a copy</label></div>
+</div>
+<script>
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;if(a.getAttribute('href').slice(0,4)==='http'){a.target='_blank';a.rel='noopener'}else e.preventDefault()});</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="kit.css"><script src="../coolcom.js"></script><meta charset="utf-8"><title>TextLink</title></head>
+<body>
+<div class="cc-pad" id="root">
+<div class="cc-row" style="gap:28px">
+<a class="cc-link" href="https://www.behance.net/">Behance</a>
+<a class="cc-link" href="https://github.com/">GitHub</a>
+<a class="cc-link" href="https://www.linkedin.com/">LinkedIn</a>
+</div>
+</div>
+<script>
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;if(a.getAttribute('href').slice(0,4)==='http'){a.target='_blank';a.rel='noopener'}else e.preventDefault()});</script>
+</body>
+</html>
