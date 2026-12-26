@@ -85,9 +85,9 @@ function Obj(o){
     if(o.slot){U=Math.min(r.width*.4,r.height*.4,230)*o.scale;cx=r.left+r.width/2;cy=r.top+r.height/2;x0=cx-U*1.7;x1=cx+U*1.7;y0=cy-U*1.6;y1=cy+U*1.6}
     else{
       var hd=document.querySelector('.sh-in'),e=hd&&hd.getBoundingClientRect(),right=e&&e.width?Math.min(e.right,vw-16):vw-24,small=vw<760;
-      U=small?Math.min(92,vw*.22):Math.min(210,Math.max(130,vw*.128));
+      U=(small?Math.min(92,vw*.22):Math.min(210,Math.max(130,vw*.128)))*o.scale;
       cx=right-U*1.12;cy=Math.max(r.top+r.height*.5,U*1.05+84-sy);
-      if(small){var b=room&&room.getBoundingClientRect();U=70;cx=b?b.left+U:right-U;cy=b?b.top+b.height/2:r.top-U*1.4}
+      if(small){var b=room&&room.getBoundingClientRect();U=70*o.scale;cx=b?b.left+U:right-U;cy=b?b.top+b.height/2:r.top-U*1.4}
       x0=cx-U*2;x1=cx+U*2;y0=cy-U*1.7;y1=cy+U*1.7;
     }
     x0=Math.max(0,x0);x1=Math.min(vw,x1);y0=Math.max(-sy,y0);
