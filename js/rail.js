@@ -12,7 +12,7 @@
       edges; each letter takes the colours of the section it is over.
    Hidden on small or touch screens. With reduced motion the names step, they do not fly. */
 (function(){
-  var SECTIONS=[['.hero-intro','Intro'],['#deep','In depth'],['#work','Work'],['#art','Art'],['#about','About'],['#contact','Contact']];
+  var SECTIONS=[['.hero-intro','Intro'],['#deep','In depth'],['#work','Work'],['#art','Art'],['#about','About'],['#blog','Blog'],['#contact','Contact']];
   var mq=window.matchMedia?matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)'):null;
   if(!mq||!mq.matches)return;
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
