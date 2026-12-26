@@ -94,7 +94,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans)
 [data-theme="dark"] .cc-switch .moon{display:block}
 
 /* Mark: the Coolcom C, or the whole name. It takes the text colour unless you ask for cyan. */
-.cc-mark{display:inline-block;height:1em;width:auto;font-size:40px;fill:currentColor;vertical-align:middle}
+.cc-mark{display:inline-block;height:1em;width:auto;max-width:100%;font-size:40px;fill:currentColor;vertical-align:middle}
 .cc-mark--cyan{color:var(--brand)}
 
 /* Form field */
