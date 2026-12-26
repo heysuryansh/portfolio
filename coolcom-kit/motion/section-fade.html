@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Section fades in, by Coolcom</title>
+<link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
+<style>body{display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:100%}</style></head>
+<body><main>
+<style>
+.m-fade{color:var(--ink,#232323);font:400 1rem/1.5 Figtree,system-ui,sans-serif;transition:opacity .5s ease-out,transform .62s cubic-bezier(.2,.7,.2,1)}
+.m-fade.is-waiting{opacity:0;transform:translateY(24px)}
+.m-fade h3{margin:0 0 6px;font:700 1.75rem/1.1 "Red Hat Text",Figtree,system-ui,sans-serif;letter-spacing:-.02em}
+.m-fade p{margin:0;max-width:30ch}
+@media (prefers-reduced-motion:reduce){.m-fade{transition:none}.m-fade.is-waiting{opacity:1;transform:none}}
+</style>
+<section class="m-fade"><h3>About</h3><p>I draw first, then I build what I drew.</p></section>
+<script>
+/* The section is hidden by the script, so it still shows if the script never runs. */
+document.querySelectorAll('.m-fade').forEach(function(s){
+  s.classList.add('is-waiting');
+  new IntersectionObserver(function(e,o){
+    if(e[0].isIntersecting){setTimeout(function(){s.classList.remove('is-waiting')},60);o.disconnect()}
+  }).observe(s);
+});
+</script>
+<button class="cc-btn cc-btn--soft" type="button" data-again style="margin-top:16px">Play again</button>
+</main>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-fade');s.style.transition='none';s.classList.add('is-waiting');s.offsetWidth;s.style.transition='';setTimeout(function(){s.classList.remove('is-waiting')},120)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script></body></html>

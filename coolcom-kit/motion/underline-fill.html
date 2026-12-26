@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Underline fills, by Coolcom</title>
+<link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
+<style>body{display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:100%}</style></head>
+<body><main>
+<style>
+.m-line{position:relative;display:inline-block;margin:0 24px 12px 0;color:var(--ink,#232323);font:500 1.25rem/1.5 Figtree,system-ui,sans-serif;text-decoration:none}
+.m-line::before{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:linear-gradient(to right,var(--ink,#232323) 45%,var(--hair,#bbb) 55%) 100% 50%/220% 100%;transition:background-position .3s ease-out}
+.m-line:is(:hover,:focus-visible)::before{background-position:0 50%}
+@media (prefers-reduced-motion:reduce){.m-line::before{transition:none}}
+</style>
+<div>
+<a class="m-line" href="#behance">Behance</a>
+<a class="m-line" href="#github">GitHub</a>
+<a class="m-line" href="#linkedin">LinkedIn</a>
+</div>
+
+</main>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-fade');s.style.transition='none';s.classList.add('is-waiting');s.offsetWidth;s.style.transition='';setTimeout(function(){s.classList.remove('is-waiting')},120)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script></body></html>

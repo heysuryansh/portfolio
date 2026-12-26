@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Face turns, by Coolcom</title>
+<link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
+<style>body{display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}main{max-width:100%}</style></head>
+<body><main>
+<style>
+.m-face{width:120px;height:120px;transform:rotate(6deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.m-face:hover{transform:rotate(-4deg) scale(1.06)}
+.m-face svg{display:block;width:100%;height:100%;overflow:visible}
+.m-face .pup{transition:transform .25s ease-out}
+.m-face .eyes{transform-box:fill-box;transform-origin:center;animation:m-blink 5s infinite}
+@keyframes m-blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@media (prefers-reduced-motion:reduce){.m-face,.m-face .pup{transition:none}.m-face:hover{transform:rotate(6deg)}.m-face .eyes{animation:none}}
+</style>
+<div class="m-face" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="10" width="88" height="88" rx="28" fill="#1798B4"/><rect x="8" y="4" width="88" height="88" rx="28" fill="#1FCBF0"/><g class="eyes"><ellipse cx="38" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><ellipse cx="68" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><g class="pup"><circle cx="38" cy="42" r="6.5" fill="#232323"/><circle cx="68" cy="42" r="6.5" fill="#232323"/></g></g><path d="M60 24 Q68 20 77 24" fill="none" stroke="#232323" stroke-width="3" stroke-linecap="round"/><path d="M44 70 Q53 75 63 68" fill="none" stroke="#232323" stroke-width="3.2" stroke-linecap="round"/></svg></div>
+<script>
+document.querySelectorAll('.m-face').forEach(function(f){
+  var p=f.querySelector('.pup'),calm=matchMedia('(prefers-reduced-motion: reduce)');
+  addEventListener('pointermove',function(e){
+    if(calm.matches){p.style.transform='';return}
+    var r=f.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,d=Math.hypot(x,y)||1,k=Math.min(1,d/180)*6;
+    p.style.transform='translate('+x/d*k+'px,'+y/d*k+'px)';
+  },{passive:true});
+});
+</script>
+
+</main>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-fade');s.style.transition='none';s.classList.add('is-waiting');s.offsetWidth;s.style.transition='';setTimeout(function(){s.classList.remove('is-waiting')},120)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script></body></html>

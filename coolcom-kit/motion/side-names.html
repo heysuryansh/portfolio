@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Side names travel, by Coolcom</title>
+<link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
+<style>body{display:grid;place-items:center;min-height:100vh;padding:28px;box-sizing:border-box}main{width:100%}</style></head>
+<body><main>
+<div class="cc-names">
+<div class="cc-names-scroll" tabindex="0" role="region" aria-label="Scroll to see the names move">
+<section data-name="Maya"><h2 class="cc-heading" style="font-size:clamp(26px,7vw,44px)">Scroll<br>this box</h2></section>
+<section data-name="Work"><h2 class="cc-heading" style="font-size:clamp(26px,7vw,44px)">Work</h2></section>
+<section data-name="Drawings"><h2 class="cc-heading" style="font-size:clamp(26px,7vw,44px)">Drawings</h2></section>
+<section data-name="About"><h2 class="cc-heading" style="font-size:clamp(26px,7vw,44px)">About</h2></section>
+<section data-name="Contact"><h2 class="cc-heading" style="font-size:clamp(26px,7vw,44px)">Contact</h2></section>
+</div>
+</div>
+<script>Coolcom.names(document.querySelector('.cc-names'));</script>
+
+</main>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-fade');s.style.transition='none';s.classList.add('is-waiting');s.offsetWidth;s.style.transition='';setTimeout(function(){s.classList.remove('is-waiting')},120)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script></body></html>
