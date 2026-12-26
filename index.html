@@ -242,10 +242,10 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 /* platform line under each work card, and the review rubric section */
 </style><style>
 /* About intro as bullets */
-.ab-b{margin:0;padding:0 0 0 1.1em;list-style:disc}
-.ab-b li{margin:0 0 14px;padding-left:.25em;line-height:1.5}
+.ab-b{margin:0;padding:0;list-style:none}
+.ab-b li{display:flex;gap:.8em;margin:0 0 16px;line-height:1.5}
 .ab-b li:last-child{margin-bottom:0}
-.ab-b li::marker{color:var(--accent)}
+.ab-b .ico{width:1.3em;height:1.3em;margin-top:.1em;color:var(--accent);stroke-width:1.5}
 .b-in{margin:0 0 26px;max-width:26ch;font-size:var(--t-deck);line-height:1.4;font-weight:400}
 /* where the point objects sit */
 .pts-in{display:block}.ab-l{display:flex;flex-direction:column}.ab-l .pts-in{flex:none;height:min(38vw,520px)}#contact{position:relative}#contact .pts-in{position:absolute;right:12%;top:0;bottom:0;width:min(34vw,520px);pointer-events:none}
@@ -290,6 +290,9 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 @media (prefers-reduced-motion:no-preference){
  .avatar .av-f img{transform-origin:50% 100%;transform:translateX(calc(var(--px,0)*-5%)) scale(calc(1.12 + var(--ps,0)*.04));filter:drop-shadow(calc(var(--px,0)*-10px) 14px 16px rgba(0,0,0,.22))}
 }
+/* the points of the portrait: the same place and movement as the photo, with a quarter of room on each side */
+.avatar .av-c{position:absolute;left:-25%;top:-25%;width:150%;height:150%;pointer-events:none;transform-origin:50% 83.333%;transform:scale(1.12)}
+@media (prefers-reduced-motion:no-preference){.avatar .av-c{transform:translateX(calc(var(--px,0)*-3.333%)) scale(calc(1.12 + var(--ps,0)*.04))}}
 @media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:8px}.avatar{order:-1;width:148px}}
 /* work tabs: hidden on phones, where all ten cases show in one column */
 @media (max-width:640px){
@@ -678,15 +681,15 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 </div>
 </div></section><section id="about" class="wrap block">
 <div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px">
-<div class="ab-l"><h2 class="h3 wr">About</h2><i class="pts-in" data-points="pencil" data-scale=".8"></i></div>
+<div class="ab-l"><h2 class="h3 wr">About</h2><i class="pts-in" data-points="pencil" data-scale=".8" data-alpha=".6"></i></div>
 <div>
 <div class="lg">
-<ul class="ab-b">
-<li class="sx">Product Designer at Raven, where we build AI products for manufacturing. I work as a visual designer and design engineer.</li>
-<li class="sx">I craft how those products work, look and feel, so they are usable and intuitive.</li>
-<li class="sx">I build the design system behind them in React and run QA before release, so the design and the shipped screen stay one thing.</li>
-<li class="sx">I came from fine art and visual design, so type, colour, motion and detail come first.</li>
-<li class="sx">Lately I prototype and ship with AI-assisted development.</li>
+<ul class="ab-b" role="list">
+<li class="sx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.4V10L9 14V10L15 14V3.6C15 3.27 15.27 3 15.6 3H20.4C20.73 3 21 3.27 21 3.6V20.4C21 20.73 20.73 21 20.4 21H3.6C3.27 21 3 20.73 3 20.4Z"/><path d="M7 17.5H8M11.5 17.5H12.5M16 17.5H17"/></svg>Product Designer at Raven, where we build AI products for manufacturing. I work as a visual designer and design engineer.</li>
+<li class="sx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.67 11.41L15.77 17.12C15.71 17.31 15.56 17.45 15.37 17.51L3.69 20.98C3.23 21.12 2.8 20.68 2.95 20.22L6.74 8.84C6.8 8.68 6.92 8.54 7.09 8.48L12.47 6.26C12.7 6.17 12.95 6.22 13.12 6.39L17.53 10.79C17.69 10.95 17.75 11.19 17.67 11.41Z"/><path d="M3.3 20.6L9.66 14.24"/><path d="M17.79 11.06L20.62 8.23C21.4 7.45 21.4 6.18 20.62 5.4L18.5 3.28C17.72 2.5 16.45 2.5 15.67 3.28L12.84 6.11"/><path d="M11.78 12.12C11.2 11.53 10.25 11.53 9.66 12.12C9.07 12.7 9.07 13.65 9.66 14.24C10.25 14.82 11.2 14.82 11.78 14.24C12.37 13.65 12.37 12.7 11.78 12.12Z"/></svg>I craft how those products work, look and feel, so they are usable and intuitive.</li>
+<li class="sx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 20.4V14.6C14 14.27 14.27 14 14.6 14H20.4C20.73 14 21 14.27 21 14.6V20.4C21 20.73 20.73 21 20.4 21H14.6C14.27 21 14 20.73 14 20.4Z"/><path d="M3 20.4V14.6C3 14.27 3.27 14 3.6 14H9.4C9.73 14 10 14.27 10 14.6V20.4C10 20.73 9.73 21 9.4 21H3.6C3.27 21 3 20.73 3 20.4Z"/><path d="M14 9.4V3.6C14 3.27 14.27 3 14.6 3H20.4C20.73 3 21 3.27 21 3.6V9.4C21 9.73 20.73 10 20.4 10H14.6C14.27 10 14 9.73 14 9.4Z"/><path d="M3 9.4V3.6C3 3.27 3.27 3 3.6 3H9.4C9.73 3 10 3.27 10 3.6V9.4C10 9.73 9.73 10 9.4 10H3.6C3.27 10 3 9.73 3 9.4Z"/></svg>I build the design system behind them in React and run QA before release, so the design and the shipped screen stay one thing.</li>
+<li class="sx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.51 9.54C20.42 9.78 20.29 10 20.12 10.19C19.95 10.37 19.74 10.52 19.51 10.63C18.28 11.18 17.23 12.07 16.5 13.2C15.77 14.33 15.37 15.65 15.37 17C15.37 17.47 15.42 17.94 15.51 18.4C15.57 18.68 15.57 18.97 15.52 19.26C15.47 19.54 15.36 19.81 15.2 20.05C15.06 20.26 14.89 20.44 14.68 20.58C14.47 20.72 14.24 20.81 13.99 20.85C13.46 20.95 12.91 21 12.37 21C11.16 21 9.97 20.76 8.86 20.29C7.75 19.82 6.74 19.13 5.9 18.27C5.07 17.4 4.41 16.37 3.97 15.25C3.54 14.13 3.33 12.93 3.37 11.72C3.45 9.47 4.36 7.33 5.93 5.72C7.49 4.11 9.61 3.14 11.85 3H12.36C14.04 3 15.68 3.47 17.1 4.35C18.53 5.24 19.67 6.5 20.42 8C20.65 8.47 20.68 9.02 20.51 9.52V9.54Z"/><path d="M8 16.01L8.01 16"/><path d="M6 12.01L6.01 12"/><path d="M8 8.01L8.01 8"/><path d="M12 6.01L12.01 6"/><path d="M16 8.01L16.01 8"/></svg>I came from fine art and visual design, so type, colour, motion and detail come first.</li>
+<li class="sx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.06 10.4L14 17L10 17L7.94 10.4C7.35 8.52 7.72 6.47 8.94 4.92L11.53 1.61C11.77 1.3 12.23 1.3 12.47 1.61L15.06 4.92C16.28 6.47 16.65 8.52 16.06 10.4Z"/><path d="M10 20C10 22 12 23 12 23C12 23 14 22 14 20"/><path d="M8.5 12.5C5 15 7 19 7 19L10 17"/><path d="M15.93 12.5C19.43 15 17.43 19 17.43 19L14.43 17"/><path d="M12 11C10.9 11 10 10.1 10 9C10 7.9 10.9 7 12 7C13.1 7 14 7.9 14 9C14 10.1 13.1 11 12 11Z"/></svg>Lately I prototype and ship with AI-assisted development.</li>
 </ul>
 </div>
 <div style="margin-top:36px">
@@ -802,4 +805,4 @@ const upd=()=>{raf=0;const h=innerHeight;
    w.style.setProperty('--l',l.toFixed(3));});});};
 const req2=()=>{if(!raf)raf=requestAnimationFrame(upd)};
 addEventListener('scroll',req2,{passive:true});addEventListener('resize',req2);upd()})();</script>
-<script src="js/rail.js" defer></script><script src="js/site-header.js"></script><script src="js/points.js" data-shape="brush" data-at=".avatar" data-scale=".85" defer></script></body></html>
+<script src="js/rail.js" defer></script><script src="js/site-header.js"></script><script src="js/portrait.js" defer></script><script src="js/points.js" defer></script></body></html>
