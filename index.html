@@ -509,6 +509,10 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 .print{--h:clamp(630px,69vw,min(1140px,94vh));position:relative;width:100vw;margin-left:calc(50% - 50vw);height:var(--h);display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .print-f{--p:clamp(18px,3.1vw,52px);--b:clamp(8px,1.1vw,17px);padding:var(--p);background:#f3f1ec;border:var(--b) solid #17130f;outline:1px solid rgba(237,237,237,.16);pointer-events:none}
 .print-f img{display:block;width:auto;height:auto;max-width:calc(86vw - 2*(var(--p) + var(--b)));max-height:calc(var(--h)*.8 - 2*(var(--p) + var(--b)))}
+.print::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--lx,34%) var(--ly,26%),rgba(255,238,214,.3),rgba(255,238,214,.1) 26%,transparent 52%);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.print-f{position:relative;box-shadow:18px 34px 60px rgba(0,0,0,.6)}
+.print-f::after{content:"";position:absolute;inset:calc(-1*var(--b));background:radial-gradient(circle at var(--fx,26%) var(--fy,16%),rgba(255,240,218,.34),transparent 34%),radial-gradient(circle at var(--fx,26%) var(--fy,16%),transparent 22%,rgba(8,6,4,.62) 96%)}
+.print:has(canvas)::before{opacity:0}
 .print canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
 .print canvas.on{opacity:1}
 .print:has(canvas) .print-f{opacity:0}
@@ -521,8 +525,7 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 .print-tabs [aria-pressed="false"]:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .print-tabs [aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .print-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.print-tip{margin:8px 0 0;text-align:center;font-size:var(--fs-small);line-height:1.5;color:var(--mut);visibility:hidden}
-.print-w:has(canvas) .print-tip{visibility:visible}
+.print-tip{margin:8px 0 0;text-align:center;font-size:var(--fs-small);line-height:1.5;color:var(--mut)}
 .print-th{list-style:none;display:flex;gap:8px;width:fit-content;max-width:100%;margin:16px auto 0;padding:4px;overflow-x:auto;scrollbar-width:none}
 .print-th[hidden]{display:none}
 .print-th::-webkit-scrollbar{display:none}
@@ -608,7 +611,11 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
   });
   box.now={src:all()[0].dataset.src,ink:false,next:all()[1].dataset.src};
   if(!window.IntersectionObserver)return;
-  var flat=matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData);
+  var flat=c&&c.saveData;
+  /* the simple light, for when the 3D version cannot run */
+  function lamp(e){var r=box.firstElementChild.getBoundingClientRect(),b=box.getBoundingClientRect();if(box.querySelector('canvas'))return;box.style.setProperty('--lx',e.clientX-b.left+'px');box.style.setProperty('--ly',e.clientY-b.top+'px');box.style.setProperty('--fx',e.clientX-r.left+'px');box.style.setProperty('--fy',e.clientY-r.top+'px')}
+  box.addEventListener('pointermove',lamp);box.addEventListener('pointerdown',lamp);
+  box.addEventListener('pointerleave',function(){['--lx','--ly','--fx','--fy'].forEach(function(v){box.style.removeProperty(v)})});
   if(!matchMedia('(hover:hover)').matches)w.querySelector('.print-tip').textContent='Slide your finger to light the picture.';
   new IntersectionObserver(function(e,o){ /* the feed and the 3D version load only when the section is near */
     if(!e[0].isIntersecting)return;o.disconnect();posts();if(flat)return;
