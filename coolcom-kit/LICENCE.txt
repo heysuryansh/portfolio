@@ -25,4 +25,4 @@ SOFTWARE.
 What is not covered: the Coolcom name, the C mark and the blue face. Please bring your own mark.
 
 Icons: Iconoir (https://iconoir.com), MIT License, Copyright (c) 2021 Luca Burgio.
-Font: Inter Tight, SIL Open Font License 1.1 (https://openfontlicense.org).
+Fonts: Red Hat Text and Figtree, SIL Open Font License 1.1 (https://openfontlicense.org).

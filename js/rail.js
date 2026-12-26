@@ -12,7 +12,7 @@
       edges; each letter takes the colours of the section it is over.
    Hidden on small or touch screens. With reduced motion the names step, they do not fly. */
 (function(){
-  var SECTIONS=[['.hero-intro','Intro'],['#deep','In depth'],['#work','Work'],['#art','Art'],['#about','About'],['#contact','Contact']];
+  var SECTIONS=[['.hero-intro','Intro'],['#deep','In depth'],['#work','Work'],['#art','Art'],['#about','About'],['#blog','Blog'],['#contact','Contact']];
   var mq=window.matchMedia?matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)'):null;
   if(!mq||!mq.matches)return;
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -62,7 +62,7 @@
   var rulers=rail.querySelectorAll('.rl-ruler'),dark=document.querySelector('#art'),now=rail.querySelector('.rl-now'),pct=now.querySelector('b');
 
   /* names, one span per letter */
-  var BIG=30,SMALLPX=15,LINE=19,TOP=104,PAD=64,EDGE=30,MAXW=330,FF='"Inter Tight",system-ui,sans-serif',H=BIG,LS=0;
+  var BIG=30,SMALLPX=15,LINE=19,TOP=104,PAD=64,EDGE=30,MAXW=330,FF='Figtree,system-ui,sans-serif',H=BIG,LS=0;
   var pads=document.createElement('div');pads.className='rl-pads';pads.setAttribute('aria-hidden','true');var ph='<i class="rl-pt"></i><i class="rl-pb"></i>';pads.innerHTML='<div class="rl-skin">'+ph+'</div><div class="rl-skin rl-d">'+ph+'</div>';document.body.appendChild(pads);
   var padT=pads.querySelectorAll('.rl-pt'),padB=pads.querySelectorAll('.rl-pb');
   var skins=[].slice.call(rail.querySelectorAll('.rl-skin')).concat([].slice.call(pads.querySelectorAll('.rl-skin')));

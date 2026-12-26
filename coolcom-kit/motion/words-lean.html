@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Words lean as you scroll, by Coolcom</title>
+<script>
+/* #move: the visitor asked to see the movement even though their device asks for less of it */
+if(location.hash==='#move'){(function(){var q=/prefers-reduced-motion/,m=window.matchMedia;window.matchMedia=function(s){return q.test(s)?{matches:false,media:s,addEventListener:function(){},removeEventListener:function(){}}:m.call(window,s)};
+function free(){[].forEach.call(document.styleSheets,function(s){try{for(var i=s.cssRules.length-1;i>=0;i--){var r=s.cssRules[i];if(r.media&&/reduce\)/.test(r.media.mediaText)&&q.test(r.media.mediaText))s.deleteRule(i)}}catch(e){}})}
+document.addEventListener('DOMContentLoaded',free);addEventListener('load',free)})()}
+</script>
+<link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
+<style>body{display:grid;place-items:center;min-height:100vh;padding:28px;box-sizing:border-box}main{width:100%}</style></head>
+<body><main>
+<style>
+.m-lean{position:relative;height:360px;overflow:hidden;border-radius:14px;background:#141414;color:#f8f8f8}
+.m-lean-scroll{height:100%;overflow-y:auto;overscroll-behavior:auto;scrollbar-width:none;outline-offset:-3px}
+.m-lean-scroll::-webkit-scrollbar{display:none}
+.m-lean ol{margin:0;padding:120px 6%;list-style:none}
+.m-lean li{font:700 clamp(2.125rem,9.6vw,6rem)/1.06 "Red Hat Text",Figtree,system-ui,sans-serif;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;transform-origin:0 50%;will-change:transform}
+.m-lean li span{background:radial-gradient(circle,#1fcbf0 var(--dot,30%),#0000 calc(var(--dot,30%) + 6%)) 0 0/.1em .1em,linear-gradient(#f8f8f8,#f8f8f8);background-size:.1em .1em,var(--solid,0%) 100%;background-repeat:repeat,no-repeat;background-clip:text;-webkit-background-clip:text;color:transparent}
+@media (forced-colors:active){.m-lean li span{color:CanvasText;background:none}}
+</style>
+<div class="m-lean"><div class="m-lean-scroll" tabindex="0" role="region" aria-label="Scroll to see the words lean"><ol>
+<li><span>Look at it first</span></li><li><span>Draw it badly</span></li><li><span>Draw it again</span></li><li><span>Build it small</span></li><li><span>Let people try it</span></li><li><span>Fix what broke</span></li><li><span>Then stop</span></li>
+</ol></div></div>
+<script>
+document.querySelectorAll('.m-lean').forEach(function(root){
+  var box=root.querySelector('.m-lean-scroll'),rows=[].slice.call(root.querySelectorAll('li')),calm=matchMedia('(prefers-reduced-motion: reduce)');
+  var pos=box.scrollTop,vel=0,smooth=pos,raf=0,last=0;
+  function damp(a,b,lambda,dt){return a+(b-a)*(1-Math.exp(-lambda*dt))}
+  function draw(now){
+    raf=0;var dt=Math.min(.05,Math.max(.001,(now-last)/1000)),top=box.scrollTop,raw=(top-pos)/dt,mid=box.clientHeight/2;last=now;pos=top;
+    vel=calm.matches?0:damp(vel,raw,raw===0?4.5:10,dt);smooth=calm.matches?top:damp(smooth,top,4.5,dt);
+    var lean=Math.max(-1,Math.min(1,vel/1500)),late=Math.max(-60,Math.min(60,(top-smooth)*.12));
+    rows.forEach(function(r,i){
+      var c=r.offsetTop+r.offsetHeight/2-top,near=Math.max(0,1-Math.abs(c-mid)/(r.offsetHeight*1.1));
+      /* Fast scrolling leans the words up to 4 degrees and lets the letters breathe. */
+      r.style.transform='translate3d('+late*(i%2?-1:1)+'px,'+late*.5+'px,0) skewY('+(-lean*4).toFixed(3)+'deg)';
+      r.style.letterSpacing=(-.03+Math.abs(lean)*.02).toFixed(4)+'em';
+      r.firstChild.style.setProperty('--solid',near>.45?'100%':'0%');
+      r.firstChild.style.setProperty('--dot',(26+near*44)+'%');
+    });
+    if(!calm.matches&&(Math.abs(vel)>2||Math.abs(top-smooth)>.3))kick();
+  }
+  function kick(){if(!raf)raf=requestAnimationFrame(draw)}
+  box.addEventListener('scroll',kick,{passive:true});new ResizeObserver(kick).observe(box);
+});
+</script>
+
+</main>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-rise');s.classList.add('is-waiting');setTimeout(function(){s.classList.remove('is-waiting')},160)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script></body></html>

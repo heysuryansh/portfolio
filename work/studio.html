@@ -2,17 +2,17 @@
 <title>Studio · Suryansh Srivastava</title><meta name="description" content="Studio: A desktop and phone app for two working video agents. Case study by Suryansh Srivastava.">
 <meta property="og:title" content="Studio · Suryansh Srivastava"><meta property="og:description" content="Studio: A desktop and phone app for two working video agents. Case study by Suryansh Srivastava."><meta property="og:image" content="https://heysuryansh.vercel.app/media/studio-cover.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><script src="../js/favicon.js" defer></script>
-<link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/inter-tight.woff2) format('woff2')}</style>
+<link rel="preload" href="../fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/red-hat-text.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(../fonts/figtree.woff2) format('woff2')}</style>
 
 
 <style>
 body{margin:0;background:#F8F8F8}
-.pg{font-family:'Inter Tight',system-ui,sans-serif;color:#222;background:#F8F8F8;font-size:14px;line-height:2;font-weight:300;-webkit-font-smoothing:antialiased}
+.pg{font-family:Figtree,system-ui,sans-serif;color:#222;background:#F8F8F8;font-size:14px;line-height:2;font-weight:300;-webkit-font-smoothing:antialiased}
 .pg *{box-sizing:border-box}
 .wrap{max-width:1400px;margin:0 auto;padding:0 40px}
 .block{margin-top:clamp(20px,3vw,50px);margin-bottom:clamp(50px,9vw,140px)}
-.h1{margin:0;font-size:clamp(42px,-3.07042px + 9.01408vw,170px);font-weight:600;line-height:1;text-transform:uppercase;letter-spacing:-0.02em}
-.h3{margin:0;font-size:clamp(36px,15.5775px + 4.08451vw,94px);font-weight:600;line-height:1;text-transform:uppercase;letter-spacing:-0.015em}
+.h1{margin:0;font-size:clamp(42px,-3.07042px + 9.01408vw,170px);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:-0.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.h3{margin:0;font-size:clamp(36px,15.5775px + 4.08451vw,94px);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:-0.015em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .h5{margin:0;font-size:clamp(26px,17.5493px + 1.69014vw,50px);font-weight:600;line-height:1.2;letter-spacing:-0.01em}
 .ct{margin:0;font-size:clamp(18px,16.5915px + 0.28169vw,22px);font-weight:600;line-height:1.3}
 .lg{font-size:clamp(18px,17.2958px + 0.140845vw,20px);line-height:1.6;font-weight:300}
@@ -21,15 +21,6 @@ body{margin:0;background:#F8F8F8}
 .tag{display:inline-block;font-size:12px;font-weight:500;line-height:1;color:#fff;background:#222;border-radius:4px;padding:6px 8px;letter-spacing:0.02em}
 .chip{display:inline-block;font-size:12px;font-weight:500;line-height:1;color:#222;background:#E9E9E9;border-radius:999px;padding:8px 10px}
 .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;transition:background .3s ease,color .3s ease,border-color .3s ease}
-.btn-solid{background:#222;color:#fff}
-.btn-solid:hover{background:#383838}
-.btn-line{background:transparent;color:#222;border:0.5px solid #222}
-.btn-line:hover{background:#222;color:#fff}
-.btn-acc{background:#60C8ED;color:#222}
-.btn-acc:hover{opacity:.8}
-.lu{position:relative;color:#222;text-decoration:none}
-.lu::before{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:linear-gradient(to right,#222 45%,rgba(34,34,34,.3) 55%);background-size:220% 100%;background-position:100% 50%;transition:background-position .3s ease-out}
-.lu:hover::before{background-position:0% 50%}
 .nav a{color:#222;text-decoration:none;font-size:14px;font-weight:500;transition:opacity .3s ease}
 .nav a:hover{opacity:.7}
 .dot{border-top:1px dotted #A7A7A7}
@@ -72,11 +63,6 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 .vdot{width:26px;height:26px;border-radius:50%}
 .vbtn{height:34px;padding:0 14px;border-radius:999px;border:0.5px solid #222;display:inline-flex;align-items:center;font-size:12px;font-weight:500}
 .vbtn.on{background:#1556D4;border-color:#1556D4;color:#fff}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.stat{background:#fff;border:0.5px solid #DEDEDE;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.stat .big{font-size:clamp(48px,6vw,88px);font-weight:600;line-height:1;letter-spacing:-0.03em}
-.stat .lab{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#6B6B6B}
-.stat p{margin:0;font-size:13px;line-height:1.5}
 .fixes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .fix{background:#fff;border:0.5px solid #DEDEDE;border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:14px}
 .fix .lab{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#6B6B6B}
@@ -84,23 +70,16 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 .fix p b{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
 .fix .fb{color:#6B6B6B}.fix .fb b{color:#6B6B6B}.fix .fa b{color:#137099}
 @media (max-width:1000px){.fixes{grid-template-columns:1fr}}
-@media (max-width:1000px){.dgrid,.stats{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.dgrid,.stats{grid-template-columns:1fr}.dgrid .wide{grid-column:auto}}
+@media (max-width:1000px){.dgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.dgrid{grid-template-columns:1fr}.dgrid .wide{grid-column:auto}}
 .pg :focus-visible{outline:2px solid #222;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){.pg *{transition:none !important}a.media:hover img{transform:none}}
 @media (max-width:640px){.swg{grid-template-columns:1fr 1fr!important;gap:24px 16px!important}.swg .sw{height:88px!important}}
 </style>
 <style>html,body{margin:0;background:#F8F8F8}
-a.lk{color:inherit;text-decoration:none}
-a.lk:hover{opacity:.75}
 main.cs.fixed{display:block;overflow-x:hidden}
 main.cs.fixed>div{margin:0 auto}
 /* phone header for case pages */
-.mnav{display:none}
-html.reflow .mnav{display:flex;position:sticky;top:0;z-index:50;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(248,248,248,.94);backdrop-filter:blur(8px);border-bottom:.5px solid #DEDEDE;font-family:'Inter Tight',system-ui,sans-serif;font-size:14px;color:#222}
-html.reflow .mnav a{color:#222;text-decoration:none}
-html.reflow .mnav b{font-weight:600}
-html.reflow .mnav span a{margin-left:18px;font-weight:500}
 /* reflow mode: Raven case pages below 900px */
 html.reflow main.fixed>div{width:auto!important;zoom:1!important}
 html.reflow main.fixed [style*="top:20px;height:54px"]{display:none!important}
@@ -132,7 +111,7 @@ html.reflow main.fixed [style*="border-top:1px dotted #A7A7A7;padding-top:20px;d
  header.wrap{flex-wrap:nowrap!important;gap:12px!important}
 }
 </style><style id="pass2nc">
-.nc{position:relative}.nc .nc-btn{display:inline-flex;align-items:center;gap:10px;height:44px!important;padding:0 20px!important;border-radius:999px!important;border:0.5px solid #FFFFFF!important;font-family:'Inter Tight',system-ui,sans-serif;font-size:15px!important;font-weight:400!important;color:#FFFFFF;box-sizing:border-box;text-decoration:none;width:auto!important;background:transparent;box-shadow:none}
+.nc{position:relative}.nc .nc-btn{display:inline-flex;align-items:center;gap:10px;height:44px!important;padding:0 20px!important;border-radius:999px!important;border:0.5px solid #FFFFFF!important;font-family:Figtree,system-ui,sans-serif;font-size:15px!important;font-weight:400!important;color:#FFFFFF;box-sizing:border-box;text-decoration:none;width:auto!important;background:transparent;box-shadow:none}
 .nc .nc-btn::after{content:"";position:absolute;inset:0;border-radius:999px}
 .nc .nc-btn svg{width:16px;height:16px}
 .nc:hover .nc-btn{background:#FFFFFF;color:#222222;opacity:1}
@@ -145,14 +124,14 @@ html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;
 </style><link rel="stylesheet" href="../css/theme.css"><script src="../js/theme.js"></script><style id="dark-case">
 html[data-theme="dark"],html[data-theme="dark"] body,html[data-theme="dark"] .pg{background:var(--bg);color:var(--ink)}
 html[data-theme="dark"] header a[href="/"],html[data-theme="dark"] header .nav a:not(.btn){color:var(--ink)!important}
-html[data-theme="dark"] .muted,html[data-theme="dark"] .kv .k,html[data-theme="dark"] .no b,html[data-theme="dark"] .gl b,html[data-theme="dark"] .stat .lab,html[data-theme="dark"] .fix .lab,html[data-theme="dark"] .fix .fb,html[data-theme="dark"] .fix .fb b,html[data-theme="dark"] .dnot,html[data-theme="dark"] .vmeta,html[data-theme="dark"] .vfield,html[data-theme="dark"] .vr i,html[data-theme="dark"] p[style*="#6B6B6B" i]{color:var(--mut)!important}
+html[data-theme="dark"] .muted,html[data-theme="dark"] .kv .k,html[data-theme="dark"] .no b,html[data-theme="dark"] .gl b,html[data-theme="dark"] .fix .lab,html[data-theme="dark"] .fix .fb,html[data-theme="dark"] .fix .fb b,html[data-theme="dark"] .dnot,html[data-theme="dark"] .vfield,html[data-theme="dark"] .vr i,html[data-theme="dark"] p[style*="#6B6B6B" i]{color:var(--mut)!important}
 html[data-theme="dark"] .dnot b,html[data-theme="dark"] .dline,html[data-theme="dark"] .no{color:var(--ink)}
 html[data-theme="dark"] .fix .fa b{color:var(--accent)}
 html[data-theme="dark"] .pg :focus-visible{outline-color:var(--ink)}
 html[data-theme="dark"] .tag{background:var(--ink);color:var(--bg)}
 html[data-theme="dark"] .chip{background:var(--surface);color:var(--ink)}
 html[data-theme="dark"] .chip[style*="border"]{background:transparent!important;border-color:var(--hair)!important}
-html[data-theme="dark"] .card,html[data-theme="dark"] .dcard,html[data-theme="dark"] .stat,html[data-theme="dark"] .fix{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .dcard,html[data-theme="dark"] .fix{background:var(--surface);border-color:var(--line)}
 html[data-theme="dark"] .kv,html[data-theme="dark"] .kv:first-child,html[data-theme="dark"] .dot,html[data-theme="dark"] .row,html[data-theme="dark"] .dnot{border-color:var(--dot)}
 html[data-theme="dark"] .gl>div{border-top-color:var(--ink)}
 html[data-theme="dark"] .dark{background:var(--band)}
@@ -167,15 +146,13 @@ html[data-theme="dark"] .vfield,html[data-theme="dark"] .vdesk,html[data-theme="
 html[data-theme="dark"] .vphone{border-color:var(--vza)}
 html[data-theme="dark"] .vbtn.on{background:var(--vza);border-color:var(--vza);color:#0F0F0F}
 html[data-theme="dark"] :is(.btn,header.wrap .nav .btn,a.lk[href$="#contact"],.b):not(.nc-btn){background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
-html[data-theme="dark"] :is(.btn,header.wrap .nav .btn).btn-line:not(.nc-btn){background:transparent!important;color:var(--ink)!important}
-html[data-theme="dark"] :is(.btn,header.wrap .nav .btn).btn-line:not(.nc-btn):hover{background:var(--ink)!important;color:var(--bg)!important}
 html[data-theme="dark"] section.wrap .dark a.btn.btn{background:transparent!important;color:#fff!important;border-color:#fff!important}
 html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!important;color:#222!important}
 </style><link rel="stylesheet" href="../css/site-header.css"><style>.media video{display:block;width:100%;height:auto}</style></head><body class="case"><a class="skip" href="#main">Skip to content</a><script src="../js/loaders.js"></script><main class="cs fluid">
 
 <main class="pg" style="width: 100%">
 
-<header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-crumb" aria-label="Breadcrumb"><span aria-hidden="true">/</span><a href="/#work">Work</a><span aria-hidden="true">/</span><span aria-current="page">Studio</span></nav><nav class="sh-nav" aria-label="Main"><a href="/#work">Work <span class="sh-cnt">10</span></a><a class="sh-opt" href="/#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button><a class="sh-cta" href="/#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
+<header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-crumb" aria-label="Breadcrumb"><span aria-hidden="true">/</span><a href="/work/index.html">Work</a><span aria-hidden="true">/</span><span aria-current="page">Studio</span></nav><nav class="sh-nav" aria-label="Main"><a href="/work/index.html">Work <span class="sh-cnt">10</span></a><a class="sh-opt" href="/#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button><a class="sh-cta" href="/#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 
 <section class="wrap" style="padding-top: 72px" id="main" tabindex="-1">
 <div style="display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 32px"><span class="tag" style="background: #60C8ED; color: #222">Case study 05</span><span class="chip" style="background: transparent; border: 0.5px solid #222">2026</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Working tool</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Visual and interaction design</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Motion</span><span class="chip" style="background: transparent; border: 0.5px solid #222">Desktop and phone</span></div>
@@ -197,17 +174,15 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 </section>
 
 <section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
-<style>.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.gl.two{grid-template-columns:repeat(2,1fr)}.gl>div{border-top:.5px solid #222;padding-top:18px}.gl b{display:block;font-size:13px;line-height:20px;font-weight:500;color:#6F6F6F;margin-bottom:10px}.gl p{margin:0!important;font-size:17px;line-height:27px;font-weight:300;max-width:none!important}@media(max-width:860px){.gl,.gl.two{grid-template-columns:1fr;row-gap:28px}}.nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms cubic-bezier(.16,1,.3,1);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}
+<style>.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.gl.two{grid-template-columns:repeat(2,1fr)}.gl>div{border-top:.5px solid #222;padding-top:18px}.gl b{display:block;font-size:13px;line-height:20px;font-weight:500;color:#6F6F6F;margin-bottom:10px}.gl p{margin:0!important;font-size:17px;line-height:27px;font-weight:300;max-width:none!important}@media(max-width:860px){.gl,.gl.two{grid-template-columns:1fr;row-gap:28px}}.nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms var(--spring-calm);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}
 /* one shared button */
-.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:'Inter Tight',system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms cubic-bezier(.16,1,.3,1),color 400ms cubic-bezier(.16,1,.3,1)}
-.btn:hover,a.lk[href$="#contact"]:hover,.b:hover{background:#383838!important;opacity:1!important}
-.btn-line,.btn.ghost{background:transparent!important;color:#222!important}
-.btn-line:hover,.btn.ghost:hover{background:#222!important;color:#fff!important}
+.btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:Figtree,system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--spring-calm),color 400ms var(--spring-calm)}
+.btn:hover,.b:hover{background:#383838!important;opacity:1!important}
 .nc-btn,.btn.nc-btn,.nx .d b{background:transparent!important;color:#fff!important;border-color:#fff!important}
 .nc:hover .nc-btn,.nx:hover .d b{background:#fff!important;color:#222!important}
 .nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
-@media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
-@media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{transition:none!important}}
+@media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
+@media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,.nx .d b{transition:none!important}}
 </style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>My two video engines work end to end, but they live inside a coding agent. There is nowhere to see the plan, judge a caption by eye, or learn why the agent said no.</p></div><div><b>What I built</b><p>Studio, one app around both engines: a plan you approve, caption styles chosen on your own frame, checks you can see, and a phone for quick decisions. Solo: visual system, interaction and motion.</p></div><div><b>What changed</b><p>The engines run today, and I have published 14 reels on Instagram with them. The app itself is a 24-screen clickable prototype, and its impact is not yet measured.</p></div></div></div></section><section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
 <div>
 <div class="kv"><span class="k">Role</span><span>Solo. Engines, visual system, interaction and motion</span></div>
@@ -353,16 +328,16 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <section class="wrap block">
 <div class="dark" style="display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
 <p class="h5" style="max-width: 760px">Both engines are open source. The app is the face I would give them.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://github.com/heysuryansh/product-studio" rel="noopener" class="btn" style="border:.5px solid #fff!important;color:#fff!important">Product Studio on GitHub <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a href="https://github.com/heysuryansh/reel-maker" rel="noopener" class="btn" style="border:.5px solid #fff!important;color:#fff!important">Reel Maker on GitHub <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://github.com/heysuryansh/product-studio" rel="noopener" class="btn btn-dk">Product Studio on GitHub <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a href="https://github.com/heysuryansh/reel-maker" rel="noopener" class="btn btn-dk">Reel Maker on GitHub <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a></div>
 </div>
 </section>
 
-<section class="endc" aria-label="Contact"><p>I'm open to Senior Visual Designer and Design Engineer roles.</p><div class="endc-b"><a class="endc-a" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="endc-a endc-l" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a></div></section>
+<section class="endc" aria-label="Contact"><p>I'm a Senior Visual Designer and Design Engineer.</p><div class="endc-b"><a class="endc-a" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="endc-a endc-l" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a></div></section>
 <footer id="contact" class="wrap" style="padding-bottom: 52px">
 <p class="muted" style="margin: 0 0 40px; max-width: 900px">Design and engines by Suryansh Srivastava. Engines: Product Studio and Reel Maker, working today, with 14 reels published on Instagram. The screens are the app designed around them; the scenes, media, checks and files shown come from the engines' real runs. Photos: public domain and CC0.</p>
 <div class="nc" style="--nc-img:url(../media/flexcloud-cover.webp);background: #222; border-radius: 8px; padding: 56px 56px 52px; color: #fff">
 <div style="font-size: 14px; color: #A7A7A7">Next case study, 06 of 10</div>
-<div style="font-weight: 600; font-size: clamp(42px, 7vw, 110px); line-height: 1; text-transform: uppercase; margin-top: 20px; letter-spacing: -0.02em">FlexCloud</div>
+<div style="font-weight:700; font-size: clamp(42px, 7vw, 110px); line-height: 1; text-transform: uppercase; margin-top: 20px; letter-spacing: -0.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif">FlexCloud</div>
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 56px">
 <p style="margin: 0; font-size: 18px; line-height: 28px; max-width: 520px">A developer portal for InfoTrax Systems, designed at ValueLabs.</p>
 <a class="btn nc-btn" href="/work/flexcloud.html">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a>

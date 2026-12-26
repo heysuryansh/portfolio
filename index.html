@@ -3,12 +3,12 @@
 <script src="js/theme.js"></script>
 <style rel="stylesheet" type="text/css">@charset "utf-8";
 body { margin: 0px; background: var(--bg); }
-.pg { font-family: "Inter Tight", system-ui, sans-serif; color: var(--ink); background: var(--bg); font-size:var(--fs-small); line-height: 2; font-weight: 300; -webkit-font-smoothing: antialiased; }
+.pg { font-family: Figtree, system-ui, sans-serif; color: var(--ink); background: var(--bg); font-size:var(--fs-small); line-height: 2; font-weight: 300; -webkit-font-smoothing: antialiased; }
 .pg * { box-sizing: border-box; }
 .wrap { max-width: 1400px; margin: 0px auto; padding: 0px 40px; }
 .block { margin-top: clamp(20px, 3vw, 50px); margin-bottom: clamp(50px, 9vw, 140px); }
-.h1 { margin: 0px; font-size:var(--t-display); font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; }
-.h3 { margin: 0px; font-size:var(--t-heading); font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: -0.015em; }
+.h1 { margin: 0px; font-size:var(--t-display); font-weight:700; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.h3 { margin: 0px; font-size:var(--t-heading); font-weight:700; line-height: 1; text-transform: uppercase; letter-spacing: -0.015em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .lg { font-size:var(--t-intro); line-height: 1.6; font-weight: 300; }
 .p { margin: 0px 0px 16px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0px 22px; border-radius:var(--r-s); font-size:var(--fs-small); font-weight: 500; text-decoration: none; transition: background 0.3s, color 0.3s, border-color 0.3s; }
@@ -28,7 +28,6 @@ body { margin: 0px; background: var(--bg); }
 .media { border-radius:var(--r-m); overflow: hidden; background: var(--surface); }
 .media img { display: block; width: 100%; height: auto; transition: transform 0.3s, filter 0.3s; }
 a.media:hover img { transform: scale(1.05); filter: brightness(80%); }
-.num { font-size:var(--fs-small); font-weight: 600; font-variant-numeric: tabular-nums; }
 .no { font-size:var(--fs-small); color: var(--ink); }
 .no b { display: block; font-size:var(--fs-label); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mut); margin-bottom: 4px; }
 .pg :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -95,36 +94,33 @@ img { max-width: 100%; }
 <meta name="description" content="Suryansh Srivastava, Senior Visual Designer and Design Engineer. Product Designer at Raven, working on design systems, AI product interfaces and front-end.">
 <meta property="og:title" content="Suryansh Srivastava · Senior Visual Designer &amp; Design Engineer"><meta property="og:description" content="Suryansh Srivastava, Senior Visual Designer and Design Engineer. Product Designer at Raven, working on design systems, AI product interfaces and front-end."><meta property="og:image" content="https://heysuryansh.vercel.app/media/raven-ui-cover.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="js/favicon.js" defer></script>
-<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/inter-tight.woff2) format("woff2")}</style><style>/* character pass: art stamp, moving strip, facts, art section, sign-off */
-.nav .cnt,.num.cnt{color:var(--mut);font-weight:500;font-size:var(--fs-tag);margin-left:2px}
+<link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/red-hat-text.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree.woff2) format('woff2')}</style><style>/* character pass: art stamp, moving strip, facts, art section, sign-off */
 /* ink stamp inside the hero headline */
 .buddy{display:inline-block;width:.74em;height:.74em;margin-left:.16em;vertical-align:-.02em;position:relative;transform:rotate(6deg);transition:transform .5s var(--ease-out)}
 .buddy svg{display:block;width:100%;height:100%;overflow:visible}
 .h1:hover .buddy{transform:rotate(-4deg) scale(1.06)}
-.buddy .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite,dart 5.6s cubic-bezier(.3,0,.1,1) infinite}
+.buddy .eyes{transform-box:fill-box;transform-origin:center;animation:blink 5s infinite,dart 5.6s var(--spring-calm) infinite}
 @keyframes blink{0%,14%,18%,50%,54%,56%,60%,86%,90%,100%{transform:none}16%,52%,58%,88%{transform:scaleY(.08)}}
 @keyframes dart{0%,8%,100%{translate:0 0}12%,26%{translate:-8px 0}30%,44%{translate:8px -2px}48%,60%{translate:0 6px}64%,76%{translate:-7px -3px}80%,93%{translate:8px 3px}}
 .buddy .brow{transform-box:fill-box;transform-origin:center;animation:brow 7s infinite}
 @keyframes brow{0%,60%,72%,100%{transform:none}64%,68%{transform:translateY(-3px) rotate(-6deg)}}
 .buddy .pup{transition:transform .25s ease-out}
-.buddy.idle .pup{animation:look 5.6s cubic-bezier(.3,0,.1,1) infinite}
+.buddy.idle .pup{animation:look 5.6s var(--spring-calm) infinite}
 @keyframes look{0%,8%,100%{transform:none}11%,26%{transform:translate(-7px,0)}29%,44%{transform:translate(6px,-3.5px)}47%,60%{transform:translate(0,7px)}63%,76%{transform:translate(-5px,-5px)}79%,93%{transform:translate(6.5px,2.5px)}}
 @media (prefers-reduced-motion:reduce){.buddy .eyes,.buddy .brow,.buddy.idle .pup{animation:none}}
 /* moving strip under the hero */
-.track{display:flex;gap:clamp(12px,1.4vw,20px);width:max-content;animation:drift 70s linear infinite}
-@keyframes drift{to{transform:translateX(-50%)}}
 /* facts row */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:clamp(96px,12vw,200px);border-top:.5px solid var(--ink)}
 .fact{padding:28px 24px 8px 0;border-right:.5px solid var(--line);padding-left:24px}
 .fact:first-child{padding-left:0}.fact:last-child{border-right:0}
-.fact b{display:block;font-size:clamp(56px,7vw,112px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.fact b{display:block;font-size:clamp(56px,7vw,112px);font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .fact span{display:block;margin-top:14px;font-size:var(--fs-body);line-height:1.5;color:var(--ink2);max-width:240px}
 /* art section: full bleed, dark */
 .art{padding:clamp(80px,10vw,160px) 0;margin-bottom:clamp(96px,12vw,200px)}
 .art-head{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(48px,6vw,96px);align-items:end;margin-bottom:clamp(48px,6vw,96px)}
 .art-head .lg{margin:0}
-.acar-b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r-pill);border:.5px solid var(--ink);background:transparent;color:var(--ink);font:500 var(--fs-lead)/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
-.acar-b:hover:not(:disabled){background:var(--ink);color:var(--bg)}
+.acar-b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r-pill);border:1px solid transparent;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:500 var(--fs-lead)/1 Figtree,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.acar-b:hover:not(:disabled){background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .acar-b:disabled{opacity:.3;cursor:default}
 .acar-b:focus-visible{outline:2px solid var(--onBand);outline-offset:3px}
 .art-links{display:flex;gap:32px;margin-top:48px;flex-wrap:wrap}
@@ -139,15 +135,11 @@ img { max-width: 100%; }
 @media (max-width:560px){
   .fact b{font-size:56px}
 }
-@media (prefers-reduced-motion:reduce){
-  .track{animation:none}
-}
 /* one shared button */
-.btn,header.wrap .nav .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:var(--r-pill)!important;font-family:"Inter Tight",system-ui,sans-serif!important;font-size:var(--fs-small)!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid var(--ink)!important;background:var(--ink)!important;color:var(--bg)!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--ease-soft),color 400ms var(--ease-soft)}
+.btn,header.wrap .nav .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:var(--r-pill)!important;font-family:Figtree,system-ui,sans-serif!important;font-size:var(--fs-small)!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:1px solid transparent!important;background:var(--ink)!important;color:var(--bg)!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--ease-soft),color 400ms var(--ease-soft)}
 .btn:hover{background:var(--ink-hover)!important;opacity:1!important}
-.btn-line{background:transparent!important;color:var(--ink)!important}
-.btn-line:hover{background:var(--ink)!important;color:var(--bg)!important}
-@media (max-width:900px){.btn,header.wrap .nav .btn{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:var(--fs-label)!important}}
+.btn-line{background:color-mix(in srgb,var(--ink) 8%,transparent)!important;color:var(--ink)!important}
+.btn-line:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)!important;color:var(--ink)!important}
 @media (prefers-reduced-motion:reduce){.btn{transition:none!important}}
 @media (max-width:560px){header.wrap nav.nav{gap:14px!important}header.wrap nav.nav .btn,header nav.nav a.btn{height:36px!important;min-height:36px!important;padding:0 12px!important}header nav.nav a.hide,header nav.nav a[href$="#about"]{display:none!important}}
 @media (max-width:440px){header nav.nav a[href="/resume.html"]{display:none!important}}
@@ -175,9 +167,6 @@ img { max-width: 100%; }
 .wgrid .wcard:nth-child(5){transition-delay:.28s}
 .rv{transition:opacity .5s ease-out,transform .62s var(--ease-out)}
 .sx{--lit:0}
-@supports (color:color-mix(in srgb,var(--ink) 50%,#999)){
- .sx{color:color-mix(in srgb,var(--ink) calc(var(--lit)*100%),var(--mut))}
-}
 @media (prefers-reduced-motion:reduce){
  .wgrid .wcard{transition-delay:0s!important}
  .sx{--lit:1}
@@ -191,37 +180,13 @@ html[data-theme="dark"] .wcard .media img{border-radius:var(--r-s)}
 html[data-theme="dark"] header .nav a.btn.btn-solid,
 html[data-theme="dark"] a.btn.btn-solid,
 html[data-theme="dark"] .btn.btn-solid{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
-html[data-theme="dark"] a.btn.btn-line,html[data-theme="dark"] .btn.btn-line{background:transparent!important;color:var(--ink)!important;border-color:var(--ink)!important}
-html[data-theme="dark"] a.btn.btn-line:hover{background:var(--ink)!important;color:var(--bg)!important}
-html[data-theme="dark"] .btn-line{border-color:var(--ink);color:var(--ink)}
-html[data-theme="dark"] .btn-line:hover{background:var(--ink);color:var(--bg)}
 html[data-theme="dark"] .fact b{color:var(--accent)}
 /* tab group over the work grid */
-.wtabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 44px}
-.wtab{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;
- cursor:pointer;padding:13px 16px;border-radius:var(--r-s);min-width:148px;
- transition:background .2s ease-out,box-shadow .2s ease-out}
-.wtab b{display:block;font-size:var(--fs-small);font-weight:500;line-height:1.2}
-.wtab span{display:block;font-size:var(--fs-label);line-height:1.35;color:var(--mut);margin-top:4px}
-.wtab:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
-.wtab[aria-selected="true"]{background:var(--surface);
- box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 26px -14px rgba(0,0,0,.28)}
-html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);box-shadow:none;
- outline:.5px solid var(--line)}
-.wtab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wcard[hidden],.wgrid .wcard[hidden]{display:none!important}
-.wcard.swap{opacity:0;transform:translateY(12px)}
-.wcard.swapin{transition:opacity .34s ease-out,transform .42s var(--ease-out)}
 /* pinned scene sequence: scroll scrubs the scene and the moment inside it */
-.seqtrack{position:relative;height:460vh}
-.seqcol{min-width:0}
-.seqp{margin:14px 0 0;font-size:var(--fs-body);line-height:1.5;color:var(--ink2);max-width:30em}
 /* The four deep cases also appear in the pinned sequence above, but the grid
    is the index of the work, so it always carries all ten. */
 .wcard.deep{display:block}
-@media (max-width:1180px){
- .seqp{font-size:var(--fs-body)}
-}
 @media (max-width:960px){
  .wcard.deep{display:block}
 }
@@ -232,33 +197,34 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
    is the link, not the label. Colour comes from --sal on paper, --sad on dark. */
 /* Replay is a utility, not a second link, so it matches the header icon buttons */
 /* radial map in About: hairlines and type, drawn in on scroll */
-.rmap{margin:52px 0 0;color:var(--ink)}
-.rmap svg{display:block;width:100%;height:auto;overflow:visible}
-.rmap .ln line{stroke:var(--hair);stroke-dasharray:var(--len,340);stroke-dashoffset:calc(var(--len,340) * (1 - var(--d,0)))}
-.rmap .lb text{opacity:var(--o,0);transition:none}
-.rmap .lb .s{fill:var(--mut)}
-@media (max-width:860px){.rmap{display:none}}
-@media (prefers-reduced-motion:reduce){.rmap .ln line{stroke-dashoffset:0}.rmap .lb text{opacity:1}}
 /* word-group reveal on headings */
 .wr .w{color:color-mix(in srgb,var(--ink) calc(var(--l,0)*100%),var(--mut))}
-@media (prefers-reduced-motion:reduce){.wr .w{--l:1!important}.wcard.swap{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wr .w{--l:1!important}}
 @supports (color:color-mix(in srgb,var(--ink) 50%,#999)){html[data-theme="dark"] .art .sx{color:color-mix(in srgb,var(--ink) calc(var(--lit)*100%),#787878)}}
 </style><style>
 /* platform line under each work card, and the review rubric section */
 </style><style>
+/* About intro as bullets */
+.ab-b{margin:0;padding:0;list-style:none}
+.ab-b li{display:flex;gap:.8em;margin:0 0 16px;line-height:1.5}
+.ab-b li:last-child{margin-bottom:0}
+.ab-b .ico{width:1.3em;height:1.3em;margin-top:.1em;color:var(--accent);stroke-width:1.5}
+.b-in{margin:0 0 26px;max-width:26ch;font-size:var(--t-deck);line-height:1.4;font-weight:400}
+/* where the point objects sit */
+.pts-in{display:block}.ab-l{display:flex;flex-direction:column}.ab-l .pts-in{flex:none;height:min(38vw,520px)}#contact{position:relative}#contact .pts-in{position:absolute;right:5%;top:32px;bottom:-32px;width:min(34vw,520px);pointer-events:none}
+@media (max-width:1000px){#contact .pts-in{right:0;top:-96px;bottom:auto;width:min(42vw,260px);height:170px}}@media (max-width:760px){.ab-l .pts-in{height:0}}
 /* final pass: hero, filler card, type floor, readable reveal */
 .hero-kicker{margin:0 0 26px;font-size:var(--fs-body);font-weight:500;line-height:1.4;color:var(--ink)}
 .h1 .acc{color:var(--accent)}
 .hero-acts{display:flex;flex-wrap:wrap;gap:12px}
 .wfill-box{aspect-ratio:808/582;border-radius:var(--r-m);background:var(--vzbg);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3vw,44px)}
-.wfill-h{margin:0;font-size:var(--t-card);font-weight:600;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+.wfill-h{margin:0;font-size:var(--t-card);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--ink);font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .wfill-p{margin:12px 0 24px;font-size:var(--fs-body);line-height:1.5;font-weight:400;color:var(--ink2);max-width:28em}
-.wgrid.filtered .wfill{display:none}
 @media (max-width:860px){.wfill{display:none}}
 .kv .k{font-size:var(--fs-label)}
 .kv{font-size:var(--fs-body);font-weight:400}
-.wtab span,.foot{font-size:var(--fs-small)}
-.wline,.fact span,.seqp,.wtab span,.foot{font-weight:400}
+.foot{font-size:var(--fs-small)}
+.wline,.fact span,.foot{font-weight:400}
 @supports (color:color-mix(in srgb,var(--ink) 50%,#999)){
  .sx{color:color-mix(in srgb,var(--ink) calc(var(--lit)*100%),var(--mut))}
  .wr .w{color:color-mix(in srgb,var(--ink) calc(var(--l,0)*100%),var(--mut))}
@@ -288,106 +254,26 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 }
 @media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:8px}.avatar{order:-1;width:148px}}
 /* work tabs: hidden on phones, where all ten cases show in one column */
-@media (max-width:640px){
- .wtabs{display:none}
- .wtab{min-width:0;padding:12px 14px;border:.5px solid var(--line)}
- .wtab span{font-size:var(--fs-label)}
- .wtab[aria-selected="true"]{border-color:var(--hair)}
- html[data-theme="dark"] .wtab[aria-selected="true"]{outline:0;border-color:var(--hair)}
-}
 </style><link rel="stylesheet" href="css/site-header.css"><style>
 /* Work cards use the coded covers, not PNGs: sharp at any width, and they follow the theme. */
 .wcard .media,html[data-theme="dark"] .wcard .media{aspect-ratio:auto;background:none;padding:0;border:.5px solid var(--line)}
 .wcard .media .cv{width:100%;transition:filter .3s}
 .wcard:hover .media .cv{filter:brightness(96%)}
-/* Small covers (phones): the label and headline scale up so they stay readable. */
-@container (max-width:460px){
- .wcard .cv .cvin{padding:5.4cqw 5.4cqw 0}
- .wcard .cv .cvmeta{font-size:2.9cqw;gap:2cqw}
- .wcard .cv .cvtag{font-size:2.7cqw;padding:.8cqw 1.8cqw;border-radius:1cqw}
- .wcard .cv h3{font-size:6.2cqw;margin-top:2.4cqw}
- .wcard .cv .stage{margin-top:3.6cqw}
-}
 @media (prefers-reduced-motion:reduce){.wcard .media .cv{transition:none}}
 </style>
-<style id="lineup-css">
-/* Selected work as a ruled lineup: one cell per case study, read top to bottom as
-   number and kind, the screen, the name, one line, who and where, then the link */
-.wgrid.lineup{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 1px 1px 0}
-.wgrid.lineup .wcard{display:flex;flex-direction:column;margin:0 -1px -1px 0;border:1px solid var(--line);background:var(--bg);
-  transition:background .25s,opacity .34s ease-out,transform .42s var(--ease-out)}
-.wgrid.lineup .wcard:hover,.wgrid.lineup .wcard:focus-visible{background:var(--surface)}
-.lineup .lhd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(28px,2.8vw,38px) clamp(18px,2vw,28px) 12px}
-.lineup .lno{flex:none;min-width:34px;padding:7px 8px;border-radius:var(--r-xs);background:var(--a);color:var(--on);
-  font-size:var(--fs-label);font-weight:600;line-height:1;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.lineup .lkind{font-size:var(--fs-label);font-weight:500;line-height:1.2;color:var(--mut);text-align:right;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wgrid.lineup .wcard .media,html[data-theme="dark"] .wgrid.lineup .wcard .media{aspect-ratio:auto;padding:0;background:none;
-  border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0}
-/* in a cell the cover shows its screen only; the name and line sit below it */
-.wgrid.lineup .cv{aspect-ratio:16/10}
-.wgrid.lineup .cv .cvmeta,.wgrid.lineup .cv h3{display:none}
-.wgrid.lineup .wcard .cv .cvin{padding:0}
-.wgrid.lineup .cv .field{border-radius:0;inset:-3.6cqw -3.6cqw 0}
-.wgrid.lineup .wcard .cv .stage{margin:3.6cqw 3.6cqw 0}
-/* near-miss cell: the form and the phone are drawn larger, side by side, and run off the bottom edge */
-.wgrid.lineup .cv[data-cover="near-miss-reporting"] .stage{transform:scale(1.3);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="near-miss-reporting"] .pane{left:0!important;top:0!important;width:45%!important}
-/* near-miss phone: the whole frame fits in the cell, the same way as the Studio phone */
-.wgrid.lineup .cv[data-cover="near-miss-reporting"] .phone{left:50%!important;top:0!important;width:22%!important}
-/* ESS and BhumiCheck cells: the app window is drawn a third larger so its text reads, and runs off the bottom edge */
-.wgrid.lineup .cv[data-cover="ess"] .stage,.wgrid.lineup .cv[data-cover="bhumicheck"] .stage{transform:scale(1.3);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="ess"] .app,.wgrid.lineup .cv[data-cover="bhumicheck"] .app{left:0;right:auto;top:0;width:76.9%}
-.wgrid.lineup .cv[data-cover="ess"] .side{display:none}
-.wgrid.lineup .cv[data-cover="bhumicheck"] .inr{grid-template-columns:32% 1fr!important}
-.wgrid.lineup .cv[data-cover="bhumicheck"] .crumb>span:last-child{display:none}
-/* FlexCloud cell: the endpoint page alone, drawn about twice as large, running off the bottom edge */
-.wgrid.lineup .cv[data-cover="flexcloud"] .stage{transform:scale(1.9);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="flexcloud"] .app{left:0;right:auto;top:0;width:calc(100%/1.9)}
-.wgrid.lineup .cv[data-cover="flexcloud"] .side{display:none}
-/* Raven DS, Copilot, Studio and Valuater cells: drawn larger from the top left so the text reads; the far edges run off the cell */
-.wgrid.lineup .cv[data-cover="raven-ui"] .stage{transform:scale(1.5);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="raven-copilot"] .stage{transform:scale(1.55);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="studio"] .stage{transform:scale(1.12);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="valuater"] .pane{transform:scale(1.5);transform-origin:0 0}
-.lineup .lbody{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.2vw,32px) clamp(18px,2vw,28px) clamp(24px,2.4vw,34px)}
-.lineup .lname{margin:0;font-size:var(--t-card);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
-.lineup .wline{margin:12px 0 20px;max-width:34ch;font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
-.lineup .ltags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.lineup .ltags .lt{font-size:var(--fs-tag);font-weight:500;line-height:1;letter-spacing:.02em;padding:6px 8px;border-radius:var(--r-xs);
-  border:1px solid var(--line);color:var(--ink2)}
-.lineup .ltags .lt.la{border-color:color-mix(in srgb,var(--a) 45%,var(--line));color:color-mix(in srgb,var(--a) 45%,var(--ink))}
-.lineup .wgo{align-self:flex-start;margin-top:auto;padding-top:22px}
-/* the frame stays still: no scroll drift on the screens */
-.wgrid.lineup .wcard .media{transform:none!important;will-change:auto}
-html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var(--a) 55%,var(--ink) 20%);color:color-mix(in srgb,var(--a) 38%,var(--ink))}
-/* the resume note closes the lineup as one full-width row */
-.wgrid.lineup .wfill{grid-column:1/-1;margin:0 -1px -1px 0;border:1px solid var(--line)}
-.wgrid.lineup .wfill-box{aspect-ratio:auto;border-radius:0;background:none;flex-direction:row;align-items:center;justify-content:space-between;
+<link rel="stylesheet" href="css/work.css"><style>
+/* the resume note sits as one full-width row just under the numbers */
+.facts:has(+.rnote){margin-bottom:clamp(24px,3vw,40px)}
+.rnote{margin-bottom:clamp(96px,12vw,200px)}
+.rnote .wfill{display:block!important;border:1px solid var(--line)}
+.rnote .wfill-box{aspect-ratio:auto;border-radius:0;background:none;flex-direction:row;align-items:center;justify-content:space-between;
   flex-wrap:wrap;gap:20px 40px;padding:clamp(24px,2.6vw,36px) clamp(18px,2vw,28px)}
-.wgrid.lineup .wfill-h{font-size:var(--t-card);line-height:1.1}
-.wgrid.lineup .wfill-p{margin:0;flex:1 1 18em;max-width:none}
-.wgrid.lineup .wfill .cbtns{margin:0}
-/* hover on a cell: an accent bar draws across the top, the screen eases in a touch, the link underlines and its arrow steps up and right */
-.wgrid.lineup .wcard{position:relative}
-.wgrid.lineup .wcard::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;z-index:3;background:var(--a);
-  transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out;pointer-events:none}
-.wgrid.lineup .wcard .media{overflow:hidden}
-.wgrid.lineup .wcard .media .cv{transition:transform .5s ease-out}
-.lineup .wgo>svg{display:inline-block;transition:transform .2s ease-out}
-.wgrid.lineup .wcard:focus-visible::before{transform:scaleX(1)}
-@media (hover:hover){
-.wgrid.lineup .wcard:hover::before{transform:scaleX(1)}
-.wgrid.lineup .wcard:hover .media .cv{transform:scale(1.03);filter:none}
-.wgrid.lineup .wcard:hover .lu::before{background-position:0 50%}
-.wgrid.lineup .wcard:hover .wgo>svg{transform:translate(2px,-2px)}
-}
-@media (max-width:1400px){.wgrid.lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.wgrid.lineup{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.wgrid.lineup .wcard,.wgrid.lineup .wcard::before,.wgrid.lineup .wcard .media .cv,.lineup .wgo>svg{transition:none}.wgrid.lineup .wcard:hover .media .cv{transform:none}}
+.rnote .wfill-h{font-size:var(--t-card);line-height:1.1}
+.rnote .wfill-p{margin:0;flex:1 1 18em;max-width:none}
+.rnote .wfill .cbtns{margin:0}
 </style>
 </head><body class="home"><a class="skip" href="#main">Skip to content</a><script src="js/loaders.js"></script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refract" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"></feTurbulence><feGaussianBlur in="n" stdDeviation="2" result="nb"></feGaussianBlur><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg><main class="pg" id="page">
-<header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-nav" aria-label="Main"><a href="#work">Work <span class="sh-cnt">10</span></a><a class="sh-opt" href="#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button><a class="sh-cta" href="#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
+<header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-nav" aria-label="Main"><a href="/work/index.html">Work <span class="sh-cnt">10</span></a><a class="sh-opt" href="#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button><a class="sh-cta" href="#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 <section class="wrap block hero-intro" id="main" tabindex="-1"><div class="hero-grid"><div class="hero-text">
 <p class="hero-kicker">Senior Visual Designer &amp; Design Engineer, Bengaluru</p>
 <h1 class="h1 px-hero">Drawn by hand.<br><span class="acc">Built in code.</span><span class="buddy" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="10" width="88" height="88" rx="28" fill="#3A9FC6"/><rect x="8" y="4" width="88" height="88" rx="28" fill="#60C8ED"/><g class="eyes"><ellipse cx="38" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><ellipse cx="68" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><g class="pup"><circle cx="38" cy="42" r="6.5" fill="#222222"/><circle cx="68" cy="42" r="6.5" fill="#222222"/></g></g><path class="brow" d="M60 24 Q68 20 77 24" fill="none" stroke="#222222" stroke-width="3" stroke-linecap="round"/><path d="M44 70 Q53 75 63 68" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/></svg></span></h1>
@@ -428,83 +314,41 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 <div class="fact"><b data-n="10">10</b><span>case studies, from plant floors to video agents</span></div>
 <div class="fact"><b data-n="14">14</b><span>reels made and published with Studio, my own video agent</span></div>
 </section>
+<section class="wrap rnote" aria-label="Resume"><div class="wfill"><div class="wfill-box"><p class="wfill-h">Short on time?</p><p class="wfill-p">The resume has every role, award and tool on one page.</p><div class="cbtns"><a class="btn btn-solid" href="/resume.html">Read the resume</a><a class="btn btn-line" href="#contact">Get in touch</a></div></div></div></section>
 <section id="work" class="wrap block">
-<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:16px"><h2 class="h3 wr">Work</h2><span class="num cnt" id="wcount">10</span></div>
-<div class="wtabs" role="tablist" aria-label="Filter work" hidden style="display:none">
-<button class="wtab" role="tab" aria-selected="true" data-cat="all"><b>All</b><span>Ten case studies</span></button>
-<button class="wtab" role="tab" aria-selected="false" data-cat="system"><b>Design system</b><span>Coolcom and Raven</span></button>
-<button class="wtab" role="tab" aria-selected="false" data-cat="safety"><b>Plant floor</b><span>Reporting and workflow</span></button>
-<button class="wtab" role="tab" aria-selected="false" data-cat="ai"><b>AI interfaces</b><span>Copilot and Studio</span></button>
-<button class="wtab" role="tab" aria-selected="false" data-cat="client"><b>Client work</b><span>ValueLabs, 2020 to 2022</span></button>
-<button class="wtab" role="tab" aria-selected="false" data-cat="personal"><b>Personal</b><span>Built in 2026</span></button>
-</div>
-<div class="wgrid lineup">
-<a class="wcard deep" data-cat="system" href="/work/coolcom-design-system.html" style="--a:#1fcbf0;--on:#232323">
-<div class="lhd"><span class="lno">01</span><span class="lkind">Brand and design system</span></div>
-<div class="media"><div class="cv" data-cover="coolcom"></div></div>
-<div class="lbody"><h3 class="lname">Coolcom</h3>
-<p class="wline">A brand from 2019, turned into a design system anyone can use</p>
-<div class="ltags"><span class="lt la">Brand kit</span><span class="lt la">Design system</span><span class="lt la">Solo</span></div><div class="ltags"><span class="lt">Web</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+<h2 class="h3 wr" style="margin-bottom:28px">Selected work</h2>
+<div class="wgrid lineup best">
 <a class="wcard deep" data-cat="system" href="/work/raven-design-system.html" style="--a:#01579b;--on:#fff">
-<div class="lhd"><span class="lno">02</span><span class="lkind">Design system</span></div>
+<div class="lhd"><span class="lno">01</span><span class="lkind">Design system</span></div>
 <div class="media"><div class="cv" data-cover="raven-ui"></div></div>
 <div class="lbody"><h3 class="lname">Raven Design System</h3>
 <p class="wline">The design system for AI agents and humans, behind Raven’s products</p>
 <div class="ltags"><span class="lt la">Raven</span><span class="lt la">Visual direction</span><span class="lt la">React</span></div><div class="ltags"><span class="lt">Web</span></div>
 <span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
 <a class="wcard deep" data-cat="safety" href="/work/near-miss-reporting.html" style="--a:#4a148c;--on:#fff">
-<div class="lhd"><span class="lno">03</span><span class="lkind">Safety reporting</span></div>
+<div class="lhd"><span class="lno">02</span><span class="lkind">Safety reporting</span></div>
 <div class="media"><div class="cv" data-cover="near-miss-reporting"></div></div>
 <div class="lbody"><h3 class="lname">Near-miss reporting</h3>
 <p class="wline">A reporting flow for plant floors, built on the same system</p>
 <div class="ltags"><span class="lt la">Raven</span><span class="lt la">Interaction design</span></div><div class="ltags"><span class="lt">Web</span><span class="lt">Mobile</span></div>
 <span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
 <a class="wcard deep" data-cat="ai" href="/work/raven-copilot.html" style="--a:#74bcff;--on:#10222e">
-<div class="lhd"><span class="lno">04</span><span class="lkind">AI assistant</span></div>
+<div class="lhd"><span class="lno">03</span><span class="lkind">AI assistant</span></div>
 <div class="media"><div class="cv" data-cover="raven-copilot"></div></div>
 <div class="lbody"><h3 class="lname">Raven Copilot</h3>
 <p class="wline">Answers from a plant’s own documents, with the page beside every claim</p>
 <div class="ltags"><span class="lt la">Raven</span><span class="lt la">Visual and interaction design</span></div><div class="ltags"><span class="lt">Web</span></div>
 <span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
-<a class="wcard deep" data-cat="ai" href="/work/studio.html" style="--a:#fa5d29;--on:#fff">
-<div class="lhd"><span class="lno">05</span><span class="lkind">Agentic video</span></div>
-<div class="media"><div class="cv" data-cover="studio"></div></div>
-<div class="lbody"><h3 class="lname">Studio</h3>
-<p class="wline">A desktop and phone app for two working video agents</p>
-<div class="ltags"><span class="lt la">Working tool</span></div><div class="ltags"><span class="lt">Desktop</span><span class="lt">Phone</span></div>
+<a class="wcard deep" data-cat="system" href="/work/coolcom-design-system.html" style="--a:#1fcbf0;--on:#232323">
+<div class="lhd"><span class="lno">04</span><span class="lkind">Brand and design system</span></div>
+<div class="media"><div class="cv" data-cover="coolcom"></div></div>
+<div class="lbody"><h3 class="lname">Coolcom</h3>
+<p class="wline">A brand of my own, turned into a design system anyone can use</p>
+<div class="ltags"><span class="lt la">Brand kit</span><span class="lt la">Design system</span><span class="lt la">Solo</span></div><div class="ltags"><span class="lt">Web</span></div>
 <span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
-<a class="wcard vl" data-cat="client" href="/work/flexcloud.html" style="--a:#cc2027;--on:#fff">
-<div class="lhd"><span class="lno">06</span><span class="lkind">Developer portal</span></div>
-<div class="media"><div class="cv" data-cover="flexcloud"></div></div>
-<div class="lbody"><h3 class="lname">FlexCloud Developer Portal</h3>
-<p class="wline">A door for the engineers who would build on a shared engine</p>
-<div class="ltags"><span class="lt la">ValueLabs</span><span class="lt la">Visual design</span></div><div class="ltags"><span class="lt">Web</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a><a class="wcard vl" data-cat="client" href="/work/design-inspire.html" style="--a:#c9a646;--on:#2a2206">
-<div class="lhd"><span class="lno">07</span><span class="lkind">Identity and event</span></div>
-<div class="media"><div class="cv" data-cover="design-inspire"></div></div>
-<div class="lbody"><h3 class="lname">Design Inspire</h3>
-<p class="wline">One look for a talk series, its website and its online conference</p>
-<div class="ltags"><span class="lt la">ValueLabs</span><span class="lt la">Identity</span></div><div class="ltags"><span class="lt">Website</span><span class="lt">Online conference</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a><a class="wcard" data-cat="personal" href="/work/valuater.html" style="--a:#fa5d29;--on:#fff">
-<div class="lhd"><span class="lno">08</span><span class="lkind">Mobile web app</span></div>
-<div class="media"><div class="cv" data-cover="valuater"></div></div>
-<div class="lbody"><h3 class="lname">Valuater</h3>
-<p class="wline">A camera-first web app that names a collectible, estimates its value and shows the evidence</p>
-<div class="ltags"><span class="lt la">Personal project</span></div><div class="ltags"><span class="lt">Web app</span><span class="lt">Phone</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a><a class="wcard" data-cat="personal" href="/work/bhumicheck.html" style="--a:#7AF1B7;--on:#1B0529">
-<div class="lhd"><span class="lno">09</span><span class="lkind">Web app</span></div>
-<div class="media"><div class="cv" data-cover="bhumicheck"></div></div>
-<div class="lbody"><h3 class="lname">BhūmiCheck</h3>
-<p class="wline">Check a home or plot in India before you buy or rent, using open data</p>
-<div class="ltags"><span class="lt la">Personal project</span><span class="lt la">Open data</span></div><div class="ltags"><span class="lt">Web</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a><a class="wcard" data-cat="safety" href="/work/ess.html" style="--a:#b35300;--on:#fff">
-<div class="lhd"><span class="lno">10</span><span class="lkind">Suggestions</span></div>
-<div class="media"><div class="cv" data-cover="ess"></div></div>
-<div class="lbody"><h3 class="lname">ESS</h3>
-<p class="wline">A plant worker's idea, followed from submission to closure</p>
-<div class="ltags"><span class="lt la">Raven</span><span class="lt la">Workflow design</span></div><div class="ltags"><span class="lt">Web</span><span class="lt">Mobile</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a><div class="wfill"><div class="wfill-box"><p class="wfill-h">Short on time?</p><p class="wfill-p">The resume has every role, award and tool on one page.</p><div class="cbtns"><a class="btn btn-solid" href="/resume.html">Read the resume</a><a class="btn btn-line" href="#contact">Get in touch</a></div></div></div></div></section><section id="art" class="art on-band">
+</div>
+<div class="wall"><a class="btn btn-solid" href="/work/index.html">View all projects <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a></div>
+</section><section id="art" class="art on-band">
 <div class="wrap">
 <div class="art-head"><h2 class="h3 wr">Ink, paper<br>and a camera</h2>
 <p class="lg sx">I studied fine art at the College of Art, Delhi, before I designed screens. Two of my own projects: a road trip through Spiti and Lahaul, and a folktale I drew in ink.</p></div>
@@ -514,6 +358,20 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 .print{--h:clamp(630px,69vw,min(1140px,94vh));position:relative;width:100vw;margin-left:calc(50% - 50vw);height:var(--h);display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .print-f{--p:clamp(18px,3.1vw,52px);--b:clamp(8px,1.1vw,17px);padding:var(--p);background:#f3f1ec;border:var(--b) solid #17130f;outline:1px solid rgba(237,237,237,.16);pointer-events:none}
 .print-f img{display:block;width:auto;height:auto;max-width:calc(86vw - 2*(var(--p) + var(--b)));max-height:calc(var(--h)*.8 - 2*(var(--p) + var(--b)))}
+/* The same lamp, tilt and ink without WebGL (some apps switch it off). --lx --ly: the lamp on the wall. --fx --fy: on the frame. --tx --ty: the tilt, -1 to 1. */
+@property --soak{syntax:"<percentage>";inherits:false;initial-value:95%}
+.print{perspective:1500px}
+.print::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 62% at var(--lx,30%) var(--ly,22%),rgba(255,236,208,.42),rgba(255,236,208,.17) 38%,rgba(255,236,208,.04) 70%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.print-f{position:relative;background:#efe9df;transform:rotateX(calc(var(--ty,-.5)*-5deg)) rotateY(calc(var(--tx,-.42)*11deg));transition:transform .35s ease-out,box-shadow .35s ease-out;
+ border-color:#4b4742 #1b1916 #14120f #35312d;outline:0;
+ box-shadow:inset 0 0 0 2px #0c0b0a,inset 0 10px 14px -6px rgba(0,0,0,.55),inset 8px 0 12px -7px rgba(0,0,0,.4),calc(var(--tx,-.42)*-46px) calc(var(--ty,-.5)*-34px + 14px) 34px rgba(0,0,0,.72),calc(var(--tx,-.42)*-90px) calc(var(--ty,-.5)*-60px + 26px) 90px rgba(0,0,0,.6)}
+.print-f img{box-shadow:0 0 0 2px #fffdf8,0 0 0 3px rgba(60,50,40,.35),-1px -2px 3px 1px rgba(60,50,40,.35)}
+.print-f::after{content:"";position:absolute;inset:calc(-1*var(--b));background:radial-gradient(circle at var(--fx,24%) var(--fy,10%),rgba(255,240,214,.5),rgba(255,240,214,.12) 26%,transparent 44%),radial-gradient(ellipse 88% 105% at var(--fx,24%) var(--fy,10%),transparent 22%,rgba(12,9,6,.2) 60%,rgba(12,9,6,.56))}
+/* ink soak: drops spread and join until the picture is whole */
+.print-f img.soak{animation:soak 1.5s var(--spring-calm);--k:#000 84%,transparent;-webkit-mask-image:var(--ink-m);mask-image:var(--ink-m);--ink-m:radial-gradient(ellipse var(--soak) var(--soak) at 50% 50%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.8) calc(var(--soak)*.7) at 33% 41%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.7) calc(var(--soak)*.85) at 67% 61%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.65) calc(var(--soak)*.75) at 61% 29%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.75) calc(var(--soak)*.65) at 39% 73%,var(--k))}
+@keyframes soak{from{--soak:1%}to{--soak:95%}}
+@media (prefers-reduced-motion:reduce){.print-f{transform:none;transition:none}.print-f img.soak{animation:none;-webkit-mask-image:none;mask-image:none}}
+.print:has(canvas)::before{opacity:0}
 .print canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
 .print canvas.on{opacity:1}
 .print:has(canvas) .print-f{opacity:0}
@@ -522,12 +380,11 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 .print-cap b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-body);font-weight:500;color:var(--ink)}
 .print-cap a{color:var(--ink);text-underline-offset:3px}
 .print-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:32px}
-.print-tabs button{height:44px;padding:0 20px;border:.5px solid color-mix(in srgb,var(--ink) 50%,transparent);border-radius:var(--r-pill);background:none;color:var(--ink);font:500 var(--fs-small)/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
-.print-tabs [aria-pressed="false"]:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.print-tabs button{height:44px;padding:0 20px;border:1px solid transparent;border-radius:var(--r-button);background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:500 var(--fs-small)/1 Figtree,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.print-tabs [aria-pressed="false"]:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .print-tabs [aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .print-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.print-tip{margin:8px 0 0;text-align:center;font-size:var(--fs-small);line-height:1.5;color:var(--mut);visibility:hidden}
-.print-w:has(canvas) .print-tip{visibility:visible}
+.print-tip{margin:8px 0 0;text-align:center;font-size:var(--fs-small);line-height:1.5;color:var(--mut)}
 .print-th{list-style:none;display:flex;gap:8px;width:fit-content;max-width:100%;margin:16px auto 0;padding:4px;overflow-x:auto;scrollbar-width:none}
 .print-th[hidden]{display:none}
 .print-th::-webkit-scrollbar{display:none}
@@ -611,9 +468,15 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
     if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();var th=e.target.closest('.print-th');step(e.key==='ArrowLeft'?-1:1);
     if(th)all()[at[set]].focus({preventScroll:true});
   });
+  img.addEventListener('load',function(){if(box.querySelector('canvas'))return;img.classList.remove('soak');void img.offsetWidth;img.classList.add('soak')});
+  img.addEventListener('animationend',function(){img.classList.remove('soak')});
   box.now={src:all()[0].dataset.src,ink:false,next:all()[1].dataset.src};
   if(!window.IntersectionObserver)return;
-  var flat=matchMedia('(prefers-reduced-motion:reduce)').matches||(c&&c.saveData);
+  var flat=c&&c.saveData;
+  /* the simple light, for when the 3D version cannot run */
+  function lamp(e){var r=box.firstElementChild.getBoundingClientRect(),b=box.getBoundingClientRect();if(box.querySelector('canvas'))return;box.style.setProperty('--lx',e.clientX-b.left+'px');box.style.setProperty('--ly',e.clientY-b.top+'px');box.style.setProperty('--fx',e.clientX-r.left+'px');box.style.setProperty('--fy',e.clientY-r.top+'px');box.style.setProperty('--tx',((e.clientX-b.left)/b.width*2-1).toFixed(3));box.style.setProperty('--ty',((e.clientY-b.top)/b.height*2-1).toFixed(3))}
+  box.addEventListener('pointermove',lamp);box.addEventListener('pointerdown',lamp);
+  box.addEventListener('pointerleave',function(){['--lx','--ly','--fx','--fy','--tx','--ty'].forEach(function(v){box.style.removeProperty(v)})});
   if(!matchMedia('(hover:hover)').matches)w.querySelector('.print-tip').textContent='Slide your finger to light the picture.';
   new IntersectionObserver(function(e,o){ /* the feed and the 3D version load only when the section is near */
     if(!e[0].isIntersecting)return;o.disconnect();posts();if(flat)return;
@@ -625,12 +488,12 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 <style>
 .ig{margin-top:clamp(72px,9vw,128px);padding-top:clamp(40px,5vw,64px);border-top:.5px solid var(--hair)}
 .ig-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.ig-t{margin:0;font:600 var(--t-card)/1.15 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.ig-t{margin:0;font:700 var(--t-card)/1.15 'Red Hat Text',Figtree,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
 .ig-t a{color:inherit;text-decoration:none}
 .ig-t a:hover{text-decoration:underline;text-underline-offset:4px}
 .ig-n{margin:8px 0 0;font-size:var(--fs-body);color:var(--mut)}
 .ig-cta{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
-.ig-follow{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:500 var(--fs-small)/1 "Inter Tight",system-ui,sans-serif;text-decoration:none;transition:background .3s}
+.ig-follow{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:500 var(--fs-small)/1 Figtree,system-ui,sans-serif;text-decoration:none;transition:background .3s}
 .ig-follow:hover{background:var(--ink2)}
 .ig-follow:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>
@@ -640,11 +503,16 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 </div>
 </div></section><section id="about" class="wrap block">
 <div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px">
-<h2 class="h3 wr">About</h2>
+<div class="ab-l"><h2 class="h3 wr">About</h2><i class="pts-in" data-points="pencil" data-scale=".8" data-alpha=".6"></i></div>
 <div>
 <div class="lg">
-<p class="p sx">I'm a Product Designer at Raven, where we build AI products for manufacturing, and I work as a visual designer and design engineer. I craft the experience of those products, from how they work to how they look and feel, so they are usable and intuitive. I build the design system behind them in React and run QA before release, so the design and the shipped screen stay one thing.</p>
-<p class="p sx">I came to product work from fine art and visual design, and I still work like one: type, colour, motion and detail first. Lately I prototype and ship with AI-assisted development.</p>
+<ul class="ab-b" role="list">
+<li class="sx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.4V10L9 14V10L15 14V3.6C15 3.27 15.27 3 15.6 3H20.4C20.73 3 21 3.27 21 3.6V20.4C21 20.73 20.73 21 20.4 21H3.6C3.27 21 3 20.73 3 20.4Z"/><path d="M7 17.5H8M11.5 17.5H12.5M16 17.5H17"/></svg>Product Designer at Raven, where we build AI products for manufacturing. I work as a visual designer and design engineer.</li>
+<li class="sx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.67 11.41L15.77 17.12C15.71 17.31 15.56 17.45 15.37 17.51L3.69 20.98C3.23 21.12 2.8 20.68 2.95 20.22L6.74 8.84C6.8 8.68 6.92 8.54 7.09 8.48L12.47 6.26C12.7 6.17 12.95 6.22 13.12 6.39L17.53 10.79C17.69 10.95 17.75 11.19 17.67 11.41Z"/><path d="M3.3 20.6L9.66 14.24"/><path d="M17.79 11.06L20.62 8.23C21.4 7.45 21.4 6.18 20.62 5.4L18.5 3.28C17.72 2.5 16.45 2.5 15.67 3.28L12.84 6.11"/><path d="M11.78 12.12C11.2 11.53 10.25 11.53 9.66 12.12C9.07 12.7 9.07 13.65 9.66 14.24C10.25 14.82 11.2 14.82 11.78 14.24C12.37 13.65 12.37 12.7 11.78 12.12Z"/></svg>I craft how those products work, look and feel, so they are usable and intuitive.</li>
+<li class="sx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 20.4V14.6C14 14.27 14.27 14 14.6 14H20.4C20.73 14 21 14.27 21 14.6V20.4C21 20.73 20.73 21 20.4 21H14.6C14.27 21 14 20.73 14 20.4Z"/><path d="M3 20.4V14.6C3 14.27 3.27 14 3.6 14H9.4C9.73 14 10 14.27 10 14.6V20.4C10 20.73 9.73 21 9.4 21H3.6C3.27 21 3 20.73 3 20.4Z"/><path d="M14 9.4V3.6C14 3.27 14.27 3 14.6 3H20.4C20.73 3 21 3.27 21 3.6V9.4C21 9.73 20.73 10 20.4 10H14.6C14.27 10 14 9.73 14 9.4Z"/><path d="M3 9.4V3.6C3 3.27 3.27 3 3.6 3H9.4C9.73 3 10 3.27 10 3.6V9.4C10 9.73 9.73 10 9.4 10H3.6C3.27 10 3 9.73 3 9.4Z"/></svg>I build the design system behind them in React and run QA before release, so the design and the shipped screen stay one thing.</li>
+<li class="sx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.51 9.54C20.42 9.78 20.29 10 20.12 10.19C19.95 10.37 19.74 10.52 19.51 10.63C18.28 11.18 17.23 12.07 16.5 13.2C15.77 14.33 15.37 15.65 15.37 17C15.37 17.47 15.42 17.94 15.51 18.4C15.57 18.68 15.57 18.97 15.52 19.26C15.47 19.54 15.36 19.81 15.2 20.05C15.06 20.26 14.89 20.44 14.68 20.58C14.47 20.72 14.24 20.81 13.99 20.85C13.46 20.95 12.91 21 12.37 21C11.16 21 9.97 20.76 8.86 20.29C7.75 19.82 6.74 19.13 5.9 18.27C5.07 17.4 4.41 16.37 3.97 15.25C3.54 14.13 3.33 12.93 3.37 11.72C3.45 9.47 4.36 7.33 5.93 5.72C7.49 4.11 9.61 3.14 11.85 3H12.36C14.04 3 15.68 3.47 17.1 4.35C18.53 5.24 19.67 6.5 20.42 8C20.65 8.47 20.68 9.02 20.51 9.52V9.54Z"/><path d="M8 16.01L8.01 16"/><path d="M6 12.01L6.01 12"/><path d="M8 8.01L8.01 8"/><path d="M12 6.01L12.01 6"/><path d="M16 8.01L16.01 8"/></svg>I came from fine art and visual design, so type, colour, motion and detail come first.</li>
+<li class="sx"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.06 10.4L14 17L10 17L7.94 10.4C7.35 8.52 7.72 6.47 8.94 4.92L11.53 1.61C11.77 1.3 12.23 1.3 12.47 1.61L15.06 4.92C16.28 6.47 16.65 8.52 16.06 10.4Z"/><path d="M10 20C10 22 12 23 12 23C12 23 14 22 14 20"/><path d="M8.5 12.5C5 15 7 19 7 19L10 17"/><path d="M15.93 12.5C19.43 15 17.43 19 17.43 19L14.43 17"/><path d="M12 11C10.9 11 10 10.1 10 9C10 7.9 10.9 7 12 7C13.1 7 14 7.9 14 9C14 10.1 13.1 11 12 11Z"/></svg>Lately I prototype and ship with AI-assisted development.</li>
+</ul>
 </div>
 <div style="margin-top:36px">
 <div class="kv"><span class="k">What I do</span><span>Experience and visual design, design systems, front-end in React and QA</span></div>
@@ -656,9 +524,13 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 </div>
 </div>
 </section>
-<section id="contact" class="wrap block">
+<!-- blog: made by tools/blog.py -->
+<section id="blog" class="wrap block"><div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><h2 class="h3 wr">Blog</h2>
+<div><p class="b-in">Notes on design systems, AI and the things I collect.</p><a class="btn btn-solid" href="/blog/index.html">See all posts</a></div></div></section>
+<!-- /blog -->
+<section id="contact" class="wrap block"><i class="pts-in" data-points="plane" data-scale=".8" data-soft=".6" data-alpha=".6"></i>
 <h2 class="h3 wr" style="margin-bottom:36px">Let's talk</h2>
-<p class="cline sx">Open to Senior Visual Designer and Design Engineer roles. Email me, or message me on LinkedIn.</p>
+<p class="cline sx">I'm a Senior Visual Designer and Design Engineer. Email me, or message me on LinkedIn.</p>
 <div class="cbtns"><a class="btn btn-solid" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="btn btn-line" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a><a class="btn btn-line" href="/resume.html">Resume</a></div>
 <div class="links" style="margin-top:36px"><a class="lu" href="https://www.behance.net/SuryanshSrivastava" rel="noopener">Behance</a><a class="lu" href="https://github.com/heysuryansh" rel="noopener">GitHub</a><a class="lu" href="https://www.linkedin.com/in/suryansh-srivastava" rel="noopener">LinkedIn</a></div>
 </section>
@@ -705,30 +577,6 @@ const upd=()=>{raf=0;const h=innerHeight;
   e.style.setProperty('--lit',Math.min(1,Math.max(0,p)).toFixed(3))}};
 const req=()=>{if(!raf)raf=requestAnimationFrame(upd)};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd()})();</script>
-<script>(()=>{
-/* Tab group: one grid, ten cases, filtered in place. */
-const tabs=[...document.querySelectorAll('.wtab')],cards=[...document.querySelectorAll('.wcard')];
-const count=document.getElementById('wcount');
-const grid=document.querySelector('.wgrid');
-const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function pick(cat){
- let n=0;
- if(grid)grid.classList.toggle('filtered',cat!=='all');
- cards.forEach(c=>{const on=cat==='all'||c.dataset.cat===cat;
-  if(on){n++;c.hidden=false;c.classList.add('in');if(!R)c.classList.add('swap');}else{c.hidden=true;c.classList.remove('swap','swapin');}});
- if(count)requestAnimationFrame(()=>{count.textContent=String(
-  cards.filter(c=>!c.hidden&&c.offsetParent!==null).length).padStart(2,'0');});
- if(R)return;
- const vis=cards.filter(c=>!c.hidden);
- requestAnimationFrame(()=>vis.forEach((c,i)=>{c.classList.add('swapin');
-  c.style.transitionDelay=(i*0.05).toFixed(2)+'s';c.classList.remove('swap');}));
-}
-tabs.forEach(t=>t.addEventListener('click',()=>{
- tabs.forEach(o=>o.setAttribute('aria-selected',String(o===t)));
- pick(t.dataset.cat);}));
-if(count)requestAnimationFrame(()=>{count.textContent=String(
- cards.filter(c=>!c.hidden&&c.offsetParent!==null).length).padStart(2,'0');});
-})();</script>
 <script src="js/covers.js"></script>
 
 <script>(()=>{
@@ -755,4 +603,4 @@ const upd=()=>{raf=0;const h=innerHeight;
    w.style.setProperty('--l',l.toFixed(3));});});};
 const req2=()=>{if(!raf)raf=requestAnimationFrame(upd)};
 addEventListener('scroll',req2,{passive:true});addEventListener('resize',req2);upd()})();</script>
-<script src="js/rail.js" defer></script><script src="js/site-header.js"></script></body></html>
+<script src="js/rail.js" defer></script><script src="js/site-header.js"></script><script src="js/points.js" defer></script></body></html>

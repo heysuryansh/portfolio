@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>The two curves, by Coolcom</title>
+<script>
+/* #move: the visitor asked to see the movement even though their device asks for less of it */
+if(location.hash==='#move'){(function(){var q=/prefers-reduced-motion/,m=window.matchMedia;window.matchMedia=function(s){return q.test(s)?{matches:false,media:s,addEventListener:function(){},removeEventListener:function(){}}:m.call(window,s)};
+function free(){[].forEach.call(document.styleSheets,function(s){try{for(var i=s.cssRules.length-1;i>=0;i--){var r=s.cssRules[i];if(r.media&&/reduce\)/.test(r.media.mediaText)&&q.test(r.media.mediaText))s.deleteRule(i)}}catch(e){}})}
+document.addEventListener('DOMContentLoaded',free);addEventListener('load',free)})()}
+</script>
+<link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
+<style>body{display:grid;place-items:center;min-height:100vh;padding:28px;box-sizing:border-box}main{width:100%}</style></head>
+<body><main>
+<style>
+.m-curves{color:var(--ink,#232323);font:500 .875rem/1.3 Figtree,system-ui,sans-serif}
+.m-curves-box{display:grid;grid-template-columns:clamp(92px,20%,140px) minmax(0,1fr);height:280px;overflow:hidden;border-radius:14px;background:#141414;color:#f8f8f8}
+.m-curves-key{display:grid;grid-template-rows:1fr 1fr}
+.m-curves-key p{display:grid;align-content:center;gap:12px;margin:0;padding-left:16px}
+.m-curves-key svg{width:64px;height:48px;overflow:visible}
+.m-curves-lane{position:relative;cursor:pointer;touch-action:manipulation}
+.m-curves canvas{position:absolute;inset:0;width:100%;height:100%}
+.m-curves i{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;pointer-events:none}
+.m-curves i svg{display:block;width:100%;height:100%;overflow:visible}
+.m-curves-go{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;margin-top:16px}
+.m-curves button{min-height:44px;padding:0 20px;border:0;border-radius:15px;background:var(--ink,#232323);color:var(--bg,#fff);font:inherit;cursor:pointer}
+.m-curves button:active{transform:scale(.96)}
+.m-curves label{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.m-curves input{width:20px;height:20px;margin:0;accent-color:var(--ink,#232323)}
+</style>
+<div class="m-curves">
+<div class="m-curves-box">
+<div class="m-curves-key">
+<p><svg viewBox="0 0 64 48" fill="none" aria-hidden="true"><path d="M0 0V48H64" stroke="#555"/><path d="M0 48C12.8 14.4 12.8 0 64 0" stroke="#f8f8f8" stroke-width="2"/><circle cy="48" r="5" fill="#1fcbf0"/></svg>ease-out</p>
+<p><svg viewBox="0 0 64 48" fill="none" aria-hidden="true"><path d="M0 0V48H64" stroke="#555"/><path d="M0 48C10.24 0 19.2 0 64 0" stroke="#f8f8f8" stroke-width="2"/><circle cy="48" r="5" fill="#1fcbf0"/></svg>ease-soft</p>
+</div>
+<div class="m-curves-lane" aria-hidden="true"><canvas></canvas><i></i><i></i></div>
+</div>
+<div class="m-curves-go"><button type="button">Play</button><label><input type="checkbox" checked>Five times slower</label></div>
+</div>
+<script>
+document.querySelectorAll('.m-curves').forEach(function(root){
+  var FACE='<svg viewBox="0 0 100 100"><rect x="2" y="10" width="88" height="88" rx="28" fill="#1798B4"/><rect x="8" y="4" width="88" height="88" rx="28" fill="#1FCBF0"/><circle cx="38" cy="42" r="14" fill="#F8F8F8"/><circle cx="68" cy="42" r="14" fill="#F8F8F8"/><g fill="#232323"><circle cx="38" cy="42" r="6.5"/><circle cx="68" cy="42" r="6.5"/></g><path d="M60 24Q68 20 77 24M44 70Q53 75 63 68" fill="none" stroke="#232323" stroke-width="3.2" stroke-linecap="round"/></svg>';
+  function curve(a,b,c,d){
+    function k(t,u,v){return 3*(1-t)*(1-t)*t*u+3*(1-t)*t*t*v+t*t*t}
+    return function(p){for(var lo=0,hi=1,m,i=0;i<22;i++){m=(lo+hi)/2;if(k(m,a,c)<p)lo=m;else hi=m}return k(hi,b,d)};
+  }
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  var curves=[curve(.2,.7,.2,1),curve(.16,1,.3,1)],calm=matchMedia('(prefers-reduced-motion: reduce)');
+  var lane=root.querySelector('.m-curves-lane'),cv=root.querySelector('canvas'),c=cv.getContext('2d'),slow=root.querySelector('input');
+  var faces=root.querySelectorAll('i'),pins=root.querySelectorAll('.m-curves-key circle');
+  var W=0,H=0,R=1,GAP=14,EDGE=36,dots=[],at=[0,0],from=[0,0],to=0,t0=0,dur=2000,run=false,mouse=null,raf=0,wait=0,last=0;
+  faces.forEach(function(f){f.innerHTML=FACE});
+
+  function size(){
+    W=lane.clientWidth;H=lane.clientHeight;R=Math.min(devicePixelRatio||1,2);cv.width=W*R;cv.height=H*R;dots=[];
+    for(var y=GAP/2;y<H;y+=GAP)for(var x=GAP/2;x<W;x+=GAP)dots.push([x,y,0]);
+    kick();
+  }
+  function px(f){return EDGE+f*(W-EDGE*2)}
+  /* If the browser holds back a frame, a timer draws it instead. */
+  function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(draw);wait=setTimeout(function(){cancelAnimationFrame(raf);draw(performance.now())},120)}}
+  function go(f){from=at.slice();to=f;dur=slow.checked?2000:400;t0=performance.now();run=true;kick()}
+
+  function draw(now){
+    raf=0;clearTimeout(wait);
+    var dt=clamp(now-last,1,50),p=clamp((now-t0)/dur,0,1),old=at.slice(),busy=run,going=run,fade=Math.exp(-dt/(dur>400?420:240));last=now;
+    if(run){
+      at=curves.map(function(f,i){var v=f(p);pins[i].setAttribute('cx',64*p);pins[i].setAttribute('cy',48-48*v);return from[i]+(to-from[i])*v});
+      if(p===1){run=false;at=[to,to]}
+    }
+    /* Each dot swells as a face passes, then shrinks back. A longer tail means a faster face. */
+    c.setTransform(R,0,0,R,0,0);c.clearRect(0,0,W,H);c.fillStyle='#1fcbf0';
+    dots.forEach(function(d){
+      var e=d[2]*fade;
+      if(going)at.forEach(function(f,i){var a=px(old[i]),b=px(f),x=clamp(d[0],Math.min(a,b),Math.max(a,b));e=Math.max(e,1-Math.hypot(d[0]-x,d[1]-H*(.25+i*.5))/48)});
+      if(mouse)e=Math.max(e,.7*(1-Math.hypot(d[0]-mouse[0],d[1]-mouse[1])/64));
+      if(Math.abs(e-d[2])>.002)busy=true;
+      d[2]=e;c.globalAlpha=.3+.7*e;c.beginPath();c.arc(d[0],d[1],1+5.4*e,0,7);c.fill();
+    });
+    faces.forEach(function(f,i){
+      var v=(px(at[i])-px(old[i]))/dt,s=Math.min(.3,Math.abs(v)*.14),way=v>0?1:v<0?-1:0;
+      f.style.transform='translate('+px(at[i])+'px,'+H*(.25+i*.5)+'px) rotate('+way*s*40+'deg) scale('+(1+s)+','+(1-s*.6)+')';
+      f.querySelector('g').setAttribute('transform','translate('+way*6+' 0)');
+    });
+    if(busy)kick();
+  }
+
+  lane.addEventListener('click',function(e){go(clamp((e.clientX-lane.getBoundingClientRect().left-EDGE)/(W-EDGE*2),0,1))});
+  lane.addEventListener('pointermove',function(e){if(calm.matches||e.pointerType==='touch')return;var r=lane.getBoundingClientRect();mouse=[e.clientX-r.left,e.clientY-r.top];kick()});
+  lane.addEventListener('pointerleave',function(){mouse=null;kick()});
+  root.querySelector('button').addEventListener('click',function(){at=[0,0];go(1)});
+  new ResizeObserver(size).observe(lane);
+  /* It plays once when it comes into view. With reduced motion it waits to be pressed. */
+  new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();setTimeout(function(){if(!run&&!calm.matches)go(1)},300)}},{threshold:.6}).observe(lane);
+});
+</script>
+
+</main>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-rise');s.classList.add('is-waiting');setTimeout(function(){s.classList.remove('is-waiting')},160)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script></body></html>

@@ -1,5 +1,5 @@
 /* One header for every page: name, optional breadcrumb, then Work, About, Resume, theme and contact. */
-.sh{position:sticky;top:12px;z-index:80;max-width:1400px;margin:12px auto 0;padding:0 clamp(20px,4vw,64px);box-sizing:border-box;font-family:"Inter Tight",system-ui,sans-serif}
+.sh{position:sticky;top:12px;z-index:80;max-width:1400px;margin:12px auto 0;padding:0 clamp(20px,4vw,64px);box-sizing:border-box;font-family:Figtree,system-ui,sans-serif}
 .sh *{box-sizing:border-box}
 .sh-in{display:flex;align-items:center;gap:16px;height:60px;margin:0 -12px 0 -23px;padding:0 10px 0 22px;border-radius:var(--r-pill);border:.5px solid transparent;transition:background .35s,border-color .35s}
 .sh.glass .sh-in{background:color-mix(in srgb,var(--bg) 80%,transparent);border-color:var(--line);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%)}
@@ -13,8 +13,8 @@ html[data-theme="dark"] .sh.glass .sh-in{background:color-mix(in srgb,var(--surf
 .sh-nav>a:not(.sh-cta):hover{opacity:.65}
 .sh-nav>a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .sh-cnt{color:var(--mut);font-size:var(--fs-tag);margin-left:2px;font-variant-numeric:tabular-nums}
-.sh .sh-cta{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .25s}
-.sh .sh-cta:hover{opacity:.82}
+.sh .sh-cta{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .25s}
+.sh .sh-cta:hover{background:var(--ink-hover)!important}
 /* keep the CTA label readable whatever page styles or theme sit around it */
 .sh .sh-cta{background:var(--ink)!important;border:0!important}
 .sh .sh-cta,.sh .sh-cta span{color:var(--bg)!important;-webkit-text-fill-color:var(--bg)}
@@ -23,7 +23,7 @@ html[data-theme="dark"] .sh.glass .sh-in{background:color-mix(in srgb,var(--surf
 .sh .sh-cta>span{margin:0!important;padding:0!important;border:0!important;grid-template-columns:none!important}
 .sh a:focus-visible,.sh button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (max-width:900px){.sh-crumb{display:none}}
-@media (max-width:640px){.sh{top:8px;padding:0 4px}.sh-in{margin:0;height:52px;padding-left:15px;gap:10px}.sh-nav{gap:14px}.sh-opt{display:none}.sh .sh-cta{height:36px;padding:0 14px;font-size:var(--fs-label)}}
+@media (max-width:640px){.sh{top:8px;padding:0 4px}.sh-in{margin:0;height:52px;padding-left:15px;gap:10px}.sh-nav{gap:14px}.sh-opt{display:none}.sh .sh-cta{height:44px;padding:0 14px;font-size:var(--fs-label)}}
 .sh-cta .s{display:none}
 @media (max-width:480px){.sh-in{padding:0 8px 0 15px}.sh-nav{gap:12px}.sh-cnt{display:none}.sh-name{font-size:var(--fs-body)}.sh-cta .l{display:none}.sh-cta .s{display:inline}.sh .sh-cta{padding:0 12px}}
 @media print{.sh{display:none}}
@@ -54,19 +54,20 @@ html[data-theme="dark"] .sh.glass .sh-in{background:color-mix(in srgb,var(--surf
 @media (max-width:380px){.sh-in{gap:6px;padding:0 6px 0 12px}.sh-nav{gap:8px}.sh-work svg{display:none}.sh-work{padding:0 2px}}
 @media (max-width:340px){.sh-name{font-size:var(--fs-small)}.sh-nav{gap:6px}.sh .sh-cta{padding:0 10px}}
 /* Skip link: first thing the keyboard reaches, hidden until then */
-.skip{position:fixed;left:16px;top:16px;z-index:200;padding:12px 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:500 var(--fs-small)/1.2 "Inter Tight",system-ui,sans-serif;text-decoration:none;transform:translateY(-80px)}
+.skip{position:fixed;left:16px;top:16px;z-index:200;padding:12px 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:500 var(--fs-small)/1.2 Figtree,system-ui,sans-serif;text-decoration:none;transform:translateY(-80px)}
 .skip:focus{transform:none;outline:2px solid var(--bg);outline-offset:-5px}
 [tabindex="-1"]:focus{outline:none}
 /* Tap targets: 44px tall without changing how the text looks */
 .sh-name{display:inline-flex;align-items:center;min-height:44px}
 .tap44{display:inline-flex;align-items:center;min-height:44px}
 /* Contact at the end of every case study */
-.endc{box-sizing:border-box;width:100%;max-width:1400px;margin:120px auto 64px;padding:0 clamp(20px,3.7vw,52px);display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;font-family:"Inter Tight",system-ui,sans-serif;color:var(--ink)}
-.endc p{margin:0;max-width:21em;font-size:var(--t-statement);line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.endc{box-sizing:border-box;width:100%;max-width:1400px;margin:120px auto 64px;padding:0 clamp(20px,3.7vw,52px);display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap;font-family:Figtree,system-ui,sans-serif;color:var(--ink)}
+.endc p{margin:0;max-width:21em;font-size:var(--t-statement);line-height:1.2;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .endc-b{display:flex;gap:10px;flex-wrap:wrap}
-.endc .endc-a{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 20px;box-sizing:border-box;border:.5px solid var(--ink);border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .25s}
-.endc .endc-a:hover{opacity:.82}
-.endc .endc-l{background:transparent;color:var(--ink)}
+.endc .endc-a{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;padding:0 20px;box-sizing:border-box;border:1px solid transparent;border-radius:var(--r-button);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .25s}
+.endc .endc-a:hover{background:var(--ink-hover)}
+.endc .endc-l{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.endc .endc-l:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}
 .endc .endc-a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* inside the two ValueLabs pages the page already sets the side margin and a wide gap before the next project */
 .w>.endc{padding:0}.w>.endc+.nx{margin-top:64px}

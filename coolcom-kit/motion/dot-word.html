@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Word made of dots, by Coolcom</title>
+<script>
+/* #move: the visitor asked to see the movement even though their device asks for less of it */
+if(location.hash==='#move'){(function(){var q=/prefers-reduced-motion/,m=window.matchMedia;window.matchMedia=function(s){return q.test(s)?{matches:false,media:s,addEventListener:function(){},removeEventListener:function(){}}:m.call(window,s)};
+function free(){[].forEach.call(document.styleSheets,function(s){try{for(var i=s.cssRules.length-1;i>=0;i--){var r=s.cssRules[i];if(r.media&&/reduce\)/.test(r.media.mediaText)&&q.test(r.media.mediaText))s.deleteRule(i)}}catch(e){}})}
+document.addEventListener('DOMContentLoaded',free);addEventListener('load',free)})()}
+</script>
+<link rel="stylesheet" href="../preview/kit.css"><script src="../coolcom.js"></script>
+<style>body{display:grid;place-items:center;min-height:100vh;padding:28px;box-sizing:border-box}main{width:100%}</style></head>
+<body><main>
+<style>
+.m-word{color:var(--ink,#232323);font:500 .875rem/1.3 Figtree,system-ui,sans-serif}
+.m-word-box{position:relative;height:360px;overflow:hidden;border-radius:14px;background:#141414;cursor:crosshair;touch-action:pan-y}
+.m-word canvas{position:absolute;inset:0;width:100%;height:100%}
+.m-word form{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:16px 0 0}
+.m-word input{width:min(240px,60%);height:44px;box-sizing:border-box;padding:0 14px;border:1px solid var(--control,#767676);border-radius:8px;background:var(--surface,#fff);color:inherit;font:400 1rem/1 Figtree,system-ui,sans-serif}
+</style>
+<div class="m-word">
+<div class="m-word-box" aria-hidden="true"><canvas></canvas></div>
+<form onsubmit="return false"><label for="m-word-in">Your word</label><input id="m-word-in" value="Coolcom" maxlength="12" autocomplete="off" spellcheck="false"></form>
+</div>
+<script>
+document.querySelectorAll('.m-word').forEach(function(root){
+  var box=root.querySelector('.m-word-box'),cv=root.querySelector('canvas'),input=root.querySelector('input');
+  var gl=cv.getContext('webgl',{antialias:false,alpha:false}),calm=matchMedia('(prefers-reduced-motion: reduce)');
+  if(!gl){box.remove();return}
+  /* Every dot moves on the graphics card. This file only sends it the camera, the pointer and the time. */
+  var VS='attribute vec3 from,home;attribute vec4 look;uniform vec2 turn,ptr;uniform vec3 hit;uniform float t,form,aspect,px,push;varying vec3 col;varying float a,soft;'+
+  'void main(){float k=clamp(form*1.7-look.x*.7,0.,1.);k=1.-pow(1.-k,4.);vec3 p=mix(from,home,k);'+
+  'p.xy+=sin(k*3.1416)*vec2(sin(look.x*40.),cos(look.x*31.))*.35;p.z+=sin(k*3.1416)*(look.x-.3)*1.6;'+
+  'vec2 d=p.xy-ptr;float n=exp(-dot(d,d)*11.)*push*k;p.xy+=normalize(d+.0001)*n*.07;p.z+=n*.2;'+
+  'float r=distance(p.xy,hit.xy),w=(r-hit.z*2.4)*4.;p.z+=exp(-w*w)*exp(-hit.z*1.5)*.75*step(.0001,hit.z);'+
+  'p.z+=sin(p.x*2.2+t*.9)*.035*look.w;'+
+  'float cy=cos(turn.x),sy=sin(turn.x),cx=cos(turn.y),sx=sin(turn.y);p=vec3(p.x*cy+p.z*sy,p.y,p.z*cy-p.x*sy);p=vec3(p.x,p.y*cx-p.z*sx,p.z*cx+p.y*sx);'+
+  'float z=3.-p.z;gl_Position=vec4(p.x/aspect,p.y,0.,z/3.);'+
+  'float blur=clamp(abs(z-3.)*.55-.12,0.,1.);soft=blur;gl_PointSize=max(1.,look.y*px*3./z*(1.+blur*.7));'+
+  'float fog=exp(-max(0.,z-2.9)*.9);vec3 lit=mix(vec3(.122,.796,.941),vec3(.973),clamp((n+max(0.,p.z-.3))*1.1,0.,1.)*look.w);'+
+  'col=mix(vec3(.078),mix(vec3(.05,.33,.40),lit,look.z),fog);a=(1.-blur*.55)*mix(.35,1.,look.w);}';
+  var FS='precision mediump float;varying vec3 col;varying float a,soft;void main(){float d=length(gl_PointCoord-.5)*2.,e=.16+soft*.7;float m=1.-smoothstep(1.-e,1.,d);if(m<.01)discard;gl_FragColor=vec4(col,m*a);}';
+  var pr=gl.createProgram();
+  [[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]].forEach(function(s){var o=gl.createShader(s[0]);gl.shaderSource(o,s[1]);gl.compileShader(o);gl.attachShader(pr,o)});
+  gl.linkProgram(pr);gl.useProgram(pr);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.clearColor(.078,.078,.078,1);
+  var U={};['turn','ptr','hit','t','form','aspect','px','push'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+  var B={};[['from',3],['home',3],['look',4]].forEach(function(b){var l=gl.getAttribLocation(pr,b[0]);B[b[0]]=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,B[b[0]]);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,b[1],gl.FLOAT,false,0,0)});
+  function send(n,a){gl.bindBuffer(gl.ARRAY_BUFFER,B[n]);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW)}
+
+  var W=1,H=1,count=0,prev=[],form=0,clock=0,last=0,raf=0,seen=false,turn=[-.5,.12],aim=[0,0],ptr=[9,9],to=[9,9],push=0,near=0,hit=[0,0,0],PITCH=.042,DEEP=6;
+  /* Frame-rate free damping: the same weight on a slow phone and a fast screen. */
+  function damp(a,b,lambda,dt){return a+(b-a)*(1-Math.exp(-lambda*dt))}
+  function rnd(i){var x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x)}
+
+  /* Print the word small, then put a dot wherever there is ink, six layers deep. */
+  function build(){
+    var word=input.value.trim()||'Hello',asp=W/H,S,c=document.createElement('canvas'),x=c.getContext('2d',{willReadFrequently:true});
+    function face(n){x.font='700 '+n+'px "Red Hat Text",Figtree,system-ui,sans-serif'}
+    /* finer dots when the word is small, so it stays easy to read on a phone */
+    face(100);PITCH=Math.max(.017,Math.min(.042,asp*155/x.measureText(word).width/19));S=4/PITCH;
+    c.width=Math.ceil(asp*1.8*S);c.height=Math.ceil(1.5*S);
+    face(100);var size=Math.min(100*c.width*.86/x.measureText(word).width,c.height*.86);face(size);
+    x.textAlign='center';x.textBaseline='alphabetic';x.fillText(word,c.width/2,c.height/2+size*.33);
+    var d=x.getImageData(0,0,c.width,c.height).data,home=[],look=[],from=[],cells=[],i,l;
+    for(var gy=2;gy<c.height;gy+=4)for(var gx=2;gx<c.width;gx+=4)if(d[(gy*c.width+gx)*4+3]>110)cells.push([(gx-c.width/2)/S,(c.height/2-gy)/S]);
+    /* the page of small dots behind it */
+    for(var y=-1.7;y<=1.7;y+=.115)for(var q=-asp*1.7;q<=asp*1.7;q+=.115){home.push(q,y,-1.15);look.push(rnd(home.length),.022,.75,0)}
+    for(l=DEEP-1;l>=0;l--)cells.forEach(function(p){home.push(p[0],p[1],.14-l*.062);look.push(rnd(p[0]*9+p[1]*31),l?PITCH*.86:PITCH*.94,l?.1+.25*(1-l/DEEP):1,1)});
+    count=home.length/3;
+    for(i=0;i<count;i++){var back=look[i*4+3]<.5;
+      if(back)from.push(home[i*3],home[i*3+1],home[i*3+2]);
+      else if(prev.length){var j=Math.floor(rnd(i+.5)*(prev.length/3))*3;from.push(prev[j],prev[j+1],prev[j+2])}
+      else from.push((rnd(i)*2-1)*asp*1.9,(rnd(i+.3)*2-1)*1.9,(rnd(i+.7)*2-1)*2.4)}
+    send('from',from);send('home',home);send('look',look);
+    prev=[];for(i=0;i<count;i++)if(look[i*4+3]>.5)prev.push(home[i*3],home[i*3+1],home[i*3+2]);
+    form=calm.matches?1:0;kick();
+  }
+  function size(){W=box.clientWidth;H=box.clientHeight;if(!W)return;var R=Math.min(devicePixelRatio||1,2);cv.width=W*R;cv.height=H*R;gl.viewport(0,0,cv.width,cv.height);prev=[];build()}
+  function kick(){if(!raf&&seen)raf=requestAnimationFrame(draw)}
+  function draw(now){
+    raf=0;var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+    if(calm.matches){turn=[-.28,.1];form=1;push=0;hit[2]=0}
+    else{
+      clock+=dt;form=Math.min(1,form+dt/1.7);
+      turn[0]=damp(turn[0],aim[0]*.4-.14+Math.sin(clock*.35)*.1,4.5,dt);turn[1]=damp(turn[1],aim[1]*.3+.08+Math.sin(clock*.6)*.04,4.5,dt);
+      ptr[0]=damp(ptr[0],to[0],10,dt);ptr[1]=damp(ptr[1],to[1],10,dt);push=damp(push,near,6,dt);
+      if(hit[2]){hit[2]+=dt;if(hit[2]>3)hit[2]=0}
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(U.turn,turn[0],turn[1]);gl.uniform2f(U.ptr,ptr[0],ptr[1]);gl.uniform3f(U.hit,hit[0],hit[1],hit[2]);
+    gl.uniform1f(U.t,clock);gl.uniform1f(U.form,form);gl.uniform1f(U.aspect,W/H);gl.uniform1f(U.px,cv.height/2);gl.uniform1f(U.push,push);
+    gl.drawArrays(gl.POINTS,0,count);
+    if(!calm.matches)kick();
+  }
+  function at(e){var r=box.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=1-(e.clientY-r.top)/r.height*2;return[x,y,x*W/H,y]}
+  box.addEventListener('pointermove',function(e){var p=at(e);aim=[p[0],-p[1]];if(!near)ptr=[p[2],p[3]];to=[p[2],p[3]];near=1});
+  box.addEventListener('pointerleave',function(){aim=[0,0];near=0});
+  box.addEventListener('pointerdown',function(e){var p=at(e);hit=[p[2],p[3],.001]});
+  var wait=0;input.addEventListener('input',function(){clearTimeout(wait);wait=setTimeout(build,260)});
+  calm.addEventListener('change',kick);
+  new ResizeObserver(size).observe(box);
+  new IntersectionObserver(function(e){seen=e[0].isIntersecting;kick()}).observe(box);
+  document.fonts.load('700 100px "Red Hat Text"').then(build,function(){});
+});
+</script>
+
+</main>
+<script>
+document.addEventListener('click',function(e){var b=e.target.closest('[data-again]');if(b){var s=document.querySelector('.m-rise');s.classList.add('is-waiting');setTimeout(function(){s.classList.remove('is-waiting')},160)}var a=e.target.closest('a[href^="#"]');if(a)e.preventDefault()});
+
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script></body></html>

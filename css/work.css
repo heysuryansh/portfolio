@@ -1,0 +1,90 @@
+/* Selected work as a ruled lineup: one cell per case study, read top to bottom as
+   number and kind, the screen, the name, one line, who and where, then the link */
+.wgrid.lineup{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 1px 1px 0}
+.wgrid.lineup .wcard{display:flex;flex-direction:column;margin:0 -1px -1px 0;border:1px solid var(--line);background:var(--bg);
+  transition:background .25s,opacity .34s ease-out,transform .42s var(--ease-out)}
+.wgrid.lineup .wcard:hover,.wgrid.lineup .wcard:focus-visible{background:var(--surface)}
+.lineup .lhd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(28px,2.8vw,38px) clamp(18px,2vw,28px) 12px}
+.lineup .lno{flex:none;min-width:34px;padding:7px 8px;border-radius:var(--r-xs);background:var(--a);color:var(--on);
+  font-size:var(--fs-label);font-weight:600;line-height:1;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.lineup .lkind{font-size:var(--fs-label);font-weight:500;line-height:1.2;color:var(--mut);text-align:right;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wgrid.lineup .wcard .media,html[data-theme="dark"] .wgrid.lineup .wcard .media{aspect-ratio:auto;padding:0;background:none;
+  border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0}
+/* in a cell the cover shows its screen only; the name and line sit below it */
+.wgrid.lineup .cv{aspect-ratio:16/10}
+.wgrid.lineup .cv .cvmeta,.wgrid.lineup .cv h3{display:none}
+.wgrid.lineup .wcard .cv .cvin{padding:0}
+.wgrid.lineup .cv .field{border-radius:0;inset:-3.6cqw -3.6cqw 0}
+.wgrid.lineup .wcard .cv .stage{margin:3.6cqw 3.6cqw 0}
+/* near-miss cell: the form and the phone are drawn larger, side by side, and run off the bottom edge */
+.wgrid.lineup .cv[data-cover="near-miss-reporting"] .stage{transform:scale(1.3);transform-origin:0 0}
+.wgrid.lineup .cv[data-cover="near-miss-reporting"] .pane{left:0!important;top:0!important;width:45%!important}
+/* near-miss phone: the whole frame fits in the cell, the same way as the Studio phone */
+.wgrid.lineup .cv[data-cover="near-miss-reporting"] .phone{left:50%!important;top:0!important;width:22%!important}
+/* ESS and BhumiCheck cells: the app window is drawn a third larger so its text reads, and runs off the bottom edge */
+.wgrid.lineup .cv[data-cover="ess"] .stage,.wgrid.lineup .cv[data-cover="bhumicheck"] .stage{transform:scale(1.3);transform-origin:0 0}
+.wgrid.lineup .cv[data-cover="ess"] .app,.wgrid.lineup .cv[data-cover="bhumicheck"] .app{left:0;right:auto;top:0;width:76.9%}
+.wgrid.lineup .cv[data-cover="ess"] .side{display:none}
+.wgrid.lineup .cv[data-cover="bhumicheck"] .inr{grid-template-columns:32% 1fr!important}
+.wgrid.lineup .cv[data-cover="bhumicheck"] .crumb>span:last-child{display:none}
+/* FlexCloud cell: the endpoint page alone, drawn about twice as large, running off the bottom edge */
+.wgrid.lineup .cv[data-cover="flexcloud"] .stage{transform:scale(1.9);transform-origin:0 0}
+.wgrid.lineup .cv[data-cover="flexcloud"] .app{left:0;right:auto;top:0;width:calc(100%/1.9)}
+.wgrid.lineup .cv[data-cover="flexcloud"] .side{display:none}
+/* Raven DS, Copilot, Studio and Valuater cells: drawn larger from the top left so the text reads; the far edges run off the cell */
+.wgrid.lineup .cv[data-cover="raven-ui"] .stage{transform:scale(1.5);transform-origin:0 0}
+.wgrid.lineup .cv[data-cover="raven-copilot"] .stage{transform:scale(1.55);transform-origin:0 0}
+.wgrid.lineup .cv[data-cover="studio"] .stage{transform:scale(1.12);transform-origin:0 0}
+.wgrid.lineup .cv[data-cover="valuater"] .pane{transform:scale(1.5);transform-origin:0 0}
+/* Phones: a taller cell and a closer crop of each screen, with the side panels left out, so the words can be read */
+@media (max-width:640px){
+ .wgrid.lineup .cv:not([data-cover="design-inspire"]){aspect-ratio:5/4}
+ .wgrid.lineup .cv:is([data-cover="raven-ui"],[data-cover="near-miss-reporting"],[data-cover="raven-copilot"],[data-cover="studio"],[data-cover="valuater"],[data-cover="bhumicheck"],[data-cover="ess"]) .stage{transform:scale(1.9);transform-origin:0 0}
+ .wgrid.lineup .cv:is([data-cover="raven-ui"],[data-cover="bhumicheck"],[data-cover="ess"]) .app{left:0;right:auto;top:0;width:calc(100%/1.9)}
+ .wgrid.lineup .cv[data-cover="raven-ui"] :is(.side,.filters .r,th:nth-child(3),td:nth-child(3)){display:none}
+ .wgrid.lineup .cv[data-cover="near-miss-reporting"] .pane{width:29cqw!important}
+ .wgrid.lineup .cv[data-cover="near-miss-reporting"] .phone{left:30.6cqw!important;width:18.2cqw!important}
+ .wgrid.lineup .cv[data-cover="raven-copilot"] .pane{left:0!important;top:0!important;width:calc(100%/1.9)!important}
+ .wgrid.lineup .cv[data-cover="raven-copilot"] .pane+.pane{display:none}
+ .wgrid.lineup .cv[data-cover="studio"] .plan{left:0;top:0;width:29cqw}
+ .wgrid.lineup .cv[data-cover="studio"] .scene .th{display:none}
+ .wgrid.lineup .cv[data-cover="studio"] .phone{left:30.6cqw;top:0;width:18.2cqw}
+ .wgrid.lineup .cv[data-cover="valuater"] .phone{left:0!important;top:0!important;width:18.2cqw!important}
+ .wgrid.lineup .cv[data-cover="valuater"] .pane{left:19.8cqw;right:auto!important;top:0!important;width:29cqw!important;transform:none}
+ .wgrid.lineup .cv:is([data-cover="valuater"],[data-cover="bhumicheck"]) .bdg,.wgrid.lineup .cv[data-cover="bhumicheck"] .ab{display:none!important}
+ .wgrid.lineup .cv[data-cover="bhumicheck"] .inr{grid-template-columns:36% 1fr!important}
+ .wgrid.lineup .cv[data-cover="ess"] .tiles{grid-template-columns:repeat(3,1fr)}
+ .wgrid.lineup .cv[data-cover="ess"] .tile:nth-child(n+4){display:none}
+}
+.lineup .lbody{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.2vw,32px) clamp(18px,2vw,28px) clamp(24px,2.4vw,34px)}
+.lineup .lname{margin:0;font-size:var(--t-card);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.lineup .wline{margin:12px 0 20px;max-width:34ch;font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
+.lineup .ltags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.lineup .ltags .lt{font-size:var(--fs-tag);font-weight:500;line-height:1;letter-spacing:.02em;padding:6px 8px;border-radius:var(--r-xs);
+  border:1px solid var(--line);color:var(--ink2)}
+.lineup .ltags .lt.la{border-color:color-mix(in srgb,var(--a) 45%,var(--line));color:color-mix(in srgb,var(--a) 38%,var(--ink))}
+.lineup .wgo{align-self:flex-start;margin-top:auto;padding-top:22px}
+/* the frame stays still: no scroll drift on the screens */
+.wgrid.lineup .wcard .media{transform:none!important;will-change:auto}
+html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var(--a) 55%,var(--ink) 20%);color:color-mix(in srgb,var(--a) 38%,var(--ink))}
+/* hover on a cell: an accent bar draws across the top, the screen eases in a touch, the link underlines and its arrow steps up and right */
+.wgrid.lineup .wcard{position:relative}
+.wgrid.lineup .wcard::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;z-index:3;background:var(--a);
+  transform:scaleX(0);transform-origin:left;transition:transform .4s var(--spring-calm);pointer-events:none}
+.wgrid.lineup .wcard .media{overflow:hidden}
+.wgrid.lineup .wcard .media .cv{transition:transform .5s var(--spring-calm)}
+.lineup .wgo>svg{display:inline-block;transition:transform .4s var(--spring-press)}
+.wgrid.lineup .wcard:focus-visible::before{transform:scaleX(1)}
+@media (hover:hover){
+.wgrid.lineup .wcard:hover::before{transform:scaleX(1)}
+.wgrid.lineup .wcard:hover .media .cv{transform:scale(1.03);filter:none}
+.wgrid.lineup .wcard:hover .lu::before{background-position:0 50%}
+.wgrid.lineup .wcard:hover .wgo>svg{transform:translate(2px,-2px)}
+}
+@media (max-width:1400px){.wgrid.lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.wgrid.lineup.best{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.wgrid.lineup,.wgrid.lineup.best{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.wgrid.lineup .wcard,.wgrid.lineup .wcard::before,.wgrid.lineup .wcard .media .cv,.lineup .wgo>svg{transition:none}.wgrid.lineup .wcard:hover .media .cv{transform:none}}
+/* the way to the full list, under the four on the home page */
+.wall{margin-top:clamp(28px,3vw,44px)}

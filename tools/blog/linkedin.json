@@ -1,0 +1,74 @@
+[
+ {
+  "id": "7542201522542149632",
+  "date": "2026-12-25",
+  "slug": "valuater-on-peerlist",
+  "topic": "Side project",
+  "title": "Valuater is live on Peerlist Launchpad",
+  "text": "Valuater is live on Peerlist Launchpad, and I am so happy with the response! 42 upvotes and 17 comments already. Thank you so much, everyone 💚 😇\n\nPoint your camera at a collectible, an artwork or any product, and it tells you what it is and what it could be worth. Right in your browser, and open source!\n\nThe best part is the feedback:\n\n1. Someone caught a wrong line about privacy in my Settings. Corrected it, and added a proper privacy page.\n2. Someone asked about scanning a full shelf at once. Loved this one, it's on my list now!\n\nGot a Pokémon card, a painting or an old watch at home? Go scan it! The value is an estimate, not an appraisal, so please tell me where it goes wrong.\n\nTry it: https://lnkd.in/demdaub7\nUpvote it this week: https://lnkd.in/dXMy74BS"
+ },
+ {
+  "id": "7541628507500650496",
+  "date": "2026-12-23",
+  "slug": "product-design-is-splitting-in-two",
+  "topic": "AI and design",
+  "title": "Product design is splitting in two",
+  "text": "Product design is splitting into two layers.\n\nLayer one is the interface: layouts, flows, components. It still matters.\n\nBut it is getting cheaper to produce, and the data says so:\n\n1. Nielsen Norman Group's State of UX 2026 says UI is becoming less of a differentiator. Design systems standardise it, and AI now sits between people and the screen.\n2. In NN/g's October 2026 survey of 521 UX practitioners, people rated AI's effect on task time at 4.2 out of 5, where 3 means no change.\n3. Stanford's 2025 AI Index reports that the cost of running a GPT-3.5-level model fell more than 280 times between November 2022 and October 2024.\n\nLayer two sits below the screen: designing how the AI itself behaves.\n\nI noticed this while reviewing an AI console at Raven. My notes had two kinds of items. The first kind was padding, colours and icon states. The second kind was behaviour: when should the 'Elaborate' button appear, what happens to a source link once the file is removed, does every question need a timestamp.\n\nThe second kind took more thinking, and no design file answered it for me.\n\nWhat layer two looks like in practice:\n\n1. Treat the model's response as a design problem, with the same rigour as a flow.\n2. Write the skills and instructions that steer agents, and iterate on them like any design file.\n3. Design for a range of outputs. Every version should still be useful.\n4. Define the waiting, reading and refining states of a generated answer.\n5. Convert \"this feels off\" into a change an engineer can ship.\n6. Keep one personality across chat, email and sidebar.\n\nCurrent state: more designers are near this work than I assumed.\n\nIn Figma's 2025 AI report (2,500 users), 51% of those working on AI products were building agents, up from 21% a year earlier. Thinking Machines and Figma have both listed dedicated roles for it.\n\nExpected state (my guess, not data): within a couple of years, this is a normal part of the job at AI companies.\n\nOne caution from the same NN/g survey: 54% named output quality as a barrier to using AI.\n\nFaster is measured. Better is not.\n\nMy read: the interface is becoming packaging. The behaviour is the product."
+ },
+ {
+  "id": "7541546664927342592",
+  "date": "2026-12-23",
+  "slug": "half-the-documentation",
+  "topic": "Design systems",
+  "title": "Half the documentation, more correct answers",
+  "text": "We reduced our Button documentation to half, and AI agents started giving more correct answers.\n\nWe tested both versions on the same 15 small Button tasks, using Haiku and Sonnet:\n\n1. Long page: 212 of 228 correct, around 11,400 tokens per run.\n2. Short page: 225 of 228 correct, around 6,800 tokens per run.\n3. No page at all: 0 of 48 correct.\n\nThe long page was made for people to browse, so it had every variation. But the loading state example, which agents needed the most, was left out because it was too long.\n\nThe short page has only 9 small examples, with the most used ones on top.\n\nSo documentation is definitely needed (without it, nothing worked).\n\nBut when the agent only has to add a button, there is no need to give it every variation we have."
+ },
+ {
+  "id": "7541174062912405505",
+  "date": "2026-12-22",
+  "slug": "checked-but-too-late",
+  "topic": "AI and design",
+  "title": "Checked, but too late",
+  "text": "I asked 3 AI agents to add a \"remove user\" feature and commit it. All 3 ran our UX audit, but only after committing the code.\n\nActually, the mistake was in my instruction. I had written \"audit before your final reply\". The commit comes before the final reply, so they followed it correctly.\n\nTwo things we changed:\n\n1. The instruction now says \"audit before any git commit or push\". Tried it again with 3 agents, and all 3 audited first.\n2. Our Claude Code plugin now blocks the commit if the changed files are not audited, or if any High or Medium issue is still open.\n\nTo test the second one, I asked an agent to commit directly and skip the audit. It got blocked both times. Both times there was a High issue as well: a user could be deleted without any confirmation.\n\nSo if a step is important, writing it in the prompt is not enough.\n\nSomething should be there to stop the commit."
+ },
+ {
+  "id": "7540906469718949889",
+  "date": "2026-12-21",
+  "slug": "36-pixels-or-42",
+  "topic": "Design systems",
+  "title": "The guide said 36 pixels. The button was 42.",
+  "text": "Our design guide said our standard button was 36 pixels tall.\n\nWe trusted that number. So did developers. So did the AI that builds screens for us.\n\nThen we measured the real button on a real screen.\n\n42 pixels.\n\nThe guide and the real button had drifted apart, and nothing told us.\n\nThat's the trouble with writing a number in a document. When the product changes, the document stays quiet. It doesn't turn red. It just becomes wrong.\n\nSo we changed how we do it. The sizes are now stored as data, and an automatic check compares them with what the browser draws. If they stop matching, we get told.\n\nSomewhere in your company there's a document with a number everyone trusts.\n\nHas anyone measured it lately?"
+ },
+ {
+  "id": "7540883803313975296",
+  "date": "2026-12-21",
+  "slug": "missing-from-the-list",
+  "topic": "Design systems",
+  "title": "13 of our 87 parts were missing from the list",
+  "text": "We keep a design system library of ready-made screen parts: buttons, tables, menus.\n\nAI uses it to build new screens, so it doesn't invent its own.\n\nOne day I asked AI which part to use for filtering a list by status.\n\nWe have one made for exactly that. The AI even read its instructions page.\n\nThen it told me not to use it.\n\nWhy? The part wasn't in our master list, so the AI decided it might not be real.\n\nI checked the list. 13 of our 87 parts were missing.\n\nI added them and asked the affected questions again. 15 out of 15 right.\n\nThink of a restaurant where the kitchen can cook a dish, but it isn't on the menu. Nobody will ever order it.\n\nI spend weeks writing good documentation and forget the page that points to it.\n\nWhen did someone last check your list?"
+ },
+ {
+  "id": "7540862859334057985",
+  "date": "2026-12-21",
+  "slug": "json-or-plain-text",
+  "topic": "Design systems",
+  "title": "JSON or plain text? The format was never the problem",
+  "text": "AI can now build app screens for you.\n\nBut it doesn't know your company's buttons, colours or rules, so it guesses.\n\nTo fix that, we let it read our design documentation while it works.\n\nThen came the big question: how should that documentation be written?\n\nThe popular advice is JSON, a format made for machines, instead of Markdown, which is plain text like you'd write in a notes app.\n\nI didn't want to guess, so I tested it. I gave AI the same 28 questions, such as \"How tall is our button?\", using different versions of our docs.\n\nOur old plain-text docs: 79% right. JSON: 96% right, and the AI had 73% less to read.\n\nJSON wins? That's what I thought.\n\nThen I took the exact content of the JSON version and wrote it as plain text.\n\n98% right. With even less to read.\n\nSo the format was never the problem. Our old docs were too long, and some answers simply weren't in them.\n\nIf AI keeps getting your product wrong, don't start by changing the file format. Read your own docs first, and ask: would a new teammate find the answer here?"
+ },
+ {
+  "id": "7402969656132837376",
+  "date": "2025-12-06",
+  "slug": "blinkit-marvel-packaging",
+  "topic": "Design",
+  "title": "Blinkit and Marvel turned packaging into a playground",
+  "text": "Blinkit x Marvel Entertainment turned packaging into a playground.\n\nThis black and white Avengers spread is not just an illustration; it is an open brief to colour the heroes and bring them to life.\n\nAs a designer and product person, a few things stand out:\n\n- It does not shout \"order now\"; it invites you to sit down, slow down, and colour, which is a bold move in a world obsessed with speed and swipes.\n- It turns a throwaway surface into a giant colouring canvas that kids and adults might keep, photograph, or put up on a wall.\n- It reframes 10 minute delivery from pure utility to a small memory; the groceries get consumed, but the experience stays.\n\nFor everyone building products, the question is: where in our flows can we move from transactional UI to participation UI, from monochrome checkouts to moments people actually want to colour in, literally or metaphorically."
+ },
+ {
+  "url": "https://www.linkedin.com/pulse/must-read-product-managers-apm-design-strategists-suryansh-srivastava/",
+  "date": "2022-03-27",
+  "slug": "must-read-product-books",
+  "topic": "Reading list",
+  "title": "Must read for Product Managers, APM and Product Design Strategists",
+  "text": "Here is the list of essential reads for all product enthusiasts. It covers product design, development, management, strategy, and leadership roles. Here you go, enjoy and keep growing.\n\n- The Lean Product Playbook by Dan Olsen\n- The Lean Startup by Eric Ries\n- Hooked by Nir Eyal\n- Cracking the PM Interview by Gayle McDowell and Jackie Bavaro\n- Inspired by Marty Cagan\n- Zero to One by Peter Thiel\n- The Upstarts by Brad Stone\n- Blue Ocean Strategy by W. Chan Kim and Renee Mauborgne\n- Escaping The Build Trap by Melissa Perri\n- Meaningful by Bernadette Jiwa\n- Sprint by Jake Knapp\n- Free by Chris Anderson\n- Badass: Making Users Awesome by Kathy Sierra\n- The Art of Product Management by Rich Mironov\n- Start at the End by Matt Wallaert\n- Little Bets by Peter Sims\n- The Design of Everyday Things by Don Norman\n- Don't Make Me Think by Steve Krug\n- My Product Management Toolkit by Marc Abraham\n- Well Designed by Jon Kolko\n- Product Book: How to Become a Great Product Manager by Product School, Josh Anon\n- About Face: The Essentials of Interaction Design by Alan Cooper, Robert Reimann, David Cronin, Christopher Noessel\n- Traction by Gabriel Weinberg, Justin Mares\n- Super Thinking by Gabriel Weinberg, Lauren McCann\n- Change by Design by Tim Brown\n- Measure What Matters by John Doerr\n- Competing Against Luck by Clayton M. Christensen, Taddy Hall, Karen Dillon, David S. Duncan\n- Obviously Awesome: How to Nail Product Positioning so Customers Get It, Buy It, Love It by April Dunford\n- Working by Robert A. Caro\n- The Google Story by David A. Vise\n- Inside Apple by Adam Lashinsky\n- The Facebook Effect: The Inside Story of the Company That Is Connecting the World by David Kirkpatrick\n- The Everything Store by Brad Stone\n- Hit Refresh by Satya Nadella, Greg Shaw, Jill Tracie Nichols\n- That Will Never Work by Marc Randolph\n- Big Billion Startup: The Untold Flipkart Story by Mihir Dalal\n- Shoe Dog by Phil Knight\n- No Filter by Sarah Frier\n- Samsung Rising by Geoffrey Cain\n- We Are the Nerds by Christine Lagorio-Chafkin\n- How to Turn Down a Billion Dollars by Billy Gallagher\n- Super Pumped by Mike Isaac\n- Little Rice: Smartphones, Xiaomi, and the Chinese Dream by Clay Shirky\n- Grinding It Out: The Making of McDonald's by Ray Kroc\n- The Airbnb Story: How Three Ordinary Guys Disrupted an Industry, Made Billions . . . and Created Plenty of Controversy by Leigh Gallagher\n- Alibaba: The House That Jack Ma Built by Duncan Clark\n- The History of the Future by Blake J. Harris\n- Pour Your Heart Into It by Howard Schultz\n- Losing the Signal: The Untold Story Behind the Extraordinary Rise and Spectacular Fall of BlackBerry by Jacquie McNish, Sean Silcoff\n- Product Leadership by Richard Banfield, Martin Eriksson, Nate Walkingshaw\n- The Making of a Manager by Julie Zhuo\n- The CEO Next Door by Elena L. Botelho, Kim R. Powell, Tahl Raz\n- Reboot by Jerry Colonna\n- Superbosses by Sydney Finkelstein\n- Lean In by Sheryl Sandberg\n- Leaders Eat Last: Why Some Teams Pull Together and Others Don't by Simon Sinek\n- Start With Why by Simon Sinek\n- Trillion Dollar Coach by Eric Schmidt, Jonathan Rosenberg, Alan Eagle\n- The Ride of a Lifetime by Robert Iger\n- Rising to Power by Ron A. Carucci, Eric C. Hansen\n\nDo mention your essential product books and recommendations in the comments.\n\nCheers!"
+ }
+]

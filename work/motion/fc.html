@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FlexCloud developer portal · live widget</title><link rel="preload" href="../../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 700;font-display:swap;src:url(../../fonts/inter-tight.woff2) format('woff2')}</style>
+<title>FlexCloud developer portal · live widget</title><link rel="preload" href="../../fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><style>:root{--spring-press:cubic-bezier(.2,.7,.2,1);--spring-settle:cubic-bezier(.34,1.3,.64,1);--spring-calm:cubic-bezier(.16,1,.3,1);}@supports (transition-timing-function:linear(0,1)){:root{--spring-press:linear(0, 0.148, 0.409, 0.642, 0.808, 0.911, 0.967, 0.993, 1.004, 1.006, 1.006, 1.004, 1.002, 1.001, 1.001, 1, 1);--spring-settle:linear(0, 0.053, 0.178, 0.331, 0.486, 0.627, 0.746, 0.841, 0.912, 0.962, 0.995, 1.015, 1.025, 1.028, 1.028, 1.024, 1.02, 1.016, 1.012, 1.008, 1.005, 1.003, 1.001, 1, 1, 1, 1);--spring-calm:linear(0, 0.03, 0.102, 0.194, 0.293, 0.39, 0.48, 0.562, 0.635, 0.697, 0.75, 0.795, 0.833, 0.865, 0.89, 0.911, 0.929, 0.943, 0.954, 0.963, 0.971, 0.977, 0.982, 0.985, 0.988, 0.991, 0.993, 0.994, 0.996, 0.996, 0.997, 0.998, 0.998, 0.999, 1);}}
+@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:300 700;font-display:swap;src:url(../../fonts/red-hat-text.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(../../fonts/figtree.woff2) format('woff2')}</style>
 <style>
 :root{--d-instant:60ms;--d-base:240ms;--d-settle:400ms;
---e-settle:cubic-bezier(.16,1,.3,1);--e-inout:cubic-bezier(.65,0,.35,1);
+--e-settle:var(--spring-calm);--e-inout:var(--spring-calm);
 --sh-rest:0 8px 24px rgb(0 0 0/.08),0 1px 2px rgb(0 0 0/.04);--sh-hover:0 16px 40px rgb(0 0 0/.12),0 2px 4px rgb(0 0 0/.05);--sh-press:0 4px 12px rgb(0 0 0/.10)}
 *{box-sizing:border-box;margin:0}
-body{min-height:100vh;display:flex;flex-wrap:wrap;gap:32px;align-content:center;justify-content:center;background:#F8F8F8;font-family:"Inter Tight",Inter,system-ui,sans-serif;padding:32px 20px 56px;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;display:flex;flex-wrap:wrap;gap:32px;align-content:center;justify-content:center;background:#F8F8F8;font-family:Figtree,Inter,system-ui,sans-serif;padding:32px 20px 56px;-webkit-font-smoothing:antialiased}
 .row{display:flex;flex-wrap:wrap;gap:32px;justify-content:center;width:100%}
 .card{--bg:#121212;--fg:#f4f4f4;--muted:#8d8d8d;--line:rgba(255,255,255,.13);--tile:rgba(255,255,255,.045);--chip:#fff;--chipfg:#222;--chipmuted:#7a7a7a;--accent:#60C8ED;
 position:relative;width:min(380px,100%);aspect-ratio:4/5;background:var(--bg);color:var(--fg);border-radius:28px;box-shadow:var(--sh-rest);overflow:hidden;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
@@ -24,7 +25,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-in
 .title{font-size:14px;font-weight:600;letter-spacing:-.01em}
 .live{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center}
 .live i{width:6px;height:6px;border-radius:50%;background:var(--accent)}
-.odo{display:inline-flex;font-size:56px;font-weight:600;letter-spacing:-.04em;line-height:1;height:1em;overflow:hidden;font-variant-numeric:tabular-nums;margin-top:14px}
+.odo{display:inline-flex;font-size:56px;font-weight:700;letter-spacing:-.04em;line-height:1;height:1em;overflow:hidden;font-variant-numeric:tabular-nums;margin-top:14px;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .col{display:flex;flex-direction:column}.col span{height:1em}
 .unit{font-size:12px;color:var(--muted);margin-top:6px}
 .label{font-size:12px;color:var(--muted)}.action{font-size:13px;font-weight:500}

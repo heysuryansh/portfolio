@@ -3,8 +3,9 @@
    draws it: a framed sheet on the section's own wall colour, with the light at the pointer.
    A new picture arrives the way ink soaks into paper, starting from its centre, while the
    frame changes to that picture's shape.
-   Loaded only when the section is near. Without it (no WebGL, reduced motion, data saver)
-   the plain framed image underneath stays and the carousel works the same.
+   Loaded only when the section is near. With reduced motion the light still follows the pointer,
+   but the frame does not tilt and pictures change at once. Without it (no WebGL, data saver) the
+   framed image underneath stays, lit by a simpler light in CSS, and the carousel works the same.
    Rebuild js/art-print.js after a change here, with three@0.188.0 installed:
      npx esbuild@0.25 js/art-print.src.js --bundle --minify --format=iife --legal-comments=inline --outfile=js/art-print.js */
 import {
@@ -14,7 +15,7 @@ import {
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 const stage = document.getElementById('print');
-const canvas = document.createElement('canvas');
+const canvas = document.createElement('canvas'), still = matchMedia('(prefers-reduced-motion: reduce)');
 canvas.setAttribute('aria-hidden', 'true');
 
 /* sizes, in the scene's own units. Every picture gets the same area; the frame follows its shape */
@@ -126,14 +127,16 @@ function start() {
     lamp.position.set(at.x * OW * .56, at.y * OH * .56 + .25, 1.75);
     lamp.target.position.set(at.x * OW * .31, at.y * OH * .28, 0);
     lamp.intensity = 10.5 * power;
-    piece.rotation.set(-at.y * .075, at.x * .15, 0);
-    cam.position.x = at.x * .22; cam.position.y = at.y * .1; cam.lookAt(0, 0, 0);
+    const tilt = still.matches ? 0 : 1;
+    piece.rotation.set(-at.y * .075 * tilt, at.x * .15 * tilt, 0);
+    cam.position.x = at.x * .22 * tilt; cam.position.y = at.y * .1 * tilt; cam.lookAt(0, 0, 0);
     gl.render(scene, cam);
   };
   const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
   const frame = ms => {
     raf = 0; if (!seen || !ready) return;
     if (!t0) { t0 = last = ms; p0 = ms + 700; canvas.classList.add('on'); }
+    if (still.matches) { u.uP.value = u.uE.value = 1; Object.assign(now, goal); reshape(); Object.assign(at, to); place(1); return; }
     const dt = Math.min(.05, (ms - last) / 1000), t = (ms - t0) / 1000, q = (ms - p0) / 1000; last = ms;
     u.uP.value = 1 - (1 - Math.min(1, Math.max(0, q / soak))) ** 2; if (u.uE.value < 1) u.uE.value = ease(q / .4);
     if (now.w !== goal.w || now.h !== goal.h) { const m = ease(q / .8); now.w = from.w + (goal.w - from.w) * m; now.h = from.h + (goal.h - from.h) * m; reshape(); }
