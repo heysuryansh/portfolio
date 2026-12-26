@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" href="../css/theme.css">
+<link rel="stylesheet" href="../css/covers.css">
+<script src="../js/theme.js"></script>
+<style rel="stylesheet" type="text/css">@charset "utf-8";
+body { margin: 0px; background: var(--bg); }
+.pg { font-family: Figtree, system-ui, sans-serif; color: var(--ink); background: var(--bg); font-size:var(--fs-small); line-height: 2; font-weight: 300; -webkit-font-smoothing: antialiased; }
+.pg * { box-sizing: border-box; }
+.wrap { max-width: 1400px; margin: 0px auto; padding: 0px 40px; }
+.block { margin-top: clamp(20px, 3vw, 50px); margin-bottom: clamp(50px, 9vw, 140px); }
+.h1 { margin: 0px; font-size:var(--t-display); font-weight:700; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.h3 { margin: 0px; font-size:var(--t-heading); font-weight:700; line-height: 1; text-transform: uppercase; letter-spacing: -0.015em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.p { margin: 0px 0px 16px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0px 22px; border-radius:var(--r-s); font-size:var(--fs-small); font-weight: 500; text-decoration: none; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+.btn-solid { background: var(--ink); color: var(--bg); }
+.btn-solid:hover { background: var(--ink-hover); }
+.lu { position: relative; color: var(--ink); text-decoration: none; }
+.lu::before { content: ""; position: absolute; left: 0px; right: 0px; bottom: -4px; height: 2px; background: linear-gradient(to right, var(--ink) 45%, var(--hair) 55%) 100% 50% / 220% 100%; transition: background-position 0.3s ease-out; }
+.lu:hover::before { background-position: 0% 50%; }
+.nav a { color: var(--ink); text-decoration: none; font-size:var(--fs-small); font-weight: 500; transition: opacity 0.3s; }
+.nav a:hover { opacity: 0.7; }
+.img { display: block; width: 100%; height: auto; border-radius:var(--r-m); overflow: hidden; }
+.media { border-radius:var(--r-m); overflow: hidden; background: var(--surface); }
+.media img { display: block; width: 100%; height: auto; transition: transform 0.3s, filter 0.3s; }
+a.media:hover img { transform: scale(1.05); filter: brightness(80%); }
+.num { font-size:var(--fs-small); font-weight: 600; font-variant-numeric: tabular-nums; }
+.no { font-size:var(--fs-small); color: var(--ink); }
+.no b { display: block; font-size:var(--fs-label); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mut); margin-bottom: 4px; }
+.pg :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .pg * { transition: none !important; }
+  a.media:hover img { transform: none; }
+}
+.wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px 32px; }
+.wcard { display: block; color: var(--ink); text-decoration: none; }
+.wcard .media { border-radius:var(--r-m); background: none; aspect-ratio: 808 / 582; }
+.wcard .media img { aspect-ratio: 808 / 632; object-fit: cover; width: 100%; max-width: none; margin: calc(-6.18812%) 0px 0px; }
+.wcard:hover .media img { transform: scale(1.02); filter: brightness(92%); }
+.wline { margin: 8px 0px 14px; font-size:var(--fs-body); line-height: 1.5; color: var(--ink2); max-width: 520px; }
+.wgo { font-size:var(--fs-small); font-weight: 500; }
+.links { display: flex; gap: 28px; flex-wrap: wrap; font-size:var(--fs-body); font-weight: 500; }
+.foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 28px 40px 40px; max-width: 1400px; margin: 0px auto; font-size:var(--fs-label); color: var(--mut); border-top: 0.5px solid var(--line); }
+@media (max-width: 860px) {
+  .wgrid { grid-template-columns: 1fr; gap: 56px; }
+  .split { grid-template-columns: 1fr !important; gap: 28px !important; }
+  .wrap { padding: 0px 20px; }
+  .foot { padding: 24px 20px 32px; }
+}</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+html, body { margin: 0px; background: var(--bg); }
+img { max-width: 100%; }
+@media (max-width: 640px) {
+   header.wrap > a:first-child { white-space: nowrap; }
+   header.wrap .nav { gap: 16px !important; }
+   header.wrap .nav .btn { height: 36px !important; padding: 0px 12px !important; font-size:var(--fs-label) !important; }
+  header.wrap .nav a[href$="#about"] { display: none; }
+  header.wrap { flex-wrap: nowrap !important; gap: 12px !important; }
+}</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+.wcard .media { position: relative; }
+.wcard .media { overflow: hidden; }
+.wcard .media { will-change: transform; }
+.wcard:hover .media img { filter: brightness(94%); }</style><style rel="stylesheet" type="text/css">@charset "utf-8";
+.wrap { padding: 0px clamp(20px, 4vw, 64px); }
+.block { margin-bottom: clamp(96px, 12vw, 200px); }
+#work > div:first-child, #valuelabs > div:first-child { margin-bottom: clamp(40px, 5vw, 80px) !important; }
+.wgrid { gap: clamp(96px, 9vw, 168px) clamp(32px, 4vw, 72px); }
+.wline { margin: 10px 0px 24px; line-height: 1.55; }
+.split { gap: clamp(48px, 6vw, 96px) !important; }
+.foot { padding: 36px clamp(20px, 4vw, 64px) 48px; }
+@media (max-width: 860px) {
+  .wgrid { grid-template-columns: 1fr; gap: 80px; }
+  .wline { margin-bottom: 20px; }
+  .block { margin-bottom: 96px; }
+  .split { gap: 32px !important; }
+}</style><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work · Suryansh Srivastava</title>
+<meta name="description" content="All ten case studies: design systems, plant-floor tools, AI interfaces, client work and side projects.">
+<meta property="og:title" content="Work · Suryansh Srivastava"><meta property="og:description" content="All ten case studies: design systems, plant-floor tools, AI interfaces, client work and side projects."><meta property="og:image" content="https://heysuryansh.vercel.app/media/raven-ui-cover.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><script src="../js/favicon.js" defer></script>
+<link rel="preload" href="../fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/red-hat-text.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(../fonts/figtree.woff2) format('woff2')}</style><style>/* character pass: art stamp, moving strip, facts, art section, sign-off */
+.nav .cnt,.num.cnt{color:var(--mut);font-weight:500;font-size:var(--fs-tag);margin-left:2px}
+/* ink stamp inside the hero headline */
+@keyframes blink{0%,14%,18%,50%,54%,56%,60%,86%,90%,100%{transform:none}16%,52%,58%,88%{transform:scaleY(.08)}}
+@keyframes brow{0%,60%,72%,100%{transform:none}64%,68%{transform:translateY(-3px) rotate(-6deg)}}
+@keyframes look{0%,8%,100%{transform:none}11%,26%{transform:translate(-7px,0)}29%,44%{transform:translate(6px,-3.5px)}47%,60%{transform:translate(0,7px)}63%,76%{transform:translate(-5px,-5px)}79%,93%{transform:translate(6.5px,2.5px)}}
+/* moving strip under the hero */
+/* facts row */
+/* art section: full bleed, dark */
+/* sign-off */
+/* one shared button */
+.btn,header.wrap .nav .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:var(--r-pill)!important;font-family:Figtree,system-ui,sans-serif!important;font-size:var(--fs-small)!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:1px solid transparent!important;background:var(--ink)!important;color:var(--bg)!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--ease-soft),color 400ms var(--ease-soft)}
+.btn:hover{background:var(--ink-hover)!important;opacity:1!important}
+@media (prefers-reduced-motion:reduce){.btn{transition:none!important}}
+@media (max-width:560px){header.wrap nav.nav{gap:14px!important}header.wrap nav.nav .btn,header nav.nav a.btn{height:36px!important;min-height:36px!important;padding:0 12px!important}header nav.nav a[href$="#about"]{display:none!important}}
+@media (max-width:440px){header nav.nav a[href="/resume.html"]{display:none!important}}
+</style><style>
+/* Portfolio refresh: bring the first project artwork into the opening viewport. */
+</style>
+
+<style>
+/* opening: deck line under the headline */
+</style><style>
+/* motion pass: stagger, tighter reveal, scroll-scrubbed reading copy */
+.wgrid .wcard{transition-delay:0s}
+.wgrid .wcard:nth-child(2){transition-delay:.07s}
+.wgrid .wcard:nth-child(3){transition-delay:.14s}
+.wgrid .wcard:nth-child(4){transition-delay:.21s}
+.wgrid .wcard:nth-child(5){transition-delay:.28s}
+@media (prefers-reduced-motion:reduce){
+ .wgrid .wcard{transition-delay:0s!important}
+}
+</style><style>
+/* dark mode: page chrome only. Product imagery keeps its own light theme. */
+body{background:var(--bg)}
+.pg{color:var(--ink);background:var(--bg)}
+html[data-theme="dark"] .wcard .media{background:var(--surface);padding:12px;border:.5px solid var(--line)}
+html[data-theme="dark"] .wcard .media img{border-radius:var(--r-s)}
+html[data-theme="dark"] header .nav a.btn.btn-solid,
+html[data-theme="dark"] a.btn.btn-solid,
+html[data-theme="dark"] .btn.btn-solid{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
+/* tab group over the work grid */
+.wcard[hidden],.wgrid .wcard[hidden]{display:none!important}
+/* pinned scene sequence: scroll scrubs the scene and the moment inside it */
+/* The four deep cases also appear in the pinned sequence above, but the grid
+   is the index of the work, so it always carries all ten. */
+.wcard.deep{display:block}
+@media (max-width:960px){
+ .wcard.deep{display:block}
+}
+/* The scene footer had twelve bordered shapes for two pieces of information.
+   Tools become one line of names, lit or dim. Replay becomes a text control,
+   so the only emphasis left in the block is the case study link. */
+/* The tag is outlined rather than filled, so the loudest thing on the left
+   is the link, not the label. Colour comes from --sal on paper, --sad on dark. */
+/* Replay is a utility, not a second link, so it matches the header icon buttons */
+/* radial map in About: hairlines and type, drawn in on scroll */
+/* word-group reveal on headings */
+</style><style>
+/* platform line under each work card, and the review rubric section */
+</style><style>
+/* About intro as bullets */
+.b-in{margin:0 0 26px;max-width:26ch;font-size:var(--t-deck);line-height:1.4;font-weight:400}
+/* where the point objects sit */#contact{position:relative}
+/* final pass: hero, filler card, type floor, readable reveal */
+.foot{font-size:var(--fs-small)}
+.wline,.foot{font-weight:400}
+/* the opening fills the first screen, so the numbers row starts after a scroll */
+/* portrait parallax: the frame turns to the pointer while the photo slides the other way inside it */
+/* pop-out: the blue frame is a back plate; the portrait sits in front of it, grows from its bottom edge so the head rises past the top, and floats on its own depth */
+/* work tabs: hidden on phones, where all ten cases show in one column */
+</style><link rel="stylesheet" href="../css/site-header.css"><style>
+/* Work cards use the coded covers, not PNGs: sharp at any width, and they follow the theme. */
+.wcard .media,html[data-theme="dark"] .wcard .media{aspect-ratio:auto;background:none;padding:0;border:.5px solid var(--line)}
+.wcard .media .cv{width:100%;transition:filter .3s}
+.wcard:hover .media .cv{filter:brightness(96%)}
+@media (prefers-reduced-motion:reduce){.wcard .media .cv{transition:none}}
+</style>
+<link rel="stylesheet" href="../css/work.css"><style>
+/* the resume note sits as one full-width row just under the numbers */
+</style>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-crumb" aria-label="Breadcrumb"><span aria-hidden="true">/</span><span aria-current="page">Work</span></nav><nav class="sh-nav" aria-label="Main"><a href="/work/index.html" aria-current="page">Work <span class="sh-cnt">10</span></a><a class="sh-opt" href="/#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button><a class="sh-cta" href="/#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
+<main class="pg" id="main" tabindex="-1">
+<section class="wrap block" id="all" style="padding-top:clamp(28px,4vw,56px)">
+<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:16px"><h1 class="h3">Work</h1><span class="num cnt">10</span></div>
+<div class="wgrid lineup">
+<a class="wcard deep" data-cat="system" href="/work/raven-design-system.html" style="--a:#01579b;--on:#fff">
+<div class="lhd"><span class="lno">01</span><span class="lkind">Design system</span></div>
+<div class="media"><div class="cv" data-cover="raven-ui"></div></div>
+<div class="lbody"><h2 class="lname">Raven Design System</h2>
+<p class="wline">The design system for AI agents and humans, behind Raven’s products</p>
+<div class="ltags"><span class="lt la">Raven</span><span class="lt la">Visual direction</span><span class="lt la">React</span></div><div class="ltags"><span class="lt">Web</span></div>
+<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+<a class="wcard deep" data-cat="safety" href="/work/near-miss-reporting.html" style="--a:#4a148c;--on:#fff">
+<div class="lhd"><span class="lno">02</span><span class="lkind">Safety reporting</span></div>
+<div class="media"><div class="cv" data-cover="near-miss-reporting"></div></div>
+<div class="lbody"><h2 class="lname">Near-miss reporting</h2>
+<p class="wline">A reporting flow for plant floors, built on the same system</p>
+<div class="ltags"><span class="lt la">Raven</span><span class="lt la">Interaction design</span></div><div class="ltags"><span class="lt">Web</span><span class="lt">Mobile</span></div>
+<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+<a class="wcard deep" data-cat="ai" href="/work/raven-copilot.html" style="--a:#74bcff;--on:#10222e">
+<div class="lhd"><span class="lno">03</span><span class="lkind">AI assistant</span></div>
+<div class="media"><div class="cv" data-cover="raven-copilot"></div></div>
+<div class="lbody"><h2 class="lname">Raven Copilot</h2>
+<p class="wline">Answers from a plant’s own documents, with the page beside every claim</p>
+<div class="ltags"><span class="lt la">Raven</span><span class="lt la">Visual and interaction design</span></div><div class="ltags"><span class="lt">Web</span></div>
+<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+<a class="wcard deep" data-cat="system" href="/work/coolcom-design-system.html" style="--a:#1fcbf0;--on:#232323">
+<div class="lhd"><span class="lno">04</span><span class="lkind">Brand and design system</span></div>
+<div class="media"><div class="cv" data-cover="coolcom"></div></div>
+<div class="lbody"><h2 class="lname">Coolcom</h2>
+<p class="wline">A brand of my own, turned into a design system anyone can use</p>
+<div class="ltags"><span class="lt la">Brand kit</span><span class="lt la">Design system</span><span class="lt la">Solo</span></div><div class="ltags"><span class="lt">Web</span></div>
+<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+<a class="wcard deep" data-cat="ai" href="/work/studio.html" style="--a:#fa5d29;--on:#fff">
+<div class="lhd"><span class="lno">05</span><span class="lkind">Agentic video</span></div>
+<div class="media"><div class="cv" data-cover="studio"></div></div>
+<div class="lbody"><h2 class="lname">Studio</h2>
+<p class="wline">A desktop and phone app for two working video agents</p>
+<div class="ltags"><span class="lt la">Working tool</span></div><div class="ltags"><span class="lt">Desktop</span><span class="lt">Phone</span></div>
+<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+<a class="wcard vl" data-cat="client" href="/work/flexcloud.html" style="--a:#cc2027;--on:#fff">
+<div class="lhd"><span class="lno">06</span><span class="lkind">Developer portal</span></div>
+<div class="media"><div class="cv" data-cover="flexcloud"></div></div>
+<div class="lbody"><h2 class="lname">FlexCloud Developer Portal</h2>
+<p class="wline">A door for the engineers who would build on a shared engine</p>
+<div class="ltags"><span class="lt la">ValueLabs</span><span class="lt la">Visual design</span></div><div class="ltags"><span class="lt">Web</span></div>
+<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+<a class="wcard vl" data-cat="client" href="/work/design-inspire.html" style="--a:#c9a646;--on:#2a2206">
+<div class="lhd"><span class="lno">07</span><span class="lkind">Identity and event</span></div>
+<div class="media"><div class="cv" data-cover="design-inspire"></div></div>
+<div class="lbody"><h2 class="lname">Design Inspire</h2>
+<p class="wline">One look for a talk series, its website and its online conference</p>
+<div class="ltags"><span class="lt la">ValueLabs</span><span class="lt la">Identity</span></div><div class="ltags"><span class="lt">Website</span><span class="lt">Online conference</span></div>
+<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+<a class="wcard" data-cat="personal" href="/work/valuater.html" style="--a:#fa5d29;--on:#fff">
+<div class="lhd"><span class="lno">08</span><span class="lkind">Mobile web app</span></div>
+<div class="media"><div class="cv" data-cover="valuater"></div></div>
+<div class="lbody"><h2 class="lname">Valuater</h2>
+<p class="wline">A camera-first web app that names a collectible, estimates its value and shows the evidence</p>
+<div class="ltags"><span class="lt la">Personal project</span></div><div class="ltags"><span class="lt">Web app</span><span class="lt">Phone</span></div>
+<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+<a class="wcard" data-cat="personal" href="/work/bhumicheck.html" style="--a:#7AF1B7;--on:#1B0529">
+<div class="lhd"><span class="lno">09</span><span class="lkind">Web app</span></div>
+<div class="media"><div class="cv" data-cover="bhumicheck"></div></div>
+<div class="lbody"><h2 class="lname">BhūmiCheck</h2>
+<p class="wline">Check a home or plot in India before you buy or rent, using open data</p>
+<div class="ltags"><span class="lt la">Personal project</span><span class="lt la">Open data</span></div><div class="ltags"><span class="lt">Web</span></div>
+<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+<a class="wcard" data-cat="safety" href="/work/ess.html" style="--a:#b35300;--on:#fff">
+<div class="lhd"><span class="lno">10</span><span class="lkind">Suggestions</span></div>
+<div class="media"><div class="cv" data-cover="ess"></div></div>
+<div class="lbody"><h2 class="lname">ESS</h2>
+<p class="wline">A plant worker's idea, followed from submission to closure</p>
+<div class="ltags"><span class="lt la">Raven</span><span class="lt la">Workflow design</span></div><div class="ltags"><span class="lt">Web</span><span class="lt">Mobile</span></div>
+<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
+</div>
+</section>
+<!-- blog: made by tools/blog.py -->
+<section id="blog" class="wrap block"><div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><h2 class="h3 wr">Blog</h2>
+<div><p class="b-in">Notes on design systems, AI and the things I collect.</p><a class="btn btn-solid" href="/blog/index.html">See all posts</a></div></div></section>
+<!-- /blog -->
+</main>
+<div class="pg"><footer class="foot"><span>© 2026 Suryansh Srivastava</span></footer></div>
+<script src="../js/covers.js"></script><script src="../js/site-header.js"></script></body></html>

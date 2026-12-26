@@ -154,7 +154,7 @@ steps:3,ms:1800,step:function(el,i){
 C['design-inspire']={a:'#c9a646',at:'#2a2206',tag:'ValueLabs',meta:'Identity / Website / Online conference',n:'07 / 10',
 h:'One look for a talk series, its website and conference',
 s:'<div class="field"></div>'
-+'<div class="cvartw"><div class="cvart" style="background-image:url(media/design-inspire/cover-art.webp)"></div></div>'};
++'<div class="cvartw"><div class="cvart" style="background-image:url('+(/\/work\//.test(location.pathname)?'../':'')+'media/design-inspire/cover-art.webp)"></div></div>'};
 
 /* 08 */
 C['valuater']={a:'#fa5d29',at:'#2a1206',tag:'Valuater',meta:'Personal project / Web app / Phone',n:'08 / 10',

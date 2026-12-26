@@ -28,7 +28,6 @@ body { margin: 0px; background: var(--bg); }
 .media { border-radius:var(--r-m); overflow: hidden; background: var(--surface); }
 .media img { display: block; width: 100%; height: auto; transition: transform 0.3s, filter 0.3s; }
 a.media:hover img { transform: scale(1.05); filter: brightness(80%); }
-.num { font-size:var(--fs-small); font-weight: 600; font-variant-numeric: tabular-nums; }
 .no { font-size:var(--fs-small); color: var(--ink); }
 .no b { display: block; font-size:var(--fs-label); font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--mut); margin-bottom: 4px; }
 .pg :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -96,7 +95,6 @@ img { max-width: 100%; }
 <meta property="og:title" content="Suryansh Srivastava · Senior Visual Designer &amp; Design Engineer"><meta property="og:description" content="Suryansh Srivastava, Senior Visual Designer and Design Engineer. Product Designer at Raven, working on design systems, AI product interfaces and front-end."><meta property="og:image" content="https://heysuryansh.vercel.app/media/raven-ui-cover.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="js/favicon.js" defer></script>
 <link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/red-hat-text.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree.woff2) format('woff2')}</style><style>/* character pass: art stamp, moving strip, facts, art section, sign-off */
-.nav .cnt,.num.cnt{color:var(--mut);font-weight:500;font-size:var(--fs-tag);margin-left:2px}
 /* ink stamp inside the hero headline */
 .buddy{display:inline-block;width:.74em;height:.74em;margin-left:.16em;vertical-align:-.02em;position:relative;transform:rotate(6deg);transition:transform .5s var(--ease-out)}
 .buddy svg{display:block;width:100%;height:100%;overflow:visible}
@@ -111,7 +109,6 @@ img { max-width: 100%; }
 @keyframes look{0%,8%,100%{transform:none}11%,26%{transform:translate(-7px,0)}29%,44%{transform:translate(6px,-3.5px)}47%,60%{transform:translate(0,7px)}63%,76%{transform:translate(-5px,-5px)}79%,93%{transform:translate(6.5px,2.5px)}}
 @media (prefers-reduced-motion:reduce){.buddy .eyes,.buddy .brow,.buddy.idle .pup{animation:none}}
 /* moving strip under the hero */
-@keyframes drift{to{transform:translateX(-50%)}}
 /* facts row */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:clamp(96px,12vw,200px);border-top:.5px solid var(--ink)}
 .fact{padding:28px 24px 8px 0;border-right:.5px solid var(--line);padding-left:24px}
@@ -185,21 +182,7 @@ html[data-theme="dark"] a.btn.btn-solid,
 html[data-theme="dark"] .btn.btn-solid{background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
 html[data-theme="dark"] .fact b{color:var(--accent)}
 /* tab group over the work grid */
-.wtabs{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 44px}
-.wtab{appearance:none;border:0;background:transparent;color:var(--ink);font:inherit;text-align:left;
- cursor:pointer;padding:13px 16px;border-radius:var(--r-s);min-width:148px;
- transition:background .2s ease-out,box-shadow .2s ease-out}
-.wtab b{display:block;font-size:var(--fs-small);font-weight:500;line-height:1.2}
-.wtab span{display:block;font-size:var(--fs-label);line-height:1.35;color:var(--mut);margin-top:4px}
-.wtab:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}
-.wtab[aria-selected="true"]{background:var(--surface);
- box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 26px -14px rgba(0,0,0,.28)}
-html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);box-shadow:none;
- outline:.5px solid var(--line)}
-.wtab:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .wcard[hidden],.wgrid .wcard[hidden]{display:none!important}
-.wcard.swap{opacity:0;transform:translateY(12px)}
-.wcard.swapin{transition:opacity .34s ease-out,transform .42s var(--ease-out)}
 /* pinned scene sequence: scroll scrubs the scene and the moment inside it */
 /* The four deep cases also appear in the pinned sequence above, but the grid
    is the index of the work, so it always carries all ten. */
@@ -216,7 +199,7 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 /* radial map in About: hairlines and type, drawn in on scroll */
 /* word-group reveal on headings */
 .wr .w{color:color-mix(in srgb,var(--ink) calc(var(--l,0)*100%),var(--mut))}
-@media (prefers-reduced-motion:reduce){.wr .w{--l:1!important}.wcard.swap{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wr .w{--l:1!important}}
 @supports (color:color-mix(in srgb,var(--ink) 50%,#999)){html[data-theme="dark"] .art .sx{color:color-mix(in srgb,var(--ink) calc(var(--lit)*100%),#787878)}}
 </style><style>
 /* platform line under each work card, and the review rubric section */
@@ -237,12 +220,11 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 .wfill-box{aspect-ratio:808/582;border-radius:var(--r-m);background:var(--vzbg);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3vw,44px)}
 .wfill-h{margin:0;font-size:var(--t-card);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--ink);font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .wfill-p{margin:12px 0 24px;font-size:var(--fs-body);line-height:1.5;font-weight:400;color:var(--ink2);max-width:28em}
-.wgrid.filtered .wfill{display:none}
 @media (max-width:860px){.wfill{display:none}}
 .kv .k{font-size:var(--fs-label)}
 .kv{font-size:var(--fs-body);font-weight:400}
-.wtab span,.foot{font-size:var(--fs-small)}
-.wline,.fact span,.wtab span,.foot{font-weight:400}
+.foot{font-size:var(--fs-small)}
+.wline,.fact span,.foot{font-weight:400}
 @supports (color:color-mix(in srgb,var(--ink) 50%,#999)){
  .sx{color:color-mix(in srgb,var(--ink) calc(var(--lit)*100%),var(--mut))}
  .wr .w{color:color-mix(in srgb,var(--ink) calc(var(--l,0)*100%),var(--mut))}
@@ -272,13 +254,6 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 }
 @media (max-width:760px){.hero-grid{grid-template-columns:1fr;gap:8px}.avatar{order:-1;width:148px}}
 /* work tabs: hidden on phones, where all ten cases show in one column */
-@media (max-width:640px){
- .wtabs{display:none}
- .wtab{min-width:0;padding:12px 14px;border:.5px solid var(--line)}
- .wtab span{font-size:var(--fs-label)}
- .wtab[aria-selected="true"]{border-color:var(--hair)}
- html[data-theme="dark"] .wtab[aria-selected="true"]{outline:0;border-color:var(--hair)}
-}
 </style><link rel="stylesheet" href="css/site-header.css"><style>
 /* Work cards use the coded covers, not PNGs: sharp at any width, and they follow the theme. */
 .wcard .media,html[data-theme="dark"] .wcard .media{aspect-ratio:auto;background:none;padding:0;border:.5px solid var(--line)}
@@ -286,77 +261,7 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 .wcard:hover .media .cv{filter:brightness(96%)}
 @media (prefers-reduced-motion:reduce){.wcard .media .cv{transition:none}}
 </style>
-<style id="lineup-css">
-/* Selected work as a ruled lineup: one cell per case study, read top to bottom as
-   number and kind, the screen, the name, one line, who and where, then the link */
-.wgrid.lineup{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 1px 1px 0}
-.wgrid.lineup .wcard{display:flex;flex-direction:column;margin:0 -1px -1px 0;border:1px solid var(--line);background:var(--bg);
-  transition:background .25s,opacity .34s ease-out,transform .42s var(--ease-out)}
-.wgrid.lineup .wcard:hover,.wgrid.lineup .wcard:focus-visible{background:var(--surface)}
-.lineup .lhd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:clamp(28px,2.8vw,38px) clamp(18px,2vw,28px) 12px}
-.lineup .lno{flex:none;min-width:34px;padding:7px 8px;border-radius:var(--r-xs);background:var(--a);color:var(--on);
-  font-size:var(--fs-label);font-weight:600;line-height:1;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:.04em}
-.lineup .lkind{font-size:var(--fs-label);font-weight:500;line-height:1.2;color:var(--mut);text-align:right;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wgrid.lineup .wcard .media,html[data-theme="dark"] .wgrid.lineup .wcard .media{aspect-ratio:auto;padding:0;background:none;
-  border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0}
-/* in a cell the cover shows its screen only; the name and line sit below it */
-.wgrid.lineup .cv{aspect-ratio:16/10}
-.wgrid.lineup .cv .cvmeta,.wgrid.lineup .cv h3{display:none}
-.wgrid.lineup .wcard .cv .cvin{padding:0}
-.wgrid.lineup .cv .field{border-radius:0;inset:-3.6cqw -3.6cqw 0}
-.wgrid.lineup .wcard .cv .stage{margin:3.6cqw 3.6cqw 0}
-/* near-miss cell: the form and the phone are drawn larger, side by side, and run off the bottom edge */
-.wgrid.lineup .cv[data-cover="near-miss-reporting"] .stage{transform:scale(1.3);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="near-miss-reporting"] .pane{left:0!important;top:0!important;width:45%!important}
-/* near-miss phone: the whole frame fits in the cell, the same way as the Studio phone */
-.wgrid.lineup .cv[data-cover="near-miss-reporting"] .phone{left:50%!important;top:0!important;width:22%!important}
-/* ESS and BhumiCheck cells: the app window is drawn a third larger so its text reads, and runs off the bottom edge */
-.wgrid.lineup .cv[data-cover="ess"] .stage,.wgrid.lineup .cv[data-cover="bhumicheck"] .stage{transform:scale(1.3);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="ess"] .app,.wgrid.lineup .cv[data-cover="bhumicheck"] .app{left:0;right:auto;top:0;width:76.9%}
-.wgrid.lineup .cv[data-cover="ess"] .side{display:none}
-.wgrid.lineup .cv[data-cover="bhumicheck"] .inr{grid-template-columns:32% 1fr!important}
-.wgrid.lineup .cv[data-cover="bhumicheck"] .crumb>span:last-child{display:none}
-/* FlexCloud cell: the endpoint page alone, drawn about twice as large, running off the bottom edge */
-.wgrid.lineup .cv[data-cover="flexcloud"] .stage{transform:scale(1.9);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="flexcloud"] .app{left:0;right:auto;top:0;width:calc(100%/1.9)}
-.wgrid.lineup .cv[data-cover="flexcloud"] .side{display:none}
-/* Raven DS, Copilot, Studio and Valuater cells: drawn larger from the top left so the text reads; the far edges run off the cell */
-.wgrid.lineup .cv[data-cover="raven-ui"] .stage{transform:scale(1.5);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="raven-copilot"] .stage{transform:scale(1.55);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="studio"] .stage{transform:scale(1.12);transform-origin:0 0}
-.wgrid.lineup .cv[data-cover="valuater"] .pane{transform:scale(1.5);transform-origin:0 0}
-/* Phones: a taller cell and a closer crop of each screen, with the side panels left out, so the words can be read */
-@media (max-width:640px){
- .wgrid.lineup .cv:not([data-cover="design-inspire"]){aspect-ratio:5/4}
- .wgrid.lineup .cv:is([data-cover="raven-ui"],[data-cover="near-miss-reporting"],[data-cover="raven-copilot"],[data-cover="studio"],[data-cover="valuater"],[data-cover="bhumicheck"],[data-cover="ess"]) .stage{transform:scale(1.9);transform-origin:0 0}
- .wgrid.lineup .cv:is([data-cover="raven-ui"],[data-cover="bhumicheck"],[data-cover="ess"]) .app{left:0;right:auto;top:0;width:calc(100%/1.9)}
- .wgrid.lineup .cv[data-cover="raven-ui"] :is(.side,.filters .r,th:nth-child(3),td:nth-child(3)){display:none}
- .wgrid.lineup .cv[data-cover="near-miss-reporting"] .pane{width:29cqw!important}
- .wgrid.lineup .cv[data-cover="near-miss-reporting"] .phone{left:30.6cqw!important;width:18.2cqw!important}
- .wgrid.lineup .cv[data-cover="raven-copilot"] .pane{left:0!important;top:0!important;width:calc(100%/1.9)!important}
- .wgrid.lineup .cv[data-cover="raven-copilot"] .pane+.pane{display:none}
- .wgrid.lineup .cv[data-cover="studio"] .plan{left:0;top:0;width:29cqw}
- .wgrid.lineup .cv[data-cover="studio"] .scene .th{display:none}
- .wgrid.lineup .cv[data-cover="studio"] .phone{left:30.6cqw;top:0;width:18.2cqw}
- .wgrid.lineup .cv[data-cover="valuater"] .phone{left:0!important;top:0!important;width:18.2cqw!important}
- .wgrid.lineup .cv[data-cover="valuater"] .pane{left:19.8cqw;right:auto!important;top:0!important;width:29cqw!important;transform:none}
- .wgrid.lineup .cv:is([data-cover="valuater"],[data-cover="bhumicheck"]) .bdg,.wgrid.lineup .cv[data-cover="bhumicheck"] .ab{display:none!important}
- .wgrid.lineup .cv[data-cover="bhumicheck"] .inr{grid-template-columns:36% 1fr!important}
- .wgrid.lineup .cv[data-cover="ess"] .tiles{grid-template-columns:repeat(3,1fr)}
- .wgrid.lineup .cv[data-cover="ess"] .tile:nth-child(n+4){display:none}
-}
-.lineup .lbody{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.2vw,32px) clamp(18px,2vw,28px) clamp(24px,2.4vw,34px)}
-.lineup .lname{margin:0;font-size:var(--t-card);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
-.lineup .wline{margin:12px 0 20px;max-width:34ch;font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
-.lineup .ltags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.lineup .ltags .lt{font-size:var(--fs-tag);font-weight:500;line-height:1;letter-spacing:.02em;padding:6px 8px;border-radius:var(--r-xs);
-  border:1px solid var(--line);color:var(--ink2)}
-.lineup .ltags .lt.la{border-color:color-mix(in srgb,var(--a) 45%,var(--line));color:color-mix(in srgb,var(--a) 38%,var(--ink))}
-.lineup .wgo{align-self:flex-start;margin-top:auto;padding-top:22px}
-/* the frame stays still: no scroll drift on the screens */
-.wgrid.lineup .wcard .media{transform:none!important;will-change:auto}
-html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var(--a) 55%,var(--ink) 20%);color:color-mix(in srgb,var(--a) 38%,var(--ink))}
+<link rel="stylesheet" href="css/work.css"><style>
 /* the resume note sits as one full-width row just under the numbers */
 .facts:has(+.rnote){margin-bottom:clamp(24px,3vw,40px)}
 .rnote{margin-bottom:clamp(96px,12vw,200px)}
@@ -366,26 +271,9 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 .rnote .wfill-h{font-size:var(--t-card);line-height:1.1}
 .rnote .wfill-p{margin:0;flex:1 1 18em;max-width:none}
 .rnote .wfill .cbtns{margin:0}
-/* hover on a cell: an accent bar draws across the top, the screen eases in a touch, the link underlines and its arrow steps up and right */
-.wgrid.lineup .wcard{position:relative}
-.wgrid.lineup .wcard::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;z-index:3;background:var(--a);
-  transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out;pointer-events:none}
-.wgrid.lineup .wcard .media{overflow:hidden}
-.wgrid.lineup .wcard .media .cv{transition:transform .5s ease-out}
-.lineup .wgo>svg{display:inline-block;transition:transform .2s ease-out}
-.wgrid.lineup .wcard:focus-visible::before{transform:scaleX(1)}
-@media (hover:hover){
-.wgrid.lineup .wcard:hover::before{transform:scaleX(1)}
-.wgrid.lineup .wcard:hover .media .cv{transform:scale(1.03);filter:none}
-.wgrid.lineup .wcard:hover .lu::before{background-position:0 50%}
-.wgrid.lineup .wcard:hover .wgo>svg{transform:translate(2px,-2px)}
-}
-@media (max-width:1400px){.wgrid.lineup{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.wgrid.lineup{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.wgrid.lineup .wcard,.wgrid.lineup .wcard::before,.wgrid.lineup .wcard .media .cv,.lineup .wgo>svg{transition:none}.wgrid.lineup .wcard:hover .media .cv{transform:none}}
 </style>
 </head><body class="home"><a class="skip" href="#main">Skip to content</a><script src="js/loaders.js"></script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refract" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"></feTurbulence><feGaussianBlur in="n" stdDeviation="2" result="nb"></feGaussianBlur><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg><main class="pg" id="page">
-<header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-nav" aria-label="Main"><a href="#work">Work <span class="sh-cnt">10</span></a><a class="sh-opt" href="#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button><a class="sh-cta" href="#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
+<header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-nav" aria-label="Main"><a href="/work/index.html">Work <span class="sh-cnt">10</span></a><a class="sh-opt" href="#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button><a class="sh-cta" href="#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 <section class="wrap block hero-intro" id="main" tabindex="-1"><div class="hero-grid"><div class="hero-text">
 <p class="hero-kicker">Senior Visual Designer &amp; Design Engineer, Bengaluru</p>
 <h1 class="h1 px-hero">Drawn by hand.<br><span class="acc">Built in code.</span><span class="buddy" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="10" width="88" height="88" rx="28" fill="#3A9FC6"/><rect x="8" y="4" width="88" height="88" rx="28" fill="#60C8ED"/><g class="eyes"><ellipse cx="38" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><ellipse cx="68" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><g class="pup"><circle cx="38" cy="42" r="6.5" fill="#222222"/><circle cx="68" cy="42" r="6.5" fill="#222222"/></g></g><path class="brow" d="M60 24 Q68 20 77 24" fill="none" stroke="#222222" stroke-width="3" stroke-linecap="round"/><path d="M44 70 Q53 75 63 68" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/></svg></span></h1>
@@ -428,16 +316,8 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 </section>
 <section class="wrap rnote" aria-label="Resume"><div class="wfill"><div class="wfill-box"><p class="wfill-h">Short on time?</p><p class="wfill-p">The resume has every role, award and tool on one page.</p><div class="cbtns"><a class="btn btn-solid" href="/resume.html">Read the resume</a><a class="btn btn-line" href="#contact">Get in touch</a></div></div></div></section>
 <section id="work" class="wrap block">
-<div style="display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:16px"><h2 class="h3 wr">Work</h2><span class="num cnt" id="wcount">10</span></div>
-<div class="wtabs" role="tablist" aria-label="Filter work" hidden style="display:none">
-<button class="wtab" role="tab" aria-selected="true" data-cat="all"><b>All</b><span>Ten case studies</span></button>
-<button class="wtab" role="tab" aria-selected="false" data-cat="system"><b>Design system</b><span>Coolcom and Raven</span></button>
-<button class="wtab" role="tab" aria-selected="false" data-cat="safety"><b>Plant floor</b><span>Reporting and workflow</span></button>
-<button class="wtab" role="tab" aria-selected="false" data-cat="ai"><b>AI interfaces</b><span>Copilot and Studio</span></button>
-<button class="wtab" role="tab" aria-selected="false" data-cat="client"><b>Client work</b><span>ValueLabs, 2020 to 2022</span></button>
-<button class="wtab" role="tab" aria-selected="false" data-cat="personal"><b>Personal</b><span>Built in 2026</span></button>
-</div>
-<div class="wgrid lineup">
+<h2 class="h3 wr" style="margin-bottom:28px">Selected work</h2>
+<div class="wgrid lineup best">
 <a class="wcard deep" data-cat="system" href="/work/raven-design-system.html" style="--a:#01579b;--on:#fff">
 <div class="lhd"><span class="lno">01</span><span class="lkind">Design system</span></div>
 <div class="media"><div class="cv" data-cover="raven-ui"></div></div>
@@ -466,44 +346,9 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 <p class="wline">A brand of my own, turned into a design system anyone can use</p>
 <div class="ltags"><span class="lt la">Brand kit</span><span class="lt la">Design system</span><span class="lt la">Solo</span></div><div class="ltags"><span class="lt">Web</span></div>
 <span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
-<a class="wcard deep" data-cat="ai" href="/work/studio.html" style="--a:#fa5d29;--on:#fff">
-<div class="lhd"><span class="lno">05</span><span class="lkind">Agentic video</span></div>
-<div class="media"><div class="cv" data-cover="studio"></div></div>
-<div class="lbody"><h3 class="lname">Studio</h3>
-<p class="wline">A desktop and phone app for two working video agents</p>
-<div class="ltags"><span class="lt la">Working tool</span></div><div class="ltags"><span class="lt">Desktop</span><span class="lt">Phone</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
-<a class="wcard vl" data-cat="client" href="/work/flexcloud.html" style="--a:#cc2027;--on:#fff">
-<div class="lhd"><span class="lno">06</span><span class="lkind">Developer portal</span></div>
-<div class="media"><div class="cv" data-cover="flexcloud"></div></div>
-<div class="lbody"><h3 class="lname">FlexCloud Developer Portal</h3>
-<p class="wline">A door for the engineers who would build on a shared engine</p>
-<div class="ltags"><span class="lt la">ValueLabs</span><span class="lt la">Visual design</span></div><div class="ltags"><span class="lt">Web</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a><a class="wcard vl" data-cat="client" href="/work/design-inspire.html" style="--a:#c9a646;--on:#2a2206">
-<div class="lhd"><span class="lno">07</span><span class="lkind">Identity and event</span></div>
-<div class="media"><div class="cv" data-cover="design-inspire"></div></div>
-<div class="lbody"><h3 class="lname">Design Inspire</h3>
-<p class="wline">One look for a talk series, its website and its online conference</p>
-<div class="ltags"><span class="lt la">ValueLabs</span><span class="lt la">Identity</span></div><div class="ltags"><span class="lt">Website</span><span class="lt">Online conference</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a><a class="wcard" data-cat="personal" href="/work/valuater.html" style="--a:#fa5d29;--on:#fff">
-<div class="lhd"><span class="lno">08</span><span class="lkind">Mobile web app</span></div>
-<div class="media"><div class="cv" data-cover="valuater"></div></div>
-<div class="lbody"><h3 class="lname">Valuater</h3>
-<p class="wline">A camera-first web app that names a collectible, estimates its value and shows the evidence</p>
-<div class="ltags"><span class="lt la">Personal project</span></div><div class="ltags"><span class="lt">Web app</span><span class="lt">Phone</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a><a class="wcard" data-cat="personal" href="/work/bhumicheck.html" style="--a:#7AF1B7;--on:#1B0529">
-<div class="lhd"><span class="lno">09</span><span class="lkind">Web app</span></div>
-<div class="media"><div class="cv" data-cover="bhumicheck"></div></div>
-<div class="lbody"><h3 class="lname">BhūmiCheck</h3>
-<p class="wline">Check a home or plot in India before you buy or rent, using open data</p>
-<div class="ltags"><span class="lt la">Personal project</span><span class="lt la">Open data</span></div><div class="ltags"><span class="lt">Web</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a><a class="wcard" data-cat="safety" href="/work/ess.html" style="--a:#b35300;--on:#fff">
-<div class="lhd"><span class="lno">10</span><span class="lkind">Suggestions</span></div>
-<div class="media"><div class="cv" data-cover="ess"></div></div>
-<div class="lbody"><h3 class="lname">ESS</h3>
-<p class="wline">A plant worker's idea, followed from submission to closure</p>
-<div class="ltags"><span class="lt la">Raven</span><span class="lt la">Workflow design</span></div><div class="ltags"><span class="lt">Web</span><span class="lt">Mobile</span></div>
-<span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a></div></section><section id="art" class="art on-band">
+</div>
+<div class="wall"><a class="btn btn-solid" href="/work/index.html">View all projects <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a></div>
+</section><section id="art" class="art on-band">
 <div class="wrap">
 <div class="art-head"><h2 class="h3 wr">Ink, paper<br>and a camera</h2>
 <p class="lg sx">I studied fine art at the College of Art, Delhi, before I designed screens. Two of my own projects: a road trip through Spiti and Lahaul, and a folktale I drew in ink.</p></div>
@@ -683,7 +528,7 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 <section id="blog" class="wrap block"><div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><h2 class="h3 wr">Blog</h2>
 <div><p class="b-in">Notes on design systems, AI and the things I collect.</p><a class="btn btn-solid" href="/blog/index.html">See all posts</a></div></div></section>
 <!-- /blog -->
-<section id="contact" class="wrap block"><i class="pts-in" data-points="plane" data-scale=".8" data-soft=".6"></i>
+<section id="contact" class="wrap block"><i class="pts-in" data-points="plane" data-scale=".8" data-soft=".6" data-alpha=".6"></i>
 <h2 class="h3 wr" style="margin-bottom:36px">Let's talk</h2>
 <p class="cline sx">I'm a Senior Visual Designer and Design Engineer. Email me, or message me on LinkedIn.</p>
 <div class="cbtns"><a class="btn btn-solid" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="btn btn-line" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a><a class="btn btn-line" href="/resume.html">Resume</a></div>
@@ -732,30 +577,6 @@ const upd=()=>{raf=0;const h=innerHeight;
   e.style.setProperty('--lit',Math.min(1,Math.max(0,p)).toFixed(3))}};
 const req=()=>{if(!raf)raf=requestAnimationFrame(upd)};
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd()})();</script>
-<script>(()=>{
-/* Tab group: one grid, ten cases, filtered in place. */
-const tabs=[...document.querySelectorAll('.wtab')],cards=[...document.querySelectorAll('.wcard')];
-const count=document.getElementById('wcount');
-const grid=document.querySelector('.wgrid');
-const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function pick(cat){
- let n=0;
- if(grid)grid.classList.toggle('filtered',cat!=='all');
- cards.forEach(c=>{const on=cat==='all'||c.dataset.cat===cat;
-  if(on){n++;c.hidden=false;c.classList.add('in');if(!R)c.classList.add('swap');}else{c.hidden=true;c.classList.remove('swap','swapin');}});
- if(count)requestAnimationFrame(()=>{count.textContent=String(
-  cards.filter(c=>!c.hidden&&c.offsetParent!==null).length).padStart(2,'0');});
- if(R)return;
- const vis=cards.filter(c=>!c.hidden);
- requestAnimationFrame(()=>vis.forEach((c,i)=>{c.classList.add('swapin');
-  c.style.transitionDelay=(i*0.05).toFixed(2)+'s';c.classList.remove('swap');}));
-}
-tabs.forEach(t=>t.addEventListener('click',()=>{
- tabs.forEach(o=>o.setAttribute('aria-selected',String(o===t)));
- pick(t.dataset.cat);}));
-if(count)requestAnimationFrame(()=>{count.textContent=String(
- cards.filter(c=>!c.hidden&&c.offsetParent!==null).length).padStart(2,'0');});
-})();</script>
 <script src="js/covers.js"></script>
 
 <script>(()=>{
