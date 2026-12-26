@@ -512,9 +512,19 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 .print{--h:clamp(630px,69vw,min(1140px,94vh));position:relative;width:100vw;margin-left:calc(50% - 50vw);height:var(--h);display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .print-f{--p:clamp(18px,3.1vw,52px);--b:clamp(8px,1.1vw,17px);padding:var(--p);background:#f3f1ec;border:var(--b) solid #17130f;outline:1px solid rgba(237,237,237,.16);pointer-events:none}
 .print-f img{display:block;width:auto;height:auto;max-width:calc(86vw - 2*(var(--p) + var(--b)));max-height:calc(var(--h)*.8 - 2*(var(--p) + var(--b)))}
-.print::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--lx,34%) var(--ly,26%),rgba(255,238,214,.3),rgba(255,238,214,.1) 26%,transparent 52%);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
-.print-f{position:relative;box-shadow:18px 34px 60px rgba(0,0,0,.6)}
-.print-f::after{content:"";position:absolute;inset:calc(-1*var(--b));background:radial-gradient(circle at var(--fx,26%) var(--fy,16%),rgba(255,240,218,.34),transparent 34%),radial-gradient(circle at var(--fx,26%) var(--fy,16%),transparent 22%,rgba(8,6,4,.62) 96%)}
+/* The same lamp, tilt and ink without WebGL (some apps switch it off). --lx --ly: the lamp on the wall. --fx --fy: on the frame. --tx --ty: the tilt, -1 to 1. */
+@property --soak{syntax:"<percentage>";inherits:false;initial-value:95%}
+.print{perspective:1500px}
+.print::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 62% at var(--lx,30%) var(--ly,22%),rgba(255,236,208,.42),rgba(255,236,208,.17) 38%,rgba(255,236,208,.04) 70%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.print-f{position:relative;background:#efe9df;transform:rotateX(calc(var(--ty,-.5)*-5deg)) rotateY(calc(var(--tx,-.42)*11deg));transition:transform .35s ease-out,box-shadow .35s ease-out;
+ border-color:#4b4742 #1b1916 #14120f #35312d;outline:0;
+ box-shadow:inset 0 0 0 2px #0c0b0a,inset 0 10px 14px -6px rgba(0,0,0,.55),inset 8px 0 12px -7px rgba(0,0,0,.4),calc(var(--tx,-.42)*-46px) calc(var(--ty,-.5)*-34px + 14px) 34px rgba(0,0,0,.72),calc(var(--tx,-.42)*-90px) calc(var(--ty,-.5)*-60px + 26px) 90px rgba(0,0,0,.6)}
+.print-f img{box-shadow:0 0 0 2px #fffdf8,0 0 0 3px rgba(60,50,40,.35),-1px -2px 3px 1px rgba(60,50,40,.35)}
+.print-f::after{content:"";position:absolute;inset:calc(-1*var(--b));background:radial-gradient(circle at var(--fx,24%) var(--fy,10%),rgba(255,240,214,.5),rgba(255,240,214,.12) 26%,transparent 44%),radial-gradient(ellipse 88% 105% at var(--fx,24%) var(--fy,10%),transparent 22%,rgba(12,9,6,.2) 60%,rgba(12,9,6,.56))}
+/* ink soak: drops spread and join until the picture is whole */
+.print-f img.soak{animation:soak 1.5s cubic-bezier(.3,.6,.4,1);--k:#000 84%,transparent;-webkit-mask-image:var(--ink-m);mask-image:var(--ink-m);--ink-m:radial-gradient(ellipse var(--soak) var(--soak) at 50% 50%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.8) calc(var(--soak)*.7) at 33% 41%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.7) calc(var(--soak)*.85) at 67% 61%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.65) calc(var(--soak)*.75) at 61% 29%,var(--k)),radial-gradient(ellipse calc(var(--soak)*.75) calc(var(--soak)*.65) at 39% 73%,var(--k))}
+@keyframes soak{from{--soak:1%}to{--soak:95%}}
+@media (prefers-reduced-motion:reduce){.print-f{transform:none;transition:none}.print-f img.soak{animation:none;-webkit-mask-image:none;mask-image:none}}
 .print:has(canvas)::before{opacity:0}
 .print canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s;-webkit-mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 9%,#000 91%,transparent),linear-gradient(to right,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
 .print canvas.on{opacity:1}
@@ -612,13 +622,15 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
     if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();var th=e.target.closest('.print-th');step(e.key==='ArrowLeft'?-1:1);
     if(th)all()[at[set]].focus({preventScroll:true});
   });
+  img.addEventListener('load',function(){if(box.querySelector('canvas'))return;img.classList.remove('soak');void img.offsetWidth;img.classList.add('soak')});
+  img.addEventListener('animationend',function(){img.classList.remove('soak')});
   box.now={src:all()[0].dataset.src,ink:false,next:all()[1].dataset.src};
   if(!window.IntersectionObserver)return;
   var flat=c&&c.saveData;
   /* the simple light, for when the 3D version cannot run */
-  function lamp(e){var r=box.firstElementChild.getBoundingClientRect(),b=box.getBoundingClientRect();if(box.querySelector('canvas'))return;box.style.setProperty('--lx',e.clientX-b.left+'px');box.style.setProperty('--ly',e.clientY-b.top+'px');box.style.setProperty('--fx',e.clientX-r.left+'px');box.style.setProperty('--fy',e.clientY-r.top+'px')}
+  function lamp(e){var r=box.firstElementChild.getBoundingClientRect(),b=box.getBoundingClientRect();if(box.querySelector('canvas'))return;box.style.setProperty('--lx',e.clientX-b.left+'px');box.style.setProperty('--ly',e.clientY-b.top+'px');box.style.setProperty('--fx',e.clientX-r.left+'px');box.style.setProperty('--fy',e.clientY-r.top+'px');box.style.setProperty('--tx',((e.clientX-b.left)/b.width*2-1).toFixed(3));box.style.setProperty('--ty',((e.clientY-b.top)/b.height*2-1).toFixed(3))}
   box.addEventListener('pointermove',lamp);box.addEventListener('pointerdown',lamp);
-  box.addEventListener('pointerleave',function(){['--lx','--ly','--fx','--fy'].forEach(function(v){box.style.removeProperty(v)})});
+  box.addEventListener('pointerleave',function(){['--lx','--ly','--fx','--fy','--tx','--ty'].forEach(function(v){box.style.removeProperty(v)})});
   if(!matchMedia('(hover:hover)').matches)w.querySelector('.print-tip').textContent='Slide your finger to light the picture.';
   new IntersectionObserver(function(e,o){ /* the feed and the 3D version load only when the section is near */
     if(!e[0].isIntersecting)return;o.disconnect();posts();if(flat)return;

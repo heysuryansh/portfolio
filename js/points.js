@@ -5,10 +5,10 @@
    More than one on a page: add <i data-points="plane"></i> where it should go.
    Every point is pulled to its place by a spring and pushed by the pointer, so the object breaks and heals.
    It never takes clicks. Only drawn while on screen. Reduced motion: the object is still, but the pointer still works.
-   No WebGL: nothing is added and nothing is missing. */
+   No WebGL (some apps switch it off): the same object with fewer points, drawn in 2D. */
 (function(){
 var me=document.currentScript,root=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)'),TAU=6.28318;
-if(!window.WebGLRenderingContext||!window.IntersectionObserver||!window.Float32Array)return;
+if(!window.IntersectionObserver||!window.Float32Array)return;
 if(navigator.connection&&navigator.connection.saveData)return;
 function rnd(a,b){return a+Math.random()*(b-a)}
 function mix(a,b,t){return a+(b-a)*t}
@@ -66,14 +66,15 @@ function hex(v){v=v.replace('#','');return[0,2,4].map(function(i){return parseIn
 var all=[],mouse={x:-1e4,y:-1e4,vx:0,vy:0,at:0};
 
 function Obj(o){
-  var cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power'});if(!gl)return;
-  var hero=o.shape==='brush',n=innerWidth<700?(hero?4200:3400):(hero?9000:7500),A=hero?null:solid(o.shape,n),B=null;
+  var cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,antialias:false,powerPreference:'low-power'}),g2=gl?null:cv.getContext('2d');if(!gl&&!g2)return;
+  var hero=o.shape==='brush',n=g2?(innerWidth<700?1500:hero?3400:2800):innerWidth<700?(hero?4200:3400):(hero?9000:7500),A=hero?null:solid(o.shape,n),B=null;
   var pos=new Float32Array(n*3),vel=new Float32Array(n*3),seed=new Float32Array(n),i,W=0,H=0,cx=0,cy=0,U=1,dpr=1,L=0,T=0,seen=false,raf=0,last=0,t=0,born=0,yaw=0,pit=0,mode=0,next=9,burst=0,alpha=.9,shown=0,tex=null,img=null;
   cv.setAttribute('aria-hidden','true');cv.className='pts';cv.style.cssText='position:absolute;pointer-events:none;z-index:'+(hero?3:2)+';left:0;top:0';
   document.body.appendChild(cv);
   function sh(t,s){var x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);gl.attachShader(pr,x)}
-  var pr=gl.createProgram();sh(gl.VERTEX_SHADER,VS);sh(gl.FRAGMENT_SHADER,FS);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove();return}
-  gl.useProgram(pr);var un={};['c','u','z','h','t','a','r','w[0]'].forEach(function(k){un[k]=gl.getUniformLocation(pr,k)});
+  var pr,un={},look={h:[0,0,0],t:[0,0,0],a:.9,z:2,w:new Float32Array(16),m:null},bp,bs,as,ap;
+  if(gl){pr=gl.createProgram();sh(gl.VERTEX_SHADER,VS);sh(gl.FRAGMENT_SHADER,FS);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){cv.remove();return}
+  gl.useProgram(pr);['c','u','z','h','t','a','r','w[0]'].forEach(function(k){un[k]=gl.getUniformLocation(pr,k)})}
   var stroke=[];
   for(i=0;i<n;i++){
     seed[i]=Math.random();
@@ -88,12 +89,13 @@ function Obj(o){
     for(i=0;i<n;i++){var side=i%2?1:-1;B[i*3]=side*(.635-(br[i*3]+.09)*.55);B[i*3+1]=br[i*3+1]*.56;B[i*3+2]=br[i*3+2]*.8+.06}
     img=o.at.querySelector('img');
   }
-  var bp=gl.createBuffer(),bs=gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER,bs);gl.bufferData(gl.ARRAY_BUFFER,seed,gl.STATIC_DRAW);var as=gl.getAttribLocation(pr,'s');gl.enableVertexAttribArray(as);gl.vertexAttribPointer(as,1,gl.FLOAT,false,0,0);
-  gl.bindBuffer(gl.ARRAY_BUFFER,bp);gl.bufferData(gl.ARRAY_BUFFER,pos.byteLength,gl.DYNAMIC_DRAW);var ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,0,0);
-  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  if(gl){bp=gl.createBuffer();bs=gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER,bs);gl.bufferData(gl.ARRAY_BUFFER,seed,gl.STATIC_DRAW);as=gl.getAttribLocation(pr,'s');gl.enableVertexAttribArray(as);gl.vertexAttribPointer(as,1,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,bp);gl.bufferData(gl.ARRAY_BUFFER,pos.byteLength,gl.DYNAMIC_DRAW);ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,3,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)}
   function skin(){
     if(!img||tex||!img.complete||!img.naturalWidth)return;
+    if(g2){try{var k=document.createElement('canvas');k.width=k.height=128;var kg=k.getContext('2d',{willReadFrequently:true});kg.drawImage(img,0,0,128,128);look.m=kg.getImageData(0,0,128,128).data;tex=1}catch(e){img=null}return}
     try{var c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(img,0,0,256,256);tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}catch(e){tex=null;img=null}
   }
@@ -109,20 +111,19 @@ function Obj(o){
       x0=cx-U*2;x1=cx+U*2;y0=cy-U*1.7;y1=cy+U*1.7;
     }
     x0=Math.max(0,x0);x1=Math.min(vw,x1);y0=Math.max(-sy,y0);
-    L=x0+sx;T=y0+sy;W=x1-x0;H=y1-y0;cx+=sx;cy+=sy;dpr=Math.min(devicePixelRatio||1,2);
+    L=x0+sx;T=y0+sy;W=x1-x0;H=y1-y0;cx+=sx;cy+=sy;dpr=Math.min(devicePixelRatio||1,g2?1.5:2);
     var w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
     cv.style.width=W+'px';cv.style.height=H+'px';cv.style.transform='translate('+L+'px,'+T+'px)';
     var dark=root.getAttribute('data-theme')==='dark';if(!hero)cv.style.mixBlendMode=dark?'screen':'multiply';
-    gl.viewport(0,0,w,h);gl.uniform2f(un.c,((cx-L)/W)*2-1,1-((cy-T)/H)*2);gl.uniform2f(un.u,U/W*2,U/H*2);
-    gl.uniform1f(un.z,Math.max(1.5,U/(hero?120:92))*dpr);alpha=dark?.95:.9;behind();
-    gl.uniform3fv(un.h,hex(hero?(dark?'#bfeaff':'#60c8ed'):(dark?'#ffffff':'#222222')));gl.uniform3fv(un.t,hex(hero?(dark?'#3a9fc6':'#137099'):dark?o.dark:o.tint));
+    look.z=Math.max(1.5,U/(hero?120:92))*(g2?1.25:1);look.h=hex(hero?(dark?'#bfeaff':'#60c8ed'):(dark?'#ffffff':'#222222'));look.t=hex(hero?(dark?'#3a9fc6':'#137099'):dark?o.dark:o.tint);alpha=dark?.95:.9;behind();
+    if(gl){gl.viewport(0,0,w,h);gl.uniform2f(un.c,((cx-L)/W)*2-1,1-((cy-T)/H)*2);gl.uniform2f(un.u,U/W*2,U/H*2);gl.uniform1f(un.z,look.z*dpr);gl.uniform3fv(un.h,look.h);gl.uniform3fv(un.t,look.t)}
     if(!raf&&seen)wake();
   }
   /* the points step back where they pass behind the headline */
   function behind(){
     var v=new Float32Array(16),k=0,g,q;if(!hero&&!o.slot){g=document.createRange();g.selectNodeContents(o.at);q=g.getClientRects();
       for(var i=0;i<q.length&&k<4;i++){var e=q[i];if(e.width<20)continue;v.set([(e.left+scrollX-L)/W-.004,1-(e.bottom+scrollY-T)/H+.012,(e.right+scrollX-L)/W+.004,1-(e.top+scrollY-T)/H-.012],k*4);k++}}
-    gl.uniform4fv(un['w[0]'],v);
+    look.w=v;if(gl)gl.uniform4fv(un['w[0]'],v);
   }
   function step(dt,first){
     var calm=still.matches,px=(mouse.x+scrollX-cx)/U,py=-(mouse.y+scrollY-cy)/U,near=Math.abs(px)<2.4&&Math.abs(py)<2.4,ty=near?px*(hero?.16:.38):0,tp=near?-py*(hero?.1:.26):0;
@@ -150,9 +151,24 @@ function Obj(o){
     burst=0;
   }
   function draw(){
-    gl.uniform1f(un.a,alpha*(still.matches?1:ease(born/1.1)));skin();gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    look.a=alpha*(still.matches?1:ease(born/1.1));skin();if(g2)return flat();gl.uniform1f(un.a,look.a);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
     if(hero&&tex){var r=img.getBoundingClientRect();gl.uniform4f(un.r,(r.left+scrollX-L)/W,1-(r.bottom+scrollY-T)/H,r.width/W,r.height/H)}else gl.uniform4f(un.r,0,0,0,0);
     gl.bufferSubData(gl.ARRAY_BUFFER,0,pos);gl.drawArrays(gl.POINTS,0,n);
+  }
+  /* the same picture without WebGL: points sorted into eight shades, each filled in one go */
+  function flat(){
+    var B8=[],i,j,k,w=look.w,r=hero&&tex===1?img.getBoundingClientRect():null,rx=r&&r.left+scrollX-L,ry=r&&r.top+scrollY-T,ox=cx-L,oy=cy-T;for(i=0;i<16;i++)B8.push([]);
+    for(i=0,j=0;i<n;i++,j+=3){
+      var z=pos[j+2],f=3.2/(3.2-z),x=ox+pos[j]*f*U,y=oy-pos[j+1]*f*U,s=look.z*f*(.62+seed[i]*.9)*.5,l=.5+.42*(pos[j+1]*.6-pos[j])+z*.5+(seed[i]-.5)*.35,dim=0;
+      if(x<-4||y<-4||x>W+4||y>H+4)continue;
+      if(r&&z<0){var a=(x-rx)/r.width,b=(y-ry)/r.height;if(a>0&&a<1&&b>0&&b<1&&look.m[((b*128|0)*128+(a*128|0))*4+3]>127)continue}
+      for(k=0;k<16;k+=4)if(w[k+2]&&x/W>w[k]&&x/W<w[k+2]&&1-y/H>w[k+1]&&1-y/H<w[k+3])dim=8;
+      B8[dim+Math.max(0,Math.min(7,l*8|0))].push(x,y,s);
+    }
+    g2.setTransform(dpr,0,0,dpr,0,0);g2.clearRect(0,0,W,H);
+    for(i=0;i<16;i++){var q=B8[i],m=((i&7)+.5)/8;if(!q.length)continue;
+      g2.globalAlpha=look.a*mix(.45,1,m)*(i>7?.3:1);g2.fillStyle='rgb('+look.t.map(function(v,c){return Math.round(mix(v,look.h[c],m)*255)})+')';g2.beginPath();
+      for(j=0;j<q.length;j+=3){g2.moveTo(q[j]+q[j+2],q[j+1]);g2.arc(q[j],q[j+1],q[j+2],0,TAU)}g2.fill()}
   }
   function frame(now){
     raf=0;if(!seen||!W)return;
