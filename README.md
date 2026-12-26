@@ -8,11 +8,12 @@ The source repository for [heysuryansh.vercel.app](https://heysuryansh.vercel.ap
 
 ## Selected work
 
-1. [Raven Design System](work/raven-design-system.html) · The design system for AI agents and humans, behind four Raven products.
-2. [Near-miss reporting](work/near-miss-reporting.html) · A reporting experience for plant floors, across desktop and mobile.
-3. [Raven Copilot](work/raven-copilot.html) · Answers from industrial documents, with the source page beside every claim.
-4. [Studio](work/studio.html) · A desktop and phone experience for two working video agents.
-5. [ESS](work/ess.html) · A plant worker's idea, followed from submission to closure.
+1. [Coolcom](work/coolcom-design-system.html) · A brand from 2019, turned into a [design system](coolcom.html) anyone can use.
+2. [Raven Design System](work/raven-design-system.html) · The design system for AI agents and humans, behind four Raven products.
+3. [Near-miss reporting](work/near-miss-reporting.html) · A reporting experience for plant floors, across desktop and mobile.
+4. [Raven Copilot](work/raven-copilot.html) · Answers from industrial documents, with the source page beside every claim.
+5. [Studio](work/studio.html) · A desktop and phone experience for two working video agents.
+6. [ESS](work/ess.html) · A plant worker's idea, followed from submission to closure.
 
 The portfolio also documents [FlexCloud](work/flexcloud.html), [Design Inspire](work/design-inspire.html), [Valuater](work/valuater.html) and [BhūmiCheck](work/bhumicheck.html).
 

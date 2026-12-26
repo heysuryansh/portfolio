@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="kit.css"><script src="../coolcom.js"></script><meta charset="utf-8"><title>PhoneFrame</title></head>
+<body>
+<div class="cc-pad" id="root">
+<div class="cc-row" style="gap:36px;align-items:flex-end">
+<div class="cc-phone" style="--w:205px"><span class="cc-phone-di"></span><div class="cc-phone-scr" style="background:var(--brand-tint);display:grid;place-items:center"><span class="cc-face" style="font-size:96px"></span></div></div>
+</div>
+</div>
+<script>
+document.querySelectorAll('.cc-face').forEach(function(e){Coolcom.face(e)});
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;if(a.getAttribute('href').slice(0,4)==='http'){a.target='_blank';a.rel='noopener'}else e.preventDefault()});</script>
+</body>
+</html>

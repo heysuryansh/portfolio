@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="kit.css"><script src="../coolcom.js"></script><meta charset="utf-8"><title>CaseCard</title></head>
+<body>
+<div class="cc-pad" id="root">
+<a class="cc-card" href="#case" style="--a:#01579b;--on:#fff">
+<div class="cc-card-top"><span class="cc-num">01</span><span class="cc-card-kind">Mobile app</span></div>
+<div class="cc-card-media"><svg viewBox="0 0 808 508" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="808" height="508" fill="#01579b"/><g fill="#fff"><rect x="120" y="110" width="568" height="398" rx="14"/><g fill="#01579b"><rect x="160" y="156" width="190" height="22" rx="4"/><rect x="160" y="206" width="150" height="108" rx="8" opacity=".16"/><rect x="329" y="206" width="150" height="108" rx="8" opacity=".32"/><rect x="498" y="206" width="150" height="108" rx="8"/><rect x="160" y="346" width="488" height="12" rx="4" opacity=".24"/><rect x="160" y="376" width="400" height="12" rx="4" opacity=".24"/></g></g></svg></div>
+<div class="cc-card-body">
+<h3 class="cc-card-name">Harbour</h3>
+<p class="cc-card-line">A booking app for small boats, from the first sketch to the quay</p>
+<div class="cc-tags"><span class="cc-tag cc-tag--project">Visual direction</span><span class="cc-tag cc-tag--project">React</span><span class="cc-tag">Mobile</span></div>
+<span class="cc-link">View case study <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span>
+</div>
+</a>
+</div>
+<script>
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;if(a.getAttribute('href').slice(0,4)==='http'){a.target='_blank';a.rel='noopener'}else e.preventDefault()});</script>
+</body>
+</html>

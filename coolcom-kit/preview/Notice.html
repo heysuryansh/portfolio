@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="kit.css"><script src="../coolcom.js"></script><meta charset="utf-8"><title>Notice</title></head>
+<body>
+<div class="cc-pad" id="root">
+<div style="display:grid;gap:12px">
+<div class="cc-notice cc-notice--good" role="status"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12.5L10 15.5L17 8.5"/> <path d="M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22Z"/></svg><p><b>Message sent.</b> I usually reply within two days.</p></div>
+<div class="cc-notice cc-notice--warn" role="status"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.04 21H3.96C2.42 21 1.46 19.34 2.22 18L10.27 4.02C11.04 2.68 12.96 2.68 13.73 4.02L21.78 18C22.54 19.34 21.58 21 20.04 21Z"/> <path d="M12 9V13"/> <path d="M12 17.01L12.01 17"/></svg><p><b>I am away until 4 March.</b> Write anyway and I will reply then.</p></div>
+<div class="cc-notice cc-notice--bad"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7L12 13"/> <path d="M12 17.01L12.01 17"/> <path d="M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22Z"/></svg><p><b>The message did not go through.</b> Your text is still here. Try again, or email maya@example.com.</p></div>
+</div>
+</div>
+<script>
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;if(a.getAttribute('href').slice(0,4)==='http'){a.target='_blank';a.rel='noopener'}else e.preventDefault()});</script>
+</body>
+</html>

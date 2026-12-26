@@ -20,7 +20,13 @@ function drow(no,t,sub,bdg,live){return '<div class="drow hid"><span class="no">
 var C={};
 
 /* 01 */
-C['raven-ui']={a:'#522dd8',tag:'Raven Design System',meta:'Visual direction / React',n:'01 / 09',
+C['coolcom']={a:'#1fcbf0',at:'#232323',tag:'Coolcom',meta:'Personal project / Brand kit / Design system',n:'01 / 10',
+h:'From a speech bubble to a working button',
+s:'<div class="cool"><svg class="cool-d" viewBox="0 0 480 240"><circle cx="12" cy="12" r="4.2"/><circle cx="36" cy="12" r="3.9"/><circle cx="60" cy="12" r="3.6"/><circle cx="84" cy="12" r="3.3"/><circle cx="108" cy="12" r="3.0"/><circle cx="132" cy="12" r="2.6"/><circle cx="156" cy="12" r="2.3"/><circle cx="180" cy="12" r="2.0"/><circle cx="204" cy="12" r="1.7"/><circle cx="228" cy="12" r="1.4"/><circle cx="252" cy="12" r="1.0"/><circle cx="276" cy="12" r="0.7"/><circle cx="12" cy="36" r="4.7"/><circle cx="36" cy="36" r="4.4"/><circle cx="60" cy="36" r="4.1"/><circle cx="84" cy="36" r="3.8"/><circle cx="108" cy="36" r="3.4"/><circle cx="132" cy="36" r="3.1"/><circle cx="156" cy="36" r="2.8"/><circle cx="180" cy="36" r="2.5"/><circle cx="204" cy="36" r="2.1"/><circle cx="228" cy="36" r="1.8"/><circle cx="252" cy="36" r="1.5"/><circle cx="276" cy="36" r="1.2"/><circle cx="300" cy="36" r="0.9"/><circle cx="12" cy="60" r="5.2"/><circle cx="36" cy="60" r="4.9"/><circle cx="60" cy="60" r="4.6"/><circle cx="84" cy="60" r="4.2"/><circle cx="108" cy="60" r="3.9"/><circle cx="132" cy="60" r="3.6"/><circle cx="156" cy="60" r="3.3"/><circle cx="180" cy="60" r="2.9"/><circle cx="204" cy="60" r="2.6"/><circle cx="228" cy="60" r="2.3"/><circle cx="252" cy="60" r="2.0"/><circle cx="276" cy="60" r="1.7"/><circle cx="300" cy="60" r="1.3"/><circle cx="324" cy="60" r="1.0"/><circle cx="12" cy="84" r="5.7"/><circle cx="36" cy="84" r="5.3"/><circle cx="60" cy="84" r="5.0"/><circle cx="84" cy="84" r="4.7"/><circle cx="108" cy="84" r="4.4"/><circle cx="132" cy="84" r="4.1"/><circle cx="156" cy="84" r="3.7"/><circle cx="180" cy="84" r="3.4"/><circle cx="204" cy="84" r="3.1"/><circle cx="228" cy="84" r="2.8"/><circle cx="252" cy="84" r="2.4"/><circle cx="276" cy="84" r="2.1"/><circle cx="300" cy="84" r="1.8"/><circle cx="324" cy="84" r="1.5"/><circle cx="348" cy="84" r="1.2"/><circle cx="372" cy="84" r="0.8"/><circle cx="12" cy="108" r="6.1"/><circle cx="36" cy="108" r="5.8"/><circle cx="60" cy="108" r="5.5"/><circle cx="84" cy="108" r="5.2"/><circle cx="108" cy="108" r="4.9"/><circle cx="132" cy="108" r="4.5"/><circle cx="156" cy="108" r="4.2"/><circle cx="180" cy="108" r="3.9"/><circle cx="204" cy="108" r="3.6"/><circle cx="228" cy="108" r="3.2"/><circle cx="252" cy="108" r="2.9"/><circle cx="276" cy="108" r="2.6"/><circle cx="300" cy="108" r="2.3"/><circle cx="324" cy="108" r="2.0"/><circle cx="348" cy="108" r="1.6"/><circle cx="372" cy="108" r="1.3"/><circle cx="396" cy="108" r="1.0"/><circle cx="12" cy="132" r="6.6"/><circle cx="36" cy="132" r="6.3"/><circle cx="60" cy="132" r="6.0"/><circle cx="84" cy="132" r="5.6"/><circle cx="108" cy="132" r="5.3"/><circle cx="132" cy="132" r="5.0"/><circle cx="156" cy="132" r="4.7"/><circle cx="180" cy="132" r="4.4"/><circle cx="204" cy="132" r="4.0"/><circle cx="228" cy="132" r="3.7"/><circle cx="252" cy="132" r="3.4"/><circle cx="276" cy="132" r="3.1"/><circle cx="300" cy="132" r="2.7"/><circle cx="324" cy="132" r="2.4"/><circle cx="348" cy="132" r="2.1"/><circle cx="372" cy="132" r="1.8"/><circle cx="396" cy="132" r="1.5"/><circle cx="420" cy="132" r="1.1"/><circle cx="444" cy="132" r="0.8"/><circle cx="12" cy="156" r="7.1"/><circle cx="36" cy="156" r="6.8"/><circle cx="60" cy="156" r="6.4"/><circle cx="84" cy="156" r="6.1"/><circle cx="108" cy="156" r="5.8"/><circle cx="132" cy="156" r="5.5"/><circle cx="156" cy="156" r="5.2"/><circle cx="180" cy="156" r="4.8"/><circle cx="204" cy="156" r="4.5"/><circle cx="228" cy="156" r="4.2"/><circle cx="252" cy="156" r="3.9"/><circle cx="276" cy="156" r="3.5"/><circle cx="300" cy="156" r="3.2"/><circle cx="324" cy="156" r="2.9"/><circle cx="348" cy="156" r="2.6"/><circle cx="372" cy="156" r="2.3"/><circle cx="396" cy="156" r="1.9"/><circle cx="420" cy="156" r="1.6"/><circle cx="444" cy="156" r="1.3"/><circle cx="468" cy="156" r="1.0"/><circle cx="12" cy="180" r="7.6"/><circle cx="36" cy="180" r="7.2"/><circle cx="60" cy="180" r="6.9"/><circle cx="84" cy="180" r="6.6"/><circle cx="108" cy="180" r="6.3"/><circle cx="132" cy="180" r="5.9"/><circle cx="156" cy="180" r="5.6"/><circle cx="180" cy="180" r="5.3"/><circle cx="204" cy="180" r="5.0"/><circle cx="228" cy="180" r="4.7"/><circle cx="252" cy="180" r="4.3"/><circle cx="276" cy="180" r="4.0"/><circle cx="300" cy="180" r="3.7"/><circle cx="324" cy="180" r="3.4"/><circle cx="348" cy="180" r="3.0"/><circle cx="372" cy="180" r="2.7"/><circle cx="396" cy="180" r="2.4"/><circle cx="420" cy="180" r="2.1"/><circle cx="444" cy="180" r="1.8"/><circle cx="468" cy="180" r="1.4"/><circle cx="12" cy="204" r="8.0"/><circle cx="36" cy="204" r="7.7"/><circle cx="60" cy="204" r="7.4"/><circle cx="84" cy="204" r="7.1"/><circle cx="108" cy="204" r="6.7"/><circle cx="132" cy="204" r="6.4"/><circle cx="156" cy="204" r="6.1"/><circle cx="180" cy="204" r="5.8"/><circle cx="204" cy="204" r="5.5"/><circle cx="228" cy="204" r="5.1"/><circle cx="252" cy="204" r="4.8"/><circle cx="276" cy="204" r="4.5"/><circle cx="300" cy="204" r="4.2"/><circle cx="324" cy="204" r="3.8"/><circle cx="348" cy="204" r="3.5"/><circle cx="372" cy="204" r="3.2"/><circle cx="396" cy="204" r="2.9"/><circle cx="420" cy="204" r="2.6"/><circle cx="444" cy="204" r="2.2"/><circle cx="468" cy="204" r="1.9"/><circle cx="12" cy="228" r="8.5"/><circle cx="36" cy="228" r="8.2"/><circle cx="60" cy="228" r="7.9"/><circle cx="84" cy="228" r="7.5"/><circle cx="108" cy="228" r="7.2"/><circle cx="132" cy="228" r="6.9"/><circle cx="156" cy="228" r="6.6"/><circle cx="180" cy="228" r="6.2"/><circle cx="204" cy="228" r="5.9"/><circle cx="228" cy="228" r="5.6"/><circle cx="252" cy="228" r="5.3"/><circle cx="276" cy="228" r="5.0"/><circle cx="300" cy="228" r="4.6"/><circle cx="324" cy="228" r="4.3"/><circle cx="348" cy="228" r="4.0"/><circle cx="372" cy="228" r="3.7"/><circle cx="396" cy="228" r="3.3"/><circle cx="420" cy="228" r="3.0"/><circle cx="444" cy="228" r="2.7"/><circle cx="468" cy="228" r="2.4"/></svg><svg class="cool-m" viewBox="6 6 97 117"><path d="M102.16 21.94A53.4 53.4 0 0 0 23.54 94.08Q16.4 108.6 6 121.9Q27.6 121.6 49.09 110.86A53.4 53.4 0 0 0 102.16 97.46L84.98 80.28A29.1 29.1 0 1 1 84.98 39.12Z"/></svg></div>',
+steps:3,ms:1600,step:function(el,i){el.firstChild.setAttribute('data-way',i)}};
+
+/* 02 */
+C['raven-ui']={a:'#522dd8',tag:'Raven Design System',meta:'Visual direction / React',n:'02 / 10',
 h:'One visual language for four Raven products',
 s:'<div class="field"></div><div class="app">'
 +'<div class="side"><div class="brand"><span class="mk"></span><span><b>NMMS</b><em>Northfield &middot; Unit 2</em></span></div>'
@@ -46,8 +52,8 @@ steps:3,ms:1600,step:function(el,i){
  var S=[['Pending review','#b35300'],['In investigation','#01579b'],['Closed','#2e7d32']];
  var p=$(el,'tr.lit .pill');if(!p)return;p.textContent=S[i][0];p.style.setProperty('--c',S[i][1]);}};
 
-/* 02 */
-C['near-miss-reporting']={a:'#4a148c',tag:'HSE reporting',meta:'Interaction design / Web and mobile',n:'02 / 09',
+/* 03 */
+C['near-miss-reporting']={a:'#4a148c',tag:'HSE reporting',meta:'Interaction design / Web and mobile',n:'03 / 10',
 h:'A near miss, reported before it is forgotten',
 s:'<div class="field"></div>'
 +'<div class="pane" style="left:2.6cqw;top:2.2cqw;width:60%;height:200%">'
@@ -72,8 +78,8 @@ steps:6,ms:900,step:function(el,i){
  $$(el,'.bub').forEach(function(b,j){b.classList.toggle('hid',j>=i);});
  $$(el,'.fld').forEach(function(f,j){f.classList.toggle('lit',i>1&&j===Math.min(i-2,3));});}};
 
-/* 03 */
-C['raven-copilot']={a:'#74bcff',at:'#10222e',tag:'AI interface',meta:'Visual and interaction design / Web',n:'03 / 09',
+/* 04 */
+C['raven-copilot']={a:'#74bcff',at:'#10222e',tag:'AI interface',meta:'Visual and interaction design / Web',n:'04 / 10',
 h:'Answers you can trace back to the page',
 s:'<div class="field"></div>'
 +'<div class="pane" style="left:2.6cqw;top:2.2cqw;width:56%;height:200%"><div class="pb">'
@@ -101,8 +107,8 @@ steps:3,ms:1700,step:function(el,i){
  $$(el,'.ref').forEach(function(r){r.classList.toggle('lit',+r.dataset.r===i);});
  $$(el,'.src[data-s]').forEach(function(s){s.classList.toggle('lit',+s.dataset.s===i);});}};
 
-/* 04 */
-C['studio']={a:'#fa5d29',at:'#2a1206',tag:'Studio',meta:'Working tool / Agentic video app / Desktop and phone',n:'04 / 09',
+/* 05 */
+C['studio']={a:'#fa5d29',at:'#2a1206',tag:'Studio',meta:'Working tool / Agentic video app / Desktop and phone',n:'05 / 10',
 h:'A sentence in, a checked and finished video out',
 s:'<div class="field"></div>'
 +'<div class="plan"><div class="ph"><b>Plan</b><span>5 scenes &middot; 0:35 - 9:18</span></div>'
@@ -117,8 +123,8 @@ steps:5,ms:1200,step:function(el,i){
  var sl=$$(el,'.scene');sl.forEach(function(s,j){s.classList.toggle('on',j===i);});
  var t=$(el,'.aur b');if(t)t.textContent=sl[i].querySelector('.t').textContent;}};
 
-/* 05 */
-C['flexcloud']={a:'#cc2027',tag:'ValueLabs',meta:'Client work, InfoTrax / Developer portal / Visual design',n:'05 / 09',
+/* 06 */
+C['flexcloud']={a:'#cc2027',tag:'ValueLabs',meta:'Client work, InfoTrax / Developer portal / Visual design',n:'06 / 10',
 h:'A door for the engineers who build on a shared engine',
 s:'<div class="field"></div><div class="app">'
 +'<div class="side"><div class="brand"><span class="mk"></span><span><b>FlexCloud</b><em>Developer portal</em></span></div>'
@@ -144,14 +150,14 @@ steps:3,ms:1800,step:function(el,i){
  $$(el,'.ep').forEach(function(b){b.textContent=N[i];});
  $$(el,'.path').forEach(function(p){p.textContent=P[i];});}};
 
-/* 06 */
-C['design-inspire']={a:'#c9a646',at:'#2a2206',tag:'ValueLabs',meta:'Identity / Website / Online conference',n:'06 / 09',
+/* 07 */
+C['design-inspire']={a:'#c9a646',at:'#2a2206',tag:'ValueLabs',meta:'Identity / Website / Online conference',n:'07 / 10',
 h:'One look for a talk series, its website and conference',
 s:'<div class="field"></div>'
 +'<div class="cvartw"><div class="cvart" style="background-image:url(media/design-inspire/cover-art.webp)"></div></div>'};
 
-/* 07 */
-C['valuater']={a:'#fa5d29',at:'#2a1206',tag:'Valuater',meta:'Personal project / Web app / Phone',n:'07 / 09',
+/* 08 */
+C['valuater']={a:'#fa5d29',at:'#2a1206',tag:'Valuater',meta:'Personal project / Web app / Phone',n:'08 / 10',
 h:'What is it worth? Scan it, see the evidence.',
 s:'<div class="field"></div>'
 +'<div class="phone" style="left:4%;top:1cqw;width:28%"><div class="scr">'
@@ -173,8 +179,8 @@ steps:5,ms:900,step:function(el,i){
  if(sh)sh.classList.toggle('flash',i===1);
  if(h)h.classList.toggle('hid',i<2);}};
 
-/* 08 */
-C['bhumicheck']={a:'#7AF1B7',at:'#1B0529',tag:'Bh\u016bmiCheck',meta:'Personal project / Web app / Open data',n:'08 / 09',
+/* 09 */
+C['bhumicheck']={a:'#7AF1B7',at:'#1B0529',tag:'Bh\u016bmiCheck',meta:'Personal project / Web app / Open data',n:'09 / 10',
 h:'Check a place before you decide',
 s:'<div class="field"></div><div class="app" style="display:block">'
 +'<div class="crumb"><span style="display:flex;align-items:center;gap:.8cqw"><img src="'+(/\/work\//.test(location.pathname)?'../':'')+'media/bhumicheck/logo.svg" alt="" style="display:block;flex:none;width:2.2cqw;height:2.2cqw;margin:0;position:static;transform:none"><b style="line-height:1">BH\u016aMICHECK</b><span style="color:var(--mut);font-size:1.05cqw;line-height:1">Check a place before you decide</span></span>'
@@ -193,8 +199,8 @@ s:'<div class="field"></div><div class="app" style="display:block">'
 steps:6,ms:700,step:function(el,i){
  $$(el,'.drow').forEach(function(d,j){d.classList.toggle('hid',j>i);});}};
 
-/* 09 */
-C['ess']={a:'#b35300',tag:'Employee suggestions',meta:'Workflow design / Web and mobile',n:'09 / 09',
+/* 10 */
+C['ess']={a:'#b35300',tag:'Employee suggestions',meta:'Workflow design / Web and mobile',n:'10 / 10',
 h:'A worker\u2019s idea, followed all the way to a decision',
 s:'<div class="field"></div><div class="app">'
 +'<div class="side"><div class="brand"><span class="mk"></span><span><b>Suggestions</b><em>Northfield &middot; Plant</em></span></div>'

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="stylesheet" href="kit.css"><script src="../coolcom.js"></script><meta charset="utf-8"><title>SideNames</title></head>
+<body>
+<div class="cc-pad" id="root">
+<div class="cc-names">
+<div class="cc-names-scroll" tabindex="0" role="region" aria-label="Scroll to see the names move">
+<section data-name="Maya"><h2 class="cc-heading" style="font-size:44px">Scroll<br>this box</h2></section>
+<section data-name="Work"><h2 class="cc-heading" style="font-size:44px">Work</h2></section>
+<section data-name="Drawings"><h2 class="cc-heading" style="font-size:44px">Drawings</h2></section>
+<section data-name="About"><h2 class="cc-heading" style="font-size:44px">About</h2></section>
+<section data-name="Contact"><h2 class="cc-heading" style="font-size:44px">Contact</h2></section>
+</div>
+</div>
+</div>
+<script>
+Coolcom.names(document.querySelector('.cc-names'));
+new BroadcastChannel('cc-theme').onmessage=function(e){document.documentElement.dataset.theme=e.data};
+</script>
+<script>document.addEventListener('click',function(e){var a=e.target.closest('a[href]');if(!a)return;if(a.getAttribute('href').slice(0,4)==='http'){a.target='_blank';a.rel='noopener'}else e.preventDefault()});</script>
+</body>
+</html>

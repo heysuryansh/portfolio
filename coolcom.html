@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coolcom Design System</title><meta name="description" content="A brand kit and a design system for personal websites. Plain HTML, CSS and a little JavaScript, free to use.">
+<meta property="og:title" content="Coolcom Design System"><meta property="og:description" content="A brand kit and a design system for personal websites. Free to use."><meta property="og:image" content="https://heysuryansh.vercel.app/media/coolcom/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="coolcom-kit/logos/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="coolcom-kit/logos/app-icon.png">
+<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<script>/* Theme: every page opens in light. The switch changes it, and that choice is remembered.
+   Some viewers mark the page dark by themselves (Claude does when the app is dark).
+   Only the switch decides here, so any other change to the mark is put back. */
+(function(){
+  if(window.siteTheme)return; /* loaded twice by mistake: the first one is enough */
+  var KEY='theme-choice',root=document.documentElement,want='light';
+  try{ if(localStorage.getItem(KEY)==='dark') want='dark'; }catch(e){}
+  function put(){ if(root.getAttribute('data-theme')!==want) root.setAttribute('data-theme',want); }
+  put();
+  new MutationObserver(put).observe(root,{attributes:true,attributeFilter:['data-theme']});
+  function say(){ document.querySelectorAll('.tsw').forEach(function(b){ b.setAttribute('aria-pressed',String(want==='dark')); }); }
+  window.siteTheme={
+    get:function(){ return want; },
+    set:function(t){ want=t==='dark'?'dark':'light'; put(); say(); try{ localStorage.setItem(KEY,want); }catch(e){} }
+  };
+  function wire(){
+    say();
+    document.querySelectorAll('.tsw').forEach(function(b){ b.addEventListener('click',function(){ window.siteTheme.set(want==='dark'?'light':'dark'); }); });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
+})();
+</script>
+<style>@font-face{font-family:'Inter Tight';font-weight:300 700;font-display:swap;src:url(fonts/inter-tight.woff2) format('woff2')}/* Coolcom Design System, everything in one file. Made from tokens.json and components/bundle.css, so change those, not this. MIT licence; Inter Tight is under the SIL Open Font License; icons are from Iconoir, MIT licence. */
+
+:root,[data-theme="light"]{color-scheme:light;--bg:#f8f8f8;--surface:#ffffff;--ink:#232323;--ink-hover:#383838;--ink2:#444444;--mut:#6b6b6b;--line:#dedede;--dot:#a7a7a7;--hair:rgba(35,35,35,.2);--control:#767676;--focus:#106678;--brand:#1fcbf0;--brand-deep:#1798b4;--brand-tint:#e4f8fd;--on-brand:#232323;--accent:#106678;--good:#1b6e45;--good-tint:#e6f5ec;--warn:#7a5200;--warn-tint:#fff6cf;--bad:#a73e3e;--bad-tint:#fcebeb;--band:#141414;--onBand:#f8f8f8;}
+[data-theme="dark"]{color-scheme:dark;--bg:#0f0f0f;--surface:#191919;--ink:#ededed;--ink-hover:#cfcfcf;--ink2:#c4c4c4;--mut:#9a9a9a;--line:#2c2c2c;--dot:#3a3a3a;--hair:rgba(237,237,237,.22);--control:#8a8a8a;--focus:#1fcbf0;--accent:#1fcbf0;--good:#7fd6a4;--good-tint:#14291d;--warn:#ffe05f;--warn-tint:#2e2710;--bad:#f29a9a;--bad-tint:#331a1a;--band:#1c1c1c;--onBand:#f0f0f0;}
+:root{--font-sans:"Inter Tight",system-ui,sans-serif;--space-6:6px;--space-10:10px;--space-12:12px;--space-16:16px;--space-20:20px;--space-28:28px;--space-36:36px;--space-64:64px;--space-120:120px;--r-xs:4px;--r-s:8px;--r-m:14px;--r-pill:999px;--shadow-menu:0 18px 48px -20px rgba(0,0,0,.35);--ease-out:cubic-bezier(.2,.7,.2,1);--ease-soft:cubic-bezier(.16,1,.3,1);}
+/* Coolcom Design System. Every value comes from tokens.json. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-sans);-webkit-font-smoothing:antialiased}
+.cc-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.cc-pad{padding:28px}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.cc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Type. Sizes grow with the window between the two limits. */
+.cc-display{margin:0;font-size:clamp(2.5rem,6.2vw + .25rem,6.5rem);line-height:.98;font-weight:600;letter-spacing:-.02em;text-transform:uppercase}
+.cc-heading{margin:0;font-size:clamp(2.25rem,0.9738rem + 4.08vw,5.875rem);line-height:1;font-weight:600;letter-spacing:-.015em;text-transform:uppercase}
+.cc-deck{margin:0;max-width:33ch;font-size:clamp(1.1875rem,1.75vw + .25rem,1.625rem);line-height:1.4;font-weight:400;letter-spacing:-.01em}
+.cc-body{margin:0;font-size:1rem;line-height:1.5;font-weight:400;color:var(--ink2)}
+
+/* Icon: Iconoir, drawn in the text colour. A little heavier when small, so it matches the words. */
+.cc-icon{flex:none;display:inline-block;width:1.25em;height:1.25em;vertical-align:-.25em}
+:is(.cc-btn,.cc-link,.cc-header-link) .cc-icon{stroke-width:2;width:1.15em;height:1.15em;vertical-align:-.18em}
+
+/* Button */
+.cc-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 20px;border:1px solid var(--ink);border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:500 0.875rem/1.2 var(--font-sans);text-align:center;text-decoration:none;cursor:pointer;transition:background .4s var(--ease-soft),color .4s var(--ease-soft)}
+.cc-btn:hover{background:var(--ink-hover)}
+.cc-btn--line{background:transparent;color:var(--ink)}
+.cc-btn--line:hover{background:var(--ink);color:var(--bg)}
+.cc-btn[aria-disabled="true"],.cc-btn:disabled{border-color:var(--line);background:var(--line);color:var(--ink2);cursor:not-allowed}
+
+/* Text link */
+.cc-link{position:relative;display:inline-block;color:var(--ink);font:500 1rem/1.5 var(--font-sans);text-decoration:none}
+.cc-link::before{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:linear-gradient(to right,var(--ink) 45%,var(--hair) 55%) 100% 50%/220% 100%;transition:background-position .3s ease-out}
+.cc-link:hover::before{background-position:0 50%}
+.cc-link::after{content:"";position:absolute;inset:-10px -4px}
+
+/* Tags. --a is the project's own colour, --on the text that sits on it. */
+.cc-num{display:inline-block;min-width:34px;padding:7px 8px;border-radius:var(--r-xs);background:var(--a,var(--ink));color:var(--on,var(--bg));font:600 0.8125rem/1 var(--font-sans);letter-spacing:.04em;text-align:center;font-variant-numeric:tabular-nums}
+.cc-tag{display:inline-block;padding:6px 8px;border:.5px solid var(--line);border-radius:var(--r-xs);color:var(--ink2);font:500 0.75rem/1 var(--font-sans);letter-spacing:.02em}
+.cc-tag--project{border-color:color-mix(in srgb,var(--a) 45%,var(--line));color:color-mix(in srgb,var(--a) 45%,var(--ink))}
+[data-theme="dark"] .cc-tag--project{border-color:color-mix(in srgb,var(--a) 55%,var(--ink) 20%);color:color-mix(in srgb,var(--a) 38%,var(--ink))}
+
+/* Case card */
+.cc-card{display:flex;flex-direction:column;max-width:430px;border:.5px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;font-family:var(--font-sans)}
+.cc-card-top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:28px 28px 12px}
+.cc-card-kind{font-size:0.8125rem;line-height:1.2;font-weight:500;color:var(--mut)}
+.cc-card-media{aspect-ratio:808/508;border-block:.5px solid var(--line);overflow:hidden;background:var(--surface)}
+.cc-card-media>*{display:block;width:100%;height:100%;object-fit:cover;transition:transform .42s var(--ease-out)}
+.cc-card:hover .cc-card-media>*{transform:scale(1.02)}
+.cc-card-body{display:flex;flex-direction:column;flex:1;padding:28px}
+.cc-card-name{margin:0;font-size:clamp(1.5rem,2.1vw + .25rem,2.125rem);line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.cc-card-line{margin:10px 0 18px;font-size:1rem;line-height:1.5;color:var(--ink2)}
+.cc-card .cc-link{align-self:flex-start;margin-top:22px;font-size:0.875rem}
+.cc-card:hover .cc-link::before{background-position:0 50%}
+.cc-tags{display:flex;flex-wrap:wrap;gap:6px}
+
+/* Fact row */
+.cc-facts{margin:0}
+.cc-fact{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-top:1px dotted var(--dot)}
+.cc-fact:last-child{border-bottom:1px dotted var(--dot)}
+.cc-fact dt{font-size:0.8125rem;line-height:1.5;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.cc-fact dd{margin:0;font-size:1rem;line-height:1.5;color:var(--ink)}
+@media (max-width:640px){.cc-fact{grid-template-columns:1fr;gap:2px}}
+
+/* Header, with its menu and skip link */
+.cc-header{position:relative;display:flex;align-items:center;gap:16px;height:60px;padding:0 8px 0 22px;border:.5px solid var(--line);border-radius:var(--r-pill);background:color-mix(in srgb,var(--bg) 80%,transparent);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);font-family:var(--font-sans)}
+.cc-header--top{background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cc-header-name{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:600;line-height:1;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.cc-header nav{margin-left:auto;display:flex;align-items:center;gap:24px}
+.cc-header-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 0.875rem/1 var(--font-sans);text-decoration:none;cursor:pointer;transition:opacity .25s}
+.cc-header-link:hover{opacity:.65}
+.cc-header-link svg{transition:transform .25s}
+.cc-header-link[aria-expanded="true"] svg{transform:rotate(180deg)}
+.cc-header .cc-btn{padding-inline:18px;white-space:nowrap}
+.cc-menu{position:absolute;top:calc(100% + 8px);right:12px;width:min(380px,100%);padding:10px;border:.5px solid var(--line);border-radius:var(--r-m);background:var(--surface);box-shadow:var(--shadow-menu);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .25s,visibility .2s}
+.cc-menu.is-open{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .25s,visibility 0s}
+.cc-menu a{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:6px;min-height:44px;padding:0 12px;border-radius:var(--r-s);color:var(--ink);font-size:1rem;line-height:1.3;text-decoration:none}
+.cc-menu a:hover,.cc-menu a:focus-visible,.cc-menu a[aria-current]{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.cc-menu b{font-weight:500}.cc-menu i,.cc-menu em{font-style:normal;font-size:0.8125rem;color:var(--mut)}
+.cc-skip{position:fixed;left:16px;top:16px;z-index:200;padding:12px 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:500 0.875rem/1.2 var(--font-sans);text-decoration:none;transform:translateY(-80px)}
+.cc-skip:focus{transform:none}
+@media (max-width:640px){.cc-header{gap:10px;height:56px;padding:0 6px 0 15px}.cc-header nav{gap:12px}.cc-hide-s{display:none}}
+@media (max-width:380px){.cc-pad{padding:16px}.cc-header nav{gap:8px}.cc-header-link svg{display:none}.cc-header .cc-btn{padding-inline:12px}}
+
+/* Theme switch */
+.cc-switch{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;border:1px solid var(--control);border-radius:var(--r-pill);background:transparent;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+.cc-switch:hover{background:var(--ink);color:var(--bg)}
+.cc-switch svg{width:20px;height:20px}
+.cc-switch .moon,[data-theme="dark"] .cc-switch .sun{display:none}
+[data-theme="dark"] .cc-switch .moon{display:block}
+
+/* Mark: the Coolcom C, or the whole name. It takes the text colour unless you ask for cyan. */
+.cc-mark{display:inline-block;height:1em;width:auto;font-size:40px;fill:currentColor;vertical-align:middle}
+.cc-mark--cyan{color:var(--brand)}
+
+/* Form field */
+.cc-form{display:grid;gap:24px;max-width:480px}
+.cc-field{display:grid;gap:6px}
+.cc-field label,.cc-choices legend{padding:0;color:var(--ink);font:500 1rem/1.4 var(--font-sans)}
+.cc-hint{margin:0;font-size:0.875rem;line-height:1.45;color:var(--mut)}
+.cc-input{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--control);border-radius:var(--r-s);background:var(--surface);color:var(--ink);font:400 1rem/1.5 var(--font-sans)}
+textarea.cc-input{min-height:120px;resize:vertical}
+.cc-input:hover{border-color:var(--ink)}
+.cc-input[aria-invalid="true"]{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.cc-error{display:flex;gap:8px;margin:0;font-size:0.875rem;line-height:1.45;font-weight:500;color:var(--bad)}
+.cc-error[hidden]{display:none}
+.cc-error::before{content:"!";flex:none;display:grid;place-items:center;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--bad);color:var(--bg);font-size:0.75rem;line-height:1;font-weight:700}
+
+/* Choices: checkbox and radio */
+.cc-choices{display:grid;gap:0;margin:0;padding:0;border:0}
+.cc-choice{display:grid;grid-template-columns:24px 1fr;column-gap:12px;align-items:center;min-height:44px;color:var(--ink);font:400 1rem/1.4 var(--font-sans);cursor:pointer}
+.cc-choice input{appearance:none;-webkit-appearance:none;display:grid;place-items:center;width:24px;height:24px;margin:0;border:1px solid var(--control);border-radius:var(--r-xs);background:var(--surface);cursor:pointer}
+.cc-choice input[type="radio"]{border-radius:50%}
+.cc-choice:hover input{border-color:var(--ink)}
+.cc-choice input:checked{border-color:var(--ink);background:var(--ink)}
+.cc-choice input:checked::before{content:"";width:12px;height:6px;border:solid var(--bg);border-width:0 0 2px 2px;transform:translateY(-2px) rotate(-45deg)}
+.cc-choice input[type="radio"]:checked::before{width:10px;height:10px;border:0;border-radius:50%;background:var(--bg);transform:none}
+.cc-choice .cc-error{grid-column:2}
+
+/* Notice */
+.cc-notice{display:grid;grid-template-columns:24px 1fr;gap:12px;max-width:640px;padding:16px 18px;border:1px solid var(--tone,var(--control));border-radius:var(--r-s);background:var(--ground,var(--surface));color:var(--ink);font:400 1rem/1.5 var(--font-sans)}
+.cc-notice svg{width:24px;height:24px;color:var(--tone,var(--ink))}
+.cc-notice p{margin:0}.cc-notice b{font-weight:600}
+.cc-notice--good{--tone:var(--good);--ground:var(--good-tint)}
+.cc-notice--warn{--tone:var(--warn);--ground:var(--warn-tint)}
+.cc-notice--bad{--tone:var(--bad);--ground:var(--bad-tint)}
+
+/* Side menu. The search box is a box. The page you are on is not: it has a bar and heavier words, so the two never look alike. */
+.cc-search{position:relative;display:block}
+.cc-search .cc-icon{position:absolute;left:14px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--mut);pointer-events:none}
+.cc-search .cc-input{padding-left:44px}
+.cc-search .cc-input::-webkit-search-cancel-button{width:20px;height:20px}
+.cc-search .cc-input::placeholder{color:var(--mut);opacity:1}
+.cc-side{list-style:none;margin:0;padding:0}
+.cc-side a{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px 0 16px;color:var(--ink2);font:400 1rem/1.3 var(--font-sans);text-decoration:none}
+.cc-side a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.cc-side a[aria-current]{color:var(--ink);font-weight:600}
+.cc-side a[aria-current]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--accent)}
+
+/* Contact block */
+.cc-contact{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
+.cc-contact p{margin:0;max-width:21em;font-size:clamp(1.5rem,2.4vw + .25rem,2.125rem);line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+
+/* The face */
+.cc-face{display:inline-block;width:1em;height:1em;font-size:66px;transform:rotate(6deg);transition:transform .5s var(--ease-out)}
+.cc-face:hover{transform:rotate(-4deg) scale(1.06)}
+.cc-face svg{display:block;width:100%;height:100%;overflow:visible}
+.cc-face .eyes{transform-box:fill-box;transform-origin:center;animation:cc-blink 5s infinite}
+.cc-face .brow{transform-box:fill-box;transform-origin:center;animation:cc-brow 7s infinite}
+.cc-face .pup{transition:transform .25s ease-out}
+@keyframes cc-blink{0%,14%,18%,50%,54%,56%,60%,86%,90%,100%{transform:none}16%,52%,58%,88%{transform:scaleY(.08)}}
+@keyframes cc-brow{0%,60%,72%,100%{transform:none}64%,68%{transform:translateY(-3px) rotate(-6deg)}}
+
+/* Portrait frame: the picture stands on the bottom edge and rises out of the top */
+.cc-portrait{--px:0;--py:0;--rise:14%;position:relative;margin:0;width:260px;aspect-ratio:1;perspective:900px}
+.cc-portrait-in{position:absolute;inset:0;clip-path:inset(-45% 0 0 0 round 0 0 var(--r-m) var(--r-m));transform:rotateX(calc(var(--py)*-9deg)) rotateY(calc(var(--px)*11deg));transition:transform .25s ease-out}
+.cc-portrait-in::before{content:"";position:absolute;inset:0;border-radius:var(--r-m);background:var(--brand-tint)}
+.cc-portrait-in>*{position:absolute;left:0;bottom:0;width:100%;height:calc(100% + var(--rise));object-fit:contain;object-position:50% 100%;transform:translateX(calc(var(--px)*-5%));filter:drop-shadow(calc(var(--px)*-10px) 14px 16px rgba(0,0,0,.22));transition:transform .25s ease-out}
+
+/* Phone frame */
+.cc-phone{--w:320px;--ti:#8d8a83;position:relative;box-sizing:border-box;flex:none;width:var(--w);height:calc(var(--w)*2.095);padding:calc(var(--w)*.03);border-radius:calc(var(--w)*.165);background:#0b0b0c;box-shadow:inset 0 0 0 calc(var(--w)*.007) var(--ti),inset 0 0 0 calc(var(--w)*.012) #1c1c1e}
+.cc-phone>.cc-phone-scr{width:100%;height:100%;box-sizing:border-box;border-radius:calc(var(--w)*.136);overflow:hidden;position:relative}
+.cc-phone>.cc-phone-di{position:absolute;z-index:5;left:50%;top:calc(var(--w)*.054);width:calc(var(--w)*.22);height:calc(var(--w)*.066);transform:translateX(-50%);border-radius:999px;background:#050506}
+.cc-phone::before,.cc-phone::after{content:"";position:absolute;width:calc(var(--w)*.012);pointer-events:none}
+.cc-phone::before{left:calc(var(--w)*-.01);top:17%;height:21%;border-radius:2px 0 0 2px;background:linear-gradient(var(--ti) 0 17%,transparent 17% 31%,var(--ti) 31% 62%,transparent 62% 69%,var(--ti) 69% 100%)}
+.cc-phone::after{right:calc(var(--w)*-.01);top:26%;height:35%;border-radius:0 2px 2px 0;background:linear-gradient(var(--ti) 0 34%,transparent 34% 80%,var(--ti) 80% 100%)}
+
+/* Side names */
+.cc-names{position:relative;height:420px;overflow:hidden;border:.5px solid var(--line);border-radius:var(--r-m)}
+.cc-names-scroll{position:absolute;inset:0;overflow-y:auto;padding:0 28px}
+.cc-names-scroll section{min-height:400px;padding:36px 0}
+.cc-names-layer{position:absolute;inset:0;pointer-events:none}
+.cc-names-layer span{position:absolute;left:0;top:0;white-space:pre;font:600 1.875rem/1 var(--font-sans);text-shadow:0 0 4px var(--bg),0 0 10px var(--bg);will-change:transform}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* People who ask for more contrast get solid lines and darker quiet text. */
+@media (prefers-contrast:more){:root{--mut:var(--ink2);--line:var(--control);--dot:var(--control);--hair:var(--ink)}}
+/* Windows high contrast removes backgrounds, so the underline, the ticks and the current page need another way to show. */
+@media (forced-colors:active){.cc-link{text-decoration:underline}.cc-choice input:checked{background:Highlight;forced-color-adjust:none}.cc-menu a[aria-current]{outline:1px solid}.cc-side a[aria-current]::before{background:Highlight}.cc-mark{fill:CanvasText}}
+</style>
+<style>
+:root{--fd:clamp(2.5rem,5.4vw,5.5rem);--pad:clamp(20px,4vw,64px)}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;min-height:64px;padding:8px var(--pad);background:var(--bg);border-bottom:.5px solid var(--line)}
+.top .home{display:inline-flex;align-items:center;min-height:44px;color:var(--ink)}.top .home .cc-mark{font-size:26px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:20px}
+.hero{position:relative;overflow:hidden;background:var(--brand);color:var(--on-brand);padding:clamp(56px,9vw,130px) var(--pad) clamp(48px,6vw,88px)}
+.hero>svg.d{position:absolute;right:0;top:0;width:clamp(320px,46vw,860px);fill:var(--on-brand);transform:rotate(180deg) scaleX(-1);transform:scaleY(-1) scaleX(-1)}
+.hero h1{position:relative;margin:0;line-height:0}.hero h1 .cc-mark{width:min(100%,760px);height:auto}
+.hero p{position:relative;max-width:24em;margin:clamp(28px,3vw,44px) 0 28px;font-size:clamp(1.2rem,1.9vw,1.75rem);line-height:1.35;letter-spacing:-.01em}
+.hero .cc-row{position:relative}.hero .cc-btn{--ink:#232323;--bg:#f8f8f8;--ink-hover:#383838;--focus:#232323}.hero .cc-btn--line{border-color:#232323;background:var(--brand)}
+.lay{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(32px,5vw,96px);max-width:1400px;margin:0 auto;padding:clamp(40px,6vw,88px) var(--pad)}
+.side{position:sticky;top:96px;align-self:start}.side .cc-side{margin-top:12px}.side [hidden]{display:none}.found{max-height:calc(100vh - 190px);overflow-y:auto}.found a{justify-content:space-between}.found em{font-style:normal;font-size:.8125rem;color:var(--mut)}.found i{flex:none;width:20px;height:20px;border:1px solid var(--line);border-radius:4px}.none{margin:16px 0 0;font-size:1rem;line-height:1.5;color:var(--ink2)}
+main>section{padding-bottom:clamp(64px,8vw,120px)}main h2{margin:0 0 28px;font-size:var(--fd);line-height:1;font-weight:600;letter-spacing:-.02em;text-transform:uppercase}
+main h3{margin:56px 0 12px;font-size:1.5rem;line-height:1.2;font-weight:600;letter-spacing:-.01em}main h4{margin:0;font-size:1.25rem;line-height:1.3;font-weight:600}
+.md,.md p,.md li{font-size:1rem;line-height:1.6;color:var(--ink2)}.md p,.md ul,.md ol{max-width:68ch;margin:0 0 16px}.md li{margin:0 0 8px}.md b,.md strong{color:var(--ink);font-weight:600}.md a{color:var(--ink);text-underline-offset:3px}
+code{padding:.1em .35em;border-radius:4px;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+.sub a{color:inherit;text-underline-offset:3px}.sub{max-width:60ch;margin:6px 0 20px;font-size:1rem;line-height:1.55;color:var(--ink2)}
+.tb{overflow-x:auto;margin:20px 0 28px}table{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.45}th{font-weight:600}th,td{padding:12px 16px 12px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}td{color:var(--ink2)}
+.code{position:relative;margin:16px 0 24px;border-radius:var(--r-m);background:#141414}.code pre{margin:0;padding:22px 110px 22px 22px;overflow:auto;max-height:420px;border-radius:inherit}.code code{padding:0;background:none;color:#f0f0f0;font-size:.875rem;line-height:1.6}
+.copy{position:absolute;right:10px;top:10px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:var(--r-pill);background:#2a2a2a;color:#f8f8f8;font:500 .875rem/1 var(--font-sans);cursor:pointer}.copy:hover{background:#3a3a3a}.code :focus-visible,.code pre:focus-visible{outline-color:#1fcbf0}
+.cmp{margin:0 0 64px}.live{display:block;width:100%;border:.5px solid var(--line);border-radius:var(--r-m);background:var(--bg)}
+.cmp-d{margin-top:4px}summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-right:12px;font:500 1rem/1.2 var(--font-sans);cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary svg{transition:transform .2s}details[open]>summary svg{transform:rotate(180deg)}details .md{padding:8px 0 8px}
+.grp{margin:0 0 24px;padding-top:28px;border-top:1px solid var(--line);color:var(--mut);font-size:1rem;font-weight:500;letter-spacing:0}
+.sws{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px}.sw{display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);font:600 1rem/1.3 var(--font-sans);text-align:left;cursor:pointer}.sw i{display:block;height:76px;margin-bottom:10px;border:1px solid var(--line);border-radius:var(--r-s)}.sws p{margin:4px 0;font-size:.875rem;line-height:1.45;color:var(--ink2)}.hx{font-size:.8125rem;color:var(--mut)}
+.bcs{list-style:none;margin:0 0 24px;padding:0;display:grid;grid-template-columns:5fr 2fr 3fr 2fr;gap:0;border-radius:var(--r-m);overflow:hidden;border:1px solid var(--line)}.bc{display:grid;align-content:end;gap:2px;width:100%;height:210px;padding:18px;border:0;font:400 .875rem/1.4 var(--font-sans);text-align:left;cursor:pointer}.bc b{font-size:1.125rem;font-weight:600}.bc em{font-style:normal}.bc:focus-visible{outline-offset:-6px;outline-color:currentColor}
+.tys{list-style:none;margin:0;padding:0}.tys li{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 40px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}.tys p{margin:0;overflow-wrap:anywhere}.tys b{display:block;font-weight:600}.tys span{font-size:.875rem;line-height:1.45;color:var(--ink2)}
+.files{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 24px}.files a{display:grid;grid-template-columns:24px 1fr;column-gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}.files svg{grid-row:span 2}.files span{font-size:.875rem;color:var(--mut)}.files a:hover b{text-decoration:underline;text-underline-offset:3px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:28px var(--pad) 40px;border-top:.5px solid var(--line);font-size:.875rem;line-height:1.5;color:var(--ink2)}.foot a{display:inline-block;padding:12px 0;color:var(--ink);text-underline-offset:3px}.foot span{padding:12px 0}
+@media (max-width:900px){.lay{grid-template-columns:minmax(0,1fr);padding-top:0}.side{position:static;padding-top:28px}.side .cc-side{border-bottom:.5px solid var(--line)}#secs:not([hidden]){display:flex;margin:12px calc(var(--pad)*-1) 0;padding:0 calc(var(--pad) - 14px);overflow-x:auto}#secs a{padding:0 14px;white-space:nowrap}#secs a[aria-current]::before{left:14px;right:14px;top:auto;bottom:0;width:auto;height:3px}.found{max-height:none}.tys li{grid-template-columns:minmax(0,1fr)}.bcs{grid-template-columns:1fr 1fr}.bc{height:150px}.top .cs{display:none}.hero{padding-bottom:180px}.hero>svg.d{top:auto;bottom:0;width:340px;transform:scaleX(-1)}.code pre{padding:64px 18px 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.side,.top nav,.copy{display:none}}
+</style></head><body>
+<a class="cc-skip" href="#main">Skip to content</a>
+<header class="top"><a class="home" href="#top" aria-label="Coolcom, top of page"><svg class="cc-mark" viewBox="6 6 97 117" aria-hidden="true"><path d="M102.16 21.94A53.4 53.4 0 0 0 23.54 94.08Q16.4 108.6 6 121.9Q27.6 121.6 49.09 110.86A53.4 53.4 0 0 0 102.16 97.46L84.98 80.28A29.1 29.1 0 1 1 84.98 39.12Z"/></svg></a><nav aria-label="Page"><a class="cc-header-link cs" href="/work/coolcom-design-system.html">Case study</a><a class="cc-header-link cs" href="/">Suryansh's website</a><button class="cc-switch" type="button" id="theme" aria-label="Dark mode"><svg class="cc-icon sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="cc-icon moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button></nav></header>
+<div class="hero" id="top"><svg viewBox="0 0 480 240" class="d" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><circle cx="36" cy="12" r="3.9"/><circle cx="60" cy="12" r="3.6"/><circle cx="84" cy="12" r="3.3"/><circle cx="108" cy="12" r="3.0"/><circle cx="132" cy="12" r="2.6"/><circle cx="156" cy="12" r="2.3"/><circle cx="180" cy="12" r="2.0"/><circle cx="204" cy="12" r="1.7"/><circle cx="228" cy="12" r="1.4"/><circle cx="252" cy="12" r="1.0"/><circle cx="276" cy="12" r="0.7"/><circle cx="12" cy="36" r="4.7"/><circle cx="36" cy="36" r="4.4"/><circle cx="60" cy="36" r="4.1"/><circle cx="84" cy="36" r="3.8"/><circle cx="108" cy="36" r="3.4"/><circle cx="132" cy="36" r="3.1"/><circle cx="156" cy="36" r="2.8"/><circle cx="180" cy="36" r="2.5"/><circle cx="204" cy="36" r="2.1"/><circle cx="228" cy="36" r="1.8"/><circle cx="252" cy="36" r="1.5"/><circle cx="276" cy="36" r="1.2"/><circle cx="300" cy="36" r="0.9"/><circle cx="12" cy="60" r="5.2"/><circle cx="36" cy="60" r="4.9"/><circle cx="60" cy="60" r="4.6"/><circle cx="84" cy="60" r="4.2"/><circle cx="108" cy="60" r="3.9"/><circle cx="132" cy="60" r="3.6"/><circle cx="156" cy="60" r="3.3"/><circle cx="180" cy="60" r="2.9"/><circle cx="204" cy="60" r="2.6"/><circle cx="228" cy="60" r="2.3"/><circle cx="252" cy="60" r="2.0"/><circle cx="276" cy="60" r="1.7"/><circle cx="300" cy="60" r="1.3"/><circle cx="324" cy="60" r="1.0"/><circle cx="12" cy="84" r="5.7"/><circle cx="36" cy="84" r="5.3"/><circle cx="60" cy="84" r="5.0"/><circle cx="84" cy="84" r="4.7"/><circle cx="108" cy="84" r="4.4"/><circle cx="132" cy="84" r="4.1"/><circle cx="156" cy="84" r="3.7"/><circle cx="180" cy="84" r="3.4"/><circle cx="204" cy="84" r="3.1"/><circle cx="228" cy="84" r="2.8"/><circle cx="252" cy="84" r="2.4"/><circle cx="276" cy="84" r="2.1"/><circle cx="300" cy="84" r="1.8"/><circle cx="324" cy="84" r="1.5"/><circle cx="348" cy="84" r="1.2"/><circle cx="372" cy="84" r="0.8"/><circle cx="12" cy="108" r="6.1"/><circle cx="36" cy="108" r="5.8"/><circle cx="60" cy="108" r="5.5"/><circle cx="84" cy="108" r="5.2"/><circle cx="108" cy="108" r="4.9"/><circle cx="132" cy="108" r="4.5"/><circle cx="156" cy="108" r="4.2"/><circle cx="180" cy="108" r="3.9"/><circle cx="204" cy="108" r="3.6"/><circle cx="228" cy="108" r="3.2"/><circle cx="252" cy="108" r="2.9"/><circle cx="276" cy="108" r="2.6"/><circle cx="300" cy="108" r="2.3"/><circle cx="324" cy="108" r="2.0"/><circle cx="348" cy="108" r="1.6"/><circle cx="372" cy="108" r="1.3"/><circle cx="396" cy="108" r="1.0"/><circle cx="12" cy="132" r="6.6"/><circle cx="36" cy="132" r="6.3"/><circle cx="60" cy="132" r="6.0"/><circle cx="84" cy="132" r="5.6"/><circle cx="108" cy="132" r="5.3"/><circle cx="132" cy="132" r="5.0"/><circle cx="156" cy="132" r="4.7"/><circle cx="180" cy="132" r="4.4"/><circle cx="204" cy="132" r="4.0"/><circle cx="228" cy="132" r="3.7"/><circle cx="252" cy="132" r="3.4"/><circle cx="276" cy="132" r="3.1"/><circle cx="300" cy="132" r="2.7"/><circle cx="324" cy="132" r="2.4"/><circle cx="348" cy="132" r="2.1"/><circle cx="372" cy="132" r="1.8"/><circle cx="396" cy="132" r="1.5"/><circle cx="420" cy="132" r="1.1"/><circle cx="444" cy="132" r="0.8"/><circle cx="12" cy="156" r="7.1"/><circle cx="36" cy="156" r="6.8"/><circle cx="60" cy="156" r="6.4"/><circle cx="84" cy="156" r="6.1"/><circle cx="108" cy="156" r="5.8"/><circle cx="132" cy="156" r="5.5"/><circle cx="156" cy="156" r="5.2"/><circle cx="180" cy="156" r="4.8"/><circle cx="204" cy="156" r="4.5"/><circle cx="228" cy="156" r="4.2"/><circle cx="252" cy="156" r="3.9"/><circle cx="276" cy="156" r="3.5"/><circle cx="300" cy="156" r="3.2"/><circle cx="324" cy="156" r="2.9"/><circle cx="348" cy="156" r="2.6"/><circle cx="372" cy="156" r="2.3"/><circle cx="396" cy="156" r="1.9"/><circle cx="420" cy="156" r="1.6"/><circle cx="444" cy="156" r="1.3"/><circle cx="468" cy="156" r="1.0"/><circle cx="12" cy="180" r="7.6"/><circle cx="36" cy="180" r="7.2"/><circle cx="60" cy="180" r="6.9"/><circle cx="84" cy="180" r="6.6"/><circle cx="108" cy="180" r="6.3"/><circle cx="132" cy="180" r="5.9"/><circle cx="156" cy="180" r="5.6"/><circle cx="180" cy="180" r="5.3"/><circle cx="204" cy="180" r="5.0"/><circle cx="228" cy="180" r="4.7"/><circle cx="252" cy="180" r="4.3"/><circle cx="276" cy="180" r="4.0"/><circle cx="300" cy="180" r="3.7"/><circle cx="324" cy="180" r="3.4"/><circle cx="348" cy="180" r="3.0"/><circle cx="372" cy="180" r="2.7"/><circle cx="396" cy="180" r="2.4"/><circle cx="420" cy="180" r="2.1"/><circle cx="444" cy="180" r="1.8"/><circle cx="468" cy="180" r="1.4"/><circle cx="12" cy="204" r="8.0"/><circle cx="36" cy="204" r="7.7"/><circle cx="60" cy="204" r="7.4"/><circle cx="84" cy="204" r="7.1"/><circle cx="108" cy="204" r="6.7"/><circle cx="132" cy="204" r="6.4"/><circle cx="156" cy="204" r="6.1"/><circle cx="180" cy="204" r="5.8"/><circle cx="204" cy="204" r="5.5"/><circle cx="228" cy="204" r="5.1"/><circle cx="252" cy="204" r="4.8"/><circle cx="276" cy="204" r="4.5"/><circle cx="300" cy="204" r="4.2"/><circle cx="324" cy="204" r="3.8"/><circle cx="348" cy="204" r="3.5"/><circle cx="372" cy="204" r="3.2"/><circle cx="396" cy="204" r="2.9"/><circle cx="420" cy="204" r="2.6"/><circle cx="444" cy="204" r="2.2"/><circle cx="468" cy="204" r="1.9"/><circle cx="12" cy="228" r="8.5"/><circle cx="36" cy="228" r="8.2"/><circle cx="60" cy="228" r="7.9"/><circle cx="84" cy="228" r="7.5"/><circle cx="108" cy="228" r="7.2"/><circle cx="132" cy="228" r="6.9"/><circle cx="156" cy="228" r="6.6"/><circle cx="180" cy="228" r="6.2"/><circle cx="204" cy="228" r="5.9"/><circle cx="228" cy="228" r="5.6"/><circle cx="252" cy="228" r="5.3"/><circle cx="276" cy="228" r="5.0"/><circle cx="300" cy="228" r="4.6"/><circle cx="324" cy="228" r="4.3"/><circle cx="348" cy="228" r="4.0"/><circle cx="372" cy="228" r="3.7"/><circle cx="396" cy="228" r="3.3"/><circle cx="420" cy="228" r="3.0"/><circle cx="444" cy="228" r="2.7"/><circle cx="468" cy="228" r="2.4"/></svg><h1><svg class="cc-mark" viewBox="6 6 598 117" role="img" aria-label="Coolcom"><path fill-rule="evenodd" d="M102.16 21.94A53.4 53.4 0 0 0 23.54 94.08Q16.4 108.6 6 121.9Q27.6 121.6 49.09 110.86A53.4 53.4 0 0 0 102.16 97.46L84.98 80.28A29.1 29.1 0 1 1 84.98 39.12ZM110.00 73.50a39.50 39.50 0 1 0 79.00 0a39.50 39.50 0 1 0 -79.00 0ZM131.10 73.50a18.40 18.40 0 1 0 36.80 0a18.40 18.40 0 1 0 -36.80 0ZM200.00 73.50a39.50 39.50 0 1 0 79.00 0a39.50 39.50 0 1 0 -79.00 0ZM221.10 73.50a18.40 18.40 0 1 0 36.80 0a18.40 18.40 0 1 0 -36.80 0ZM290 7H313V111H290ZM392.70 46.90A39.5 39.5 0 1 0 392.70 100.10L377.75 85.15A18.4 18.4 0 1 1 377.75 61.85ZM400.00 73.50a39.50 39.50 0 1 0 79.00 0a39.50 39.50 0 1 0 -79.00 0ZM421.10 73.50a18.40 18.40 0 1 0 36.80 0a18.40 18.40 0 1 0 -36.80 0ZM489.7 36H512.7V43.7C517.5 37.2 526.5 33.8 536 33.8C546.5 33.8 553.5 38 557.4 45.8C563.4 37.8 572.4 33.8 583 33.8C596.5 33.8 604 42 604 57V110.4H581.2V66C581.2 58.6 578 54.8 571.2 54.8C564.5 54.8 558.5 58.4 558.5 63V110.4H535.8V66C535.8 58.6 532.6 54.8 525.8 54.8C518.7 54.8 512.7 58.6 512.7 63V110.4H489.7Z"/></svg><span class="cc-sr"> Design System</span></h1><p>A brand kit and a design system for personal websites. Free to use.</p><div class="cc-row"><a class="cc-btn" href="#start">Copy your first button</a><a class="cc-btn cc-btn--line" href="coolcom-kit/coolcom-v1.zip" download>Download version 1 <svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20L18 20"/> <path d="M12 4V16M12 16L15.5 12.5M12 16L8.5 12.5"/></svg></a></div></div>
+<div class="lay"><nav class="side" aria-label="Sections"><div class="cc-search" role="search"><label class="cc-sr" for="find">Search the design system</label><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 17L21 21"/> <path d="M3 11C3 15.42 6.58 19 11 19C13.21 19 15.22 18.1 16.66 16.65C18.11 15.2 19 13.21 19 11C19 6.58 15.42 3 11 3C6.58 3 3 6.58 3 11Z"/></svg><input class="cc-input" id="find" type="search" placeholder="Search" autocomplete="off"></div><ul class="cc-side" id="secs"><li><a href="#start">Start here</a></li><li><a href="#brand">Brand kit</a></li><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#components">Components</a></li><li><a href="#accessibility">Accessibility</a></li><li><a href="#voice">Voice</a></li><li><a href="#motion">Motion</a></li><li><a href="#licence">Licence</a></li></ul><ul class="cc-side found" id="found" hidden></ul><p class="none" id="none" hidden>Nothing by that name. Try a simpler word, such as button, blue or form.</p></nav>
+<main id="main" tabindex="-1">
+<section id="start"><h2>Start here</h2><div class="md"><p>You can have a working button in about two minutes.</p>
+<ol>
+<li>Download <a href="coolcom-kit/coolcom.css"><code>coolcom.css</code></a>, or <a href="coolcom-kit/coolcom-v1.zip">everything in one zip</a>.</li>
+<li>Save this next to it as <code>index.html</code> and open it in a browser.</li>
+</ol>
+<div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;coolcom.css&quot;&gt;
+&lt;body style=&quot;padding:28px&quot;&gt;
+&lt;a class=&quot;cc-btn&quot; href=&quot;#&quot;&gt;Get in touch&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+<p>For dark mode, write <code>&lt;html data-theme="dark"&gt;</code>. For the parts that move, add <a href="coolcom-kit/coolcom.js"><code>coolcom.js</code></a> before <code>&lt;/body&gt;</code>. Every component below has code to copy.</p></div><h3>Which one do I need?</h3><div class="md"><div class="tb" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>You want to</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start the main action on a page</td>
+<td><code>Button</code>, solid</td>
+</tr>
+<tr>
+<td>Offer a second choice</td>
+<td><code>Button</code>, outlined</td>
+</tr>
+<tr>
+<td>Point to somewhere else</td>
+<td><code>TextLink</code></td>
+</tr>
+<tr>
+<td>Show a project in a grid</td>
+<td><code>CaseCard</code></td>
+</tr>
+<tr>
+<td>List facts about you or a project</td>
+<td><code>FactRow</code></td>
+</tr>
+<tr>
+<td>Let people reply</td>
+<td><code>ContactBlock</code>, or <code>Field</code> and <code>Choice</code> for a form</td>
+</tr>
+<tr>
+<td>Say that something worked or failed</td>
+<td><code>Notice</code></td>
+</tr>
+<tr>
+<td>Help people find their way on a long page</td>
+<td><code>SideNav</code></td>
+</tr>
+<tr>
+<td>Show that something is loading</td>
+<td><code>DotLoader</code></td>
+</tr>
+<tr>
+<td>Show a phone screen</td>
+<td><code>PhoneFrame</code></td>
+</tr>
+<tr>
+<td>Add a symbol beside words</td>
+<td><code>Icon</code></td>
+</tr>
+<tr>
+<td>Put Coolcom's name on something</td>
+<td><code>Mark</code></td>
+</tr>
+</tbody>
+</table></div></div><h3>Four rules</h3><div class="md"><ol>
+<li><strong>One accent.</strong> The page is <code>ink</code> on <code>bg</code>. <code>accent</code> colours one line of a headline, and the mark or the face brings <code>brand</code>. Nothing else is cyan.</li>
+<li><strong>Hairlines, not boxes.</strong> Separate things with a <code>line</code> border at half a pixel, or a dotted <code>dot</code> rule. Do not fill a panel to group things.</li>
+<li><strong>Pills are for pressing.</strong> <code>r-pill</code> means you can press it. Pictures use <code>r-m</code>, tags use <code>r-xs</code>, and neither should look like a button.</li>
+<li><strong>Say it plainly.</strong> If a sentence needs a label above it to make sense, rewrite the sentence.</li>
+</ol></div></section>
+<section id="brand"><h2>Brand kit</h2><div class="md two"><p>Coolcom comes from pop culture and comics. The mark is a letter C with the tail of a speech bubble, because everything here is meant to say something. The pattern is the halftone dot of a printed comic.</p>
+<p>It began as a brand identity in 2019. This version keeps the mark, the cyan and the dots, and makes the rest work on a website.</p></div>
+<article class="cmp" id="mark"><h4>Mark</h4><p class="sub">The Coolcom mark: a letter C that is also a comic speech bubble. It comes as the C alone or as the whole name.</p>
+<iframe class="live" src="coolcom-kit/preview/Mark.html" title="Mark, live" height="400" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li><strong>Which one.</strong> Use the whole name the first time people meet it. Use the C alone where there is little room, such as a tab, an app icon or a profile picture.</li>
+<li><strong>Which colour.</strong> Cyan or <code>ink</code> on a light ground. <code>ink</code> on cyan. Cyan or white on a dark ground. No other colours.</li>
+<li><strong>Space.</strong> Keep half the height of the C clear on every side.</li>
+<li><strong>Size.</strong> The C is at least 16px tall and the whole name at least 20px. Below 24px use <code>ink</code>, because cyan is hard to see on white.</li>
+<li><strong>Leave it alone.</strong> Do not stretch it, tilt it, outline it, flip the tail or type the name in another font.</li>
+</ul>
+<p>Set the size with <code>font-size</code>. The files are in Assets, under Logos.</p></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;svg class=&quot;cc-mark cc-mark--cyan&quot; viewBox=&quot;6 6 97 117&quot; role=&quot;img&quot; aria-label=&quot;Coolcom&quot;&gt;&lt;path d=&quot;M102.16 21.94A53.4 53.4 0 0 0 23.54 94.08Q16.4 108.6 6 121.9Q27.6 121.6 49.09 110.86A53.4 53.4 0 0 0 102.16 97.46L84.98 80.28A29.1 29.1 0 1 1 84.98 39.12Z&quot;/&gt;&lt;/svg&gt;</code></pre></div></details></div></article>
+<h3>Colour</h3><p class="sub">Press one to copy it.</p><ul class="bcs"><li><button class="bc" type="button" data-copy="#1fcbf0" style="background:#1fcbf0;color:#232323"><b>Cyan</b><span>#1fcbf0</span><em>The mark, the face, the dots</em></button></li><li><button class="bc" type="button" data-copy="#232323" style="background:#232323;color:#f8f8f8"><b>Ink</b><span>#232323</span><em>Words and buttons</em></button></li><li><button class="bc" type="button" data-copy="#f8f8f8" style="background:#f8f8f8;color:#232323"><b>White</b><span>#f8f8f8</span><em>Everything else</em></button></li><li><button class="bc" type="button" data-copy="#106678" style="background:#106678;color:#f8f8f8"><b>Deep cyan</b><span>#106678</span><em>Cyan for text, on white</em></button></li></ul><div class="md"><p>Roughly 90% white, 8% ink and 2% cyan. Red and yellow from the 2019 palette now have one job each: problems and warnings.</p>
+<p>Cyan on white has a contrast of 1.8 to 1, which is far too pale to read. That is why text uses deep cyan.</p></div>
+<article class="cmp" id="dotpattern"><h4>Dot pattern</h4><p class="sub">Coolcom's pattern: a grid of dots that starts big in one corner and fades to nothing. It comes from the halftone dots in printed comics.</p>
+<iframe class="live" src="coolcom-kit/preview/DotPattern.html" title="Dot pattern, live" height="330" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Start the big dots in a corner and let them run off the edge.</li>
+<li>One colour at a time: cyan on white or <code>ink</code>, <code>ink</code> or white on cyan.</li>
+<li>Put it where there is no text. It is a ground, not a picture.</li>
+<li>Turn or flip it freely. Do not stretch it.</li>
+<li>The loaders use the same dots, so a page that is waiting still looks like Coolcom.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;img src=&quot;dots.svg&quot; alt=&quot;&quot; width=&quot;480&quot;&gt;</code></pre></div></details></div></article><article class="cmp" id="icon"><h4>Icon</h4><p class="sub">Line icons from <a href="https://iconoir.com">Iconoir</a>, a free set of more than 1,300. These 24 come with the system. Take any of the others from their site and they will match.</p>
+<iframe class="live" src="coolcom-kit/preview/Icon.html" title="Icon, live" height="370" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Use the regular set, not solid. One set of icons, one line weight.</li>
+<li>An icon sits beside words. It does not replace them, unless everyone knows it: search, close, menu.</li>
+<li>If an icon stands alone in a button, give the button an <code>aria-label</code> that says what it does.</li>
+<li>Size follows the text through <code>font-size</code>: 1.25 times the text beside it, or 24px alone.</li>
+<li>They take the text colour. Do not give an icon a colour of its own.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;svg class=&quot;cc-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 9L12 12.5L17 9&quot;/&gt; &lt;path d=&quot;M2 17V7C2 5.9 2.9 5 4 5H20C21.1 5 22 5.9 22 7V17C22 18.1 21.1 19 20 19H4C2.9 19 2 18.1 2 17Z&quot;/&gt;&lt;/svg&gt;</code></pre></div></details></div></article>
+<h3>Files</h3><ul class="files"><li><a href="coolcom-kit/logos/wordmark.svg" download><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20L18 20"/> <path d="M12 4V16M12 16L15.5 12.5M12 16L8.5 12.5"/></svg><b>The name</b><span>wordmark.svg</span></a></li><li><a href="coolcom-kit/logos/mark.svg" download><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20L18 20"/> <path d="M12 4V16M12 16L15.5 12.5M12 16L8.5 12.5"/></svg><b>The C</b><span>mark.svg</span></a></li><li><a href="coolcom-kit/logos/app-icon.png" download><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20L18 20"/> <path d="M12 4V16M12 16L15.5 12.5M12 16L8.5 12.5"/></svg><b>App icon</b><span>app-icon.png</span></a></li><li><a href="coolcom-kit/logos/face-headline.svg" download><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20L18 20"/> <path d="M12 4V16M12 16L15.5 12.5M12 16L8.5 12.5"/></svg><b>The face</b><span>face-headline.svg</span></a></li><li><a href="coolcom-kit/logos/face.svg" download><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20L18 20"/> <path d="M12 4V16M12 16L15.5 12.5M12 16L8.5 12.5"/></svg><b>The face, small</b><span>face.svg</span></a></li><li><a href="coolcom-kit/logos/dots.svg" download><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20L18 20"/> <path d="M12 4V16M12 16L15.5 12.5M12 16L8.5 12.5"/></svg><b>The dots</b><span>dots.svg</span></a></li><li><a href="coolcom-kit/coolcom-v1.zip" download><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20L18 20"/> <path d="M12 4V16M12 16L15.5 12.5M12 16L8.5 12.5"/></svg><b>Everything</b><span>coolcom-v1.zip</span></a></li></ul></section>
+<section id="colour"><h2>Colour</h2><p class="sub">Every colour has a name and one job. Press one to copy its name. Switch the theme at the top to see the dark values.</p><ul class="sws"><li id="c-bg"><button class="sw" type="button" data-copy="bg"><i style="background:var(--bg)"></i><b>bg</b></button><p>Page background.</p><span class="hx">#f8f8f8 / #0f0f0f</span></li><li id="c-surface"><button class="sw" type="button" data-copy="surface"><i style="background:var(--surface)"></i><b>surface</b></button><p>Raised panels: the menu, form fields and picture areas inside cards.</p><span class="hx">#ffffff / #191919</span></li><li id="c-ink"><button class="sw" type="button" data-copy="ink"><i style="background:var(--ink)"></i><b>ink</b></button><p>Main text and solid buttons. Reads on bg, surface and brand-tint in light; on bg and surface in dark.</p><span class="hx">#232323 / #ededed</span></li><li id="c-ink-hover"><button class="sw" type="button" data-copy="ink-hover"><i style="background:var(--ink-hover)"></i><b>ink-hover</b></button><p>Solid button while the pointer is on it. bg-coloured text sits on it.</p><span class="hx">#383838 / #cfcfcf</span></li><li id="c-ink2"><button class="sw" type="button" data-copy="ink2"><i style="background:var(--ink2)"></i><b>ink2</b></button><p>Supporting text under a title, and plain tags. Reads on bg and surface.</p><span class="hx">#444444 / #c4c4c4</span></li><li id="c-mut"><button class="sw" type="button" data-copy="mut"><i style="background:var(--mut)"></i><b>mut</b></button><p>Quiet text: labels, counts, hints. Reads on bg and surface.</p><span class="hx">#6b6b6b / #9a9a9a</span></li><li id="c-line"><button class="sw" type="button" data-copy="line"><i style="background:var(--line)"></i><b>line</b></button><p>Hairlines around cards, the menu and plain tags. Decoration, so it never carries meaning alone.</p><span class="hx">#dedede / #2c2c2c</span></li><li id="c-dot"><button class="sw" type="button" data-copy="dot"><i style="background:var(--dot)"></i><b>dot</b></button><p>Dotted rules between fact rows. Decoration.</p><span class="hx">#a7a7a7 / #3a3a3a</span></li><li id="c-hair"><button class="sw" type="button" data-copy="hair"><i style="background:var(--hair)"></i><b>hair</b></button><p>The faded half of the text link underline.</p><span class="hx">rgba(35,35,35,.2) / rgba(237,237,237,.22)</span></li><li id="c-control"><button class="sw" type="button" data-copy="control"><i style="background:var(--control)"></i><b>control</b></button><p>The edge of anything you fill in or switch: fields, checkboxes, the theme switch. At least 3 to 1 on bg and surface.</p><span class="hx">#767676 / #8a8a8a</span></li><li id="c-focus"><button class="sw" type="button" data-copy="focus"><i style="background:var(--focus)"></i><b>focus</b></button><p>The ring around whatever the keyboard is on. Nothing else uses it.</p><span class="hx">#106678 / #1fcbf0</span></li><li id="c-brand"><button class="sw" type="button" data-copy="brand"><i style="background:var(--brand)"></i><b>brand</b></button><p>Coolcom cyan: the mark, the face and the moving dots. Too pale for text on bg. Text on it is on-brand.</p><span class="hx">#1fcbf0</span></li><li id="c-brand-deep"><button class="sw" type="button" data-copy="brand-deep"><i style="background:var(--brand-deep)"></i><b>brand-deep</b></button><p>Cyan with a quarter of black. The side of the face. Never text.</p><span class="hx">#1798b4</span></li><li id="c-brand-tint"><button class="sw" type="button" data-copy="brand-tint"><i style="background:var(--brand-tint)"></i><b>brand-tint</b></button><p>Pale cyan ground behind the portrait, in both themes. Text on it is on-brand.</p><span class="hx">#e4f8fd</span></li><li id="c-on-brand"><button class="sw" type="button" data-copy="on-brand"><i style="background:var(--on-brand)"></i><b>on-brand</b></button><p>Text and drawing on brand and brand-tint, in both themes.</p><span class="hx">#232323</span></li><li id="c-accent"><button class="sw" type="button" data-copy="accent"><i style="background:var(--accent)"></i><b>accent</b></button><p>The one accent for text, such as a line of a headline. Cyan with half of black in light, pure cyan in dark. Reads on bg and surface. One use per screen.</p><span class="hx">#106678 / #1fcbf0</span></li><li id="c-good"><button class="sw" type="button" data-copy="good"><i style="background:var(--good)"></i><b>good</b></button><p>It worked. Text and icon. Reads on bg, surface and good-tint.</p><span class="hx">#1b6e45 / #7fd6a4</span></li><li id="c-good-tint"><button class="sw" type="button" data-copy="good-tint"><i style="background:var(--good-tint)"></i><b>good-tint</b></button><p>Ground of a good notice.</p><span class="hx">#e6f5ec / #14291d</span></li><li id="c-warn"><button class="sw" type="button" data-copy="warn"><i style="background:var(--warn)"></i><b>warn</b></button><p>Worth knowing first. Text and icon. Reads on bg, surface and warn-tint.</p><span class="hx">#7a5200 / #ffe05f</span></li><li id="c-warn-tint"><button class="sw" type="button" data-copy="warn-tint"><i style="background:var(--warn-tint)"></i><b>warn-tint</b></button><p>Ground of a warning.</p><span class="hx">#fff6cf / #2e2710</span></li><li id="c-bad"><button class="sw" type="button" data-copy="bad"><i style="background:var(--bad)"></i><b>bad</b></button><p>Something needs fixing. Text, icon and field edge. Reads on bg, surface and bad-tint.</p><span class="hx">#a73e3e / #f29a9a</span></li><li id="c-bad-tint"><button class="sw" type="button" data-copy="bad-tint"><i style="background:var(--bad-tint)"></i><b>bad-tint</b></button><p>Ground of a problem notice.</p><span class="hx">#fcebeb / #331a1a</span></li><li id="c-band"><button class="sw" type="button" data-copy="band"><i style="background:var(--band)"></i><b>band</b></button><p>Full-width dark section, such as a gallery. Text on it is onBand.</p><span class="hx">#141414 / #1c1c1c</span></li><li id="c-onband"><button class="sw" type="button" data-copy="onBand"><i style="background:var(--onBand)"></i><b>onBand</b></button><p>Text on band.</p><span class="hx">#f8f8f8 / #f0f0f0</span></li></ul></section>
+<section id="type"><h2>Type</h2><p class="sub">Inter Tight for everything. Weight does the work: 600 for titles, 500 for anything you press, 400 for reading and 300 for opening paragraphs.</p><ul class="tys"><li><p style="font-size:var(--fd);line-height:1.05;font-weight:600;letter-spacing:-0.02em">MADE WITH CARE.</p><div><b>display</b><span>The first line on a page. Set in capitals. Grows from 40px on a phone to 104px on a wide screen; shown here at a 1440px window.</span></div></li><li><p style="font-size:clamp(2.25rem,4vw,4rem);line-height:1.05;font-weight:600;letter-spacing:-0.015em">LET&#x27;S TALK</p><div><b>heading</b><span>Section titles. Set in capitals. Grows from 36px to 94px.</span></div></li><li><p style="font-size:34px;line-height:1.2;font-weight:600;letter-spacing:-0.02em">I&#x27;m free for new work from March.</p><div><b>statement</b><span>One closing sentence, such as the contact line. Grows from 24px to 34px.</span></div></li><li><p style="font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-0.02em">Lantern</p><div><b>card-title</b><span>The name on a case card. Grows from 24px to 34px.</span></div></li><li><p style="font-size:25px;line-height:1.4;font-weight:400;letter-spacing:-0.01em">I make small tools that are easy to live with.</p><div><b>deck</b><span>The sentence under a display line, at most 33 characters wide. Grows from 19px to 26px.</span></div></li><li><p style="font-size:22px;line-height:1.5;font-weight:300;letter-spacing:-0.005em">I learned to draw first and to build later.</p><div><b>lead</b><span>The opening paragraph of a section, light in weight. Grows from 18px to 22px.</span></div></li><li><p style="font-size:19px;line-height:1.6;font-weight:300;letter-spacing:0">I learned to draw first and to build later.</p><div><b>intro</b><span>Opening paragraphs, such as About.</span></div></li><li><p style="font-size:16px;line-height:1.5;font-weight:400;letter-spacing:0">A notebook that finds the page you were thinking of.</p><div><b>body</b><span>Everything people read for more than a line.</span></div></li><li><p style="font-size:14px;line-height:1.05;font-weight:500;letter-spacing:0">View case study</p><div><b>small</b><span>Buttons, menu links and other controls.</span></div></li><li><p style="font-size:13px;line-height:1.2;font-weight:500;letter-spacing:0">Design system</p><div><b>label</b><span>Kinds, counts and row labels. Row labels are set in capitals with 0.06em spacing.</span></div></li><li><p style="font-size:12px;line-height:1.05;font-weight:500;letter-spacing:0.02em">Visual direction</p><div><b>tag</b><span>Tags only. Set nothing smaller than this.</span></div></li></ul></section>
+<section id="components"><h2>Components</h2><h3 class="grp">Actions</h3><article class="cmp" id="button"><h4>Button</h4><p class="sub">The pill that starts an action: solid for the main one, outlined for the rest.</p>
+<iframe class="live" src="coolcom-kit/preview/Button.html" title="Button, live" height="100" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>One solid button per group. If two things matter equally, one of them does not.</li>
+<li>Say what happens, in sentence case: "Email me", "See the work". Never "Click here" or "Submit".</li>
+<li>Add the <code>arrow-up-right</code> icon only when the link leaves the page.</li>
+<li>It is at least 44px tall and grows if the text does. Do not shrink it to fit.</li>
+<li>Try not to switch a button off. Let people press it, then say what is missing. If you must, use <code>aria-disabled="true"</code> and put the reason beside it.</li>
+<li>Use a link to go somewhere and a <code>&lt;button&gt;</code> to do something. Both take the same classes.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;div class=&quot;cc-row&quot;&gt;
+&lt;a class=&quot;cc-btn&quot; href=&quot;#contact&quot;&gt;Get in touch&lt;/a&gt;
+&lt;a class=&quot;cc-btn cc-btn--line&quot; href=&quot;#work&quot;&gt;See the work&lt;/a&gt;
+&lt;a class=&quot;cc-btn&quot; href=&quot;mailto:you@example.com&quot;&gt;Email me &lt;svg class=&quot;cc-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 19L19 6M19 6V18.48M19 6H6.52&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;
+&lt;/div&gt;</code></pre></div></details></div></article><article class="cmp" id="textlink"><h4>Text link</h4><p class="sub">A quiet link whose underline fills in when you point at it.</p>
+<iframe class="live" src="coolcom-kit/preview/TextLink.html" title="Text link, live" height="90" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Use it for places to go next, not for the main action. That is a Button.</li>
+<li>The underline is there before you hover, so the link is recognisable on a phone.</li>
+<li>Keep it to one to four words.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;a class=&quot;cc-link&quot; href=&quot;https://github.com/&quot;&gt;GitHub&lt;/a&gt;</code></pre></div></details></div></article><h3 class="grp">Forms</h3><article class="cmp" id="field"><h4>Field</h4><p class="sub">A labelled box to type in, with room for a hint and for what went wrong.</p>
+<iframe class="live" src="coolcom-kit/preview/Field.html" title="Field, live" height="600" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>The label sits above the box and stays there. Never use placeholder text as the label: it disappears when someone starts typing.</li>
+<li>Put the hint before the box, so people hear or read it first.</li>
+<li>Mark the optional ones with "(optional)", and ask for as little as you can.</li>
+<li>Say how to fix it: "Add an email address like name@example.com." Not "Invalid input". Write it in <code>data-error</code>.</li>
+<li><code>Coolcom.form</code> checks when someone presses send, not while they type. It writes the message beside the box and moves to the first one. The message clears once it is fixed.</li>
+<li>Set <code>autocomplete</code>, so browsers can fill it in.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;form class=&quot;cc-form&quot; id=&quot;hello&quot;&gt;
+&lt;div class=&quot;cc-field&quot;&gt;
+&lt;label for=&quot;name&quot;&gt;Your name&lt;/label&gt;
+&lt;input class=&quot;cc-input&quot; id=&quot;name&quot; name=&quot;name&quot; autocomplete=&quot;name&quot; required data-error=&quot;Add your name so I know who is writing.&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;cc-field&quot;&gt;
+&lt;label for=&quot;email&quot;&gt;Email&lt;/label&gt;
+&lt;p class=&quot;cc-hint&quot; id=&quot;email-hint&quot;&gt;I only use it to reply.&lt;/p&gt;
+&lt;input class=&quot;cc-input&quot; id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; autocomplete=&quot;email&quot; aria-describedby=&quot;email-hint&quot; required data-error=&quot;Add an email address like name@example.com.&quot;&gt;
+&lt;/div&gt;
+&lt;div class=&quot;cc-field&quot;&gt;
+&lt;label for=&quot;note&quot;&gt;Message &lt;span class=&quot;cc-hint&quot; style=&quot;display:inline&quot;&gt;(optional)&lt;/span&gt;&lt;/label&gt;
+&lt;textarea class=&quot;cc-input&quot; id=&quot;note&quot; name=&quot;note&quot;&gt;&lt;/textarea&gt;
+&lt;/div&gt;
+&lt;div&gt;&lt;button class=&quot;cc-btn&quot; type=&quot;submit&quot;&gt;Send message&lt;/button&gt;&lt;/div&gt;
+&lt;/form&gt;
+&lt;script&gt;Coolcom.form(document.getElementById(&#x27;hello&#x27;));&lt;/script&gt;</code></pre></div></details></div></article><article class="cmp" id="choice"><h4>Choice</h4><p class="sub">Round buttons to pick one, square boxes to pick any.</p>
+<iframe class="live" src="coolcom-kit/preview/Choice.html" title="Choice, live" height="290" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Use radio buttons for two to five options where only one can be true. Put the most likely first.</li>
+<li>Use a checkbox for a single yes or no, or a list where several can be true.</li>
+<li>The words are part of the target, so the whole row can be pressed. Each row is 44px tall.</li>
+<li>Group radio buttons in a <code>fieldset</code> with a <code>legend</code> that asks the question.</li>
+<li>Do not tick a box for someone if it signs them up to anything.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;fieldset class=&quot;cc-choices&quot;&gt;
+&lt;legend&gt;What is it about?&lt;/legend&gt;
+&lt;label class=&quot;cc-choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;about&quot; value=&quot;job&quot; checked&gt; A job&lt;/label&gt;
+&lt;label class=&quot;cc-choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;about&quot; value=&quot;project&quot;&gt; A project&lt;/label&gt;
+&lt;label class=&quot;cc-choice&quot;&gt;&lt;input type=&quot;radio&quot; name=&quot;about&quot; value=&quot;hello&quot;&gt; Just saying hello&lt;/label&gt;
+&lt;/fieldset&gt;
+&lt;label class=&quot;cc-choice&quot;&gt;&lt;input type=&quot;checkbox&quot; name=&quot;copy&quot; checked&gt; Send me a copy&lt;/label&gt;</code></pre></div></details></div></article><article class="cmp" id="notice"><h4>Notice</h4><p class="sub">One message about something that happened: it worked, it is worth knowing, or it needs fixing.</p>
+<iframe class="live" src="coolcom-kit/preview/Notice.html" title="Notice, live" height="300" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Lead with what happened in bold, then what to do next.</li>
+<li>Every notice has an icon and words. Colour is never the only sign.</li>
+<li>Use <code>role="status"</code> for good news and warnings. Use <code>role="alert"</code> for a problem, so it is read out straight away.</li>
+<li>Keep it on the page until it no longer applies. Do not make it vanish on a timer.</li>
+<li>A problem with one field goes beside that field, not here.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;div class=&quot;cc-notice cc-notice--good&quot; role=&quot;status&quot;&gt;&lt;svg class=&quot;cc-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M7 12.5L10 15.5L17 8.5&quot;/&gt; &lt;path d=&quot;M12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22Z&quot;/&gt;&lt;/svg&gt;&lt;p&gt;&lt;b&gt;Message sent.&lt;/b&gt; I usually reply within two days.&lt;/p&gt;&lt;/div&gt;</code></pre></div></details></div></article><h3 class="grp">Work</h3><article class="cmp" id="casecard"><h4>Case card</h4><p class="sub">One project in the work grid: number, picture, name, one line and tags.</p>
+<iframe class="live" src="coolcom-kit/preview/CaseCard.html" title="Case card, live" height="624" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>The whole card is one link. Do not put a second link inside it.</li>
+<li>The line says what the thing does for someone, in under 15 words. It is not a list of features.</li>
+<li>Each project brings exactly one colour, set as <code>--a</code>. The card uses it for the number, the tags and the picture, and nowhere else.</li>
+<li>On hover the picture grows by 2% and the underline fills. Nothing moves the text.</li>
+<li>Cards sit in a grid with shared hairlines, three across on a wide screen, two up to 1400px and one on a phone.</li>
+</ul>
+<p>You supply the picture (808 by 508 or larger), the number, the kind, the name, the line and the tags.</p></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;a class=&quot;cc-card&quot; href=&quot;#case&quot; style=&quot;--a:#01579b;--on:#fff&quot;&gt;
+&lt;div class=&quot;cc-card-top&quot;&gt;&lt;span class=&quot;cc-num&quot;&gt;01&lt;/span&gt;&lt;span class=&quot;cc-card-kind&quot;&gt;Mobile app&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;cc-card-media&quot;&gt;&lt;img src=&quot;cover.webp&quot; alt=&quot;&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;cc-card-body&quot;&gt;
+&lt;h3 class=&quot;cc-card-name&quot;&gt;Harbour&lt;/h3&gt;
+&lt;p class=&quot;cc-card-line&quot;&gt;A booking app for small boats, from the first sketch to the quay&lt;/p&gt;
+&lt;div class=&quot;cc-tags&quot;&gt;&lt;span class=&quot;cc-tag cc-tag--project&quot;&gt;Visual direction&lt;/span&gt;&lt;span class=&quot;cc-tag cc-tag--project&quot;&gt;React&lt;/span&gt;&lt;span class=&quot;cc-tag&quot;&gt;Mobile&lt;/span&gt;&lt;/div&gt;
+&lt;span class=&quot;cc-link&quot;&gt;View case study &lt;svg class=&quot;cc-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 19L19 6M19 6V18.48M19 6H6.52&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;
+&lt;/div&gt;
+&lt;/a&gt;</code></pre></div></details></div></article><article class="cmp" id="tag"><h4>Tag</h4><p class="sub">A small outlined label that says what a project involved.</p>
+<iframe class="live" src="coolcom-kit/preview/Tag.html" title="Tag, live" height="84" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Project tags take the project's own colour through <code>--a</code>, mixed towards the text colour so they stay readable in light and dark.</li>
+<li>Plain tags are for facts that repeat across projects, such as Web or Mobile.</li>
+<li>The number chip carries the project's place in the list. <code>--on</code> is the text colour that sits on <code>--a</code>: choose one with a contrast of at least 4.5 to 1.</li>
+<li>Tags are not buttons. Do not make them look pressable.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;div class=&quot;cc-tags&quot; style=&quot;--a:#01579b;--on:#fff;align-items:center&quot;&gt;
+&lt;span class=&quot;cc-num&quot;&gt;01&lt;/span&gt;
+&lt;span class=&quot;cc-tag cc-tag--project&quot;&gt;Harbour&lt;/span&gt;
+&lt;span class=&quot;cc-tag cc-tag--project&quot;&gt;Visual direction&lt;/span&gt;
+&lt;span class=&quot;cc-tag&quot;&gt;Web&lt;/span&gt;
+&lt;span class=&quot;cc-tag&quot;&gt;Mobile&lt;/span&gt;
+&lt;/div&gt;</code></pre></div></details></div></article><h3 class="grp">Content</h3><article class="cmp" id="factrow"><h4>Fact row</h4><p class="sub">A labelled fact, separated by dotted rules. Good for an About section or the top of a case study.</p>
+<iframe class="live" src="coolcom-kit/preview/FactRow.html" title="Fact row, live" height="290" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Labels are one or two words, in capitals. Values are plain sentences or short lists.</li>
+<li>Say what is true and checkable. If something was not measured, write that.</li>
+<li>On a phone the label moves above the value.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;dl class=&quot;cc-facts&quot;&gt;
+&lt;div class=&quot;cc-fact&quot;&gt;&lt;dt&gt;Background&lt;/dt&gt;&lt;dd&gt;BA Illustration, City School of Art, 2016&lt;br&gt;MA Interaction Design, Northlight Institute, 2018&lt;/dd&gt;&lt;/div&gt;
+&lt;div class=&quot;cc-fact&quot;&gt;&lt;dt&gt;Approach&lt;/dt&gt;&lt;dd&gt;I draw it, build it, then watch someone use it.&lt;/dd&gt;&lt;/div&gt;
+&lt;div class=&quot;cc-fact&quot;&gt;&lt;dt&gt;Tools&lt;/dt&gt;&lt;dd&gt;Pencil, Figma, HTML, CSS&lt;/dd&gt;&lt;/div&gt;
+&lt;/dl&gt;</code></pre></div></details></div></article><article class="cmp" id="contactblock"><h4>Contact block</h4><p class="sub">The closing line of a case study: one sentence and two ways to reply.</p>
+<iframe class="live" src="coolcom-kit/preview/ContactBlock.html" title="Contact block, live" height="122" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Put it before the link to the next project, where someone has just finished reading.</li>
+<li>One sentence, first person, saying what you want.</li>
+<li>Email comes first because it works for everyone.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;section class=&quot;cc-contact&quot; aria-label=&quot;Contact&quot;&gt;
+&lt;p&gt;I&#x27;m free for new work from March.&lt;/p&gt;
+&lt;div class=&quot;cc-row&quot; style=&quot;gap:10px&quot;&gt;&lt;a class=&quot;cc-btn&quot; href=&quot;mailto:you@example.com&quot;&gt;Email me &lt;svg class=&quot;cc-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 19L19 6M19 6V18.48M19 6H6.52&quot;/&gt;&lt;/svg&gt;&lt;/a&gt;&lt;a class=&quot;cc-btn cc-btn--line&quot; href=&quot;https://www.linkedin.com/&quot;&gt;Message me on LinkedIn&lt;/a&gt;&lt;/div&gt;
+&lt;/section&gt;</code></pre></div></details></div></article><h3 class="grp">Navigation</h3><article class="cmp" id="header"><h4>Header</h4><p class="sub">The bar that stays at the top of every page. It has no background at the top of the page and turns to frosted glass once you scroll.</p>
+<iframe class="live" src="coolcom-kit/preview/Header.html" title="Header, live" height="290" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Add <code>cc-header--top</code> while the page is at the top, and remove it after 24px of scrolling.</li>
+<li>It holds the name, at most three links, the theme switch and one button. Anything more goes in the menu.</li>
+<li>The menu opens on click, not on hover. Escape closes it and returns to the button.</li>
+<li>The menu sits right after its button in the page, so Tab goes from the last row to the next link.</li>
+<li>The first thing the Tab key reaches is "Skip to content".</li>
+</ul>
+<p>You supply the links, the menu rows and the <code>id</code> of your main content.</p></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;a class=&quot;cc-skip&quot; href=&quot;#main&quot;&gt;Skip to content&lt;/a&gt;
+&lt;header class=&quot;cc-header&quot;&gt;
+&lt;a class=&quot;cc-header-name&quot; href=&quot;/&quot;&gt;Maya Rao&lt;/a&gt;
+&lt;nav aria-label=&quot;Main&quot;&gt;
+&lt;button class=&quot;cc-header-link&quot; type=&quot;button&quot; id=&quot;work&quot; aria-controls=&quot;menu&quot;&gt;Work &lt;svg class=&quot;cc-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M6 9L12 15L18 9&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;div class=&quot;cc-menu&quot; id=&quot;menu&quot;&gt;
+&lt;a href=&quot;#1&quot; aria-current=&quot;page&quot;&gt;&lt;i&gt;01&lt;/i&gt;&lt;b&gt;Harbour&lt;/b&gt;&lt;em&gt;You are here&lt;/em&gt;&lt;/a&gt;
+&lt;a href=&quot;#2&quot;&gt;&lt;i&gt;02&lt;/i&gt;&lt;b&gt;Tideline&lt;/b&gt;&lt;em&gt;Website&lt;/em&gt;&lt;/a&gt;
+&lt;a href=&quot;#3&quot;&gt;&lt;i&gt;03&lt;/i&gt;&lt;b&gt;Lantern&lt;/b&gt;&lt;em&gt;Notes app&lt;/em&gt;&lt;/a&gt;
+&lt;/div&gt;
+&lt;a class=&quot;cc-header-link cc-hide-s&quot; href=&quot;#about&quot;&gt;About&lt;/a&gt;
+&lt;a class=&quot;cc-header-link cc-hide-s&quot; href=&quot;#resume&quot;&gt;Resume&lt;/a&gt;
+&lt;button class=&quot;cc-switch&quot; type=&quot;button&quot; id=&quot;theme&quot; aria-label=&quot;Dark mode&quot;&gt;&lt;svg class=&quot;cc-icon sun&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z&quot;/&gt; &lt;path d=&quot;M22 12L23 12&quot;/&gt; &lt;path d=&quot;M12 2V1&quot;/&gt; &lt;path d=&quot;M12 23V22&quot;/&gt; &lt;path d=&quot;M20 20L19 19&quot;/&gt; &lt;path d=&quot;M20 4L19 5&quot;/&gt; &lt;path d=&quot;M4 20L5 19&quot;/&gt; &lt;path d=&quot;M4 4L5 5&quot;/&gt; &lt;path d=&quot;M1 12L2 12&quot;/&gt;&lt;/svg&gt;&lt;svg class=&quot;cc-icon moon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;a class=&quot;cc-btn&quot; href=&quot;#contact&quot;&gt;Get in touch&lt;/a&gt;
+&lt;/nav&gt;
+&lt;/header&gt;
+&lt;script&gt;
+Coolcom.menu(document.getElementById(&#x27;work&#x27;),document.getElementById(&#x27;menu&#x27;));
+Coolcom.theme(document.getElementById(&#x27;theme&#x27;),{});
+&lt;/script&gt;</code></pre></div></details></div></article><article class="cmp" id="sidenav"><h4>Side nav</h4><p class="sub">A search box and a list of sections, for long pages.</p>
+<iframe class="live" src="coolcom-kit/preview/SideNav.html" title="Side nav, live" height="300" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>The search box and the current section must never look alike. The box has an edge and a fill, because you type in it. The current section has neither: it gets a bar on the left and heavier words.</li>
+<li>That is two signs, not only colour, so it also works for people who do not see the difference between colours.</li>
+<li>Mark the current one with <code>aria-current="true"</code>, or <code>aria-current="page"</code> if the links go to other pages.</li>
+<li>The box always needs a label, even when only the word Search is visible.</li>
+<li>Use it for four sections or more. With fewer, people can scroll.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;nav aria-label=&quot;Sections&quot;&gt;
+&lt;div class=&quot;cc-search&quot;&gt;&lt;label class=&quot;cc-sr&quot; for=&quot;find&quot;&gt;Search this page&lt;/label&gt;&lt;svg class=&quot;cc-icon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M17 17L21 21&quot;/&gt; &lt;path d=&quot;M3 11C3 15.42 6.58 19 11 19C13.21 19 15.22 18.1 16.66 16.65C18.11 15.2 19 13.21 19 11C19 6.58 15.42 3 11 3C6.58 3 3 6.58 3 11Z&quot;/&gt;&lt;/svg&gt;&lt;input class=&quot;cc-input&quot; id=&quot;find&quot; type=&quot;search&quot; placeholder=&quot;Search&quot; autocomplete=&quot;off&quot;&gt;&lt;/div&gt;
+&lt;ul class=&quot;cc-side&quot; style=&quot;margin-top:12px&quot;&gt;
+&lt;li&gt;&lt;a href=&quot;#overview&quot;&gt;Overview&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#colour&quot; aria-current=&quot;true&quot;&gt;Colour&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#type&quot;&gt;Type&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;#components&quot;&gt;Components&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/nav&gt;</code></pre></div></details></div></article><article class="cmp" id="themeswitch"><h4>Theme switch</h4><p class="sub">Switches between light and dark. The page opens in light for everyone, whatever their computer is set to.</p>
+<iframe class="live" src="coolcom-kit/preview/ThemeSwitch.html" title="Theme switch, live" height="100" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>The choice is remembered in the browser, so it holds across pages.</li>
+<li>The icon shows the theme you are in: sun for light, moon for dark.</li>
+<li>It is 44px across, so it is easy to tap.</li>
+<li>Try it here: the switch in this preview, or the one in Header, turns every component on the page light or dark.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;button class=&quot;cc-switch&quot; type=&quot;button&quot; id=&quot;theme&quot; aria-label=&quot;Dark mode&quot;&gt;&lt;svg class=&quot;cc-icon sun&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z&quot;/&gt; &lt;path d=&quot;M22 12L23 12&quot;/&gt; &lt;path d=&quot;M12 2V1&quot;/&gt; &lt;path d=&quot;M12 23V22&quot;/&gt; &lt;path d=&quot;M20 20L19 19&quot;/&gt; &lt;path d=&quot;M20 4L19 5&quot;/&gt; &lt;path d=&quot;M4 20L5 19&quot;/&gt; &lt;path d=&quot;M4 4L5 5&quot;/&gt; &lt;path d=&quot;M1 12L2 12&quot;/&gt;&lt;/svg&gt;&lt;svg class=&quot;cc-icon moon&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.5&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;
+&lt;script&gt;Coolcom.theme(document.getElementById(&#x27;theme&#x27;));&lt;/script&gt;</code></pre></div></details></div></article><h3 class="grp">Signature</h3><article class="cmp" id="face"><h4>Face</h4><p class="sub">The blue face is Coolcom's character. It stands beside a headline and looks at whoever is reading. The mark is the C; this is the person behind it.</p>
+<iframe class="live" src="coolcom-kit/preview/Face.html" title="Face, live" height="170" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>It is always tilted 6 degrees clockwise, always <code>brand</code> with <code>brand-deep</code> behind it, and always looking at you.</li>
+<li>Its eyes follow the pointer. It blinks, and now and then raises an eyebrow. With reduced motion it stays still.</li>
+<li>Use one per page. It is a person, not a pattern.</li>
+<li>Do not recolour it, outline it, or give it another expression.</li>
+<li>Below 24px use <code>assets/Logos/face.svg</code>, which has heavier lines.</li>
+</ul>
+<p>It is decoration, so screen readers skip it. Never use it as the only label on a button.</p></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;span class=&quot;cc-face&quot;&gt;&lt;/span&gt;
+&lt;script&gt;Coolcom.face(document.querySelector(&#x27;.cc-face&#x27;));&lt;/script&gt;</code></pre></div></details></div></article><article class="cmp" id="sidenames"><h4>Side names</h4><p class="sub">Section names that travel up the right edge as you scroll. Names to come wait at the bottom, passed ones stack at the top, and the current one is twice the size.</p>
+<iframe class="live" src="coolcom-kit/preview/SideNames.html" title="Side names, live" height="480" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Letters leave one after another and swing along the edge, so the eye follows them up.</li>
+<li>Use it on one long page with four to six sections, each named in one word.</li>
+<li>It needs a mouse and a window at least 1100px wide. On phones it does not appear.</li>
+<li>Keep important text at least 250px from the right edge, or the names will cover it.</li>
+<li>With reduced motion the names step into place without flying.</li>
+</ul>
+<p>This version runs inside a box that scrolls.</p></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;div class=&quot;cc-names&quot;&gt;
+&lt;div class=&quot;cc-names-scroll&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Scroll to see the names move&quot;&gt;
+&lt;section data-name=&quot;Maya&quot;&gt;&lt;h2 class=&quot;cc-heading&quot; style=&quot;font-size:44px&quot;&gt;Scroll&lt;br&gt;this box&lt;/h2&gt;&lt;/section&gt;
+&lt;section data-name=&quot;Work&quot;&gt;&lt;h2 class=&quot;cc-heading&quot; style=&quot;font-size:44px&quot;&gt;Work&lt;/h2&gt;&lt;/section&gt;
+&lt;section data-name=&quot;Drawings&quot;&gt;&lt;h2 class=&quot;cc-heading&quot; style=&quot;font-size:44px&quot;&gt;Drawings&lt;/h2&gt;&lt;/section&gt;
+&lt;section data-name=&quot;About&quot;&gt;&lt;h2 class=&quot;cc-heading&quot; style=&quot;font-size:44px&quot;&gt;About&lt;/h2&gt;&lt;/section&gt;
+&lt;section data-name=&quot;Contact&quot;&gt;&lt;h2 class=&quot;cc-heading&quot; style=&quot;font-size:44px&quot;&gt;Contact&lt;/h2&gt;&lt;/section&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;Coolcom.names(document.querySelector(&#x27;.cc-names&#x27;));&lt;/script&gt;</code></pre></div></details></div></article><article class="cmp" id="dotloader"><h4>Dot loader</h4><p class="sub">Eight ways to wait, all drawn with the same dots. Grey dots are the thing, blue dots are what is happening to it.</p>
+<iframe class="live" src="coolcom-kit/preview/DotLoader.html" title="Dot loader, live" height="400" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Pick the one that says what is going on: <code>load</code>, <code>connect</code>, <code>render</code>, <code>wave</code>, <code>down</code>, <code>search</code>, <code>sync</code>, <code>done</code>.</li>
+<li>Show it only if the wait passes 300ms. Faster than that, show nothing.</li>
+<li>Always put words beside it: "Loading", "Searching". The dots are hidden from screen readers.</li>
+<li>End with <code>done</code> when something was saved or downloaded.</li>
+<li>Loaders off screen stop drawing. With reduced motion each one shows a single still frame.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;div id=&quot;wait&quot;&gt;&lt;/div&gt;&lt;p role=&quot;status&quot;&gt;Loading&lt;/p&gt;
+&lt;script&gt;var l=Coolcom.loader(document.getElementById(&#x27;wait&#x27;),&#x27;load&#x27;); /* later: l.set(&#x27;done&#x27;); l.stop(); */&lt;/script&gt;</code></pre></div></details></div></article><h3 class="grp">Frames</h3><article class="cmp" id="phoneframe"><h4>Phone frame</h4><p class="sub">A phone drawn in CSS for showing mobile screens, in the proportions of an iPhone 18 Pro Max.</p>
+<iframe class="live" src="coolcom-kit/preview/PhoneFrame.html" title="Phone frame, live" height="500" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Set its width with <code>--w</code>. Everything else scales from that.</li>
+<li>The screen inside is 440 by 956 points. Give a picture that shape, or place live HTML in it.</li>
+<li>Leave the top 12% clear for the camera.</li>
+<li>Use it for screens that exist. A frame around an empty screen says nothing.</li>
+</ul></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;div class=&quot;cc-phone&quot; style=&quot;--w:320px&quot;&gt;
+&lt;span class=&quot;cc-phone-di&quot;&gt;&lt;/span&gt;
+&lt;div class=&quot;cc-phone-scr&quot;&gt;&lt;img src=&quot;screen.webp&quot; alt=&quot;What the screen shows&quot; style=&quot;width:100%;height:100%;object-fit:cover&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre></div></details></div></article><article class="cmp" id="portraitframe"><h4>Portrait frame</h4><p class="sub">A portrait that stands on the bottom edge of its frame and rises out of the top.</p>
+<iframe class="live" src="coolcom-kit/preview/PortraitFrame.html" title="Portrait frame, live" height="390" loading="lazy"></iframe>
+<div class="cmp-d"><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>How to use it</summary><div class="md"><ul>
+<li>Use a cut-out picture with a clear background. The bottom of the picture must reach the bottom edge.</li>
+<li><code>--rise</code> sets how far the head comes out of the top. 14% suits a head and shoulders.</li>
+<li>The frame turns towards the pointer, up to 11 degrees. The bottom never leaves the frame.</li>
+<li>The ground is <code>brand-tint</code> in both themes, so skin tones look the same.</li>
+</ul>
+<p>The shape in the preview is a stand-in. Bring your own picture.</p></div></details><details><summary><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>Code</summary><div class="code"><button class="copy" type="button"><svg class="cc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.4 20H9.6C9.27 20 9 19.73 9 19.4V9.6C9 9.27 9.27 9 9.6 9H19.4C19.73 9 20 9.27 20 9.6V19.4C20 19.73 19.73 20 19.4 20Z"/> <path d="M15 9V4.6C15 4.27 14.73 4 14.4 4H4.6C4.27 4 4 4.27 4 4.6V14.4C4 14.73 4.27 15 4.6 15H9"/></svg><span>Copy</span></button><pre tabindex="0"><code>&lt;figure class=&quot;cc-portrait&quot;&gt;
+&lt;div class=&quot;cc-portrait-in&quot;&gt;&lt;img src=&quot;you.webp&quot; alt=&quot;Portrait of you&quot;&gt;&lt;/div&gt;
+&lt;/figure&gt;
+&lt;script&gt;Coolcom.portrait(document.querySelector(&#x27;.cc-portrait&#x27;));&lt;/script&gt;</code></pre></div></details></div></article></section>
+<section id="accessibility"><h2>Accessibility</h2><div class="md"><p>The aim is the AA level of the Web Content Accessibility Guidelines 2.2.</p>
+<h3>Contrast</h3>
+<p>Text needs 4.5 to 1. Edges of controls and focus rings need 3 to 1.</p>
+<div class="tb" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>Needs</th>
+<th>Light</th>
+<th>Dark</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ink</code> on <code>bg</code></td>
+<td>4.5</td>
+<td>14.7</td>
+<td>16.3</td>
+</tr>
+<tr>
+<td><code>ink2</code> on <code>bg</code></td>
+<td>4.5</td>
+<td>9.1</td>
+<td>10.9</td>
+</tr>
+<tr>
+<td><code>mut</code> on <code>bg</code></td>
+<td>4.5</td>
+<td>5.0</td>
+<td>6.8</td>
+</tr>
+<tr>
+<td><code>mut</code> on <code>surface</code></td>
+<td>4.5</td>
+<td>5.3</td>
+<td>6.2</td>
+</tr>
+<tr>
+<td><code>accent</code> on <code>bg</code></td>
+<td>4.5</td>
+<td>6.1</td>
+<td>9.9</td>
+</tr>
+<tr>
+<td><code>bg</code> on <code>ink</code></td>
+<td>4.5</td>
+<td>14.7</td>
+<td>16.3</td>
+</tr>
+<tr>
+<td><code>on-brand</code> on <code>brand</code></td>
+<td>4.5</td>
+<td>8.1</td>
+<td>8.1</td>
+</tr>
+<tr>
+<td><code>onBand</code> on <code>band</code></td>
+<td>4.5</td>
+<td>17.3</td>
+<td>14.9</td>
+</tr>
+<tr>
+<td><code>good</code> on <code>good-tint</code></td>
+<td>4.5</td>
+<td>5.5</td>
+<td>8.8</td>
+</tr>
+<tr>
+<td><code>warn</code> on <code>warn-tint</code></td>
+<td>4.5</td>
+<td>6.3</td>
+<td>11.3</td>
+</tr>
+<tr>
+<td><code>bad</code> on <code>bad-tint</code></td>
+<td>4.5</td>
+<td>5.3</td>
+<td>7.5</td>
+</tr>
+<tr>
+<td><code>bad</code> on <code>surface</code></td>
+<td>4.5</td>
+<td>6.1</td>
+<td>8.2</td>
+</tr>
+<tr>
+<td><code>control</code> on <code>bg</code></td>
+<td>3</td>
+<td>4.2</td>
+<td>5.5</td>
+</tr>
+<tr>
+<td><code>control</code> on <code>surface</code></td>
+<td>3</td>
+<td>4.5</td>
+<td>5.0</td>
+</tr>
+<tr>
+<td><code>focus</code> on <code>bg</code></td>
+<td>3</td>
+<td>6.1</td>
+<td>9.9</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Keyboard</h3>
+<ul>
+<li>Everything you can press, you can reach with Tab, in the order you read it.</li>
+<li>The ring is 3px of <code>focus</code>, 3px away from the thing. Never remove it.</li>
+<li>The first stop on every page is "Skip to content".</li>
+<li>Enter opens a menu and moves into it. Escape closes it and goes back to the button. Tabbing past the end closes it too.</li>
+</ul>
+<h3>Touch</h3>
+<p>Everything you press is at least 44 by 44px, even when it looks smaller.</p>
+<h3>Text size</h3>
+<p>Sizes are set in <code>rem</code>, so they follow the size someone has chosen in their browser. Buttons and fields grow with their text.</p>
+<h3>Not only colour</h3>
+<p>Problems and good news have an icon and words. Links have an underline before you point at them. The current page says "You are here".</p>
+<h3>Settings people choose</h3>
+<div class="tb" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>They ask for</th>
+<th>They get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Less movement</td>
+<td>Nothing moves by itself. Everything arrives in place</td>
+</tr>
+<tr>
+<td>More contrast</td>
+<td>Solid lines and darker quiet text</td>
+</tr>
+<tr>
+<td>Windows high contrast</td>
+<td>Their own colours, with real underlines and ticks</td>
+</tr>
+<tr>
+<td>Dark</td>
+<td>The theme switch, which remembers</td>
+</tr>
+</tbody>
+</table></div>
+<h3>What has been checked</h3>
+<ul>
+<li>Every component was checked by an automatic tool, axe, in light and dark.</li>
+<li>The form, menu and theme switch were used with the keyboard alone.</li>
+</ul>
+<h3>What has not</h3>
+<ul>
+<li>Nobody who uses a screen reader every day has tried it yet.</li>
+<li>It has only been opened in Chrome.</li>
+</ul>
+<p>Automatic tools find some problems, not all. If something does not work for you, that is a fault in the system and not in how you use it.</p></div></section>
+<section id="voice"><h2>Voice</h2><div class="md"><p>Write the way you would explain the work to a friend who does something else for a living.</p>
+<ul>
+<li><strong>First person, active.</strong> "I draw the screens, then build them." Not "Screens were provided."</li>
+<li><strong>Say what it does for someone.</strong> "A booking app for small boats." Not "A robust reservation solution."</li>
+<li><strong>Short beats clever.</strong> Two lines of three words can carry a whole page: "Made with care. Built to last."</li>
+<li><strong>Be honest about results.</strong> If it was shipped but not measured, say that. If it was a team, say who.</li>
+<li><strong>Sentence case</strong> everywhere except <code>display</code> and <code>heading</code>, which are set in capitals by the style and not typed that way.</li>
+<li><strong>British spelling:</strong> colour, organise, licence.</li>
+<li><strong>No emoji, no exclamation marks, no long dashes.</strong></li>
+</ul>
+<h3>Buttons and links</h3>
+<p>Name what happens next, and use the same words each time: "View case study", "Email me", "See the work".</p>
+<h3>Labels</h3>
+<p>One or two words. "Background", "Approach", "Tools". A label never carries a claim.</p>
+<h3>When something goes wrong</h3>
+<p>Say what happened, then how to fix it: "The message did not go through. Your text is still here. Try again." No codes, no blame, no "Oops".</p></div></section>
+<section id="motion"><h2>Motion</h2><div class="md"><p>Motion answers something you did: you pointed, pressed or scrolled. Only the face and the loaders move by themselves.</p>
+<div class="tb" tabindex="0" role="region" aria-label="Table"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>How long</th>
+<th>Curve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Colour change on a button</td>
+<td>400ms</td>
+<td><code>ease-soft</code></td>
+</tr>
+<tr>
+<td>Menu opens</td>
+<td>200 to 250ms</td>
+<td>plain ease</td>
+</tr>
+<tr>
+<td>Underline fills</td>
+<td>300ms</td>
+<td>ease-out</td>
+</tr>
+<tr>
+<td>Card picture grows</td>
+<td>420ms</td>
+<td><code>ease-out</code></td>
+</tr>
+<tr>
+<td>Face turns</td>
+<td>500ms</td>
+<td><code>ease-out</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Move things a short way: 2% on a picture, 6px on a menu.</li>
+<li>Never move text that someone is reading.</li>
+<li>A section fades in once. It does not repeat when you scroll back.</li>
+<li>Wait 300ms before showing a loader, so fast things feel instant.</li>
+</ul>
+<h3>Reduced motion</h3>
+<p>If someone has asked their device for less movement, everything arrives in its final place. The loaders show one still frame, the face stays still and the side names step without flying.</p></div></section>
+<section id="licence"><h2>Licence</h2><div class="md"><h3>What you may use</h3>
+<p>The colours, sizes, styles and code of this system are meant to be free to use, change and sell with, under the MIT licence. Inter Tight comes under the SIL Open Font License. The icons come from Iconoir, also MIT.</p>
+<h3>What is not included</h3>
+<p>The licence covers this system only. It does not cover the work of anyone who uses it: their portraits, drawings, photographs and case studies stay theirs. The Coolcom name, the C and the blue face are Coolcom's own. Use the system to build anything, but bring your own mark.</p><p><a href="coolcom-kit/LICENCE.txt">Read the licence</a></p></div></section>
+</main></div>
+<footer class="foot"><span>Version 1, December 2026</span><a href="/">Made by Suryansh Srivastava</a></footer>
+<p class="cc-sr" role="status" id="say"></p>
+<script src="coolcom-kit/coolcom.js"></script>
+<script>
+(function(){
+var root=document.documentElement,sw=document.getElementById('theme'),ch='BroadcastChannel' in window?new BroadcastChannel('cc-theme'):null,now=siteTheme.get;
+function show(){sw.setAttribute('aria-pressed',String(now()==='dark'))}
+function tell(){if(ch)ch.postMessage(now())}
+show();
+sw.addEventListener('click',function(){siteTheme.set(now()==='dark'?'light':'dark');show();tell()});
+if(ch)ch.onmessage=function(e){siteTheme.set(e.data);show()};
+/* a viewer may mark the examples too, so they are told again once everything has settled */
+addEventListener('load',function(){setTimeout(tell,300);setTimeout(tell,1500)});
+/* each live example is as tall as what is in it */
+[].forEach.call(document.querySelectorAll('.live'),function(f){
+  function fit(){try{var d=f.contentDocument;if(d&&d.getElementById('root'))f.style.height=Math.max(80,Math.ceil(d.getElementById('root').getBoundingClientRect().height),d.querySelector('.cc-menu')?290:0)+2+'px'}catch(e){}}
+  function ready(){try{f.contentDocument.documentElement.dataset.theme=now()}catch(e){}fit();setTimeout(function(){try{f.contentDocument.documentElement.dataset.theme=now()}catch(e){}fit()},600);if('ResizeObserver' in window)try{new ResizeObserver(fit).observe(f.contentDocument.getElementById('root'))}catch(e){}}
+  f.addEventListener('load',ready);if(f.contentDocument&&f.contentDocument.readyState==='complete'&&f.contentDocument.getElementById('root'))ready();
+});
+/* copy: code, colours and names */
+var say=document.getElementById('say');
+function copied(t,b,l){navigator.clipboard.writeText(t).then(function(){say.textContent='Copied';var o=l.textContent;l.textContent='Copied';setTimeout(function(){l.textContent=o;say.textContent=''},1400)},function(){say.textContent='Could not copy. Select the text instead.'})}
+document.addEventListener('click',function(e){
+  var c=e.target.closest('.copy');if(c)return copied(c.parentNode.querySelector('code').textContent,c,c.querySelector('span'));
+  var s=e.target.closest('[data-copy]');if(s&&!s.dataset.busy){s.dataset.busy=1;setTimeout(function(){delete s.dataset.busy},1500);copied(s.dataset.copy,s,s.querySelector('b'))}
+});
+/* search: sections, components, colours and icons, by name or by what they are for */
+var Q=document.getElementById('find'),A=document.getElementById('secs'),B=document.getElementById('found'),N=document.getElementById('none'),I=[["Start here", "start", "Section", "", 0], ["Brand kit", "brand", "Section", "", 0], ["Colour", "colour", "Section", "", 0], ["Type", "type", "Section", "", 0], ["Components", "components", "Section", "", 0], ["Accessibility", "accessibility", "Section", "", 0], ["Voice", "voice", "Section", "", 0], ["Motion", "motion", "Section", "", 0], ["Licence", "licence", "Section", "", 0], ["Mark", "mark", "Component", "logo brand name wordmark brand", 0], ["Dot pattern", "dotpattern", "Component", "halftone background pattern comics brand", 0], ["Icon", "icon", "Component", "iconoir symbol arrow brand", 0], ["Button", "button", "Component", "link action press cta submit pill actions", 0], ["Text link", "textlink", "Component", "anchor underline actions", 0], ["Field", "field", "Component", "form input text box email message textarea validation error forms", 0], ["Choice", "choice", "Component", "form radio checkbox select option tick forms", 0], ["Notice", "notice", "Component", "alert message success error warning toast banner forms", 0], ["Case card", "casecard", "Component", "project work grid thumbnail work", 0], ["Tag", "tag", "Component", "label chip badge number work", 0], ["Fact row", "factrow", "Component", "list details table about content", 0], ["Contact block", "contactblock", "Component", "email reply linkedin footer content", 0], ["Header", "header", "Component", "menu navigation nav bar top navigation", 0], ["Side nav", "sidenav", "Component", "search tab menu sidebar navigation navigation", 0], ["Theme switch", "themeswitch", "Component", "dark light mode toggle navigation", 0], ["Face", "face", "Component", "mascot character avatar logo blue signature", 0], ["Side names", "sidenames", "Component", "scroll letters animation signature", 0], ["Dot loader", "dotloader", "Component", "loading spinner wait progress signature", 0], ["Phone frame", "phoneframe", "Component", "mobile iphone device mockup frames", 0], ["Portrait frame", "portraitframe", "Component", "photo picture image avatar frames", 0], ["bg", "c-bg", "Colour", "page background. #f8f8f8 colour ", 1], ["surface", "c-surface", "Colour", "raised panels: the menu, form fields and picture areas inside cards. #ffffff colour ", 1], ["ink", "c-ink", "Colour", "main text and solid buttons. reads on bg, surface and brand-tint in light; on bg and surface in dark. #232323 colour ", 1], ["ink-hover", "c-ink-hover", "Colour", "solid button while the pointer is on it. bg-coloured text sits on it. #383838 colour ", 1], ["ink2", "c-ink2", "Colour", "supporting text under a title, and plain tags. reads on bg and surface. #444444 colour ", 1], ["mut", "c-mut", "Colour", "quiet text: labels, counts, hints. reads on bg and surface. #6b6b6b colour ", 1], ["line", "c-line", "Colour", "hairlines around cards, the menu and plain tags. decoration, so it never carries meaning alone. #dedede colour ", 1], ["dot", "c-dot", "Colour", "dotted rules between fact rows. decoration. #a7a7a7 colour ", 1], ["hair", "c-hair", "Colour", "the faded half of the text link underline. rgba(35,35,35,.2) colour ", 1], ["control", "c-control", "Colour", "the edge of anything you fill in or switch: fields, checkboxes, the theme switch. at least 3 to 1 on bg and surface. #767676 colour ", 1], ["focus", "c-focus", "Colour", "the ring around whatever the keyboard is on. nothing else uses it. #106678 colour cyan blue", 1], ["brand", "c-brand", "Colour", "coolcom cyan: the mark, the face and the moving dots. too pale for text on bg. text on it is on-brand. #1fcbf0 colour cyan blue", 1], ["brand-deep", "c-brand-deep", "Colour", "cyan with a quarter of black. the side of the face. never text. #1798b4 colour cyan blue", 1], ["brand-tint", "c-brand-tint", "Colour", "pale cyan ground behind the portrait, in both themes. text on it is on-brand. #e4f8fd colour cyan blue", 1], ["on-brand", "c-on-brand", "Colour", "text and drawing on brand and brand-tint, in both themes. #232323 colour ", 1], ["accent", "c-accent", "Colour", "the one accent for text, such as a line of a headline. cyan with half of black in light, pure cyan in dark. reads on bg and surface. one use per screen. #106678 colour cyan blue", 1], ["good", "c-good", "Colour", "it worked. text and icon. reads on bg, surface and good-tint. #1b6e45 colour green", 1], ["good-tint", "c-good-tint", "Colour", "ground of a good notice. #e6f5ec colour green", 1], ["warn", "c-warn", "Colour", "worth knowing first. text and icon. reads on bg, surface and warn-tint. #7a5200 colour yellow", 1], ["warn-tint", "c-warn-tint", "Colour", "ground of a warning. #fff6cf colour yellow", 1], ["bad", "c-bad", "Colour", "something needs fixing. text, icon and field edge. reads on bg, surface and bad-tint. #a73e3e colour red", 1], ["bad-tint", "c-bad-tint", "Colour", "ground of a problem notice. #fcebeb colour red", 1], ["band", "c-band", "Colour", "full-width dark section, such as a gallery. text on it is onband. #141414 colour ", 1], ["onBand", "c-onband", "Colour", "text on band. #f8f8f8 colour ", 1], ["arrow-up-right", "icon", "Icon", "", 0], ["arrow-right", "icon", "Icon", "", 0], ["arrow-left", "icon", "Icon", "", 0], ["arrow-down", "icon", "Icon", "", 0], ["nav-arrow-down", "icon", "Icon", "", 0], ["menu", "icon", "Icon", "", 0], ["search", "icon", "Icon", "", 0], ["xmark", "icon", "Icon", "", 0], ["check", "icon", "Icon", "", 0], ["check-circle", "icon", "Icon", "", 0], ["warning-triangle", "icon", "Icon", "", 0], ["warning-circle", "icon", "Icon", "", 0], ["sun-light", "icon", "Icon", "", 0], ["half-moon", "icon", "Icon", "", 0], ["mail", "icon", "Icon", "", 0], ["download", "icon", "Icon", "", 0], ["copy", "icon", "Icon", "", 0], ["open-new-window", "icon", "Icon", "", 0], ["play", "icon", "Icon", "", 0], ["pause", "icon", "Icon", "", 0], ["github", "icon", "Icon", "", 0], ["linkedin", "icon", "Icon", "", 0], ["instagram", "icon", "Icon", "", 0], ["behance", "icon", "Icon", "", 0]],t0;
+function look(){var q=Q.value.trim().toLowerCase(),r=q?I.map(function(x){var n=x[0].toLowerCase(),k=n.indexOf(q)===0?0:n.indexOf(q)>-1?1:x[3].indexOf(q)>-1?2:9;return[k,x]}).filter(function(x){return x[0]<9}).sort(function(a,b){return a[0]-b[0]}).slice(0,12):[];
+  A.hidden=!!q;B.hidden=!r.length;N.hidden=!q||!!r.length;B.replaceChildren.apply(B,r.map(function(y){var x=y[1],l=document.createElement('li'),a=document.createElement('a'),e=document.createElement('em');a.href='#'+x[1];a.append(x[0]);if(x[4]){var c=document.createElement('i');c.style.background='var(--'+x[0]+')';a.append(c)}else{e.textContent=x[2];a.append(e)}l.append(a);return l}));
+  clearTimeout(t0);t0=setTimeout(function(){say.textContent=q?(r.length?r.length+(r.length===1?' result':' results'):'No results'):''},600)}
+Q.addEventListener('input',look);
+Q.addEventListener('keydown',function(e){if(e.key==='Escape'){Q.value='';look()}else if(e.key==='Enter'){var a=B.querySelector('a');if(a){e.preventDefault();a.click()}}else if(e.key==='ArrowDown'){var f=(B.hidden?A:B).querySelector('a');if(f){e.preventDefault();f.focus()}}});
+if(location.hash)addEventListener('load',function(){var y=scrollY;setTimeout(function(){var h=document.querySelector(location.hash);if(h&&Math.abs(scrollY-y)<900)h.scrollIntoView()},900)});
+/* where you are */
+var links=[].slice.call(document.querySelectorAll('#secs a')),secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+function mark(){var i=0;secs.forEach(function(s,k){if(s.getBoundingClientRect().top<innerHeight*.35)i=k});links.forEach(function(a,k){if(k===i)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')})}
+addEventListener('scroll',mark,{passive:true});mark();
+})();
+</script>
+</body></html>
