@@ -3,12 +3,12 @@
 <script src="js/theme.js"></script>
 <style rel="stylesheet" type="text/css">@charset "utf-8";
 body { margin: 0px; background: var(--bg); }
-.pg { font-family: "Inter Tight", system-ui, sans-serif; color: var(--ink); background: var(--bg); font-size:var(--fs-small); line-height: 2; font-weight: 300; -webkit-font-smoothing: antialiased; }
+.pg { font-family: Figtree, system-ui, sans-serif; color: var(--ink); background: var(--bg); font-size:var(--fs-small); line-height: 2; font-weight: 300; -webkit-font-smoothing: antialiased; }
 .pg * { box-sizing: border-box; }
 .wrap { max-width: 1400px; margin: 0px auto; padding: 0px 40px; }
 .block { margin-top: clamp(20px, 3vw, 50px); margin-bottom: clamp(50px, 9vw, 140px); }
-.h1 { margin: 0px; font-size:var(--t-display); font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; }
-.h3 { margin: 0px; font-size:var(--t-heading); font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: -0.015em; }
+.h1 { margin: 0px; font-size:var(--t-display); font-weight:700; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.h3 { margin: 0px; font-size:var(--t-heading); font-weight:700; line-height: 1; text-transform: uppercase; letter-spacing: -0.015em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .lg { font-size:var(--t-intro); line-height: 1.6; font-weight: 300; }
 .p { margin: 0px 0px 16px; }
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0px 22px; border-radius:var(--r-s); font-size:var(--fs-small); font-weight: 500; text-decoration: none; transition: background 0.3s, color 0.3s, border-color 0.3s; }
@@ -95,7 +95,7 @@ img { max-width: 100%; }
 <meta name="description" content="Suryansh Srivastava, Senior Visual Designer and Design Engineer. Product Designer at Raven, working on design systems, AI product interfaces and front-end.">
 <meta property="og:title" content="Suryansh Srivastava · Senior Visual Designer &amp; Design Engineer"><meta property="og:description" content="Suryansh Srivastava, Senior Visual Designer and Design Engineer. Product Designer at Raven, working on design systems, AI product interfaces and front-end."><meta property="og:image" content="https://heysuryansh.vercel.app/media/raven-ui-cover.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png"><script src="js/favicon.js" defer></script>
-<link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/inter-tight.woff2) format("woff2")}</style><style>/* character pass: art stamp, moving strip, facts, art section, sign-off */
+<link rel="preload" href="fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/red-hat-text.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(fonts/figtree.woff2) format('woff2')}</style><style>/* character pass: art stamp, moving strip, facts, art section, sign-off */
 .nav .cnt,.num.cnt{color:var(--mut);font-weight:500;font-size:var(--fs-tag);margin-left:2px}
 /* ink stamp inside the hero headline */
 .buddy{display:inline-block;width:.74em;height:.74em;margin-left:.16em;vertical-align:-.02em;position:relative;transform:rotate(6deg);transition:transform .5s var(--ease-out)}
@@ -117,13 +117,13 @@ img { max-width: 100%; }
 .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:clamp(96px,12vw,200px);border-top:.5px solid var(--ink)}
 .fact{padding:28px 24px 8px 0;border-right:.5px solid var(--line);padding-left:24px}
 .fact:first-child{padding-left:0}.fact:last-child{border-right:0}
-.fact b{display:block;font-size:clamp(56px,7vw,112px);font-weight:600;line-height:1;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.fact b{display:block;font-size:clamp(56px,7vw,112px);font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .fact span{display:block;margin-top:14px;font-size:var(--fs-body);line-height:1.5;color:var(--ink2);max-width:240px}
 /* art section: full bleed, dark */
 .art{padding:clamp(80px,10vw,160px) 0;margin-bottom:clamp(96px,12vw,200px)}
 .art-head{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(48px,6vw,96px);align-items:end;margin-bottom:clamp(48px,6vw,96px)}
 .art-head .lg{margin:0}
-.acar-b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r-pill);border:.5px solid var(--ink);background:transparent;color:var(--ink);font:500 var(--fs-lead)/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.acar-b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:var(--r-pill);border:.5px solid var(--ink);background:transparent;color:var(--ink);font:500 var(--fs-lead)/1 Figtree,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
 .acar-b:hover:not(:disabled){background:var(--ink);color:var(--bg)}
 .acar-b:disabled{opacity:.3;cursor:default}
 .acar-b:focus-visible{outline:2px solid var(--onBand);outline-offset:3px}
@@ -143,7 +143,7 @@ img { max-width: 100%; }
   .track{animation:none}
 }
 /* one shared button */
-.btn,header.wrap .nav .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:var(--r-pill)!important;font-family:"Inter Tight",system-ui,sans-serif!important;font-size:var(--fs-small)!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid var(--ink)!important;background:var(--ink)!important;color:var(--bg)!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--ease-soft),color 400ms var(--ease-soft)}
+.btn,header.wrap .nav .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:var(--r-pill)!important;font-family:Figtree,system-ui,sans-serif!important;font-size:var(--fs-small)!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid var(--ink)!important;background:var(--ink)!important;color:var(--bg)!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--ease-soft),color 400ms var(--ease-soft)}
 .btn:hover{background:var(--ink-hover)!important;opacity:1!important}
 .btn-line{background:transparent!important;color:var(--ink)!important}
 .btn-line:hover{background:var(--ink)!important;color:var(--bg)!important}
@@ -251,7 +251,7 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 .h1 .acc{color:var(--accent)}
 .hero-acts{display:flex;flex-wrap:wrap;gap:12px}
 .wfill-box{aspect-ratio:808/582;border-radius:var(--r-m);background:var(--vzbg);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3vw,44px)}
-.wfill-h{margin:0;font-size:var(--t-card);font-weight:600;line-height:1.05;letter-spacing:-.02em;color:var(--ink)}
+.wfill-h{margin:0;font-size:var(--t-card);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--ink);font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .wfill-p{margin:12px 0 24px;font-size:var(--fs-body);line-height:1.5;font-weight:400;color:var(--ink2);max-width:28em}
 .wgrid.filtered .wfill{display:none}
 @media (max-width:860px){.wfill{display:none}}
@@ -351,7 +351,7 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 .wgrid.lineup .cv[data-cover="studio"] .stage{transform:scale(1.12);transform-origin:0 0}
 .wgrid.lineup .cv[data-cover="valuater"] .pane{transform:scale(1.5);transform-origin:0 0}
 .lineup .lbody{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.2vw,32px) clamp(18px,2vw,28px) clamp(24px,2.4vw,34px)}
-.lineup .lname{margin:0;font-size:var(--t-card);font-weight:600;line-height:1.1;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.lineup .lname{margin:0;font-size:var(--t-card);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .lineup .wline{margin:12px 0 20px;max-width:34ch;font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
 .lineup .ltags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
 .lineup .ltags .lt{font-size:var(--fs-tag);font-weight:500;line-height:1;letter-spacing:.02em;padding:6px 8px;border-radius:var(--r-xs);
@@ -522,7 +522,7 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 .print-cap b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--fs-body);font-weight:500;color:var(--ink)}
 .print-cap a{color:var(--ink);text-underline-offset:3px}
 .print-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:32px}
-.print-tabs button{height:44px;padding:0 20px;border:.5px solid color-mix(in srgb,var(--ink) 50%,transparent);border-radius:var(--r-pill);background:none;color:var(--ink);font:500 var(--fs-small)/1 "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
+.print-tabs button{height:44px;padding:0 20px;border:.5px solid color-mix(in srgb,var(--ink) 50%,transparent);border-radius:var(--r-pill);background:none;color:var(--ink);font:500 var(--fs-small)/1 Figtree,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s}
 .print-tabs [aria-pressed="false"]:hover{background:color-mix(in srgb,var(--ink) 12%,transparent)}
 .print-tabs [aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .print-tabs button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -625,12 +625,12 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 <style>
 .ig{margin-top:clamp(72px,9vw,128px);padding-top:clamp(40px,5vw,64px);border-top:.5px solid var(--hair)}
 .ig-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.ig-t{margin:0;font:600 var(--t-card)/1.15 "Inter Tight",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
+.ig-t{margin:0;font:700 var(--t-card)/1.15 'Red Hat Text',Figtree,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
 .ig-t a{color:inherit;text-decoration:none}
 .ig-t a:hover{text-decoration:underline;text-underline-offset:4px}
 .ig-n{margin:8px 0 0;font-size:var(--fs-body);color:var(--mut)}
 .ig-cta{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
-.ig-follow{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:500 var(--fs-small)/1 "Inter Tight",system-ui,sans-serif;text-decoration:none;transition:background .3s}
+.ig-follow{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:500 var(--fs-small)/1 Figtree,system-ui,sans-serif;text-decoration:none;transition:background .3s}
 .ig-follow:hover{background:var(--ink2)}
 .ig-follow:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </style>

@@ -8,7 +8,7 @@
   overflow:hidden;
   background:var(--surface,#fff);
   color:var(--ink,#222);
-  font-family:"Inter Tight",system-ui,-apple-system,sans-serif;
+  font-family:Figtree,system-ui,-apple-system,sans-serif;
   display:block;
   --fld:color-mix(in srgb,var(--ink,#222) 4%,transparent);
   --ln:color-mix(in srgb,var(--ink,#222) 14%,transparent);
@@ -240,7 +240,7 @@ html[data-theme="dark"] .cv .cpw{color:#ff8a80}
 .cv .cprow .ref{overflow:visible;vertical-align:middle;margin-left:.3cqw}
 .cv .src.cpd{padding:.7cqw}
 .cv .cppid{display:block;width:100%;height:auto;color:var(--mut,#6b6b6b);stroke-width:.9}
-.cv .cppid .t{font:500 6.5px "Inter Tight",system-ui,sans-serif;fill:currentColor;stroke:none;text-anchor:middle}
+.cv .cppid .t{font:500 6.5px Figtree,system-ui,sans-serif;fill:currentColor;stroke:none;text-anchor:middle}
 .cv .cppid .hot{stroke:var(--ink,#222)}
 .cv .cppid text.hot{fill:var(--ink,#222);stroke:none}
 .cv .src.cpd.lit .cppid .hot{stroke:var(--cva)}

@@ -154,7 +154,7 @@ function mount(host,kind,w,h,inv){
   L.stop=function(){L.io&&L.io.disconnect();c.remove()};
   live.push(L);paint(L,performance.now());kick();return L;
 }
-var F='"Inter Tight",system-ui,sans-serif';
+var F='Figtree,system-ui,sans-serif';
 return mount;
 })();
 function loader(el,kind,o){o=o||{};return mount(el,kind,o.width||200,o.height||120,o.dark!==undefined?o.dark:document.documentElement.dataset.theme==='dark')}

@@ -8,25 +8,25 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <meta name="description" content="BhūmiCheck: a free tool for anyone buying, renting or verifying a home or plot in India, built on official and open data. Case study by Suryansh Srivastava.">
-<link rel="preload" href="../fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/inter-tight.woff2) format('woff2')}</style>
+<link rel="preload" href="../fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/red-hat-text.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(../fonts/figtree.woff2) format('woff2')}</style>
 <style>
 :root{color-scheme:light;--ink:#222;--soft:#6B6B6B;--bg:#F8F8F8;--line:#DEDEDE;--dot:#A7A7A7;--acc:#60C8ED;--io:cubic-bezier(.65,0,.35,1)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg)}
-body{font-family:'Inter Tight',system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1400px;margin:0 auto;padding:0 40px}
 .block{margin:clamp(20px,3vw,50px) auto clamp(64px,9vw,140px)}
-.h1{margin:0;font-size:clamp(46px,9vw,170px);font-weight:600;line-height:.95;text-transform:uppercase;letter-spacing:-.02em}
-.h2{margin:0;font-size:clamp(40px,7vw,130px);font-weight:600;line-height:1;text-transform:uppercase;letter-spacing:-.02em}
-.h3{margin:0;font-size:clamp(32px,4vw,80px);font-weight:600;line-height:1;text-transform:uppercase;letter-spacing:-.015em}
+.h1{margin:0;font-size:clamp(38px,min(9vw,10.2vw),170px);font-weight:700;line-height:.95;text-transform:uppercase;letter-spacing:-.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.h2{margin:0;font-size:clamp(40px,7vw,130px);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:-.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.h3{margin:0;font-size:clamp(32px,4vw,80px);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:-.015em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .h5{margin:0;font-size:clamp(24px,2.2vw,42px);font-weight:500;line-height:1.2;letter-spacing:-.01em}
 .ct{margin:0;font-size:clamp(18px,1.4vw,22px);font-weight:600;line-height:1.3}
 .lg{font-size:clamp(17px,1.3vw,20px);line-height:1.6}
 .p{margin:0 0 16px}.muted{color:var(--soft)}
 .tag{display:inline-block;font-size:12px;font-weight:500;line-height:1;border-radius:4px;padding:7px 9px;background:var(--acc);color:#222}
 .chip{display:inline-block;font-size:12px;font-weight:500;line-height:1;border-radius:999px;padding:7px 9px;border:.5px solid var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:8px;font:500 14px 'Inter Tight',sans-serif;text-decoration:none;cursor:pointer;transition:background .3s var(--io),color .3s var(--io)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:8px;font:500 14px Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:background .3s var(--io),color .3s var(--io)}
 .solid{background:#222;color:#fff;border:0}.solid:hover{background:#383838}
 .line{background:transparent;color:#222;border:.5px solid #222}.line:hover{background:#222;color:#fff}
 header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;padding-bottom:28px}
@@ -80,12 +80,12 @@ header.top nav a{text-decoration:none}
 .lbl.inf{background:#fff;color:#222}
 .lbl.none{display:none}
 .lbl.gap{border-color:var(--acc);color:#137099;background:#fff}
-.retry{font:500 10.5px 'Inter Tight',sans-serif;border:.5px solid #222;background:#fff;border-radius:4px;padding:3px 7px;margin-left:6px;position:relative}
+.retry{font:500 10.5px Figtree,sans-serif;border:.5px solid #222;background:#fff;border-radius:4px;padding:3px 7px;margin-left:6px;position:relative}
 .retry.press{background:#222;color:#fff;transition:background .15s var(--io)}
 .cursor{position:absolute;width:16px;height:16px;pointer-events:none;opacity:0;transition:transform .9s var(--io),opacity .3s var(--io);z-index:3}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
 .bar p{margin:0;font-size:13px}
-.replay{height:36px;padding:0 14px;border-radius:999px;border:.5px solid #222;background:transparent;font:500 13px 'Inter Tight',sans-serif;cursor:pointer}
+.replay{height:36px;padding:0 14px;border-radius:999px;border:.5px solid #222;background:transparent;font:500 13px Figtree,sans-serif;cursor:pointer}
 .replay:hover{background:#222;color:#fff}
 @keyframes drop{0%{opacity:0;transform:translateY(-60px)}60%{opacity:1;transform:translateY(0)}78%{transform:translateY(-9px)}100%{opacity:1;transform:translateY(0)}}
 @keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4.5)}}
@@ -128,7 +128,7 @@ header.top nav a{text-decoration:none}
 .ck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;align-items:start}
 .panel{background:#fff;border:.5px solid var(--line);border-radius:10px;padding:22px}
 .tabs{display:flex;gap:6px;margin-bottom:16px}
-.tabs button{flex:1;height:44px;border-radius:999px;border:.5px solid var(--line);background:#fff;font:500 14px 'Inter Tight',sans-serif;cursor:pointer;color:#222;transition:background .3s var(--io),color .3s var(--io)}
+.tabs button{flex:1;height:44px;border-radius:999px;border:.5px solid var(--line);background:#fff;font:500 14px Figtree,sans-serif;cursor:pointer;color:#222;transition:background .3s var(--io),color .3s var(--io)}
 .tabs button[aria-selected=true]{background:#222;color:#fff;border-color:#222}
 .prog{height:8px;background:#ECECEC;border-radius:2px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .5s var(--io)}
@@ -152,7 +152,7 @@ header.top nav a{text-decoration:none}
 .aud p{margin:0;font-size:15.5px;line-height:1.55}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
 .stat{background:#fff;border:.5px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.stat .big{font-size:clamp(46px,5.5vw,88px);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat .big{font-size:clamp(46px,5.5vw,88px);font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .stat.acc .big{color:#137099}
 .stat p{margin:0;font-size:13.5px;line-height:1.5}
 .next{display:block;text-decoration:none;background:#E3F4FB;border-radius:14px;padding:clamp(28px,4vw,56px);transition:background .3s var(--io)}
@@ -181,7 +181,7 @@ footer{border-top:1px dotted var(--dot);padding-top:20px;padding-bottom:48px;dis
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-.nc{position:relative}.nc .nc-btn{display:inline-flex;align-items:center;gap:10px;height:44px!important;padding:0 20px!important;border-radius:999px!important;border:0.5px solid #FFFFFF!important;font-family:'Inter Tight',system-ui,sans-serif;font-size:15px!important;font-weight:400!important;color:#FFFFFF;box-sizing:border-box;text-decoration:none;width:auto!important;background:transparent;box-shadow:none}
+.nc{position:relative}.nc .nc-btn{display:inline-flex;align-items:center;gap:10px;height:44px!important;padding:0 20px!important;border-radius:999px!important;border:0.5px solid #FFFFFF!important;font-family:Figtree,system-ui,sans-serif;font-size:15px!important;font-weight:400!important;color:#FFFFFF;box-sizing:border-box;text-decoration:none;width:auto!important;background:transparent;box-shadow:none}
 .nc .nc-btn::after{content:"";position:absolute;inset:0;border-radius:999px}
 .nc .nc-btn svg{width:16px;height:16px}
 .nc:hover .nc-btn{background:#FFFFFF;color:#222222;opacity:1}
@@ -189,7 +189,7 @@ footer{border-top:1px dotted var(--dot);padding-top:20px;padding-bottom:48px;dis
 .nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms cubic-bezier(.16,1,.3,1);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}
 @media (max-width:900px){.nc{padding:32px 24px!important}}
 /* one shared button */
-.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:'Inter Tight',system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms cubic-bezier(.16,1,.3,1),color 400ms cubic-bezier(.16,1,.3,1)}
+.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:Figtree,system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms cubic-bezier(.16,1,.3,1),color 400ms cubic-bezier(.16,1,.3,1)}
 .btn:hover,a.lk[href$="#contact"]:hover,.b:hover{background:#383838!important;opacity:1!important}
 .btn-line,.btn.ghost,.btn.line{background:transparent!important;color:#222!important}
 .btn-line:hover,.btn.ghost:hover,.btn.line:hover{background:#222!important;color:#fff!important}
@@ -272,8 +272,8 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
      <g stroke="#D6D3CA" stroke-width=".5" fill="none">
       <path d="M0 184 L400 170"/><path d="M190 0 L214 400"/>
      </g>
-     <text x="230" y="160" font-size="10" fill="#8C8C8C" font-family="Inter Tight">100 Feet Rd</text>
-     <text x="60" y="296" font-size="10" fill="#8C8C8C" font-family="Inter Tight">Park</text>
+     <text x="230" y="160" font-size="10" fill="#8C8C8C" font-family=Figtree>100 Feet Rd</text>
+     <text x="60" y="296" font-size="10" fill="#8C8C8C" font-family=Figtree>Park</text>
     </svg>
     <div class="ring" id="ring"></div>
     <svg class="pin" id="pin" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 33s-11-10-11-19a11 11 0 1122 0c0 9-11 19-11 19z" fill="#1B0529"/><circle cx="13" cy="13" r="4" fill="#7AF1B7"/></svg>
@@ -477,7 +477,7 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <section class="wrap block">
 <div class="nc" style="--nc-img:url(../media/ess-cover.webp);background: #222; border-radius: 8px; padding: 56px 56px 52px; color: #fff">
 <div style="font-size: 14px; color: #A7A7A7">Next case study, 10 of 10</div>
-<div style="font-weight: 600; font-size: clamp(42px, 7vw, 110px); line-height: 1; text-transform: uppercase; margin-top: 20px; letter-spacing: -0.02em">ESS</div>
+<div style="font-weight:700; font-size: clamp(42px, 7vw, 110px); line-height: 1; text-transform: uppercase; margin-top: 20px; letter-spacing: -0.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif">ESS</div>
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 56px">
 <p style="margin: 0; font-size: 18px; line-height: 28px; max-width: 520px">A plant worker's idea, followed from submission to closure.</p>
 <a class="btn nc-btn" href="/work/ess.html">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a>

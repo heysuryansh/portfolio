@@ -62,7 +62,7 @@
   var rulers=rail.querySelectorAll('.rl-ruler'),dark=document.querySelector('#art'),now=rail.querySelector('.rl-now'),pct=now.querySelector('b');
 
   /* names, one span per letter */
-  var BIG=30,SMALLPX=15,LINE=19,TOP=104,PAD=64,EDGE=30,MAXW=330,FF='"Inter Tight",system-ui,sans-serif',H=BIG,LS=0;
+  var BIG=30,SMALLPX=15,LINE=19,TOP=104,PAD=64,EDGE=30,MAXW=330,FF='Figtree,system-ui,sans-serif',H=BIG,LS=0;
   var pads=document.createElement('div');pads.className='rl-pads';pads.setAttribute('aria-hidden','true');var ph='<i class="rl-pt"></i><i class="rl-pb"></i>';pads.innerHTML='<div class="rl-skin">'+ph+'</div><div class="rl-skin rl-d">'+ph+'</div>';document.body.appendChild(pads);
   var padT=pads.querySelectorAll('.rl-pt'),padB=pads.querySelectorAll('.rl-pb');
   var skins=[].slice.call(rail.querySelectorAll('.rl-skin')).concat([].slice.call(pads.querySelectorAll('.rl-skin')));
