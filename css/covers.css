@@ -254,8 +254,8 @@ html[data-theme="dark"] .cv .cpw{color:#ff8a80}
 html[data-theme="dark"] .cv{--cvx:color-mix(in srgb,var(--cva,#522dd8) 50%,#fff)}
 html[data-theme="dark"] .cv .pill{color:color-mix(in srgb,var(--c) 45%,#fff)}
 
-/* Coolcom: the mark on its three grounds, cyan, ink and white */
+/* Coolcom: the mark on its two light grounds, cyan and white, in both themes */
 .cv .cool{position:absolute;inset:0;overflow:hidden;background:#1fcbf0;color:#232323;border-radius:1.6cqw 1.6cqw 0 0;transition:background .5s,color .5s}
 .cv .cool svg{position:absolute;fill:currentColor}.cv .cool-m{left:9%;top:14%;height:72%}.cv .cool-d{right:0;bottom:0;width:72%;transform:scaleX(-1)}
-.cv [data-way="1"] .cool{background:#232323;color:#1fcbf0}.cv [data-way="2"] .cool{background:#fff;color:#1fcbf0}
+.cv [data-way="1"] .cool{background:#fff;color:#1fcbf0}
 @media (prefers-reduced-motion:reduce){.cv .cool{transition:none;background:#1fcbf0!important;color:#232323!important}}

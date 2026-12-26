@@ -1,8 +1,8 @@
 /* Shared header: glass on scroll, and on case pages a Work menu listing every case study. */
 (function(){var h=document.querySelector('.sh');if(!h)return;
 function f(){h.classList.toggle('glass',scrollY>24)}f();addEventListener('scroll',f,{passive:true});
-var C=[['coolcom-design-system','Coolcom','Brand and system'],['raven-design-system','Raven Design System','Design system'],['near-miss-reporting','Near-miss reporting','Safety reporting'],
- ['raven-copilot','Raven Copilot','AI assistant'],['studio','Studio','Agentic video'],['flexcloud','FlexCloud','Client work'],
+var C=[['raven-design-system','Raven Design System','Design system'],['near-miss-reporting','Near-miss reporting','Safety reporting'],
+ ['raven-copilot','Raven Copilot','AI assistant'],['coolcom-design-system','Coolcom','Brand and system'],['studio','Studio','Agentic video'],['flexcloud','FlexCloud','Client work'],
  ['design-inspire','Design Inspire','Identity and event'],['valuater','Valuater','Personal'],['bhumicheck','BhūmiCheck','Personal'],['ess','ESS','Suggestions']];
 var link=h.querySelector('.sh-nav a[href$="#work"]');if(!link)return;
 var cs=/\/work\//.test(location.pathname)&&h.querySelector('.sh-crumb'); /* case pages list every case; other pages get the menu on phones only */
