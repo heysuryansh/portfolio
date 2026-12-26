@@ -32,6 +32,7 @@ def medium():
     for it in re.findall(r'<item>.*?</item>', (ROOT/'tools/blog/medium.xml').read_text(), re.S):
         g = lambda t: re.sub(r'<!\[CDATA\[|\]\]>', '', (re.search(rf'<{t}[^>]*>(.*?)</{t}>', it, re.S) or [0, ''])[1]).strip()
         pid = g('guid').split('/')[-1]; b = g('content:encoded'); deck = ''
+        cover = (re.search(r'<img[^>]*src="https://cdn-images-1\.medium\.com/max/\d+/([^"]+)"', html.unescape(it)) or [0, ''])[1]
         title = TITLE.get(pid) or re.sub(r'[\u200b-\u200d\ufeff]', '', html.unescape(g('title'))).strip()
         if b:
             b = re.sub(r'<img src="https://medium.com/_/stat[^>]*>', '', b); b = re.sub(r'(<hr>)?<p><a[^>]*>[^<]*</a> was originally published in .*$', '', b, flags=re.S)
@@ -54,7 +55,7 @@ def medium():
             b = re.sub(r'<figure>.*?</figure>', fig, b, flags=re.S); b = b.replace('<a href=', '<a rel="noopener" href='); b = re.sub(r'<p>\s*</p>', '', b)
         else:
             deck = strip((re.search(r'medium-feed-snippet">(.*?)</p>', it, re.S) or [0, ''])[1])
-        out.append(dict(src='Medium', id=pid, url=g('link').split('?')[0], date=parsedate_to_datetime(g('pubDate')).date(), title=title, deck=deck, body=b, topic=TOPIC.get(pid, 'Article'), slug=slug(title)))
+        out.append(dict(src='Medium', id=pid, url=g('link').split('?')[0], date=parsedate_to_datetime(g('pubDate')).date(), title=title, deck=deck, body=b, topic=TOPIC.get(pid, 'Article'), slug=slug(title), img=cover and 'https://cdn-images-1.medium.com/max/640/' + cover))
     return out
 
 def linkedin():
@@ -66,7 +67,7 @@ def linkedin():
             if re.match(r'\d+\. ', L[0]): b += '<ol>' + ''.join('<li>' + link(re.sub(r'^\d+\. ', '', x)) + '</li>' for x in L) + '</ol>'
             elif L[0].startswith('- '): b += '<ul>' + ''.join(f'<li>{link(x[2:])}</li>' for x in L) + '</ul>'
             else: b += '<p>' + '<br>'.join(link(x) for x in L) + '</p>'
-        out.append(dict(src='LinkedIn', id=p.get('id', p['slug']), url=p.get('url') or f"https://www.linkedin.com/feed/update/urn:li:activity:{p['id']}/", date=date.fromisoformat(p['date']), title=p['title'], deck='', body=b, topic=p['topic'], slug=p['slug']))
+        out.append(dict(src='LinkedIn', id=p.get('id', p['slug']), url=p.get('url') or f"https://www.linkedin.com/feed/update/urn:li:activity:{p['id']}/", date=date.fromisoformat(p['date']), title=p['title'], deck='', body=b, topic=p['topic'], slug=p['slug'], img=f"/media/blog/{p['slug']}.webp" if (ROOT/f"media/blog/{p['slug']}.webp").exists() else ''))
     return out
 
 posts = sorted(medium() + linkedin(), key=lambda p: (p['date'], p['id']), reverse=True)
@@ -74,7 +75,9 @@ assert len({p['slug'] for p in posts}) == len(posts)
 for p in posts: p['min'] = max(1, round(len(strip(p['body']).split()) / 220)) if p['body'] else 0
 
 def meta(p): return f'<b>{SRC[p["src"]]}{p["src"]}</b><span>{E(p["topic"])}</span><time datetime="{p["date"]}">{when(p["date"])}</time>' + (f'<span>{p["min"]} min read</span>' if p['min'] else '<span>Preview</span>')
-def row(p, base): return f'<li data-src="{p["src"]}" data-id="{p["id"]}"><a class="b-r" href="{base}{p["slug"]}.html"><span class="t">{E(p["title"], quote=False)}</span><span class="m">{meta(p)}</span><span class="go" aria-hidden="true">{NEXT}</span></a></li>'
+# the picture from the post itself. Under it sits the source's icon, which shows if there is no picture or it cannot load
+def thumb(p): return f'<span class="th" aria-hidden="true">{SRC[p["src"]]}' + (f'<img src="{E(p["img"])}" alt="" width="480" height="360" loading="lazy" decoding="async" onerror="this.remove()">' if p['img'] else '') + '</span>'
+def row(p, base): return f'<li data-src="{p["src"]}" data-id="{p["id"]}"><a class="b-r" href="{base}{p["slug"]}.html">{thumb(p)}<span class="t">{E(p["title"], quote=False)}</span><span class="m">{meta(p)}</span><span class="go" aria-hidden="true">{NEXT}</span></a></li>'
 
 resume = (ROOT/'work/studio.html').read_text()
 HEADER = re.sub(r'<nav class="sh-crumb".*?</nav>', '%CRUMB%', re.search(r'<header class="sh">.*?</header>', resume, re.S)[0], flags=re.S)
@@ -104,7 +107,7 @@ for i, p in enumerate(posts):
     body = f'<header class="bp-top"><p class="m">{meta(p)}</p><h1>{E(p["title"], quote=False)}</h1>' + (f'<p class="deck">{E(p["deck"], quote=False)}</p>' if p['deck'] else '') + btn + '</header>'
     if p['body']: body += f'\n<article class="bp">{p["body"].replace("<p>", chr(60)+"p>") if not short else p["body"]}</article>\n<div class="bp-end"><p>First published on {p["src"]}. Comments are open there.</p>{btn}</div>'
     else: body = body.replace('<header class="bp-top">', '<header class="bp-top bp-pre">') + '\n<p class="b-note">Medium shares only a preview of this one. The full article is there.</p>'
-    body += '\n<section class="b-more"><h2 class="b-h">More to read</h2><ul class="b-l">' + ''.join(row(q, '') for q in more) + '</ul></section>'
+    body += '\n<section class="b-more"><h2 class="b-h">More to read</h2><ul class="b-l">' + ''.join(row(q, '/blog/') for q in more) + '</ul></section>'
     body += '\n<script>/* a picture that cannot load leaves no hole */document.querySelectorAll(".bp img").forEach(function(i){function f(){i.closest("figure").hidden=true}i.addEventListener("error",f);if(i.complete&&!i.naturalWidth&&i.loading!=="lazy")f()})</script>'
     desc = (p['deck'] or strip(p['body']))[:155]
     (out/f'{p["slug"]}.html').write_text(page(p['title'], desc, crumb(('Blog', '/blog/index.html'), (p['title'], None)), body, f'<link rel="canonical" href="{E(p["url"])}">' if p['src'] == 'Medium' else ''))
@@ -113,7 +116,7 @@ n = lambda s: sum(p['src'] == s for p in posts)
 body = f'''<header class="b-top"><h1>Blog</h1><p>Notes on design systems, AI and the things I collect. First published on Medium and LinkedIn.</p></header>
 <div class="b-f" role="group" aria-label="Filter by source"><button type="button" aria-pressed="true" data-f="">All<sup>{len(posts)}</sup></button><button type="button" aria-pressed="false" data-f="Medium">Medium<sup>{n("Medium")}</sup></button><button type="button" aria-pressed="false" data-f="LinkedIn">LinkedIn<sup>{n("LinkedIn")}</sup></button></div>
 <ul class="b-l" id="posts" style="margin-bottom:clamp(56px,7vw,104px)">
-''' + '\n'.join(row(p, '') for p in posts) + '''
+''' + '\n'.join(row(p, '/blog/') for p in posts) + '''
 </ul>
 <script>
 (function(){
@@ -125,7 +128,7 @@ body = f'''<header class="b-top"><h1>Blog</h1><p>Notes on design systems, AI and
     if(!d||!d.items)return;var model=list.querySelector('[data-src=Medium]');
     d.items.reverse().forEach(function(p){
       if(!p.id||list.querySelector('[data-id="'+p.id+'"]')||!/^https:\\/\\/medium\\.com\\//.test(p.url))return;
-      var li=model.cloneNode(true),m=li.querySelector('.m');li.dataset.id=p.id;li.querySelector('a').href=p.url;li.querySelector('.t').textContent=p.title;
+      var li=model.cloneNode(true),m=li.querySelector('.m');li.dataset.id=p.id;li.querySelector('a').href=p.url;li.querySelector('.t').textContent=p.title;var im=li.querySelector('.th img');im&&im.remove();
       while(m.children.length>1)m.lastChild.remove();var t=document.createElement('time');t.dateTime=p.date;t.textContent=new Date(p.date+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});m.append(t);list.prepend(li)});
     show();
   }).catch(function(){});
