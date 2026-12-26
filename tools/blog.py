@@ -104,7 +104,7 @@ for i, p in enumerate(posts):
     body = f'<header class="bp-top"><p class="m">{meta(p)}</p><h1>{E(p["title"], quote=False)}</h1>' + (f'<p class="deck">{E(p["deck"], quote=False)}</p>' if p['deck'] else '') + btn + '</header>'
     if p['body']: body += f'\n<article class="bp">{p["body"].replace("<p>", chr(60)+"p>") if not short else p["body"]}</article>\n<div class="bp-end"><p>First published on {p["src"]}. Comments are open there.</p>{btn}</div>'
     else: body = body.replace('<header class="bp-top">', '<header class="bp-top bp-pre">') + '\n<p class="b-note">Medium shares only a preview of this one. The full article is there.</p>'
-    body += '\n<section class="b-more"><h2 class="b-h">More to read</h2><ul class="b-l">' + ''.join(row(q, '') for q in more) + '</ul></section>'
+    body += '\n<section class="b-more"><h2 class="b-h">More to read</h2><ul class="b-l">' + ''.join(row(q, '/blog/') for q in more) + '</ul></section>'
     body += '\n<script>/* a picture that cannot load leaves no hole */document.querySelectorAll(".bp img").forEach(function(i){function f(){i.closest("figure").hidden=true}i.addEventListener("error",f);if(i.complete&&!i.naturalWidth&&i.loading!=="lazy")f()})</script>'
     desc = (p['deck'] or strip(p['body']))[:155]
     (out/f'{p["slug"]}.html').write_text(page(p['title'], desc, crumb(('Blog', '/blog/index.html'), (p['title'], None)), body, f'<link rel="canonical" href="{E(p["url"])}">' if p['src'] == 'Medium' else ''))
@@ -113,7 +113,7 @@ n = lambda s: sum(p['src'] == s for p in posts)
 body = f'''<header class="b-top"><h1>Blog</h1><p>Notes on design systems, AI and the things I collect. First published on Medium and LinkedIn.</p></header>
 <div class="b-f" role="group" aria-label="Filter by source"><button type="button" aria-pressed="true" data-f="">All<sup>{len(posts)}</sup></button><button type="button" aria-pressed="false" data-f="Medium">Medium<sup>{n("Medium")}</sup></button><button type="button" aria-pressed="false" data-f="LinkedIn">LinkedIn<sup>{n("LinkedIn")}</sup></button></div>
 <ul class="b-l" id="posts" style="margin-bottom:clamp(56px,7vw,104px)">
-''' + '\n'.join(row(p, '') for p in posts) + '''
+''' + '\n'.join(row(p, '/blog/') for p in posts) + '''
 </ul>
 <script>
 (function(){
