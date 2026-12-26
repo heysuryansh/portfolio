@@ -9,7 +9,7 @@ h1,.b-h,.bp h2,.bp h3{font-family:'Red Hat Text',Figtree,system-ui,sans-serif;fo
 .b-top{padding:clamp(56px,8vw,120px) 0 clamp(36px,5vw,72px)}.b-top h1{margin:0;font-size:var(--t-display);line-height:.98;text-transform:uppercase}.b-top p{margin:24px 0 0;max-width:34ch;font-size:var(--t-deck);line-height:1.4;font-weight:400}
 .b-f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.b-f button{min-height:44px;padding:0 18px;border:0;border-radius:var(--r-button);background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink);font:500 var(--fs-small)/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .b-f button:hover{background:color-mix(in srgb,var(--ink) 14%,transparent)}.b-f [aria-pressed=true],.b-f [aria-pressed=true]:hover{background:var(--ink);color:var(--bg)}.b-f sup{margin-left:4px;font-size:11px;opacity:.7;vertical-align:baseline}
-/* one row per post; also used on the home page */
+/* one row per post */
 .b-l{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}.b-l li{border-bottom:1px solid var(--line)}.b-l li[hidden]{display:none}
 .b-r{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:center;padding:24px 0;color:var(--ink);text-decoration:none}
 .b-r .t{font-family:'Red Hat Text',Figtree,system-ui,sans-serif;font-weight:700;font-size:var(--t-card);line-height:1.14;letter-spacing:-.018em;text-wrap:balance}

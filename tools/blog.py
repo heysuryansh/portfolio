@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the blog: blog/index.html, one page per post, and the Blog section on the home page.
+"""Builds the blog: blog/index.html, one page per post, and the short Blog section on the home page.
 
   1. Save https://medium.com/feed/@heysuryansh as tools/blog/medium.xml
   2. Add new LinkedIn posts to tools/blog/linkedin.json (LinkedIn has no public feed)
@@ -14,7 +14,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; E = html.escape
 TOPIC = {'3e4821e26ef5':'Collectibles','28de18fb3886':'Art market','f9ca29badf4a':'Collectibles','aea0967f5a87':'Philosophy','1b8803b9dee6':'AI tools','ea674d2a7d31':'AI tools','9d98626a217c':'Collectibles','79a4c7e6583f':'Case study','244e23c8c4ab':'Product','e73e4d8e7400':'UX'}
 TITLE = {'3e4821e26ef5':'Pokémon TCG in 2026','79a4c7e6583f':'Exploring Instagram’s Algorithmic Bias Towards Attractive Women and Its Impact on Users'}
-FEATURE = {'28de18fb3886','f9ca29badf4a','e73e4d8e7400'}
 ICO = lambda p, c='ico': f'<svg class="{c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 ARROW = ICO('<path d="M6 19L19 6M19 6V18.48M19 6H6.52"/>')
 NEXT = ICO('<path d="M3 12H21M21 12L12.5 3.5M21 12L12.5 20.5"/>')
@@ -55,7 +54,7 @@ def medium():
             b = re.sub(r'<figure>.*?</figure>', fig, b, flags=re.S); b = b.replace('<a href=', '<a rel="noopener" href='); b = re.sub(r'<p>\s*</p>', '', b)
         else:
             deck = strip((re.search(r'medium-feed-snippet">(.*?)</p>', it, re.S) or [0, ''])[1])
-        out.append(dict(src='Medium', id=pid, url=g('link').split('?')[0], date=parsedate_to_datetime(g('pubDate')).date(), title=title, deck=deck, body=b, topic=TOPIC.get(pid, 'Article'), feature=pid in FEATURE, slug=slug(title)))
+        out.append(dict(src='Medium', id=pid, url=g('link').split('?')[0], date=parsedate_to_datetime(g('pubDate')).date(), title=title, deck=deck, body=b, topic=TOPIC.get(pid, 'Article'), slug=slug(title)))
     return out
 
 def linkedin():
@@ -67,7 +66,7 @@ def linkedin():
             if re.match(r'\d+\. ', L[0]): b += '<ol>' + ''.join('<li>' + link(re.sub(r'^\d+\. ', '', x)) + '</li>' for x in L) + '</ol>'
             elif L[0].startswith('- '): b += '<ul>' + ''.join(f'<li>{link(x[2:])}</li>' for x in L) + '</ul>'
             else: b += '<p>' + '<br>'.join(link(x) for x in L) + '</p>'
-        out.append(dict(src='LinkedIn', id=p.get('id', p['slug']), url=p.get('url') or f"https://www.linkedin.com/feed/update/urn:li:activity:{p['id']}/", date=date.fromisoformat(p['date']), title=p['title'], deck='', body=b, topic=p['topic'], feature=bool(p.get('feature')), slug=p['slug']))
+        out.append(dict(src='LinkedIn', id=p.get('id', p['slug']), url=p.get('url') or f"https://www.linkedin.com/feed/update/urn:li:activity:{p['id']}/", date=date.fromisoformat(p['date']), title=p['title'], deck='', body=b, topic=p['topic'], slug=p['slug']))
     return out
 
 posts = sorted(medium() + linkedin(), key=lambda p: (p['date'], p['id']), reverse=True)
@@ -134,7 +133,7 @@ body = f'''<header class="b-top"><h1>Blog</h1><p>Notes on design systems, AI and
 </script>'''
 (out/'index.html').write_text(page('Blog', 'Notes on design systems, AI and collecting, from Medium and LinkedIn.', crumb(('Blog', None)), body, shape='<script src="../js/points.js" data-shape="quote" defer></script>'))
 
-home = (ROOT/'index.html').read_text(); pick = [p for p in posts if p['feature']][:6]
-sec = '<!-- blog: made by tools/blog.py -->\n<section id="blog" class="wrap block"><div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><div><h2 class="h3 wr">Blog</h2><p class="b-in">Notes on design systems, AI and the things I collect.</p><a class="btn btn-line" href="/blog/index.html">All ' + str(len(posts)) + ' posts</a></div>\n<ul class="b-l">' + '\n'.join(row(p, '/blog/') for p in pick) + '</ul></div></section>\n<!-- /blog -->\n'
+home = (ROOT/'index.html').read_text()
+sec = '<!-- blog: made by tools/blog.py -->\n<section id="blog" class="wrap block"><div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><h2 class="h3 wr">Blog</h2>\n<div><p class="b-in">Notes on design systems, AI and the things I collect.</p><a class="btn btn-solid" href="/blog/index.html">Read the blog</a></div></div></section>\n<!-- /blog -->\n'
 home = re.sub(r'<!-- blog: made.*?<!-- /blog -->\n', '', home, flags=re.S); i = home.index('<section id="contact"'); home = home[:i] + sec + home[i:]
 (ROOT/'index.html').write_text(home); print(len(posts), 'posts;', [(p['slug'], p['min']) for p in posts])
