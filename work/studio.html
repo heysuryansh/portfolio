@@ -21,15 +21,6 @@ body{margin:0;background:#F8F8F8}
 .tag{display:inline-block;font-size:12px;font-weight:500;line-height:1;color:#fff;background:#222;border-radius:4px;padding:6px 8px;letter-spacing:0.02em}
 .chip{display:inline-block;font-size:12px;font-weight:500;line-height:1;color:#222;background:#E9E9E9;border-radius:999px;padding:8px 10px}
 .btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none;transition:background .3s ease,color .3s ease,border-color .3s ease}
-.btn-solid{background:#222;color:#fff}
-.btn-solid:hover{background:#383838}
-.btn-line{background:transparent;color:#222;border:0.5px solid #222}
-.btn-line:hover{background:#222;color:#fff}
-.btn-acc{background:#60C8ED;color:#222}
-.btn-acc:hover{opacity:.8}
-.lu{position:relative;color:#222;text-decoration:none}
-.lu::before{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:linear-gradient(to right,#222 45%,rgba(34,34,34,.3) 55%);background-size:220% 100%;background-position:100% 50%;transition:background-position .3s ease-out}
-.lu:hover::before{background-position:0% 50%}
 .nav a{color:#222;text-decoration:none;font-size:14px;font-weight:500;transition:opacity .3s ease}
 .nav a:hover{opacity:.7}
 .dot{border-top:1px dotted #A7A7A7}
@@ -72,11 +63,6 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 .vdot{width:26px;height:26px;border-radius:50%}
 .vbtn{height:34px;padding:0 14px;border-radius:999px;border:0.5px solid #222;display:inline-flex;align-items:center;font-size:12px;font-weight:500}
 .vbtn.on{background:#1556D4;border-color:#1556D4;color:#fff}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.stat{background:#fff;border:0.5px solid #DEDEDE;border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
-.stat .big{font-size:clamp(48px,6vw,88px);font-weight:700;line-height:1;letter-spacing:-0.03em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
-.stat .lab{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#6B6B6B}
-.stat p{margin:0;font-size:13px;line-height:1.5}
 .fixes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .fix{background:#fff;border:0.5px solid #DEDEDE;border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:14px}
 .fix .lab{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#6B6B6B}
@@ -84,23 +70,16 @@ a.media:hover img{transform:scale(1.05);filter:brightness(80%)}
 .fix p b{display:block;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
 .fix .fb{color:#6B6B6B}.fix .fb b{color:#6B6B6B}.fix .fa b{color:#137099}
 @media (max-width:1000px){.fixes{grid-template-columns:1fr}}
-@media (max-width:1000px){.dgrid,.stats{grid-template-columns:1fr 1fr}}
-@media (max-width:640px){.dgrid,.stats{grid-template-columns:1fr}.dgrid .wide{grid-column:auto}}
+@media (max-width:1000px){.dgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.dgrid{grid-template-columns:1fr}.dgrid .wide{grid-column:auto}}
 .pg :focus-visible{outline:2px solid #222;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){.pg *{transition:none !important}a.media:hover img{transform:none}}
 @media (max-width:640px){.swg{grid-template-columns:1fr 1fr!important;gap:24px 16px!important}.swg .sw{height:88px!important}}
 </style>
 <style>html,body{margin:0;background:#F8F8F8}
-a.lk{color:inherit;text-decoration:none}
-a.lk:hover{opacity:.75}
 main.cs.fixed{display:block;overflow-x:hidden}
 main.cs.fixed>div{margin:0 auto}
 /* phone header for case pages */
-.mnav{display:none}
-html.reflow .mnav{display:flex;position:sticky;top:0;z-index:50;justify-content:space-between;align-items:center;padding:14px 20px;background:rgba(248,248,248,.94);backdrop-filter:blur(8px);border-bottom:.5px solid #DEDEDE;font-family:Figtree,system-ui,sans-serif;font-size:14px;color:#222}
-html.reflow .mnav a{color:#222;text-decoration:none}
-html.reflow .mnav b{font-weight:600}
-html.reflow .mnav span a{margin-left:18px;font-weight:500}
 /* reflow mode: Raven case pages below 900px */
 html.reflow main.fixed>div{width:auto!important;zoom:1!important}
 html.reflow main.fixed [style*="top:20px;height:54px"]{display:none!important}
@@ -145,14 +124,14 @@ html.reflow main.fixed .nc-foot>span>span{display:block;margin-left:0!important;
 </style><link rel="stylesheet" href="../css/theme.css"><script src="../js/theme.js"></script><style id="dark-case">
 html[data-theme="dark"],html[data-theme="dark"] body,html[data-theme="dark"] .pg{background:var(--bg);color:var(--ink)}
 html[data-theme="dark"] header a[href="/"],html[data-theme="dark"] header .nav a:not(.btn){color:var(--ink)!important}
-html[data-theme="dark"] .muted,html[data-theme="dark"] .kv .k,html[data-theme="dark"] .no b,html[data-theme="dark"] .gl b,html[data-theme="dark"] .stat .lab,html[data-theme="dark"] .fix .lab,html[data-theme="dark"] .fix .fb,html[data-theme="dark"] .fix .fb b,html[data-theme="dark"] .dnot,html[data-theme="dark"] .vmeta,html[data-theme="dark"] .vfield,html[data-theme="dark"] .vr i,html[data-theme="dark"] p[style*="#6B6B6B" i]{color:var(--mut)!important}
+html[data-theme="dark"] .muted,html[data-theme="dark"] .kv .k,html[data-theme="dark"] .no b,html[data-theme="dark"] .gl b,html[data-theme="dark"] .fix .lab,html[data-theme="dark"] .fix .fb,html[data-theme="dark"] .fix .fb b,html[data-theme="dark"] .dnot,html[data-theme="dark"] .vfield,html[data-theme="dark"] .vr i,html[data-theme="dark"] p[style*="#6B6B6B" i]{color:var(--mut)!important}
 html[data-theme="dark"] .dnot b,html[data-theme="dark"] .dline,html[data-theme="dark"] .no{color:var(--ink)}
 html[data-theme="dark"] .fix .fa b{color:var(--accent)}
 html[data-theme="dark"] .pg :focus-visible{outline-color:var(--ink)}
 html[data-theme="dark"] .tag{background:var(--ink);color:var(--bg)}
 html[data-theme="dark"] .chip{background:var(--surface);color:var(--ink)}
 html[data-theme="dark"] .chip[style*="border"]{background:transparent!important;border-color:var(--hair)!important}
-html[data-theme="dark"] .card,html[data-theme="dark"] .dcard,html[data-theme="dark"] .stat,html[data-theme="dark"] .fix{background:var(--surface);border-color:var(--line)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .dcard,html[data-theme="dark"] .fix{background:var(--surface);border-color:var(--line)}
 html[data-theme="dark"] .kv,html[data-theme="dark"] .kv:first-child,html[data-theme="dark"] .dot,html[data-theme="dark"] .row,html[data-theme="dark"] .dnot{border-color:var(--dot)}
 html[data-theme="dark"] .gl>div{border-top-color:var(--ink)}
 html[data-theme="dark"] .dark{background:var(--band)}
@@ -167,8 +146,6 @@ html[data-theme="dark"] .vfield,html[data-theme="dark"] .vdesk,html[data-theme="
 html[data-theme="dark"] .vphone{border-color:var(--vza)}
 html[data-theme="dark"] .vbtn.on{background:var(--vza);border-color:var(--vza);color:#0F0F0F}
 html[data-theme="dark"] :is(.btn,header.wrap .nav .btn,a.lk[href$="#contact"],.b):not(.nc-btn){background:var(--ink)!important;color:var(--bg)!important;border-color:var(--ink)!important}
-html[data-theme="dark"] :is(.btn,header.wrap .nav .btn).btn-line:not(.nc-btn){background:transparent!important;color:var(--ink)!important}
-html[data-theme="dark"] :is(.btn,header.wrap .nav .btn).btn-line:not(.nc-btn):hover{background:var(--ink)!important;color:var(--bg)!important}
 html[data-theme="dark"] section.wrap .dark a.btn.btn{background:transparent!important;color:#fff!important;border-color:#fff!important}
 html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!important;color:#222!important}
 </style><link rel="stylesheet" href="../css/site-header.css"><style>.media video{display:block;width:100%;height:auto}</style></head><body class="case"><a class="skip" href="#main">Skip to content</a><script src="../js/loaders.js"></script><main class="cs fluid">
@@ -199,15 +176,13 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
 <style>.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.gl.two{grid-template-columns:repeat(2,1fr)}.gl>div{border-top:.5px solid #222;padding-top:18px}.gl b{display:block;font-size:13px;line-height:20px;font-weight:500;color:#6F6F6F;margin-bottom:10px}.gl p{margin:0!important;font-size:17px;line-height:27px;font-weight:300;max-width:none!important}@media(max-width:860px){.gl,.gl.two{grid-template-columns:1fr;row-gap:28px}}.nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms cubic-bezier(.16,1,.3,1);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}
 /* one shared button */
-.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:Figtree,system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms cubic-bezier(.16,1,.3,1),color 400ms cubic-bezier(.16,1,.3,1)}
-.btn:hover,a.lk[href$="#contact"]:hover,.b:hover{background:#383838!important;opacity:1!important}
-.btn-line,.btn.ghost{background:transparent!important;color:#222!important}
-.btn-line:hover,.btn.ghost:hover{background:#222!important;color:#fff!important}
+.btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:Figtree,system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms cubic-bezier(.16,1,.3,1),color 400ms cubic-bezier(.16,1,.3,1)}
+.btn:hover,.b:hover{background:#383838!important;opacity:1!important}
 .nc-btn,.btn.nc-btn,.nx .d b{background:transparent!important;color:#fff!important;border-color:#fff!important}
 .nc:hover .nc-btn,.nx:hover .d b{background:#fff!important;color:#222!important}
 .nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
-@media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
-@media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,a.lk[href$="#contact"],.nx .d b{transition:none!important}}
+@media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
+@media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,.nx .d b{transition:none!important}}
 </style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>My two video engines work end to end, but they live inside a coding agent. There is nowhere to see the plan, judge a caption by eye, or learn why the agent said no.</p></div><div><b>What I built</b><p>Studio, one app around both engines: a plan you approve, caption styles chosen on your own frame, checks you can see, and a phone for quick decisions. Solo: visual system, interaction and motion.</p></div><div><b>What changed</b><p>The engines run today, and I have published 14 reels on Instagram with them. The app itself is a 24-screen clickable prototype, and its impact is not yet measured.</p></div></div></div></section><section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
 <div>
 <div class="kv"><span class="k">Role</span><span>Solo. Engines, visual system, interaction and motion</span></div>

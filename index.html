@@ -111,7 +111,6 @@ img { max-width: 100%; }
 @keyframes look{0%,8%,100%{transform:none}11%,26%{transform:translate(-7px,0)}29%,44%{transform:translate(6px,-3.5px)}47%,60%{transform:translate(0,7px)}63%,76%{transform:translate(-5px,-5px)}79%,93%{transform:translate(6.5px,2.5px)}}
 @media (prefers-reduced-motion:reduce){.buddy .eyes,.buddy .brow,.buddy.idle .pup{animation:none}}
 /* moving strip under the hero */
-.track{display:flex;gap:clamp(12px,1.4vw,20px);width:max-content;animation:drift 70s linear infinite}
 @keyframes drift{to{transform:translateX(-50%)}}
 /* facts row */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:clamp(96px,12vw,200px);border-top:.5px solid var(--ink)}
@@ -138,9 +137,6 @@ img { max-width: 100%; }
 }
 @media (max-width:560px){
   .fact b{font-size:56px}
-}
-@media (prefers-reduced-motion:reduce){
-  .track{animation:none}
 }
 /* one shared button */
 .btn,header.wrap .nav .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:var(--r-pill)!important;font-family:Figtree,system-ui,sans-serif!important;font-size:var(--fs-small)!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:1px solid transparent!important;background:var(--ink)!important;color:var(--bg)!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--ease-soft),color 400ms var(--ease-soft)}
@@ -174,9 +170,6 @@ img { max-width: 100%; }
 .wgrid .wcard:nth-child(5){transition-delay:.28s}
 .rv{transition:opacity .5s ease-out,transform .62s var(--ease-out)}
 .sx{--lit:0}
-@supports (color:color-mix(in srgb,var(--ink) 50%,#999)){
- .sx{color:color-mix(in srgb,var(--ink) calc(var(--lit)*100%),var(--mut))}
-}
 @media (prefers-reduced-motion:reduce){
  .wgrid .wcard{transition-delay:0s!important}
  .sx{--lit:1}
@@ -208,15 +201,9 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 .wcard.swap{opacity:0;transform:translateY(12px)}
 .wcard.swapin{transition:opacity .34s ease-out,transform .42s var(--ease-out)}
 /* pinned scene sequence: scroll scrubs the scene and the moment inside it */
-.seqtrack{position:relative;height:460vh}
-.seqcol{min-width:0}
-.seqp{margin:14px 0 0;font-size:var(--fs-body);line-height:1.5;color:var(--ink2);max-width:30em}
 /* The four deep cases also appear in the pinned sequence above, but the grid
    is the index of the work, so it always carries all ten. */
 .wcard.deep{display:block}
-@media (max-width:1180px){
- .seqp{font-size:var(--fs-body)}
-}
 @media (max-width:960px){
  .wcard.deep{display:block}
 }
@@ -227,13 +214,6 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
    is the link, not the label. Colour comes from --sal on paper, --sad on dark. */
 /* Replay is a utility, not a second link, so it matches the header icon buttons */
 /* radial map in About: hairlines and type, drawn in on scroll */
-.rmap{margin:52px 0 0;color:var(--ink)}
-.rmap svg{display:block;width:100%;height:auto;overflow:visible}
-.rmap .ln line{stroke:var(--hair);stroke-dasharray:var(--len,340);stroke-dashoffset:calc(var(--len,340) * (1 - var(--d,0)))}
-.rmap .lb text{opacity:var(--o,0);transition:none}
-.rmap .lb .s{fill:var(--mut)}
-@media (max-width:860px){.rmap{display:none}}
-@media (prefers-reduced-motion:reduce){.rmap .ln line{stroke-dashoffset:0}.rmap .lb text{opacity:1}}
 /* word-group reveal on headings */
 .wr .w{color:color-mix(in srgb,var(--ink) calc(var(--l,0)*100%),var(--mut))}
 @media (prefers-reduced-motion:reduce){.wr .w{--l:1!important}.wcard.swap{opacity:1;transform:none}}
@@ -248,8 +228,8 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 .ab-b .ico{width:1.3em;height:1.3em;margin-top:.1em;color:var(--accent);stroke-width:1.5}
 .b-in{margin:0 0 26px;max-width:26ch;font-size:var(--t-deck);line-height:1.4;font-weight:400}
 /* where the point objects sit */
-.pts-in{display:block}.ab-l{display:flex;flex-direction:column}.ab-l .pts-in{flex:none;height:min(38vw,520px)}#contact{position:relative}#contact .pts-in{position:absolute;right:12%;top:0;bottom:0;width:min(34vw,520px);pointer-events:none}
-@media (max-width:760px){.ab-l .pts-in{height:0}#contact .pts-in{right:0;top:-72px;bottom:auto;width:42vw;height:170px}}
+.pts-in{display:block}.ab-l{display:flex;flex-direction:column}.ab-l .pts-in{flex:none;height:min(38vw,520px)}#contact{position:relative}#contact .pts-in{position:absolute;right:5%;top:32px;bottom:-32px;width:min(34vw,520px);pointer-events:none}
+@media (max-width:1000px){#contact .pts-in{right:0;top:-96px;bottom:auto;width:min(42vw,260px);height:170px}}@media (max-width:760px){.ab-l .pts-in{height:0}}
 /* final pass: hero, filler card, type floor, readable reveal */
 .hero-kicker{margin:0 0 26px;font-size:var(--fs-body);font-weight:500;line-height:1.4;color:var(--ink)}
 .h1 .acc{color:var(--accent)}
@@ -262,7 +242,7 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 .kv .k{font-size:var(--fs-label)}
 .kv{font-size:var(--fs-body);font-weight:400}
 .wtab span,.foot{font-size:var(--fs-small)}
-.wline,.fact span,.seqp,.wtab span,.foot{font-weight:400}
+.wline,.fact span,.wtab span,.foot{font-weight:400}
 @supports (color:color-mix(in srgb,var(--ink) 50%,#999)){
  .sx{color:color-mix(in srgb,var(--ink) calc(var(--lit)*100%),var(--mut))}
  .wr .w{color:color-mix(in srgb,var(--ink) calc(var(--l,0)*100%),var(--mut))}
@@ -701,7 +681,7 @@ html[data-theme="dark"] .lineup .ltags .lt.la{border-color:color-mix(in srgb,var
 </section>
 <!-- blog: made by tools/blog.py -->
 <section id="blog" class="wrap block"><div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><h2 class="h3 wr">Blog</h2>
-<div><p class="b-in">Notes on design systems, AI and the things I collect.</p><a class="btn btn-solid" href="/blog/index.html">Read the blog</a></div></div></section>
+<div><p class="b-in">Notes on design systems, AI and the things I collect.</p><a class="btn btn-solid" href="/blog/index.html">See all posts</a></div></div></section>
 <!-- /blog -->
 <section id="contact" class="wrap block"><i class="pts-in" data-points="plane" data-scale=".8" data-soft=".6"></i>
 <h2 class="h3 wr" style="margin-bottom:36px">Let's talk</h2>
