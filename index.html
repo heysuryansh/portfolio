@@ -304,14 +304,6 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 .wcard .media,html[data-theme="dark"] .wcard .media{aspect-ratio:auto;background:none;padding:0;border:.5px solid var(--line)}
 .wcard .media .cv{width:100%;transition:filter .3s}
 .wcard:hover .media .cv{filter:brightness(96%)}
-/* Small covers (phones): the label and headline scale up so they stay readable. */
-@container (max-width:460px){
- .wcard .cv .cvin{padding:5.4cqw 5.4cqw 0}
- .wcard .cv .cvmeta{font-size:2.9cqw;gap:2cqw}
- .wcard .cv .cvtag{font-size:2.7cqw;padding:.8cqw 1.8cqw;border-radius:1cqw}
- .wcard .cv h3{font-size:6.2cqw;margin-top:2.4cqw}
- .wcard .cv .stage{margin-top:3.6cqw}
-}
 @media (prefers-reduced-motion:reduce){.wcard .media .cv{transition:none}}
 </style>
 <style id="lineup-css">
@@ -354,6 +346,26 @@ html[data-theme="dark"] .wtab[aria-selected="true"]{background:var(--surface);bo
 .wgrid.lineup .cv[data-cover="raven-copilot"] .stage{transform:scale(1.55);transform-origin:0 0}
 .wgrid.lineup .cv[data-cover="studio"] .stage{transform:scale(1.12);transform-origin:0 0}
 .wgrid.lineup .cv[data-cover="valuater"] .pane{transform:scale(1.5);transform-origin:0 0}
+/* Phones: a taller cell and a closer crop of each screen, with the side panels left out, so the words can be read */
+@media (max-width:640px){
+ .wgrid.lineup .cv:not([data-cover="design-inspire"]){aspect-ratio:5/4}
+ .wgrid.lineup .cv:is([data-cover="raven-ui"],[data-cover="near-miss-reporting"],[data-cover="raven-copilot"],[data-cover="studio"],[data-cover="valuater"],[data-cover="bhumicheck"],[data-cover="ess"]) .stage{transform:scale(1.9);transform-origin:0 0}
+ .wgrid.lineup .cv:is([data-cover="raven-ui"],[data-cover="bhumicheck"],[data-cover="ess"]) .app{left:0;right:auto;top:0;width:calc(100%/1.9)}
+ .wgrid.lineup .cv[data-cover="raven-ui"] :is(.side,.filters .r,th:nth-child(3),td:nth-child(3)){display:none}
+ .wgrid.lineup .cv[data-cover="near-miss-reporting"] .pane{width:29cqw!important}
+ .wgrid.lineup .cv[data-cover="near-miss-reporting"] .phone{left:30.6cqw!important;width:18.2cqw!important}
+ .wgrid.lineup .cv[data-cover="raven-copilot"] .pane{left:0!important;top:0!important;width:calc(100%/1.9)!important}
+ .wgrid.lineup .cv[data-cover="raven-copilot"] .pane+.pane{display:none}
+ .wgrid.lineup .cv[data-cover="studio"] .plan{left:0;top:0;width:29cqw}
+ .wgrid.lineup .cv[data-cover="studio"] .scene .th{display:none}
+ .wgrid.lineup .cv[data-cover="studio"] .phone{left:30.6cqw;top:0;width:18.2cqw}
+ .wgrid.lineup .cv[data-cover="valuater"] .phone{left:0!important;top:0!important;width:18.2cqw!important}
+ .wgrid.lineup .cv[data-cover="valuater"] .pane{left:19.8cqw;right:auto!important;top:0!important;width:29cqw!important;transform:none}
+ .wgrid.lineup .cv:is([data-cover="valuater"],[data-cover="bhumicheck"]) .bdg,.wgrid.lineup .cv[data-cover="bhumicheck"] .ab{display:none!important}
+ .wgrid.lineup .cv[data-cover="bhumicheck"] .inr{grid-template-columns:36% 1fr!important}
+ .wgrid.lineup .cv[data-cover="ess"] .tiles{grid-template-columns:repeat(3,1fr)}
+ .wgrid.lineup .cv[data-cover="ess"] .tile:nth-child(n+4){display:none}
+}
 .lineup .lbody{display:flex;flex-direction:column;flex:1;padding:clamp(22px,2.2vw,32px) clamp(18px,2vw,28px) clamp(24px,2.4vw,34px)}
 .lineup .lname{margin:0;font-size:var(--t-card);font-weight:700;line-height:1.1;letter-spacing:-.02em;color:var(--ink);text-wrap:balance;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
 .lineup .wline{margin:12px 0 20px;max-width:34ch;font-size:var(--fs-body);line-height:1.5;color:var(--ink2)}
