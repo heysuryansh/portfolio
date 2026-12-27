@@ -560,8 +560,24 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 </div>
 </section>
 <!-- blog: made by tools/blog.py -->
-<section id="blog" class="wrap block"><div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><h2 class="h3 wr">Blog</h2>
-<div><p class="b-in">Notes on design systems, AI and the things I collect.</p><a class="btn btn-solid" href="/blog/index.html">See all posts</a></div></div></section>
+<section id="blog" class="wrap block"><style>
+.hb-l{list-style:none;margin:0 0 28px;padding:0;border-top:.5px solid var(--ink)}
+.hb-l li{border-bottom:.5px solid var(--line)}
+.hb-l a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;color:var(--ink);text-decoration:none}
+.hb-l .th{position:relative;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-s);background:color-mix(in srgb,var(--sky) 20%,var(--bg));color:var(--ink2)}
+.hb-l .th .src{width:24px;height:24px}.hb-l .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hb-t,.hb-m{display:block}
+.hb-t{font-size:var(--fs-lead);line-height:1.35;font-weight:600;letter-spacing:-.01em;text-wrap:balance;text-decoration:underline transparent;text-decoration-thickness:1px;text-underline-offset:4px}
+.hb-l a:hover .hb-t{text-decoration-color:currentColor}
+.hb-m{margin-top:6px;font-size:var(--fs-small);line-height:1.5;font-weight:400;color:var(--mut)}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){.home .hb{margin-right:140px}}
+@media (max-width:560px){.hb-l a{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 0}.hb-t{font-size:var(--fs-body)}}
+</style><div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><div><h2 class="h3 wr">Blog</h2><p class="b-in" style="margin:24px 0 0">Notes on design systems, AI and the things I collect.</p></div>
+<div class="hb"><ul class="hb-l">
+<li><a href="/blog/valuater-on-peerlist.html"><span class="th" aria-hidden="true"><svg class="src" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8V16C21 18.76 18.76 21 16 21H8C5.24 21 3 18.76 3 16V8C3 5.24 5.24 3 8 3H16C18.76 3 21 5.24 21 8Z"/><path d="M7 17V10M11 17V13.75M11 10V13.75M11 13.75C11 10 17 10 17 13.75V17M7 7.01L7.01 6.999"/></svg><img src="/media/blog/valuater-on-peerlist.webp" alt="" width="480" height="360" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="hb-b"><span class="hb-t">Valuater is live on Peerlist Launchpad</span><span class="hb-m">LinkedIn, <time datetime="2026-12-25">25 Dec 2026</time></span></span></a></li>
+<li><a href="/blog/product-design-is-splitting-in-two.html"><span class="th" aria-hidden="true"><svg class="src" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8V16C21 18.76 18.76 21 16 21H8C5.24 21 3 18.76 3 16V8C3 5.24 5.24 3 8 3H16C18.76 3 21 5.24 21 8Z"/><path d="M7 17V10M11 17V13.75M11 10V13.75M11 13.75C11 10 17 10 17 13.75V17M7 7.01L7.01 6.999"/></svg><img src="/media/blog/product-design-is-splitting-in-two.webp" alt="" width="480" height="360" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="hb-b"><span class="hb-t">Product design is splitting in two</span><span class="hb-m">LinkedIn, <time datetime="2026-12-23">23 Dec 2026</time></span></span></a></li>
+<li><a href="/blog/half-the-documentation.html"><span class="th" aria-hidden="true"><svg class="src" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8V16C21 18.76 18.76 21 16 21H8C5.24 21 3 18.76 3 16V8C3 5.24 5.24 3 8 3H16C18.76 3 21 5.24 21 8Z"/><path d="M7 17V10M11 17V13.75M11 10V13.75M11 13.75C11 10 17 10 17 13.75V17M7 7.01L7.01 6.999"/></svg><img src="/media/blog/half-the-documentation.webp" alt="" width="480" height="360" loading="lazy" decoding="async" onerror="this.remove()"></span><span class="hb-b"><span class="hb-t">Half the documentation, more correct answers</span><span class="hb-m">LinkedIn, <time datetime="2026-12-23">23 Dec 2026</time></span></span></a></li>
+</ul><a class="btn btn-solid" href="/blog/index.html">See all 19 posts</a></div></div></section>
 <!-- /blog -->
 <section id="contact" class="wrap block"><i class="pts-in" data-points="plane" data-scale=".8" data-soft=".6" data-alpha=".6"></i>
 <h2 class="h3 wr" style="margin-bottom:36px">Let's talk</h2>
