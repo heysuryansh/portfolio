@@ -110,7 +110,7 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion:reduce){.buddy .eyes,.buddy .brow,.buddy.idle .pup{animation:none}}
 /* moving strip under the hero */
 /* facts row */
-.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:clamp(96px,12vw,200px);border-top:.5px solid var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:clamp(96px,12vw,200px);border-top:.5px solid var(--ink)}
 .fact{padding:28px 24px 8px 0;border-right:.5px solid var(--line);padding-left:24px}
 .fact:first-child{padding-left:0}.fact:last-child{border-right:0}
 .fact b{display:block;font-size:clamp(56px,7vw,112px);font-weight:700;line-height:1;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
@@ -130,6 +130,7 @@ img { max-width: 100%; }
   .fact{padding:24px 16px 20px 0;border-right:0;border-bottom:.5px solid var(--line)}
   .fact:nth-child(even){padding-left:16px;border-left:.5px solid var(--line)}
   .fact:nth-child(odd){padding-left:0}
+  .fact:last-child:nth-child(odd){grid-column:1/-1}
   .art-head{grid-template-columns:1fr;gap:24px}
 }
 @media (max-width:560px){
@@ -235,6 +236,10 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 .hero-intro{display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - 72px - clamp(12px,2vw,24px));min-height:calc(100svh - 72px - clamp(12px,2vw,24px))}
 .hero-grid .px-hero{margin-left:-.05em}
 .hero-acts{margin-top:clamp(24px,3vw,36px)}
+.hero-proof{margin:clamp(20px,2.2vw,28px) 0 0;max-width:46ch;font-size:var(--fs-body);line-height:1.6;color:var(--ink2)}
+.hero-proof b{font-weight:700;color:var(--accent)}
+.hero-proof a{white-space:nowrap;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--line);padding:4px 0}
+.hero-proof a:hover{text-decoration-color:currentColor}
 .avatar{margin:0}
 .avatar img{display:block;width:100%;height:auto;aspect-ratio:1/1;border-radius:var(--r-m);background:var(--sky-tint)}
 /* portrait parallax: the frame turns to the pointer while the photo slides the other way inside it */
@@ -279,6 +284,7 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 <h1 class="h1 px-hero">Drawn by hand.<br><span class="acc">Built in code.</span><span class="buddy" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="2" y="10" width="88" height="88" rx="28" fill="#3A9FC6"/><rect x="8" y="4" width="88" height="88" rx="28" fill="#60C8ED"/><g class="eyes"><ellipse cx="38" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><ellipse cx="68" cy="42" rx="14" ry="14.5" fill="#F8F8F8"/><g class="pup"><circle cx="38" cy="42" r="6.5" fill="#222222"/><circle cx="68" cy="42" r="6.5" fill="#222222"/></g></g><path class="brow" d="M60 24 Q68 20 77 24" fill="none" stroke="#222222" stroke-width="3" stroke-linecap="round"/><path d="M44 70 Q53 75 63 68" fill="none" stroke="#222222" stroke-width="3.2" stroke-linecap="round"/></svg></span></h1>
 <p class="hero-deck px-sub">I set the visual direction for complex products, then build the design system behind them in production code.</p>
 <div class="hero-acts"><a class="btn btn-solid" href="#contact">Get in touch</a><a class="btn btn-line" href="#work">See the work</a></div>
+<p class="hero-proof"><b>18</b> MUSE and Indigo awards for ValueLabs team work on <a href="/work/design-inspire.html">Design Inspire</a> and <a href="/work/flexcloud.html">FlexCloud</a></p>
 </div><figure class="avatar"><span class="av-f"><img src="media/home/portrait.webp" alt="Portrait of Suryansh Srivastava" width="800" height="800" fetchpriority="high"></span></figure></div>
 <script>
 /* portrait parallax: follows the pointer across the hero, and the scroll on every screen */
@@ -310,7 +316,6 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 </section>
 <section class="wrap facts" aria-label="In numbers">
 <div class="fact"><b data-n="87">87</b><span>components in the design system I built for Raven’s products</span></div>
-<div class="fact"><b data-n="18">18</b><span>MUSE and Indigo awards for ValueLabs team work</span></div>
 <div class="fact"><b data-n="10">10</b><span>case studies, from plant floors to video agents</span></div>
 <div class="fact"><b data-n="14">14</b><span>reels made and published with Studio, my own video agent</span></div>
 </section>
@@ -348,6 +353,36 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 <span class="lu wgo">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></span></div></a>
 </div>
 <div class="wall"><a class="btn btn-solid" href="/work/index.html">View all projects <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a></div>
+</section>
+<section id="words" class="wrap block words">
+<style>
+.wd-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(28px,3vw,44px);border-top:.5px solid var(--ink)}
+.wd{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:24px}
+.wd:nth-child(2){padding-left:0}
+.wd+.wd+.wd{border-left:.5px solid var(--line)}
+.wd blockquote{margin:0}.wd p{margin:0;font-size:15px;line-height:1.6;font-weight:400;color:var(--ink);text-wrap:pretty}
+.wd-1{grid-column:1/-1;padding:24px 0;border-bottom:.5px solid var(--line)}
+.wd-1 p{max-width:42em}
+.wd figcaption{display:flex;gap:12px;align-items:flex-start;font-size:var(--fs-small);line-height:1.5;color:var(--ink2)}
+.wd figcaption img{flex:none;width:44px;height:44px;margin-top:4px;border-radius:12px;object-fit:cover;filter:grayscale(1)}
+.wd figcaption div{min-width:0}
+.wd figcaption span{display:block}
+.wd figcaption .wd-y{font-size:var(--fs-label);color:var(--mut);margin-top:2px}
+.wd a{display:inline-block;padding:4px 0;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--line)}
+.wd a:hover{text-decoration-color:currentColor}
+.wd-all{margin:28px 0 0}
+@supports (grid-template-rows:subgrid){@media (min-width:761px){.wd:not(.wd-1){display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:20px;align-content:start;justify-content:stretch}.wd:not(.wd-1)>*{align-self:start}}}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){.wd-g{margin-right:140px}}
+@media (max-width:760px){.wd-g{grid-template-columns:1fr}.wd,.wd:nth-child(2){padding:24px 0;gap:18px}.wd+.wd+.wd{border-left:0;border-top:.5px solid var(--line)}.wd-1{padding:24px 0}}
+</style>
+<h2 class="h3 wr">In their words</h2>
+<div class="wd-g">
+<figure class="wd wd-1"><blockquote><p>“I have worked with Suryansh on multiple projects during our time at Valuelabs. In addition to superior Visual Design and technology skills, Suryansh has a level of professionalism that is hard to match—he delivers peace of mind to clients and supervisors alike. Suryansh is one of the gifted people with ‘an eye for detail’. He is a great team player and always shares his experience and knowledge with his co-workers, creating strong staff support around him! Suryansh would be an asset to any organization and a key player in any team!”</p></blockquote><figcaption><img src="media/people/parit-sharma.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><div><a href="https://www.linkedin.com/in/parit-sharma-46818b140/" target="_blank" rel="noopener">Parit Sharma</a><span>Senior UX Designer, worked with me at ValueLabs</span><span class="wd-y">LinkedIn, 2021</span></div></figcaption></figure>
+<figure class="wd "><blockquote><p>“Suryansh is the personification of sincerity. He is a team player who is always willing to lend a hand and provide support. He is an outstanding human being in addition to being good at his job. It was a pleasure working with Suryansh, and I hope to work with him again in the future!”</p></blockquote><figcaption><img src="media/people/tejus-nagdev.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><div><a href="https://www.linkedin.com/in/tejus-nagdev-a08b62126/" target="_blank" rel="noopener">Tejus Nagdev</a><span>Now in design at Google</span><span class="wd-y">LinkedIn, 2022</span></div></figcaption></figure>
+<figure class="wd "><blockquote><p>“Suryansh is very talented, creative, hard working and sincere person you always want by your side. His innovative ideas and artistic visual design skills enriches a project to a new level. I wish him very best for his goals and aspirations.”</p></blockquote><figcaption><img src="media/people/sayan-ghatak.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><div><a href="https://www.linkedin.com/in/sayan-ghatak/" target="_blank" rel="noopener">Sayan Ghatak</a><span>Senior Product Designer, ex-Siemens</span><span class="wd-y">LinkedIn, 2020</span></div></figcaption></figure>
+<figure class="wd "><blockquote><p>“One of the most talented &amp; influential designer which I have known. In college, whenever we had doubts, suggestions or expertise needed, we would always chase and rely on him as him for his expertise design. If I have to give 3 attributes it would be - 1) Team Player 2) Growth Driven 3) Ability to listen &amp; understand”</p></blockquote><figcaption><img src="media/people/parinav-badal.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><div><a href="https://www.linkedin.com/in/parinav-badal-2924ba32/" target="_blank" rel="noopener">Parinav Badal</a><span>Now in design at Microsoft</span><span class="wd-y">LinkedIn, 2024</span></div></figcaption></figure>
+</div>
+<p class="wd-all"><a class="btn btn-line" href="https://www.linkedin.com/in/suryansh-srivastava/details/recommendations/" target="_blank" rel="noopener">Read all 12 on LinkedIn <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a></p>
 </section><section id="art" class="art on-band">
 <div class="wrap">
 <div class="art-head"><h2 class="h3 wr">Ink, paper<br>and a camera</h2>
