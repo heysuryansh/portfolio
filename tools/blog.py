@@ -140,7 +140,29 @@ body = f'''<header class="b-top">{back("/", "Home")}<h1>Blog</h1><p>Notes on des
 </script>'''
 (out/'index.html').write_text(page('Blog', 'Notes on design systems, AI and collecting, from Medium and LinkedIn.', crumb(('Blog', None)), body, shape='<script src="../js/points.js" data-shape="quote" data-scale=".8" data-soft=".6" data-alpha=".6" defer></script>'))
 
-sec = '<!-- blog: made by tools/blog.py -->\n<section id="blog" class="wrap block"><div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><h2 class="h3 wr">Blog</h2>\n<div><p class="b-in">Notes on design systems, AI and the things I collect.</p><a class="btn btn-solid" href="/blog/index.html">See all posts</a></div></div></section>\n<!-- /blog -->\n'
+# the short Blog section: the three newest posts, used on the home page and the Work page
+LATEST = 3
+def mini(p): return f'<li><a href="/blog/{p["slug"]}.html">{thumb(p)}<span class="hb-b"><span class="hb-t">{E(p["title"], quote=False)}</span><span class="hb-m">{p["src"]}, <time datetime="{p["date"]}">{when(p["date"])}</time></span></span></a></li>'
+CSS = """<style>
+.hb-l{list-style:none;margin:0 0 28px;padding:0;border-top:.5px solid var(--ink)}
+.hb-l li{border-bottom:.5px solid var(--line)}
+.hb-l a{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;padding:16px 0;color:var(--ink);text-decoration:none}
+.hb-l .th{position:relative;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r-s);background:color-mix(in srgb,var(--sky) 20%,var(--bg));color:var(--ink2)}
+.hb-l .th .src{width:24px;height:24px}.hb-l .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hb-t,.hb-m{display:block}
+.hb-t{font-size:var(--fs-lead);line-height:1.35;font-weight:600;letter-spacing:-.01em;text-wrap:balance;text-decoration:underline transparent;text-decoration-thickness:1px;text-underline-offset:4px}
+.hb-l a:hover .hb-t{text-decoration-color:currentColor}
+.hb-m{margin-top:6px;font-size:var(--fs-small);line-height:1.5;font-weight:400;color:var(--mut)}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){.home .hb{margin-right:140px}}
+@media (max-width:560px){.hb-l a{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px 0}.hb-t{font-size:var(--fs-body)}}
+</style>"""
+sec = f'''<!-- blog: made by tools/blog.py -->
+<section id="blog" class="wrap block">{CSS}<div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px"><div><h2 class="h3 wr">Blog</h2><p class="b-in" style="margin:24px 0 0">Notes on design systems, AI and the things I collect.</p></div>
+<div class="hb"><ul class="hb-l">
+{chr(10).join(mini(p) for p in posts[:LATEST])}
+</ul><a class="btn btn-solid" href="/blog/index.html">See all {len(posts)} posts</a></div></div></section>
+<!-- /blog -->
+'''
 for f, end in (('index.html', '<section id="contact"'), ('work/index.html', '</main>')):
     home = (ROOT/f).read_text(); home = re.sub(r'<!-- blog: made.*?<!-- /blog -->\n', '', home, flags=re.S); i = home.index(end); home = home[:i] + sec + home[i:]
     (ROOT/f).write_text(home)
