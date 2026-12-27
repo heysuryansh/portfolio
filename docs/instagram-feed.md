@@ -21,4 +21,4 @@ The homepage "Ink, paper and a camera" section shows the latest 12 posts from @c
 Open `/api/instagram`. The answer says what is wrong:
 
 - "Instagram is not connected yet": the `ig_token` item is missing from the store.
-- "Instagram did not answer", with Meta's reason in `detail`: usually the token was revoked. Generate a new one in the Meta app (Use cases → Instagram API → Generate access tokens) and replace the `ig_token` value in Vercel: Storage → portfolio-instagram → Items.
+- "Instagram did not answer": Meta's reason is in the Vercel function log (Project → Logs). Usually the token was revoked. Generate a new one in the Meta app (Use cases → Instagram API → Generate access tokens) and replace the `ig_token` value in Vercel: Storage → portfolio-instagram → Items.

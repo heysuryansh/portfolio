@@ -30,8 +30,9 @@ module.exports = async (req, res) => {
     if (!got.error) break;
   }
   if (got.error) {
-    // Meta's message says why (expired token, missing permission); it never contains the token.
-    return res.status(502).json({ error: 'Instagram did not answer', detail: got.error.message, code: got.error.code });
+    // Meta's reason (expired token, missing permission) goes to the Vercel log only, not to visitors.
+    console.error('Instagram feed:', got.error.code, got.error.message);
+    return res.status(502).json({ error: 'Instagram did not answer' });
   }
 
   const posts = (got.media.data || [])
