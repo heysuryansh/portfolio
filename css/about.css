@@ -50,8 +50,8 @@ button.st,.ph3,.tech li button,.ths button{cursor:pointer;touch-action:manipulat
 .ths{display:flex;gap:8px}.ths button{width:52px;height:44px;padding:0;border:0;border-radius:6px;overflow:hidden;background:none;opacity:.6;transition:opacity .2s}.ths button:hover,.ths [aria-pressed=true]{opacity:1}.ths [aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}.ths img{display:block;width:100%;height:100%;object-fit:cover}
 /* wall */
 .wall{padding:24px;overflow-x:auto;scrollbar-width:thin;border-radius:var(--r-m);background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
-.wall ul{display:flex;gap:16px;list-style:none;width:max-content;margin:0;padding:0}.wall ul+ul{margin-top:20px}.wall li{flex:none}.wall figure{margin:0}
-.wall a{display:block;border-radius:4px}.wall img{display:block;height:clamp(210px,21vw,300px);width:auto;border-radius:4px;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;background:#fff}html[data-theme="dark"] .wall img{outline-color:rgba(255,255,255,.1)}
+.wall ul{display:flex;gap:16px;list-style:none;width:max-content;margin:0;padding:0}.wall li{flex:none}.wall figure{margin:0}
+.wall a{display:block;border-radius:4px}.wall img{display:block;height:clamp(270px,27vw,390px);width:auto;border-radius:4px;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;background:#fff}html[data-theme="dark"] .wall img{outline-color:rgba(255,255,255,.1)}
 .wall figcaption{width:0;min-width:100%;margin-top:8px;font-size:var(--fs-small);line-height:1.35;color:var(--ink2);text-wrap:pretty}
 .ex-r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}
 /* work half */
