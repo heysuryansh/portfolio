@@ -7,7 +7,7 @@ body{font-weight:400}
 .ex-g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(36px,4vw,56px) 24px}
 .ex{grid-column:span 2;min-width:0}.ex.wide{grid-column:span 3}.ex.full{grid-column:1/-1}
 .ex h2,.a-w h2{margin:20px 0 0;font-family:'Red Hat Text',Figtree,system-ui,sans-serif;font-weight:700;font-size:var(--t-card);line-height:1.14;letter-spacing:-.018em;text-wrap:balance}
-.ex p{margin:8px 0 0;max-width:46ch;font-size:var(--fs-body);line-height:1.5;color:var(--ink2);text-wrap:pretty}.say{color:var(--ink);font-weight:500}
+.ex p{margin:8px 0 0;max-width:46ch;font-size:var(--fs-body);line-height:1.5;color:var(--ink2);text-wrap:pretty}.pf{position:relative}.say{position:absolute;z-index:6;inset:18px 12px auto;color:var(--ink);font:500 var(--fs-small)/1.4 Figtree,system-ui,sans-serif;text-align:center;text-wrap:balance;pointer-events:none}
 .st{position:relative;display:grid;place-items:center;width:100%;height:clamp(372px,29vw,410px);padding:0;border:0;border-radius:var(--r-m);background:color-mix(in srgb,var(--ink) 6%,var(--bg));color:inherit;font:inherit;overflow:hidden;-webkit-tap-highlight-color:transparent}
 button.st,.ph3,.tech li button,.ths button{cursor:pointer;touch-action:manipulation}
 .wide .st{height:clamp(420px,42vw,580px)}
@@ -19,7 +19,7 @@ button.st,.ph3,.tech li button,.ths button{cursor:pointer;touch-action:manipulat
 .ar{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:color-mix(in srgb,var(--ink) 8%,var(--bg));color:var(--ink);cursor:pointer;touch-action:manipulation;transition:background-color .2s,color .2s,opacity .2s,transform .3s var(--spring-press)}.ar .ico{width:22px;height:22px}.ar:active{transform:scale(.96)}.ar:disabled{opacity:.35;cursor:default}@media (hover:hover){.ar:hover:not(:disabled){background:var(--ink);color:var(--bg)}}
 .wb{display:flex;align-items:center;gap:8px}.wb .btn{margin:0 0 0 8px}
 /* perfume: rendered bottle, one picture per level, with the cap on top so it can be pressed */
-.bot{position:relative;display:block;height:86%;margin-bottom:26px;aspect-ratio:560/776;margin-right:min(120px,26%)}.bot img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease-out}
+.bot{position:relative;display:block;height:77%;margin-top:22px;margin-bottom:26px;aspect-ratio:560/776;margin-right:min(120px,26%)}.bot img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease-out}
 .bot .b0,.bot .noz,.bot[data-n="1"] .b1,.bot[data-n="2"] .b2,.bot[data-n="3"] .b3{opacity:1}.bot[data-n="1"] .b0,.bot[data-n="2"] .b0,.bot[data-n="3"] .b0{opacity:0;transition-delay:.25s}
 .bot .noz{transition:transform .3s var(--spring-press)}.bot.go .noz{transform:translateY(1.9%)}
 .spray{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -49,7 +49,10 @@ button.st,.ph3,.tech li button,.ths button{cursor:pointer;touch-action:manipulat
 .bar{right:6%;bottom:5.5%;width:52px;overflow:visible}
 .ths{display:flex;gap:8px}.ths button{width:52px;height:44px;padding:0;border:0;border-radius:6px;overflow:hidden;background:none;opacity:.6;transition:opacity .2s}.ths button:hover,.ths [aria-pressed=true]{opacity:1}.ths [aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}.ths img{display:block;width:100%;height:100%;object-fit:cover}
 /* wall */
-.wall ul{display:flex;gap:16px;list-style:none;width:max-content;margin:0;padding:0}.wall{padding:24px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;border-radius:var(--r-m);background:color-mix(in srgb,var(--ink) 6%,var(--bg))}.wall li{flex:none;height:clamp(240px,25vw,340px);scroll-snap-align:center}.wall a{display:block;height:100%;border-radius:4px}.wall img{display:block;height:100%;width:auto;border-radius:4px;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;background:#fff}
+.wall{padding:24px;overflow-x:auto;scrollbar-width:thin;border-radius:var(--r-m);background:color-mix(in srgb,var(--ink) 6%,var(--bg))}
+.wall ul{display:flex;gap:16px;list-style:none;width:max-content;margin:0;padding:0}.wall ul+ul{margin-top:20px}.wall li{flex:none}.wall figure{margin:0}
+.wall a{display:block;border-radius:4px}.wall img{display:block;height:clamp(210px,21vw,300px);width:auto;border-radius:4px;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px;background:#fff}html[data-theme="dark"] .wall img{outline-color:rgba(255,255,255,.1)}
+.wall figcaption{width:0;min-width:100%;margin-top:8px;font-size:var(--fs-small);line-height:1.35;color:var(--ink2);text-wrap:pretty}
 .ex-r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px}
 /* work half */
 .a-w{display:grid;grid-template-columns:1fr 1.4fr;gap:clamp(28px,6vw,96px);margin-top:clamp(64px,9vw,128px);padding-top:28px;border-top:1px solid var(--ink)}.a-w h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:1.08}
@@ -59,5 +62,5 @@ button.st,.ph3,.tech li button,.ths button{cursor:pointer;touch-action:manipulat
 .a-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:clamp(48px,6vw,80px);padding:20px 0 28px;border-top:1px solid var(--line);color:var(--mut);font-size:var(--fs-small)}
 @media (max-width:1000px){.ex,.ex.wide{grid-column:span 3}.ex:nth-child(3){grid-column:1/-1}}
 @media (max-width:900px){.ex.wide{grid-column:1/-1}}
-@media (max-width:700px){.a-top{grid-template-columns:1fr;align-items:start}.a-top img{width:min(260px,70%)}.ex,.ex.wide,.ex:nth-child(3){grid-column:1/-1}.st{height:364px}.wide .st{height:470px}.tech{padding-right:16px}.iso{--w:min(118px,28vw)}.a-w{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}.wall{padding:16px}.cw .pv{left:-14px}.cw .nx2{right:-14px}}
+@media (max-width:700px){.a-top{grid-template-columns:1fr;align-items:start}.a-top img{width:min(260px,70%)}.ex,.ex.wide,.ex:nth-child(3){grid-column:1/-1}.st{height:364px}.wide .st{height:470px}.tech{padding-right:16px}.iso{--w:min(118px,28vw)}.a-w{grid-template-columns:1fr}.kv{grid-template-columns:1fr;gap:2px}.wall{padding:16px}.wall ul{gap:12px}.cw .pv{left:-14px}.cw .nx2{right:-14px}}
 @media (prefers-reduced-motion:reduce){.coin,.note,.note .lit,.ly,.bot img{transition:none}}
