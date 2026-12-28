@@ -33,3 +33,9 @@ m.addEventListener('focusout',function(e){if(!m.contains(e.relatedTarget)&&e.rel
     var l=document.createElement('link');l.rel='prefetch';l.href=u;document.head.appendChild(l)}
   document.addEventListener('mouseover',warm,{passive:true});document.addEventListener('touchstart',warm,{passive:true});
 })();
+/* Rows that scroll sideways and hold no link can be reached and moved with the keyboard, only while they scroll */
+(function(){var R=[].slice.call(document.querySelectorAll('.mrow,.kg'));if(!R.length)return;
+function f(){R.forEach(function(e){if(e.scrollWidth>e.clientWidth+4){e.tabIndex=0;e.setAttribute('role','group');e.setAttribute('aria-label','Live screens, scroll sideways')}
+ else{e.removeAttribute('tabindex');e.removeAttribute('role');e.removeAttribute('aria-label')}})}
+f();addEventListener('resize',f,{passive:true});addEventListener('load',f);
+ if(window.ResizeObserver){var o=new ResizeObserver(f);R.forEach(function(e){o.observe(e);if(e.firstElementChild)o.observe(e.firstElementChild)})}})();

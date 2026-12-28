@@ -31,7 +31,7 @@ position:relative;width:100%;height:100%;max-width:380px;max-height:475px;backgr
 .btn.dn{transform:scale(.95)}
 .bar{height:6px;border-radius:999px;background:var(--tl);box-shadow:inset 0 0 0 .5px var(--ln);overflow:hidden;position:relative}
 .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--a);border-radius:999px;transition:width .7s var(--spring-calm),left .7s var(--spring-calm)}
-.toast{position:absolute;left:50%;bottom:4px;transform:translate(-50%,8px);opacity:0;font-size:12px;font-weight:500;background:var(--fg);color:var(--bg);padding:7px 12px;border-radius:999px;transition:all .35s var(--spring-calm);white-space:nowrap}
+.toast{position:absolute;left:50%;bottom:4px;transform:translate(-50%,8px);opacity:0;font-size:12px;font-weight:500;background:var(--fg);color:var(--bg);padding:7px 12px;border-radius:999px;transition:opacity .35s,transform .35s var(--spring-calm);white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .caret{display:inline-block;width:1px;height:13px;background:var(--a);vertical-align:middle;animation:pl 1s steps(1) infinite}
 .sk{background:linear-gradient(90deg,var(--tl),var(--ln),var(--tl));background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:6px;height:10px;width:60%}
@@ -47,7 +47,7 @@ position:relative;width:100%;height:100%;max-width:380px;max-height:475px;backgr
 .rng .pin{position:absolute;top:16px;width:2px;height:22px;background:var(--fg);transition:left .7s var(--spring-calm)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div class="card" id="c" tabindex="0" role="img"><div class="top"><span class="ttl" id="t"></span><span class="live"><i></i>Live</span></div><div class="big" id="b"></div><div class="sub" id="s"></div><div class="stg" id="g"></div><div class="bot"><span id="f">Mock data</span><span>Tap to replay</span></div></div>
+<div class="card" id="c" tabindex="0" role="img"><div class="top"><span class="ttl" id="t"></span><span class="live"><i></i>Live</span></div><div class="big" id="b"></div><div class="sub" id="s"></div><div class="stg" id="g"></div><div class="bot"><span id="f">Mock data</span><span>Replay</span></div></div>
 <script>
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const P=new URLSearchParams(location.search),K=P.get('c')||'fc-key';

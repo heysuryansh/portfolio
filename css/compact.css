@@ -61,7 +61,7 @@ section[style*="background:#222222"] .subh{color:#fff}
 .mcard{display:grid;grid-template-rows:subgrid;grid-row:span 3;min-width:0}
 .mcard .om-m{display:block!important;margin:0 0 20px!important}
 .mcard .om-h{font:700 24px/28px 'Red Hat Text',Figtree,system-ui,sans-serif!important;color:var(--ink)}
-.mcard .om-m p{margin:10px 0 0!important;font:300 16px/25px Figtree,system-ui,sans-serif!important;color:var(--ink);max-width:52ch}
+.mcard .om-m p{margin:10px 0 0!important;font:400 16px/25px Figtree,system-ui,sans-serif!important;color:var(--ink);max-width:52ch}
 .mcard>div:last-child{width:auto!important;margin:16px 0 0!important;gap:14px!important}
 .mcard>div:last-child>div{line-height:22px!important}
 html:not(.reflow) .mcard [class^="mb-"]{margin:0!important;width:var(--w)!important;height:var(--h);zoom:var(--z)}
@@ -91,5 +91,19 @@ main.fixed .after-dark{padding-top:96px!important}html.reflow body main.fixed .a
 @media(min-width:900px){.sec .full>.col{display:grid!important;grid-template-rows:1fr auto auto}.sec .full>.col>.c5 li{height:auto}.sec .full>.bar{display:grid;align-items:center}}
 main.fixed .part>div:first-child{border-top:0!important;padding-top:0!important}
 main.fixed .part>div>div:last-child>div:first-child{margin-top:0!important}
-section#main.wrap{margin-bottom:clamp(40px,5vw,76px)}
+section.lead.wrap{margin-bottom:clamp(40px,5vw,76px)}
 @media(max-width:899px){.grp [style*="space-between"]:has(>.h1,>.h2,>.subh){flex-wrap:wrap!important;gap:12px!important}.grp [style*="space-between"]>.muted{max-width:none!important;flex:1 1 100%}}
+/* One heading system for all ten case studies: titles in capitals like the rest of the site, section headings in sentence case with no full stop */
+h1:not(#x){font-size:clamp(42px,6.8vw,96px)!important;line-height:1.02!important;letter-spacing:-.02em!important;text-transform:uppercase!important;text-wrap:balance}
+h2:not(#x),[role=heading][aria-level="2"]:not(#x){font-size:clamp(32px,4vw,56px)!important;line-height:1.08!important;letter-spacing:-.02em!important;text-transform:none!important;text-wrap:balance}
+main.fixed h1:not(#x){font-size:96px!important}main.fixed [role=heading][aria-level="2"]:not(#x){font-size:56px!important}
+html.reflow main.fixed h1:not(#x){font-size:42px!important}html.reflow main.fixed [role=heading][aria-level="2"]:not(#x){font-size:32px!important}
+/* text under 18px is never lighter than regular */
+@media(max-width:899px){.lg,.intro,.lc-lead,.om-m p,.om-m,main.fixed [style*="font-weight:300"],main.fixed [style*="font-weight: 300"]{font-weight:400!important}.s{grid-template-columns:minmax(0,1fr)!important}}
+/* the drawn buttons in the closing picture are too small on phones, so real ones sit under it */
+.trybtn{display:none}
+@media(max-width:700px){.trybtn{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px}.btry .btry-g,.vtry .vtry-g{display:none!important}}
+@media(max-width:380px){h1:not(#x),html.reflow main.fixed h1:not(#x){font-size:32px!important}h2:not(#x),html.reflow main.fixed [role=heading][aria-level="2"]:not(#x){font-size:28px!important}}
+.nx .d .t{text-transform:uppercase}
+:where(.pg p){font-weight:400}
+@media(max-width:380px){.dg.io .st{min-width:0}.dg.io .st span{overflow-wrap:anywhere}.dg.io{font-size:11px}.dg.io>*{min-width:0;padding-left:12px!important;padding-right:12px!important}}

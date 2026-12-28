@@ -13,7 +13,7 @@
 :root{color-scheme:light;--ink:#222;--soft:#6B6B6B;--bg:#F8F8F8;--line:#DEDEDE;--dot:#A7A7A7;--acc:#60C8ED;--io:var(--spring-calm)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--bg)}
-body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1400px;margin:0 auto;padding:0 40px}
 .block{margin:clamp(20px,3vw,50px) auto clamp(64px,9vw,140px)}
@@ -51,7 +51,7 @@ header.top nav a{text-decoration:none}
 .tb{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#fff;border-bottom:.5px solid var(--line)}
 .mark{width:36px;height:36px;display:block}
 .tb .tbn{margin:0;font-size:15px;font-weight:600;letter-spacing:.04em}
-.tb small{display:block;font-size:11px;color:var(--soft);line-height:1.3}
+.tb small{display:block;font-size:12px;color:var(--soft);line-height:1.3}
 .meta{margin-left:auto;border:1px solid #857B8C;border-radius:6px;padding:6px 9px;font-size:12px;font-weight:600;line-height:1;color:#1F1526}
 .meta b{color:#222;font-weight:600}
 .body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;padding:16px}
@@ -65,14 +65,14 @@ header.top nav a{text-decoration:none}
 .pin.on{opacity:1;animation:drop .7s var(--spring-settle) forwards}
 .ring{position:absolute;left:52%;top:46%;width:14px;height:14px;margin:-7px 0 0 -7px;border:1px solid var(--acc);border-radius:50%;opacity:0}
 .ring.on{animation:ring 1.2s var(--io) .45s forwards}
-.coord{display:flex;justify-content:space-between;gap:8px;margin-top:10px;background:#fff;border:.5px solid var(--line);border-radius:6px;padding:8px 10px;font-size:11px;font-variant-numeric:tabular-nums}
+.coord{display:flex;justify-content:space-between;gap:8px;margin-top:10px;background:#fff;border:.5px solid var(--line);border-radius:6px;padding:8px 10px;font-size:12px;font-variant-numeric:tabular-nums}
 .coord span{color:var(--soft)}.coord b{color:#222;font-weight:600}
-.rep,#rep{display:flex;flex-direction:column;gap:6px}.sum{background:#1B0529;color:#fff;border-radius:8px;padding:14px 16px;display:grid;gap:2px;font-size:12.5px;line-height:1.35;opacity:.35;transition:opacity .45s var(--io)}.sum.on{opacity:1}.sum b{font-size:17px;font-weight:600}.sum span{color:#DCD0E6}.sum i{justify-self:start;margin-top:8px;padding:6px 10px;border-radius:6px;background:#7AF1B7;color:#1B0529;font-style:normal;font-weight:600;font-size:12px}.lbl.cnt{border:0;padding:0;font-size:11px;font-weight:400;letter-spacing:0;color:var(--soft)}
+.rep,#rep{display:flex;flex-direction:column;gap:6px}.sum{background:#1B0529;color:#fff;border-radius:8px;padding:14px 16px;display:grid;gap:2px;font-size:12.5px;line-height:1.35;opacity:.35;transition:opacity .45s var(--io)}.sum.on{opacity:1}.sum b{font-size:17px;font-weight:600}.sum span{color:#DCD0E6}.sum i{justify-self:start;margin-top:8px;padding:6px 10px;border-radius:6px;background:#7AF1B7;color:#1B0529;font-style:normal;font-weight:600;font-size:12px}.lbl.cnt{border:0;padding:0;font-size:12px;font-weight:400;letter-spacing:0;color:var(--soft)}
 .sec{background:#fff;border:.5px solid var(--line);border-radius:6px;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12.5px;line-height:1.35;opacity:.35;transition:opacity .45s var(--io),transform .45s var(--io)}
 .sec.on{opacity:1}
-.sec .n{font-size:10px;font-weight:600;background:#222;color:#fff;border-radius:3px;padding:2px 4px;text-align:center}
+.sec .n{font-size:12px;font-weight:600;background:#222;color:#fff;border-radius:3px;padding:2px 4px;text-align:center}
 .sec .t b{display:block;font-weight:600;font-size:12.5px}
-.sec .t em{display:block;font-style:normal;color:var(--soft);font-size:11.5px;min-height:16px;transition:opacity .4s var(--io)}
+.sec .t em{display:block;font-style:normal;color:var(--soft);font-size:12px;min-height:16px;transition:opacity .4s var(--io)}
 .sk{display:inline-block;height:6px;width:70%;border-radius:2px;background:linear-gradient(90deg,#EDEDED,#DCDCDC,#EDEDED);background-size:200% 100%;animation:sk 1.2s linear infinite;vertical-align:middle}
 .lbl{font-size:9.5px;font-weight:600;letter-spacing:.06em;border-radius:3px;padding:3px 5px;white-space:nowrap;border:.5px solid #222;opacity:0;transform:translateY(4px);transition:opacity .35s var(--io),transform .35s var(--io)}
 .sec.on .lbl{opacity:1;transform:none}
@@ -119,8 +119,8 @@ header.top nav a{text-decoration:none}
 .dline{margin:0;font-size:14px;line-height:1.55}
 .dnot{margin-top:auto;padding-top:12px;border-top:1px dotted var(--dot);font-size:12.5px;line-height:1.5;color:var(--soft)}
 .dnot b{font-weight:500;color:#222;text-transform:uppercase;letter-spacing:.06em;font-size:12px;margin-right:6px}
-.vk{font-size:11px;font-weight:600;border:.5px solid #222;border-radius:3px;padding:4px 6px;background:#fff}
-.vrow{width:100%;display:flex;align-items:center;gap:8px;font-size:11px}
+.vk{font-size:12px;font-weight:600;border:.5px solid #222;border-radius:3px;padding:4px 6px;background:#fff}
+.vrow{width:100%;display:flex;align-items:center;gap:8px;font-size:12px}
 .vrow span{flex:1;height:7px;border-radius:2px;background:#D6D6D6}
 .vrow.ok span{background:#222}
 
@@ -144,7 +144,7 @@ header.top nav a{text-decoration:none}
 /* labels legend */
 .legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .legend .card{display:flex;flex-direction:column;gap:12px}
-.legend .lbl{opacity:1;transform:none;align-self:flex-start;font-size:11px;padding:5px 7px}
+.legend .lbl{opacity:1;transform:none;align-self:flex-start;font-size:12px;padding:5px 7px}
 
 /* impact */
 .aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -236,7 +236,8 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 
 <header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-crumb" aria-label="Breadcrumb"><span aria-hidden="true">/</span><a href="/work/index.html">Work</a><span aria-hidden="true">/</span><span aria-current="page">BhūmiCheck</span></nav><nav class="sh-nav" aria-label="Main"><a href="/work/index.html">Work <span class="sh-cnt">10</span></a><a class="sh-opt" href="/#about">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button><a class="sh-cta" href="/#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 
-<section class="wrap" style="padding-top:64px" id="main" tabindex="-1">
+<main id="main" tabindex="-1">
+<section class="wrap lead" style="padding-top:64px">
 <div class="ctags" style="--tc:#7AF1B7;--tk:#1B0529"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10C20 14.4183 12 22 12 22C12 22 4 14.4183 4 10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10Z"/><path d="M12 11C12.5523 11 13 10.5523 13 10C13 9.44772 12.5523 9 12 9C11.4477 9 11 9.44772 11 10C11 10.5523 11.4477 11 12 11Z" fill="currentColor"/></svg>Case study 09</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4V2M15 4V6M15 4H10.5M3 10V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V10H3Z"/><path d="M3 10V6C3 4.89543 3.89543 4 5 4H7"/><path d="M7 2V6"/><path d="M21 10V6C21 4.89543 20.1046 4 19 4H18.5"/></svg>2026</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7C18.1046 7 19 6.10457 19 5C19 3.89543 18.1046 3 17 3C15.8954 3 15 3.89543 15 5C15 6.10457 15.8954 7 17 7Z"/><path d="M7 7C8.10457 7 9 6.10457 9 5C9 3.89543 8.10457 3 7 3C5.89543 3 5 3.89543 5 5C5 6.10457 5.89543 7 7 7Z"/><path d="M7 21C8.10457 21 9 20.1046 9 19C9 17.8954 8.10457 17 7 17C5.89543 17 5 17.8954 5 19C5 20.1046 5.89543 21 7 21Z"/><path d="M7 7V17"/><path d="M17 7V8C17 10.5 15 11 15 11L9 13C9 13 7 13.5 7 16V17"/></svg>Open-source tool</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z"/><path d="M8 21.1679V14L12 7L16 14V21.1679"/><path d="M8 14C8 14 9.12676 15 10 15C10.8732 15 12 14 12 14C12 14 13.1268 15 14 15C14.8732 15 16 14 16 14"/></svg>Product and visual design</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 6L10 18.5"/><path d="M6.5 8.5L3 12L6.5 15.5"/><path d="M17.5 8.5L21 12L17.5 15.5"/></svg>Front end</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V19C5 15.134 8.13401 12 12 12V12C15.866 12 19 15.134 19 19V20"/><path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z"/></svg>Solo</span></div>
 <h1 class="h1 h1-logo"><img src="../media/bhumicheck/logo.svg" alt="" width="96" height="96">BhūmiCheck</h1>
 <div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:64px;margin-top:40px;align-items:end" class="herogrid">
@@ -291,14 +292,14 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <h2 class="h3">One place in Bhopal, checked, in a 27-second film</h2>
 <p class="lg" style="max-width:760px;margin:24px 0 40px">One place in Bhopal: what is there, what it really costs, which papers to ask for, and how it compares with another.</p>
 <video class="bfilm" controls muted playsinline preload="none" poster="../media/bhumicheck/demo-poster.webp" width="1920" height="1080" aria-label="BhūmiCheck demo, 27 seconds, no sound: a buyer searches for Arera Colony, reads the warnings, nearby places and air, works out the full cost, ticks a document, and compares it with Kharadi"><source src="../media/bhumicheck/demo.mp4" type="video/mp4"><a href="../media/bhumicheck/demo.mp4">Watch the demo</a></video>
-<div class="part "  aria-label="More live moments"><h3 class="subh">What it knows, and what it admits it cannot</h3><p class="muted" style="max-width:760px">The checklist score, what it cannot tell you, the nearest places and the readings at the pin.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=bc-score&amp;t=dark" title="Buyer checklist, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-label&amp;t=light" title="What it cannot tell you, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-near&amp;t=light" title="Nearest first, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-air&amp;t=dark" title="At the pin, right now, live widget" loading="lazy"></iframe></div><p class="muted" style="font-size:14px">Live widgets drawn for this page with mock data. Tap one to replay it.</p></div></section>
+<div class="part "  aria-label="More live moments"><h3 class="subh">What it knows, and what it admits it cannot</h3><p class="muted" style="max-width:760px">The checklist score, what it cannot tell you, the nearest places and the readings at the pin.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=bc-score&amp;t=dark" title="Buyer checklist, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-label&amp;t=light" title="What it cannot tell you, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-near&amp;t=light" title="Nearest first, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-air&amp;t=dark" title="At the pin, right now, live widget" loading="lazy"></iframe></div><p class="muted" style="font-size:14px">Live widgets drawn for this page with mock data. Select one to replay it.</p></div></section>
 
 
 
 <!-- 01 -->
 <section class="grp wrap block">
 <div class="secno"><b>01</b><span>At a glance</span></div>
-<h2 class="h3" style="max-width:1100px;margin-bottom:48px">The facts about the land are scattered, paid or missing.</h2>
+<h2 class="h3" style="max-width:1100px;margin-bottom:48px">The facts about the land are scattered, paid or missing</h2>
 <div class="cols3">
  <div class="card"><p class="lab">The problem</p><p>A first home is the biggest purchase most people make. Before visiting a plot, a buyer cannot easily see its air, flood exposure, zoning, RERA status or the papers to ask for. Listing sites show the flat, not the ground under it.</p></div>
  <div class="card"><p class="lab">What I built</p><p>A free browser tool. Say why you are checking, find the place, and get its risks, its air, what is nearby and your next checks. Keep it as a PDF, send it on WhatsApp, or compare up to three places.</p></div>
@@ -411,7 +412,7 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
  <div class="dcard"><span class="num">02</span><div class="viz"><span class="vk">No login</span><span class="vk">No key</span><span class="vk">No server</span></div><h3 class="ct">Open data only</h3><p class="dline">Every request goes from your browser to a public source.</p><p class="dnot"><b>Not</b>Paid listing data, or an account to see your own report.</p></div>
  <div class="dcard"><span class="num">03</span><div class="viz" style="flex-direction:column;align-items:stretch"><div class="vrow ok">01<span></span></div><div class="vrow">04<span style="opacity:.6;background:repeating-linear-gradient(90deg,#D6D6D6 0 6px,transparent 6px 10px)"></span></div><div class="vrow ok">06<span></span></div></div><h3 class="ct">One slow source never blocks the rest</h3><p class="dline">Each section loads alone. A failed one offers Try again.</p><p class="dnot"><b>Not</b>One spinner for the whole page.</p></div>
  <div class="dcard"><span class="num">04</span><div class="viz"><span class="vk" style="border-color:#60C8ED;color:#137099">RERA, no API</span><span style="font-size:18px">→</span><span class="vk">K-RERA portal</span></div><h3 class="ct">Show the gap, then the door</h3><p class="dline">I checked the Karnataka portal live: search is a form post with no API. So the report names the gap and links the right portal.</p><p class="dnot"><b>Not</b>Scraping a portal, or a made-up "registered" tick.</p></div>
- <div class="dcard"><span class="num">05</span><div class="viz"><div style="width:64px;height:80px;background:#fff;border:.5px solid #222;border-radius:3px;display:grid;place-items:center;font-size:8px;letter-spacing:.1em;color:#6F6F6F;transform:rotate(-4deg)">SPECIMEN</div></div><h3 class="ct">Show the paper, never a fake one</h3><p class="dline">Seven key documents open as watermarked specimens with blanked values.</p><p class="dnot"><b>Not</b>A filled-in sample a buyer could mistake for real.</p></div>
+ <div class="dcard"><span class="num">05</span><div class="viz"><div style="width:76px;height:88px;background:#fff;border:.5px solid #222;border-radius:3px;display:grid;place-items:center;font-size:12px;letter-spacing:0;color:#6F6F6F;transform:rotate(-4deg)">SPECIMEN</div></div><h3 class="ct">Show the paper, never a fake one</h3><p class="dline">Seven key documents open as watermarked specimens with blanked values.</p><p class="dnot"><b>Not</b>A filled-in sample a buyer could mistake for real.</p></div>
  <div class="dcard"><span class="num">06</span><div class="viz"><span class="vk">An area</span><span style="font-size:18px">→</span><span class="vk">The exact spot</span></div><h3 class="ct">An area is not a plot</h3><p class="dline">Searching an area, a road or a PIN code gives a rough pin. The report says so until you tap the exact spot.</p><p class="dnot"><b>Not</b>A precise answer to a vague address.</p></div>
  <div class="dcard"><span class="num">07</span><div class="viz"><span class="vk" style="background:#222;color:#fff">Living in India</span><span class="vk">NRI or OCI</span></div><h3 class="ct">Two buyers, two checklists</h3><p class="dline">The NRI list adds what only they face: what they may buy, how money moves, power of attorney, tax.</p><p class="dnot"><b>Not</b>One generic list with footnotes.</p></div>
 </div>
@@ -463,13 +464,14 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
   <p style="margin:0">Keep the rule that built it: if a source cannot be read honestly, show the gap and the door.</p>
  </div>
 </div>
-</div><div class="part " ><div class="btry"><a href="https://heysuryansh.github.io/bhumicheck/"><img src="../media/bhumicheck/board-cover.webp" alt="Open BhūmiCheck in your browser: check a place before you decide" width="1920" height="1080" loading="lazy" decoding="async"></a><a class="btry-g" href="https://github.com/heysuryansh/bhumicheck" aria-label="BhūmiCheck source code on GitHub"></a></div></div></section>
+</div><div class="part " ><div class="btry"><a href="https://heysuryansh.github.io/bhumicheck/"><img src="../media/bhumicheck/board-cover.webp" alt="Open BhūmiCheck in your browser: check a place before you decide" width="1920" height="1080" loading="lazy" decoding="async"></a><a class="btry-g" href="https://github.com/heysuryansh/bhumicheck" aria-label="BhūmiCheck source code on GitHub"></a></div><div class="trybtn"><a class="btn solid" href="https://heysuryansh.github.io/bhumicheck/">Try it in your browser</a><a class="btn line" href="https://github.com/heysuryansh/bhumicheck">Code on GitHub</a></div></div></section>
 
 <!-- 05 -->
 
 
 
 
+</main>
 <section class="endc" aria-label="Contact"><p>I'm a Senior Visual Designer and Design Engineer.</p><div class="endc-b"><a class="endc-a" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="endc-a endc-l" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a></div></section>
 <section class="wrap block">
 <div class="nc" style="--nc-img:url(../media/ess-cover.webp);background: #222; border-radius: 8px; padding: 56px 56px 52px; color: #fff">
@@ -553,7 +555,7 @@ const L={
   ['Overseas and Indian address proof','For KYC with the bank, builder and registrar.',0]]}};
 const st={res:{},nri:{}};let tab='res';
 function draw(){const d=L[tab];
- $('list').innerHTML=d.items.map((it,i)=>`<button class="item" type="button" role="checkbox" aria-checked="${!!st[tab][i]}" data-i="${i}"><span class="bx">✓</span><span><b>${it[0]}</b>${it[2]?'<span class="crit" style="display:inline">Must have</span>':''}<span>${it[1]}</span></span></button>`).join('');
+ $('list').innerHTML=d.items.map((it,i)=>`<button class="item" type="button" role="checkbox" aria-checked="${!!st[tab][i]}" data-i="${i}"><span class="bx">✓</span><span><b>${it[0]}</b>${it[2]?'<span class="crit" style="display:inline;white-space:nowrap">Must have</span>':''}<span>${it[1]}</span></span></button>`).join('');
  const n=Object.values(st[tab]).filter(Boolean).length,t=d.items.length;
  $('pf').style.transform='scaleX('+n/t+')';$('pl').textContent=`${n} of ${t} collected · ${Math.round(n/t*100)}%`;$('pk').textContent=d.k}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;const i=b.dataset.i;st[tab][i]=!st[tab][i];draw()});
