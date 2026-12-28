@@ -1,0 +1,41 @@
+/* Shorter case studies: same content, less empty space, pictures side by side. Loaded last on every case page. */
+
+/* Raven pages (fixed artboard) */
+main.fixed [style*="padding:0 52px 200px"]{padding-bottom:96px!important}
+main.fixed [style*="padding:200px 52px 200px"]{padding-top:96px!important;padding-bottom:96px!important}
+main.fixed section [style*="margin-top:88px"]{margin-top:48px!important}
+main.fixed section [style*="margin-top:72px"]{margin-top:44px!important}
+main.fixed section [style*="margin-top:64px"]{margin-top:40px!important}
+main.fixed section [style*="margin-top:56px"]{margin-top:36px!important}
+main.fixed section [style*="margin-top:48px"]{margin-top:32px!important}
+main.fixed section [style*="margin-bottom:72px"]{margin-bottom:44px!important}
+html.reflow main.fixed [style*="padding:0 52px 200px"]{padding-bottom:52px!important}
+html.reflow main.fixed [style*="padding:200px 52px 200px"]{padding-top:52px!important;padding-bottom:52px!important}
+
+/* Studio, Valuater, BhumiCheck, ESS */
+main.fluid .block,main.pg .block,.block{margin-top:clamp(12px,1.6vw,24px)!important;margin-bottom:clamp(40px,5vw,76px)!important}
+
+/* FlexCloud, Design Inspire */
+.s{margin-top:88px!important}
+.cr{margin-top:44px!important}.ft{margin-top:72px!important}
+
+/* Coolcom */
+.sec{padding-top:clamp(48px,5vw,80px)!important}
+
+/* Pictures side by side on wide screens */
+@media(min-width:900px){
+ .mg{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;align-items:start}
+ .mg>*{margin:0!important}
+ .dg:has(>a){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .dm{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .kg{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ figure.ks{display:inline-block;vertical-align:top;width:calc(50% - 12px);margin:32px 0 0!important}
+ figure.ks:nth-of-type(odd){margin-right:20px!important}
+ .sec .full{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+ .sec .full>*{margin:0!important}
+}
+/* On phones the same pictures sit in one row you can swipe */
+@media(max-width:899px){
+ .mg,.dg:has(>a),.kg{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px;margin-right:-20px;padding-right:20px}
+ .mg>*,.dg:has(>a)>*,.kg>*{flex:0 0 84%;scroll-snap-align:start;margin:0!important;max-width:none}
+}
