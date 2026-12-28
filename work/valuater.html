@@ -206,9 +206,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <a class="btn btn-line" href="https://github.com/heysuryansh/valuater">Code on GitHub <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a>
 </div>
 </div>
-</section>
-
-<section class="wrap block">
+<div class="part " >
 <div class="vstage" aria-label="Animation: the camera finds a poster of The Starry Night, then the result card fills in name, confidence and value">
 <div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vphone2">
 <div class="vbar"><span>Scan</span><span class="vchip2">Estimate</span></div>
@@ -233,9 +231,11 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <p class="muted" style="margin:0;font-size:13px;line-height:1.5">Values from the app's real sample scan: a museum-shop poster of The Starry Night (public domain), as the app showed it on 25 Dec 2026.</p>
 </div>
 </div>
-</section>
+</div></section>
 
-<section class="wrap block">
+
+
+<section class="grp wrap block">
 <style>
 .vfilm{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#F7F7F7;border:.5px solid var(--hair,rgba(0,0,0,.14));border-radius:14px}
 .vfilm:focus-visible{outline:2px solid var(--ink,#222);outline-offset:3px}
@@ -260,7 +260,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <video class="vfilm" controls muted playsinline preload="none" poster="../media/valuater/demo-poster.webp" width="1920" height="1080" aria-label="Valuater demo, 22 seconds, no sound: a watch is scanned, valued at $12,000 with a range, three auction results appear, a receipt is added, and an insurance record is made"><source src="../media/valuater/demo.mp4" type="video/mp4"><a href="../media/valuater/demo.mp4">Watch the demo</a></video>
 </section>
 
-<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<section class="grp wrap block" ><div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
 <style>.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.gl.two{grid-template-columns:repeat(2,1fr)}.gl b{display:block;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#6B6B6B;margin-bottom:8px}.gl p{margin:0;font-size:16px;line-height:1.55}@media (max-width:900px){.gl,.gl.two{grid-template-columns:1fr;gap:28px}}.nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms var(--spring-calm);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}
 /* one shared button */
 .btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:Figtree,system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--spring-calm),color 400ms var(--spring-calm)}
@@ -272,9 +272,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 .nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
 @media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
 @media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,.nx .d b{transition:none!important}}
-</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>Lens-style apps tell you what a thing is. They rarely tell a collector what it is worth, and when a value appears, it looks more certain than it is.</p></div><div><b>What I built</b><p>A camera-first web app that names an item, estimates its value with a range and a trend, shows the sold prices behind the figure, and keeps a private collection in the browser.</p></div><div><b>What changed</b><p>It is live and free, with nothing to install. Anyone can browse; a Google sign-in is needed only to scan. In my own test on 228 artworks, the real sale price fell inside the range shown 55% of the time, against 21% for the AI alone.</p></div></div></div></section>
-
-<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
+</style><h2 class="h3" style="grid-column:1/-1">A guess shown as a fact is worse than no number</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>Lens-style apps tell you what a thing is. They rarely tell a collector what it is worth, and when a value appears, it looks more certain than it is.</p></div><div><b>What I built</b><p>A camera-first web app that names an item, estimates its value with a range and a trend, shows the sold prices behind the figure, and keeps a private collection in the browser.</p></div><div><b>What changed</b><p>It is live and free, with nothing to install. Anyone can browse; a Google sign-in is needed only to scan. In my own test on 228 artworks, the real sale price fell inside the range shown 55% of the time, against 21% for the AI alone.</p></div></div></div></div><div class="part "  style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h3 class="subh">My part</h3>
 <div>
 <div class="kv"><span class="k">My contribution</span><span>End-to-end, solo ownership: product concept, product and visual design, interaction design, and front-end implementation using AI-assisted development.</span></div>
 <div class="kv"><span class="k">Built with</span><span>Plain HTML, CSS and JavaScript, the Gemini API through a small Vercel function, PandorLabs auction results for sold prices, open product databases for barcodes, and free public price lists for five card games</span></div>
@@ -282,55 +280,57 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div class="kv"><span class="k">Features</span><span>Sample results, camera scan, market evidence, Explore, price record import, barcode check, AI chat, My Assets, insurance record, shareable results, rupees or dollars, English or Hindi</span></div>
 <div class="kv"><span class="k">Status</span><span>Live and open source under MIT. Checked in Chrome</span></div>
 </div>
-</section>
-
-<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
-<h2 class="h3">A name is not a value</h2>
+</div><div class="part "  style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<h3 class="subh">A name is not a value</h3>
 <div class="lg">
 <p class="p">Point Google Lens at a poster and it tells you what the poster is. A collector wants the next answer: is it worth keeping, selling or insuring, and how sure is that number?</p>
-<p style="margin: 0">An AI model can guess a price, but a guess shown as a fact is worse than no number. So the design job was to give a useful value and be honest about what kind of value it is.</p><div style="margin-top:40px"><p style="font-weight:500;margin:0 0 20px;font-size:14px;line-height:22px">Who felt it</p><div class="gl two"><div><b>For collectors</b><p>Cards, figures and prints sit in a drawer with no idea of their value, short of asking a dealer.</p></div><div><b>For people who just found something</b><p>An inherited painting or a market find. They want a quick sense of worth without signing up for anything.</p></div></div></div>
+<p style="margin: 0">An AI model can guess a price. So the design job was to give a useful value and be honest about what kind of value it is.</p><div style="margin-top:40px"><p style="font-weight:500;margin:0 0 20px;font-size:14px;line-height:22px">Who felt it</p><div class="gl two"><div><b>For collectors</b><p>Cards, figures and prints sit in a drawer with no idea of their value, short of asking a dealer.</p></div><div><b>For people who just found something</b><p>An inherited painting or a market find. They want a quick sense of worth without signing up for anything.</p></div></div></div>
 </div>
-</section>
+</div></section>
 
-<section class="wrap block">
+
+
+
+
+<section class="grp wrap block">
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center" class="vtwo">
 <div class="media valuater-phones" style="background:#E9E9E9"><div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vshot"><div class="vsb" aria-hidden="true"><span>9:41</span><span>5G</span></div><img src="../media/valuater/home.webp" alt="Valuater home on an iPhone 18 Pro Max: the question What is it worth?, a viewfinder with one yellow Scan an item button, then Ask about an item and See a sample result" width="880" height="1736" fetchpriority="high"></div></div><div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vshot"><div class="vsb" aria-hidden="true"><span>9:41</span><span>5G</span></div><img src="../media/valuater/result-1.webp" alt="Valuater sample result: estimated value with its range and a switch by condition, then the item name, match confidence, launch price, demand, rarity and price trend" width="880" height="1736" loading="lazy"></div></div></div>
 <div>
 <span class="tag">Home and result</span>
-<h2 class="h3" style="margin-top: 24px">Scan first, value first</h2>
+<h2 class="h3" style="margin-top: 24px">A value alone asks for trust</h2>
 <p class="lg" style="margin: 24px 0 0">Home asks one question and offers one yellow action: scan. A result opens on the value and its range, next to the photo, with a switch by condition. Then comes what it is and how sure the match is, then launch price, demand, rarity and the trend. The note at the top says it is a sample and that values are AI estimates.</p>
 </div>
 </div>
-</section>
-
-<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
-<div><h2 class="h3">Evidence under the value</h2>
+<div class="part "  style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<div><h3 class="subh">So the evidence sits under it</h3>
 <style>.vcards{margin-top:40px}.vcards .ip18{--w:clamp(180px,17vw,236px)}.vcards p{margin:14px 0 0;max-width:300px}</style>
 <div class="vcards"><div class="ip18"><span class="ip18-di"></span><div class="ip18-scr vshot"><div class="vsb" aria-hidden="true"><span>9:41</span><span>5G</span></div><img src="../media/valuater/explore.webp" alt="Valuater home, Explore set to Watches: a Rolex Sea-Dweller sold for ₹2.43 crore at Artcurial, a Patek Philippe Nautilus for ₹1.06 crore at Bonhams and a Rolex Submariner for ₹89.4 lakh at Artcurial, with the source of the prices named below" width="880" height="1736" loading="lazy"></div></div><p class="muted" style="font-size:13px;line-height:20px">Watches in the live app, 26 Dec 2026, with prices paid at auction. Photos: John Torcasio, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener" style="color:inherit;white-space:nowrap">CC BY-SA 3.0</a>; Patek Philippe SA, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener" style="color:inherit;white-space:nowrap">CC BY-SA 4.0</a>; FrankWilliams. All from Wikimedia Commons, cropped.</p></div></div>
 <div>
-<p class="lg" style="margin:0 0 24px">A value alone asks for trust. Under it, each result now lists what backs the figure and names every source it checked.</p>
+<p class="lg" style="margin:0 0 24px">Each result now lists what backs the figure and names every source it checked.</p>
 <div class="kv"><span class="k">Trading cards</span><span>Live market prices for five card games. A market price replaces the estimate only when exactly one printing matches</span></div>
 <div class="kv"><span class="k">Art</span><span>What the artist’s works of the same kind sold for, with a link to each lot. These prices move the estimate, and the result says what the AI said on its own</span></div>
 <div class="kv"><span class="k">Watches and bags</span><span>Sold lots by the same maker, counted half and half with the AI’s reading of the photo</span></div>
 <div class="kv"><span class="k">Your records</span><span>A price list or past sales imported as CSV. Matching rows appear first and can set the value. The file stays in the browser</span></div>
 <div class="kv"><span class="k">Nothing found</span><span>The result says so in plain words: “No public price record matched this item. The range above is an AI estimate.”</span></div>
 </div>
-</section>
-
-<section class="wrap block">
+</div><div class="part " >
 <figure class="vboard"><img src="../media/valuater/board-sources.webp" alt="See what it sold for: a Rolex Submariner valued at $12,000, with three auction results listed under it by date, price and auction house" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Real auction results sit next to the estimate. Every price names its source and links to it.</figcaption></figure>
 <div class="vboards">
 <figure><img src="../media/valuater/board-explore.webp" alt="Browse before you scan: the Explore section on Home, showing paintings and watches with the prices they sold for" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Explore</b>18 kinds of collectibles to browse, each item with a price and a source. No sign-in needed.</figcaption></figure>
 <figure><img src="../media/valuater/board-record.webp" alt="Ready for your insurer: an insurance record for a collection of three items, and one for a single watch" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Insurance record</b>What you paid, the receipt and the value, on pages you can print or save as a PDF. It is a record, not an appraisal.</figcaption></figure>
 </div>
+</div></section>
+
+
+
+
+
+<section class="grp wrap block"><span class="tag">Live moments</span><h2 class="h3" style="margin-top:24px">Name it, price it, total it, keep it</h2><p class="lg" style="margin:24px 0 0;max-width:760px">Name the object, give a range, keep a running total, and keep the list on the device.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=va-id&amp;t=dark" title="What is it, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=va-range&amp;t=light" title="Estimated value, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=va-col&amp;t=light" title="My collection, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=va-local&amp;t=dark" title="Stays with you, live widget" loading="lazy"></iframe></div><p style="font-size:14px;line-height:22px;color:#6B6B6B;margin:0">Live widgets drawn for this page with mock data. Tap one to replay it. Values are AI estimates.</p>
 </section>
 
-<section class="wrap block"><span class="tag">Live moments</span><h2 class="h3" style="margin-top:24px">Four moments, each doing its one job</h2><p class="lg" style="margin:24px 0 0;max-width:760px">Name the object, give a range, keep a running total, and keep the list on the device.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=va-id&amp;t=dark" title="What is it, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=va-range&amp;t=light" title="Estimated value, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=va-col&amp;t=light" title="My collection, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=va-local&amp;t=dark" title="Stays with you, live widget" loading="lazy"></iframe></div><p style="font-size:14px;line-height:22px;color:#6B6B6B;margin:0">Live widgets drawn for this page with mock data. Tap one to replay it. Values are AI estimates.</p>
-</section>
-
-<section id="work" class="wrap block">
+<section id="work" class="grp wrap block">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 40px; flex-wrap: wrap">
-<h2 class="h1" style="font-size: clamp(42px, 5.38028px + 7.32394vw, 146px)">Decisions</h2>
+<h2 class="h1" style="font-size: clamp(42px, 5.38028px + 7.32394vw, 146px)">A result before a sign-up</h2>
 <p class="muted" style="margin: 0; max-width: 320px">Eight choices, and what each one said no to.</p>
 </div>
 <div class="dgrid">
@@ -345,8 +345,8 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 </div>
 </section>
 
-<section id="about" class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
-<h2 class="h3">Limits and what I would test next</h2>
+<section id="about" class="grp wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<h2 class="h3">Where it is still wrong</h2>
 <div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">Values are estimates, not appraisals.</span> The app says so on every result. I would test whether people read the range or only the single number.</p></div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">The range still misses almost half the time.</span> Sold prices run from May to November 2026 and are mostly European and American sales. For an artist’s very best works the estimate is usually far too low.</p></div>
@@ -355,18 +355,18 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 </div>
 </section>
 
-<section class="wrap block vlaunch">
-<div><h2 class="h3">Launched on Peerlist</h2><p class="lg" style="margin:24px 0 0">Valuater went live on Peerlist Launchpad in December 2026.</p><a class="vbadge" href="https://peerlist.io/heysuryansh/project/valuater"><img src="../media/valuater/peerlist-badge.svg" alt="Valuater on Peerlist Launchpad, 42 upvotes" width="296" height="72" loading="lazy"></a></div>
+<section class="grp wrap block vlaunch">
+<div><h2 class="h3">Live on Peerlist</h2><p class="lg" style="margin:24px 0 0">Valuater went live on Peerlist Launchpad in December 2026.</p><a class="vbadge" href="https://peerlist.io/heysuryansh/project/valuater"><img src="../media/valuater/peerlist-badge.svg" alt="Valuater on Peerlist Launchpad, 42 upvotes" width="296" height="72" loading="lazy"></a></div>
 <div class="vpair"><img src="../media/valuater/peerlist-live.webp" alt="Peerlist card: Valuater, live on Peerlist Launchpad" width="1200" height="630" loading="lazy" decoding="async"><img src="../media/valuater/peerlist-thanks.webp" alt="Peerlist card thanking the people who supported Valuater" width="1200" height="1200" loading="lazy" decoding="async"></div>
-</section>
-
-<section class="wrap block">
+<div class="part " >
 <div class="vtry"><a class="vtry-a" href="https://valuater.vercel.app/"><img src="../media/valuater/board-cover.webp" alt="Open Valuater in your browser: What is it worth?" width="1920" height="1080" loading="lazy" decoding="async"></a><a class="vtry-g" href="https://github.com/heysuryansh/valuater" aria-label="Valuater source code on GitHub"></a></div>
 <div class="dark" style="display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
 <p class="h5" style="max-width: 760px">Valuater is open source and runs in your browser.</p>
 <a href="https://valuater.vercel.app/" class="btn btn-dk">Try it live <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a>
 </div>
-</section>
+</div></section>
+
+
 
 <section class="endc" aria-label="Contact"><p>I'm a Senior Visual Designer and Design Engineer.</p><div class="endc-b"><a class="endc-a" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="endc-a endc-l" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a></div></section>
 <footer id="contact" class="wrap" style="padding-bottom: 52px">

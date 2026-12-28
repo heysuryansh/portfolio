@@ -36,7 +36,7 @@ main.fluid .block,main.pg .block,.block{margin-top:clamp(12px,1.6vw,24px)!import
 }
 /* On phones the same pictures sit in one row you can swipe */
 @media(max-width:899px){
- .mg,.dg:has(>a),.kg{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px;margin-right:-20px;padding-right:20px}
+ .mg,.dg:has(>a),.kg{display:flex!important;gap:12px!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:10px}
  .mg>*,.dg:has(>a)>*,.kg>*{flex:0 0 84%;scroll-snap-align:start;margin:0!important;max-width:none}
 }
 
@@ -48,3 +48,48 @@ html.reflow body main.fixed .mb-states{height:508px}html.reflow body main.fixed 
 html.reflow body main.fixed .mb-notfound{height:428px}html.reflow body main.fixed .mb-notfound>div{margin-top:-136px}
 html.reflow body main.fixed .mb-feedback{height:530px}html.reflow body main.fixed .mb-feedback>div{margin-top:-86px}
 html.reflow body main.fixed .hero .hero-title{font-size:42px!important;line-height:43px!important;text-wrap:balance}
+/* Joined parts: one section, one big heading. What used to be its own section is a quieter part with a small heading. */
+.part{margin-top:clamp(40px,4.4vw,64px)}
+.subh{margin:0!important;font:600 24px/30px 'Red Hat Text',Figtree,system-ui,sans-serif!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--ink,#222);text-wrap:balance;max-width:26ch}
+section[style*="background:#222222"] .subh{color:#fff}
+.part .subh+p{margin-top:14px!important}
+.grp>h2.h3,.grp h2.h3,.grp h2.h2,.grp h2.h1{font-size:clamp(32px,4.2vw,64px)!important;line-height:1.04!important;text-wrap:balance}
+.part.bw{border-top:.5px solid var(--dot,#A7A7A7);padding-top:18px}
+/* moving screens as cards: heading, screen, caption */
+.mrow{display:grid;gap:0 24px;margin-top:64px;grid-template-rows:auto auto auto}
+.mrow.m2{grid-template-columns:repeat(2,minmax(0,1fr))}.mrow.m3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mcard{display:grid;grid-template-rows:subgrid;grid-row:span 3;min-width:0}
+.mcard .om-m{display:block!important;margin:0 0 20px!important}
+.mcard .om-h{font:700 24px/28px 'Red Hat Text',Figtree,system-ui,sans-serif!important;color:var(--ink)}
+.mcard .om-m p{margin:10px 0 0!important;font:300 16px/25px Figtree,system-ui,sans-serif!important;color:var(--ink);max-width:52ch}
+.mcard>div:last-child{width:auto!important;margin:16px 0 0!important;gap:14px!important}
+.mcard>div:last-child>div{line-height:22px!important}
+html:not(.reflow) .mcard [class^="mb-"]{margin:0!important;width:var(--w)!important;height:var(--h);zoom:var(--z)}
+html:not(.reflow) .mcard [class^="mb-"]>div{margin:calc(var(--t)*-1) 0 0 calc(var(--l)*-1)}
+html:not(.reflow) .mcard .om-t{visibility:hidden}
+.mcard .mb-cite{--w:760px;--l:392px;--t:48px;--h:660px;--z:.8368}.mcard .mb-open{--w:792px;--l:386px;--t:66px;--h:688px;--z:.803}
+.m3 .mb-states{--w:680px;--l:450px;--t:110px;--h:520px;--z:.6118}.m3 .mb-notfound{--w:620px;--l:500px;--t:106px;--h:474px;--z:.671}.m3 .mb-feedback{--w:556px;--l:452px;--t:98px;--h:425px;--z:.748}
+html.reflow body main.fixed .mrow{display:flex!important;flex-wrap:nowrap!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:36px 0 0;padding:0 0 10px}
+html.reflow body main.fixed .mcard{display:block;flex:0 0 88%;scroll-snap-align:start}
+html.reflow body main.fixed .part{margin-top:40px}
+html.reflow body main.fixed .subh{font-size:22px!important;line-height:27px!important}
+@media(max-width:899px){.part[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important;gap:18px!important}.subh{font-size:22px!important;line-height:27px!important}}
+main.fixed .after-dark{padding-top:96px!important}html.reflow body main.fixed .after-dark{padding-top:52px!important}
+.grp>.part{grid-column:1/-1}
+@media(min-width:900px){.kg:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,minmax(300px,23.4%))!important;overflow-x:auto;padding-bottom:10px;scroll-snap-type:x proximity}}
+/* Coolcom boards: each group fits together with no holes */
+@media(min-width:900px){
+ .sec .full{align-items:stretch!important}
+ .sec .full>.mood,.sec .full>.sheet+.paper~.bd:last-child,.sec .full>.col,.sec .full>.deskw:first-child{grid-row:1/3}
+ .sec .full>.comics,.sec .full>.eq,.sec .full>.bare,.sec .full>.col~.two:not(.ty),.sec .full>.tilt,.sec .full>.tilt+.bd{grid-column:2}
+ .sec .full>.mood,.sec .full>.col,.sec .full>.sheet,.sec .full>.paper,.sec .full>.deskw:first-child{grid-column:1}
+ .sec .full>.sheet+.paper~.bd:last-child{grid-column:2;display:grid}
+ .sec .full>.ty{grid-column:1/-1}
+ .sec .full>.mood img{height:100%;object-fit:contain}
+ .sec .full>.eq{padding-top:20px!important;padding-bottom:20px!important;min-height:0!important;align-items:center}
+}
+@media(min-width:900px){.sec .full>.col{display:grid!important;grid-template-rows:1fr auto auto}.sec .full>.col>.c5 li{height:auto}.sec .full>.bar{display:grid;align-items:center}}
+main.fixed .part>div:first-child{border-top:0!important;padding-top:0!important}
+main.fixed .part>div>div:last-child>div:first-child{margin-top:0!important}
+section#main.wrap{margin-bottom:clamp(40px,5vw,76px)}
+@media(max-width:899px){.grp [style*="space-between"]:has(>.h1,>.h2,>.subh){flex-wrap:wrap!important;gap:12px!important}.grp [style*="space-between"]>.muted{max-width:none!important;flex:1 1 100%}}

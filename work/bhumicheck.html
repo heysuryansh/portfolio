@@ -243,10 +243,7 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <p class="h5">Check a place before you decide. BhūmiCheck shows what public data says about any home or plot in India, then helps you check the rest yourself.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="https://heysuryansh.github.io/bhumicheck/">Try it live</a><a class="btn line" href="https://github.com/heysuryansh/bhumicheck">Code on GitHub</a></div>
 </div>
-</section>
-
-<!-- LIVE MOMENT -->
-<section class="wrap block" aria-label="Live product moment">
+<div class="part "  aria-label="Live product moment">
 <div class="stage">
 <div class="app" id="app">
  <div class="tb"><img class="mark" src="../media/bhumicheck/logo.svg" alt="" width="36" height="36"><div><div class="tbn">BHŪMICHECK</div><small>Check a place before you decide</small></div>
@@ -283,20 +280,23 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 </div>
 <div class="bar"><p class="muted">Live moment. A pin drops, and each part of the report loads on its own. The nearby places time out, and Try again brings them back without reloading the rest. Drawn for this page; the air reading is from the app at Indiranagar on 25 December 2026.</p><button class="replay" id="replay" type="button">Replay</button></div>
 </div>
-</section>
+</div></section>
+
+<!-- LIVE MOMENT -->
+
 
 <!-- DEMO -->
-<section class="wrap block">
+<section class="grp wrap block">
 <style>.bfilm{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1B0529;border-radius:14px}.bfilm:focus-visible{outline:2px solid var(--ink);outline-offset:3px}</style>
 <h2 class="h3">See it work in 27 seconds</h2>
 <p class="lg" style="max-width:760px;margin:24px 0 40px">One place in Bhopal: what is there, what it really costs, which papers to ask for, and how it compares with another.</p>
 <video class="bfilm" controls muted playsinline preload="none" poster="../media/bhumicheck/demo-poster.webp" width="1920" height="1080" aria-label="BhūmiCheck demo, 27 seconds, no sound: a buyer searches for Arera Colony, reads the warnings, nearby places and air, works out the full cost, ticks a document, and compares it with Kharadi"><source src="../media/bhumicheck/demo.mp4" type="video/mp4"><a href="../media/bhumicheck/demo.mp4">Watch the demo</a></video>
-</section>
+<div class="part "  aria-label="More live moments"><h3 class="subh">Four more moments</h3><p class="muted" style="max-width:760px">The checklist score, what it cannot tell you, the nearest places and the readings at the pin.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=bc-score&amp;t=dark" title="Buyer checklist, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-label&amp;t=light" title="What it cannot tell you, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-near&amp;t=light" title="Nearest first, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-air&amp;t=dark" title="At the pin, right now, live widget" loading="lazy"></iframe></div><p class="muted" style="font-size:14px">Live widgets drawn for this page with mock data. Tap one to replay it.</p></div></section>
 
-<section class="wrap block" aria-label="More live moments"><h2 class="h3">Four more moments from the report</h2><p class="muted" style="max-width:760px">The checklist score, what it cannot tell you, the nearest places and the readings at the pin.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=bc-score&amp;t=dark" title="Buyer checklist, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-label&amp;t=light" title="What it cannot tell you, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-near&amp;t=light" title="Nearest first, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-air&amp;t=dark" title="At the pin, right now, live widget" loading="lazy"></iframe></div><p class="muted" style="font-size:14px">Live widgets drawn for this page with mock data. Tap one to replay it.</p></section>
+
 
 <!-- 01 -->
-<section class="wrap block">
+<section class="grp wrap block">
 <div class="secno"><b>01</b><span>At a glance</span></div>
 <h2 class="h3" style="max-width:1100px;margin-bottom:48px">The facts about the land are scattered, paid or missing.</h2>
 <div class="cols3">
@@ -311,13 +311,10 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
  <div class="kv"><span class="k">Languages</span><span>English and Hindi. The PDF is in English</span></div>
  <div class="kv"><span class="k">Status</span><span>Live on GitHub Pages and open source under MIT, 2026</span></div>
 </div>
-</section>
+<div class="part " >
 
-<!-- 02 -->
-<section class="wrap block">
-<div class="secno"><b>02</b><span>The problem</span></div>
 <div class="split" style="margin-bottom:56px">
- <h2 class="h3">Two buyers, one blind spot</h2>
+ <h3 class="subh">Two buyers, one blind spot</h3>
  <div class="lg">
   <p class="p">Is the air bad here? Does this street flood? Is the project registered? The answers sit across a dozen government portals.</p>
   <p style="margin:0">Some can be read by a machine and some cannot. A tool that hid the difference would mislead someone about to spend their savings.</p>
@@ -339,13 +336,16 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
   <div class="g"><span class="nm">Land title</span><div class="track gapt"><i data-w="0"></i></div><small>Not readable by anyone online for free. Turned into a checklist of papers instead.</small></div>
  </div>
 </div>
-</section>
+</div></section>
+
+<!-- 02 -->
+
 
 <!-- 03 -->
-<section class="wrap block">
-<div class="secno"><b>03</b><span>What I built</span></div>
+<section class="grp wrap block">
+<div class="secno"><b>02</b><span>What I built</span></div>
 <div class="split" style="margin-bottom:48px">
- <h2 class="h3">One report, shaped by why you are checking</h2>
+ <h2 class="h3">First question: why are you checking?</h2>
  <p class="lg" style="margin:0">The first question is why: buying, renting, verifying details, or just exploring. The report then shows only the parts that help. A buyer gets these eleven. A renter gets the risks, the air, what is nearby, the site visit and a tenant’s checklist.</p>
 </div>
 <div class="eight">
@@ -365,7 +365,7 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 </section>
 
 <!-- BOARDS -->
-<section class="wrap block">
+<section class="grp wrap block">
 <style>
 .h1-logo{display:flex;align-items:center;gap:.22em}.h1-logo img{flex:none;width:.86em;height:.86em}
 .bbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;margin-top:40px}.bbs figure{margin:0}
@@ -383,12 +383,27 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
 <figure><img src="../media/bhumicheck/board-cost.webp" alt="Know the full cost first: a home priced at 85 lakh comes to 95,62,500 rupees with stamp duty at 9.5% and registration at 3%" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Full cost</b>Stamp duty, registration and tax on top of the price. Where sources disagree, the app says so and uses the higher rate.</figcaption></figure>
 <figure class="w2"><img src="../media/bhumicheck/board-compare.webp" alt="Compare places side by side: Arera Colony and Kharadi compared on warnings, nearest hospital, school and station, air and full cost" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Compare</b>Up to three places side by side. Then save the report as a PDF, or send it to family on WhatsApp.</figcaption></figure>
 </div>
-</section>
+<div class="part " >
+<div class="ck">
+ <div>
+  <span class="tag" style="background:#222;color:#fff">Try it</span>
+  <h3 class="subh" style="margin-top:24px">A checklist that keeps score</h3>
+  <p class="lg" style="margin:24px 0 0">Ticks stay in your browser and travel into the PDF. Must-have papers are marked, because a missing Occupancy Certificate or a broken title chain is a reason to walk away, not a footnote. Switch buyer to see how the list changes.</p>
+  <p class="muted" style="margin:20px 0 0;font-size:13.5px">A slice of the real lists: 6 of 19 resident papers and 6 of 12 NRI papers. General guidance, not legal advice.</p>
+ </div>
+ <div class="panel">
+  <div class="tabs" role="tablist"><button role="tab" id="tRes" aria-selected="true" type="button">Living in India</button><button role="tab" id="tNri" aria-selected="false" type="button">NRI or OCI</button></div>
+  <div class="prog"><i id="pf"></i></div>
+  <div class="plab"><span id="pl">0 of 6 collected</span><span id="pk">Living in India</span></div>
+  <div id="list" role="group" aria-label="Documents"></div>
+ </div>
+</div>
+</div></section>
 
 <!-- DECISIONS -->
-<section class="wrap block">
+<section class="grp wrap block">
 <div style="display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px;flex-wrap:wrap">
-<h2 class="h2">Decisions</h2>
+<h2 class="h2">It warns. It never says a place is safe</h2>
 <p class="muted" style="margin:0;max-width:320px">Seven choices, and what each one said no to.</p>
 </div>
 <div class="dgrid">
@@ -400,30 +415,9 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
  <div class="dcard"><span class="num">06</span><div class="viz"><span class="vk">An area</span><span style="font-size:18px">→</span><span class="vk">The exact spot</span></div><h3 class="ct">An area is not a plot</h3><p class="dline">Searching an area, a road or a PIN code gives a rough pin. The report says so until you tap the exact spot.</p><p class="dnot"><b>Not</b>A precise answer to a vague address.</p></div>
  <div class="dcard"><span class="num">07</span><div class="viz"><span class="vk" style="background:#222;color:#fff">Living in India</span><span class="vk">NRI or OCI</span></div><h3 class="ct">Two buyers, two checklists</h3><p class="dline">The NRI list adds what only they face: what they may buy, how money moves, power of attorney, tax.</p><p class="dnot"><b>Not</b>One generic list with footnotes.</p></div>
 </div>
-</section>
-
-<!-- CHECKLIST LIVE -->
-<section class="wrap block">
-<div class="ck">
- <div>
-  <span class="tag" style="background:#222;color:#fff">Try it</span>
-  <h2 class="h3" style="margin-top:24px">A checklist that keeps score</h2>
-  <p class="lg" style="margin:24px 0 0">Ticks stay in your browser and travel into the PDF. Must-have papers are marked, because a missing Occupancy Certificate or a broken title chain is a reason to walk away, not a footnote. Switch buyer to see how the list changes.</p>
-  <p class="muted" style="margin:20px 0 0;font-size:13.5px">A slice of the real lists: 6 of 19 resident papers and 6 of 12 NRI papers. General guidance, not legal advice.</p>
- </div>
- <div class="panel">
-  <div class="tabs" role="tablist"><button role="tab" id="tRes" aria-selected="true" type="button">Living in India</button><button role="tab" id="tNri" aria-selected="false" type="button">NRI or OCI</button></div>
-  <div class="prog"><i id="pf"></i></div>
-  <div class="plab"><span id="pl">0 of 6 collected</span><span id="pk">Living in India</span></div>
-  <div id="list" role="group" aria-label="Documents"></div>
- </div>
-</div>
-</section>
-
-<!-- LABELS -->
-<section class="wrap block">
+<div class="part " >
 <div class="split" style="margin-bottom:40px">
- <h2 class="h3">Three labels became plain words</h2>
+ <h3 class="subh">Three labels became plain words</h3>
  <p class="lg" style="margin:0">The first version tagged every figure with one of three labels. The current one drops the labels and says the same thing in a sentence, right beside the figure.</p>
 </div>
 <div class="legend">
@@ -431,12 +425,18 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
  <div class="card"><span class="lbl inf">INFERENCE</span><p class="ct" style="margin:16px 0 8px">“A model estimate for the wider area.”</p><p class="muted" style="margin:0">Said beside the air reading, with a link to the pollution board to compare.</p></div>
  <div class="card"><span class="lbl gap">VERIFIED-GAP</span><p class="ct" style="margin:16px 0 8px">“Cannot tell whether the plot floods.”</p><p class="muted" style="margin:0">Followed by what to do instead: ask three neighbours, and open the ISRO flood map.</p></div>
 </div>
-</section>
+</div></section>
+
+<!-- CHECKLIST LIVE -->
+
+
+<!-- LABELS -->
+
 
 <!-- 04 -->
-<section class="wrap block">
-<div class="secno"><b>04</b><span>What changed</span></div>
-<h2 class="h3" style="margin-bottom:48px">What the tool changes, and for whom</h2>
+<section class="grp wrap block">
+<div class="secno"><b>03</b><span>What changed</span></div>
+<h2 class="h3" style="margin-bottom:48px">Know which papers to ask for before paying anyone</h2>
 <div class="aud">
  <div class="card"><h3>For a first-time buyer</h3><p>A starting brief on any place, the full cost, and a list of papers to ask for before paying anyone.</p></div>
  <div class="card"><h3>For an NRI buyer</h3><p>The rules that apply only to them, in one list, ready to share as a PDF with family or a lawyer back home.</p></div>
@@ -453,22 +453,22 @@ html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var
  <div class="kv"><span class="k">Impact</span><span>Not measured. The tool has no analytics by design, so there are no usage claims here</span></div>
  <div class="kv"><span class="k">First thing to measure</span><span>Whether buyers who use the checklist ask for the must-have papers earlier</span></div>
 </div>
-</section>
+<div class="part " >
 
-<!-- 05 -->
-<section class="wrap block">
-<div class="secno"><b>05</b><span>Next</span></div>
 <div class="split">
- <h2 class="h3">What I would do next</h2>
+ <h3 class="subh">What I would do next</h3>
  <div class="lg">
   <p class="p">Watch five people use it on a place they are really considering, and see which warning they trust least.</p>
   <p class="p">Have someone who knows property terms in Hindi check the translation, legal items first. Add flood-hazard and storm-drain layers where a state publishes them.</p>
   <p style="margin:0">Keep the rule that built it: if a source cannot be read honestly, show the gap and the door.</p>
  </div>
 </div>
-</section>
+</div><div class="part " ><div class="btry"><a href="https://heysuryansh.github.io/bhumicheck/"><img src="../media/bhumicheck/board-cover.webp" alt="Open BhūmiCheck in your browser: check a place before you decide" width="1920" height="1080" loading="lazy" decoding="async"></a><a class="btry-g" href="https://github.com/heysuryansh/bhumicheck" aria-label="BhūmiCheck source code on GitHub"></a></div></div></section>
 
-<section class="wrap block"><div class="btry"><a href="https://heysuryansh.github.io/bhumicheck/"><img src="../media/bhumicheck/board-cover.webp" alt="Open BhūmiCheck in your browser: check a place before you decide" width="1920" height="1080" loading="lazy" decoding="async"></a><a class="btry-g" href="https://github.com/heysuryansh/bhumicheck" aria-label="BhūmiCheck source code on GitHub"></a></div></section>
+<!-- 05 -->
+
+
+
 
 <section class="endc" aria-label="Contact"><p>I'm a Senior Visual Designer and Design Engineer.</p><div class="endc-b"><a class="endc-a" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="endc-a endc-l" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a></div></section>
 <section class="wrap block">

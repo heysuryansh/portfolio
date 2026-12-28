@@ -197,20 +197,36 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 </script>
 </section>
 
-<section class="wrap block">
+<section class="grp wrap block">
 <h2 class="h3">Type this, get this</h2>
 <p class="p" style="margin:16px 0 0">Three videos made in Studio, each with the words it started from. The first two are words only. The third adds free pictures.</p>
 <div class="st-shots"><article><video loop muted playsinline preload="none" data-view poster="../media/studio/made/update.jpg" aria-label="Product update: a video made in Studio"><source src="../media/studio/made/update.mp4" type="video/mp4"></video><blockquote><span>We shipped dark mode today.</span><span>Your eyes can rest now.</span><span>Find it in Settings, under Appearance.</span><span>Tell us what to darken next.</span></blockquote><a href="https://heysuryansh.github.io/studio/#/make?example=update" target="_blank" rel="noopener">Start with these words</a></article><article><video loop muted playsinline preload="none" data-view poster="../media/studio/made/tips.jpg" aria-label="Quick tips: a video made in Studio"><source src="../media/studio/made/tips.mp4" type="video/mp4"></video><blockquote><span>Most screens ask you to read before you can act.</span><span>Start with the one thing people came to do.</span><span>Put it where the eye lands first.</span><span>Then remove a step and test again.</span></blockquote><a href="https://heysuryansh.github.io/studio/#/make?example=tips" target="_blank" rel="noopener">Start with these words</a></article><article><video loop muted playsinline preload="none" data-view poster="../media/studio/made/stars.jpg" aria-label="With pictures: a video made in Studio"><source src="../media/studio/made/stars.mp4" type="video/mp4"></video><blockquote><span>Want to see more stars tonight?</span><span>First, get away from the city lights.</span><span>Give your eyes twenty minutes in the dark.</span><span>Then look up and find the Milky Way.</span></blockquote><a href="https://heysuryansh.github.io/studio/#/make?example=stars" target="_blank" rel="noopener">Start with these words</a></article></div>
 <script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-view]'));if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){v.forEach(function(x){x.controls=true});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();p&&p.catch(function(){})}else e.target.pause()})},{threshold:.35});v.forEach(function(x){o.observe(x)})})()</script>
-</section>
+<div class="part " >
+<div class="reels" style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 3.16fr; gap: 16px; align-items: start">
 
-<section class="wrap block">
-<h2 class="h3">Where it is going</h2>
+
+
+
+
+</div>
+<p class="muted" style="margin: 20px 0 0; max-width: 760px">Real output from the engines' own samples: the See More Stars reel (public-domain and CC0 media) and the Harbor product demo, an invented app. Every scene, caption and file in this case study comes from these.</p>
+</div></section>
+
+<section class="grp wrap block">
+<h2 class="h3">Approve the plan before anything is made</h2>
 <p class="p" style="margin:16px 0 32px">The guided app I am designing around it, shown as a prototype: you approve the plan before anything is made.</p>
 <video class="img" autoplay loop muted playsinline preload="metadata" poster="../media/studio/67a02583c728f245e7dcebaf5111f5dd-first.webp" data-still="../media/studio/67a02583c728f245e7dcebaf5111f5dd-still.webp" width="960" height="600" style="aspect-ratio:960/600" aria-label="A typed brief becomes a numbered plan of seven scenes, and the agent flags one scene that holds a photo too long"><source src="../media/studio/67a02583c728f245e7dcebaf5111f5dd.mp4" type="video/mp4"></video>
-</section>
+<div class="part "  style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center">
+<div class="media"><video data-autoplay loop muted playsinline preload="none" poster="../media/studio/8322239cda8915b6bf13c34f6f742d7a-first.webp" data-still="../media/studio/8322239cda8915b6bf13c34f6f742d7a-still.webp" width="600" height="800" style="aspect-ratio:600/800" aria-label="On a phone: a plan-ready card, swiping through scenes, approving, watching progress, then the finished reel playing"><source src="../media/studio/8322239cda8915b6bf13c34f6f742d7a.mp4" type="video/mp4"></video></div>
+<div>
+<span class="tag">Phone</span>
+<h3 class="subh" style="margin-top: 24px">Approve on the train</h3>
+<p class="lg" style="margin: 24px 0 0">The phone shows one scene at a time, big enough to judge. Approval is one button. While the video is made, progress is told in four plain steps, and the result arrives already checked, in every shape, with captions and post text.</p>
+</div>
+</div></section>
 
-<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<section class="grp wrap block" ><div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
 <style>.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.gl.two{grid-template-columns:repeat(2,1fr)}.gl>div{border-top:.5px solid #222;padding-top:18px}.gl b{display:block;font-size:13px;line-height:20px;font-weight:500;color:#6F6F6F;margin-bottom:10px}.gl p{margin:0!important;font-size:17px;line-height:27px;font-weight:300;max-width:none!important}@media(max-width:860px){.gl,.gl.two{grid-template-columns:1fr;row-gap:28px}}.nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms var(--spring-calm);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}
 /* one shared button */
 .btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:Figtree,system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--spring-calm),color 400ms var(--spring-calm)}
@@ -220,7 +236,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 .nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
 @media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
 @media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,.nx .d b{transition:none!important}}
-</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>My two video engines work end to end, but they live inside a coding agent. There is nowhere to see the plan, judge a caption by eye, or learn why the agent said no.</p></div><div><b>What I built</b><p>Studio, one app around both engines: a plan you approve, caption styles chosen on your own frame, checks you can see, and a phone for quick decisions. Solo: visual system, interaction and motion.</p></div><div><b>What changed</b><p>Anyone can now type a few lines and download a video, or record their screen, in the browser. The engines have made 14 reels I published on Instagram. The guided app is still a 23-screen prototype, and its impact is not yet measured.</p></div></div></div></section><section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
+</style><h2 class="h3" style="grid-column:1/-1">Two engines only a coding agent could use</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>My two video engines work end to end, but they live inside a coding agent. There is nowhere to see the plan, judge a caption by eye, or learn why the agent said no.</p></div><div><b>What I built</b><p>Studio, one app around both engines: a plan you approve, caption styles chosen on your own frame, checks you can see, and a phone for quick decisions. Solo: visual system, interaction and motion.</p></div><div><b>What changed</b><p>Anyone can now type a few lines and download a video, or record their screen, in the browser. The engines have made 14 reels I published on Instagram. The guided app is still a 23-screen prototype, and its impact is not yet measured.</p></div></div></div></div><div class="part "  style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h3 class="subh">My part</h3>
 <div>
 <div class="kv"><span class="k">Role</span><span>Solo. Engines, visual system, interaction and motion</span></div>
 <div class="kv"><span class="k">Engine</span><span>Product Studio and Reel Maker, my open-source video agents</span></div>
@@ -228,30 +244,21 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div class="kv"><span class="k">Output</span><span>A working reel maker and screen recorder in the browser, 23 screens linked as a clickable prototype (13 desktop, 10 phone), a cover, 5 motion studies</span></div>
 <div class="kv"><span class="k">Status</span><span>Working. Studio makes and records videos in the browser, and the engines have made the 14 reels I published on Instagram. The screens below are the fuller app I am designing around them; scenes, media, checks and files come from the engines' real runs</span></div>
 </div>
-</section>
-
-<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
-<h2 class="h3">Two engines with no face</h2>
+</div><div class="part "  style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<h3 class="subh">No plan to see, no caption to judge</h3>
 <div class="lg">
 <p class="p">Product Studio records real product demos. Reel Maker builds short social reels. Both work end to end, but only inside a coding agent: no plan to see, no caption to judge by eye.</p>
 <div style="margin-top:40px"><p style="font-weight:500;margin:0 0 20px;font-size:14px;line-height:22px">Who felt it</p><div class="gl two"><div><b>For reels</b><p>Reel Maker builds reels from photos or free media, but there is no way to judge a caption by eye before it is made.</p></div><div><b>For product demos</b><p>Product Studio records real demos, but there is no way to see its shot list or learn why its check refused a video.</p></div></div></div>
 </div>
-</section>
-
-<section class="wrap block">
-<div class="reels" style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 3.16fr; gap: 16px; align-items: start">
+</div></section>
 
 
 
 
 
-</div>
-<p class="muted" style="margin: 20px 0 0; max-width: 760px">Real output from the engines' own samples: the See More Stars reel (public-domain and CC0 media) and the Harbor product demo, an invented app. Every scene, caption and file in this case study comes from these.</p>
-</section>
-
-<section id="work" class="wrap block">
+<section id="work" class="grp wrap block">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 40px">
-<h2 class="h1" style="font-size: clamp(42px, 5.38028px + 7.32394vw, 146px)">Decisions</h2>
+<h2 class="h1" style="font-size: clamp(42px, 5.38028px + 7.32394vw, 146px)">A plan you approve, not a timeline you edit</h2>
 <p class="muted" style="margin: 0; max-width: 320px">Seven choices, and what each one said no to.</p>
 </div>
 <div class="dgrid">
@@ -263,11 +270,9 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div class="dcard"><span class="num">06</span><div class="viz"><div class="vdot" style="background: #1556D4"></div><div class="vdot" style="background: #0B1B2B"></div><div class="vdot" style="background: #A35A00"></div><div class="vdot" style="background: #168052"></div></div><h3 class="ct" style="margin: 0">Blue means the agent</h3><p class="dline">Colour carries meaning: agent, you, a gap, a pass.</p><p class="dnot"><b>Not</b>A dark cinematic theme.</p></div>
 <div class="dcard"><span class="num">07</span><div class="viz"><span class="vbtn">Pause</span><span class="vbtn">Stop</span><span class="vbtn on">Undo</span></div><h3 class="ct" style="margin: 0">You can always stop</h3><p class="dline">Pause, stop or undo at any step. Nothing is lost.</p><p class="dnot"><b>Not</b>A bar you can only watch.</p></div>
 </div>
-</section>
-
-<section id="review" class="wrap block">
+<div class="part " id="review" >
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 40px">
-<h2 class="h1" style="font-size: clamp(42px, 5.38028px + 7.32394vw, 146px)">Design review</h2>
+<h3 class="subh">Then I reviewed it like a stranger</h3>
 <p class="muted" style="margin: 0; max-width: 320px">I reviewed my own first version like a stranger would. Three changes made the biggest difference.</p>
 </div>
 <div class="fixes">
@@ -281,11 +286,13 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div class="row"><span class="num">Access</span><div><h3 class="ct" style="margin-bottom: 8px">5 issues</h3><p style="margin: 0">Grey text too light to read, 10px labels, 40px phone targets, no keyboard focus, and amber colour alone flagging a gap.</p></div><p class="no" style="margin: 0"><b>Now</b>Darker greys, 12px minimum text, 44px targets, a visible focus ring, and an icon with the words "Needs you" beside amber.</p></div>
 <div class="row"><span class="num">Clarity</span><div><h3 class="ct" style="margin-bottom: 8px">6 issues</h3><p style="margin: 0">No first-run home. The product demo was hard to find. Caption style sat in a different step in each path. Language chips looked like buttons but did nothing. Step names mixed nouns and actions. GIFs zoomed on hover as if they were links.</p></div><p class="no" style="margin: 0"><b>Now</b>An empty home with the two ways to start, Record my product beside Make a reel, one place for caption style, language tick boxes with a Make button, noun step names, and GIFs that no longer pretend to be links.</p></div>
 </div>
-</section>
+</div></section>
 
-<section class="wrap block">
+
+
+<section class="grp wrap block">
 <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; margin-bottom: 48px">
-<h2 class="h3">Record my product</h2>
+<h2 class="h3">Describe a workflow. Get the demo</h2>
 <div class="lg">
 <p class="p">The second path turns a running app into a demo video, a help article and a slide deck. You describe a workflow. The agent walks it, writes a shot list and a coverage list, and lets you pick a caption style over your own screen. Then it opens a recording browser, you sign in, and it records, edits and checks.</p>
 <p style="margin: 0">Shown here with Harbor, a made-up task app. The gate catches a zoom that left the Create press off camera, eases it from 1.8x to 1.4x, and checks again before anything is handed over.</p>
@@ -311,9 +318,9 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 
 </section>
 
-<section class="wrap block">
+<section class="grp wrap block">
 <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; margin-bottom: 48px">
-<h2 class="h3">Motion</h2>
+<h2 class="h3">New work arrives as an offer, not an interruption</h2>
 <p class="lg" style="margin: 0">Motion explains what the agent is doing. Agent motion arrives in about a quarter of a second, eases out and never bounces. Anything the agent proposes enters gently from below, so new work reads as an offer, not an interruption.</p>
 </div>
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px">
@@ -321,20 +328,13 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <figure style="margin: 0"><div class="media"><video data-autoplay loop muted playsinline preload="none" poster="../media/studio/dd2d36d38c1a84ad38829468fd7f5492-first.webp" data-still="../media/studio/dd2d36d38c1a84ad38829468fd7f5492-still.webp" width="960" height="600" style="aspect-ratio:960/600" aria-label="Checks tick one by one, one fails because the Follow button sits under the Reels buttons, the agent moves it and the check passes"><source src="../media/studio/dd2d36d38c1a84ad38829468fd7f5492.mp4" type="video/mp4"></video></div><figcaption style="padding-top: 16px"><p class="ct">The check that says no</p><p class="muted" style="margin: 0">A failed check names the problem, the agent fixes it in view, and every shape is handed over together.</p></figcaption></figure>
 <figure style="margin: 0; grid-column: 1 / -1"><div class="media"><video data-autoplay loop muted playsinline preload="none" poster="../media/studio/fb646ee339eedb036a9e22b73be25e09-first.webp" data-still="../media/studio/fb646ee339eedb036a9e22b73be25e09-still.webp" width="960" height="600" style="aspect-ratio:960/600" aria-label="While the draft is being made, the pointer presses Pause at scene 4, swaps that scene's photo, presses Resume, and the remaining scenes finish while scenes 1 to 3 stay as they were"><source src="../media/studio/fb646ee339eedb036a9e22b73be25e09.mp4" type="video/mp4"></video></div><figcaption style="padding-top: 16px"><p class="ct">Pause, change one scene, resume</p><p class="muted" style="margin: 0">Pausing keeps what is already made. You change one scene and only the rest is made again.</p></figcaption></figure>
 </div>
-</section>
+<div class="part" id="live-here"></div></section>
 
-<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center">
-<div class="media"><video data-autoplay loop muted playsinline preload="none" poster="../media/studio/8322239cda8915b6bf13c34f6f742d7a-first.webp" data-still="../media/studio/8322239cda8915b6bf13c34f6f742d7a-still.webp" width="600" height="800" style="aspect-ratio:600/800" aria-label="On a phone: a plan-ready card, swiping through scenes, approving, watching progress, then the finished reel playing"><source src="../media/studio/8322239cda8915b6bf13c34f6f742d7a.mp4" type="video/mp4"></video></div>
-<div>
-<span class="tag">Phone</span>
-<h2 class="h3" style="margin-top: 24px">Approve on the train</h2>
-<p class="lg" style="margin: 24px 0 0">The phone shows one scene at a time, big enough to judge. Approval is one button. While the video is made, progress is told in four plain steps, and the result arrives already checked, in every shape, with captions and post text.</p>
-</div>
-</section>
 
-<section class="wrap block">
+
+<section class="grp wrap block">
 <div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; margin-bottom: 48px">
-<h2 class="h3">Visual system</h2>
+<h2 class="h3">One colour per meaning</h2>
 <p class="lg" style="margin: 0">Quiet chrome, a grey stage, one colour per meaning. This page stays in one ink and one typeface so the product supplies the colour. The Raven Design System is not used here; this is personal work.</p>
 </div>
 <div class="swg" style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px">
@@ -353,21 +353,21 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 
 
 
-<section id="about" class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
-<h2 class="h3">What I would test next</h2>
+<section id="about" class="grp wrap block" ><div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<h2 class="h3">Does reading a plan beat watching a draft?</h2>
 <div>
-<div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">Does reading a plan beat watching a draft?</span> I bet that people approve faster from numbered scenes. The engine makes drafts in seconds, so the honest test is plan first against draft first.</p></div>
+<div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0">I bet that people approve faster from numbered scenes. The engine makes drafts in seconds, so the honest test is plan first against draft first.</p></div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">How much of the agent's reasoning helps?</span> One line per gap feels right. More may read as the app arguing with you.</p></div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">Do people trust a browser they sign in to for the agent?</span> The sign-in screen says what the agent will and won't touch. I would watch where people pause on it.</p></div>
 </div>
-</section>
-
-<section class="wrap block">
+</div><div class="part " >
 <div class="dark" style="display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
 <p class="h5" style="max-width: 760px">Both engines are open source. The app is the face I would give them.</p>
 <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://github.com/heysuryansh/product-studio" rel="noopener" class="btn btn-dk">Product Studio on GitHub <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a href="https://github.com/heysuryansh/reel-maker" rel="noopener" class="btn btn-dk">Reel Maker on GitHub <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a></div>
 </div>
-</section>
+</div></section>
+
+
 
 <section class="endc" aria-label="Contact"><p>I'm a Senior Visual Designer and Design Engineer.</p><div class="endc-b"><a class="endc-a" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="endc-a endc-l" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a></div></section>
 <footer id="contact" class="wrap" style="padding-bottom: 52px">

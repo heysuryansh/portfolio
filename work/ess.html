@@ -175,7 +175,7 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <script>(function(){var s=document.querySelector('.ehero .stg'),i=s.querySelector('.in');function f(){i.style.transform='scale('+(s.clientWidth/1296)+')'}f();new ResizeObserver(f).observe(s)})();</script>
 </section>
 
-<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<section class="grp wrap block" ><div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
 <style>.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}.gl.two{grid-template-columns:repeat(2,1fr)}.gl b{display:block;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:#6B6B6B;margin-bottom:8px}.gl p{margin:0;font-size:16px;line-height:1.55}@media (max-width:900px){.gl,.gl.two{grid-template-columns:1fr;gap:28px}}.nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms var(--spring-calm);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}
 /* one shared button */
 .btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:Figtree,system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--spring-calm),color 400ms var(--spring-calm)}
@@ -185,10 +185,8 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 .nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
 @media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
 @media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,.nx .d b{transition:none!important}}
-</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>Once a suggestion was handed in, it went into a spreadsheet and an email chain. The worker could not see its status, and nobody could see who decided what.</p></div><div><b>What was built</b><p>A suggestion scheme inside Raven's plant suite: submit from the app or the web, review in set stages, a full history, and reports for HR.</p></div><div><b>What changed</b><p>Every step is now a recorded status change with a remark. Outcome numbers are not published, so none are shown here.</p></div></div></div>
-</section>
-
-<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
+</style><h2 class="h3" style="grid-column:1/-1">An idea disappeared after submission</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>Once a suggestion was handed in, it went into a spreadsheet and an email chain. The worker could not see its status, and nobody could see who decided what.</p></div><div><b>What was built</b><p>A suggestion scheme inside Raven's plant suite: submit from the app or the web, review in set stages, a full history, and reports for HR.</p></div><div><b>What changed</b><p>Every step is now a recorded status change with a remark. Outcome numbers are not published, so none are shown here.</p></div></div></div>
+</div><div class="part "  style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h3 class="subh">My part</h3>
 <div>
 <div class="kv"><span class="k">My part</span><span>I iterated every flow against the customer's requirements, then built the ready-to-deploy app with a full-stack developer</span></div>
 <div class="kv"><span class="k">Product</span><span>Employee Suggestion Scheme, a module beside Raven's near-miss and HSE products</span></div>
@@ -197,22 +195,24 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <div class="kv"><span class="k">Features</span><span>Submit with photos, status pipeline, HR action panel, status history, reports with export, admin, guided tour</span></div>
 <div class="kv"><span class="k">Data</span><span>All names and figures on this page are mock data</span></div>
 </div>
-</section>
-
-<section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
-<h2 class="h3">Good ideas went quiet</h2>
+</div><div class="part "  style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<h3 class="subh">Good ideas went quiet</h3>
 <div class="lg">
 <p class="p">A suggestion scheme only works if people believe their idea is being read. On paper and in email, an idea disappeared after submission. HR chased reviewers by mail and rebuilt the monthly report by hand.</p>
 <p style="margin: 0">The design job was to make one shared record that every role reads from, so the worker, HR and the reviewers all see the same status.</p><div style="margin-top:40px"><p style="font-weight:500;margin:0 0 20px;font-size:14px;line-height:22px">Who felt it</p><div class="gl two"><div><b>For the worker</b><p>No way to know whether the idea was accepted, waiting or rejected, or why.</p></div><div><b>For HR</b><p>Status lived in a spreadsheet, decisions in email, and every report was manual work.</p></div></div></div>
 </div>
-</section>
+</div></section>
 
-<section id="moments" class="wrap block"><span class="tag">Live moments</span><h2 class="h3" style="margin-top:24px">Five moments in one idea's life</h2><p class="lg" style="margin:24px 0 0;max-width:760px">Send it, follow it, decide on it, report on it, and keep the record.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=es-submit&amp;t=light" title="New suggestion, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=es-flow&amp;t=dark" title="Where is my idea, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=es-act&amp;t=light" title="HR action panel, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=es-rep&amp;t=dark" title="Programme overview, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=es-hist&amp;t=dark" title="Status history, live widget" loading="lazy"></iframe></div>
-</section><section id="screens" class="wrap block"><span class="tag">Key screens</span><h2 class="h3" style="margin-top:24px">Four screens carry the whole scheme</h2><p class="lg" style="margin:24px 0 0;max-width:760px">One worker, one reviewer and one HR lead, all reading the same record.</p><style>.ks{margin:48px 0 0}.ks .ksf{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#FAF7F2}.ks figcaption{display:grid;grid-template-columns:48px 220px 1fr;gap:16px;padding-top:18px;margin-top:18px;border-top:0.5px solid #222;font-size:16px;line-height:25px}.ksn{color:#6F6F6F;font-variant-numeric:tabular-nums}.kst{font-weight:600}.ksd{font-weight:300;max-width:620px}@media(max-width:700px){.ks figcaption{grid-template-columns:36px 1fr}.ksd{grid-column:2}}</style><figure class="ks"><iframe class="ksf" src="motion/ess-flow.html?f=overview" title="ESS overview flow, looping" loading="lazy"></iframe><figcaption><span class="ksn">01</span><span class="kst">Overview</span><span class="ksd">Every idea in the plant on one page. The five stage counts sit on top, so HR sees where ideas pile up before reading a single row.</span></figcaption></figure><figure class="ks"><iframe class="ksf" src="motion/ess-flow.html?f=new" title="ESS new flow, looping" loading="lazy"></iframe><figcaption><span class="ksn">02</span><span class="kst">Share an idea</span><span class="ksd">A short form with one photo. The right column tells the worker exactly who sees the idea next, so nobody wonders where it went.</span></figcaption></figure><figure class="ks"><iframe class="ksf" src="motion/ess-flow.html?f=detail" title="ESS detail flow, looping" loading="lazy"></iframe><figcaption><span class="ksn">03</span><span class="kst">Decide on it</span><span class="ksd">The record on the left, the action on the right. A reviewer only sees the moves their role allows, and every move needs a remark.</span></figcaption></figure><figure class="ks"><iframe class="ksf" src="motion/ess-flow.html?f=reports" title="ESS reports flow, looping" loading="lazy"></iframe><figcaption><span class="ksn">04</span><span class="kst">Reports</span><span class="ksd">Counts by department and the ideas waiting longest, ready as CSV or a spreadsheet. No one rebuilds this by hand each month.</span></figcaption></figure><p style="font-size:14px;line-height:22px;color:#6B6B6B;margin:24px 0 0">Each screen plays one real flow, rebuilt from the ESS app's own theme tokens and status colours, with mock names and figures.</p></section>
 
-<section id="work" class="wrap block">
+
+
+
+<section id="moments" class="grp wrap block"><span class="tag">Live moments</span><h2 class="h3" style="margin-top:24px">Five moments in one idea's life</h2><p class="lg" style="margin:24px 0 0;max-width:760px">Send it, follow it, decide on it, report on it, and keep the record.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=es-submit&amp;t=light" title="New suggestion, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=es-flow&amp;t=dark" title="Where is my idea, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=es-act&amp;t=light" title="HR action panel, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=es-rep&amp;t=dark" title="Programme overview, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=es-hist&amp;t=dark" title="Status history, live widget" loading="lazy"></iframe></div>
+</section><section id="screens" class="grp wrap block"><span class="tag">Key screens</span><h2 class="h3" style="margin-top:24px">One worker, one reviewer, one HR lead. One record</h2><p class="lg" style="margin:24px 0 0;max-width:760px">One worker, one reviewer and one HR lead, all reading the same record.</p><style>.ks{margin:48px 0 0}.ks .ksf{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:8px;background:#FAF7F2}.ks figcaption{display:grid;grid-template-columns:48px 220px 1fr;gap:16px;padding-top:18px;margin-top:18px;border-top:0.5px solid #222;font-size:16px;line-height:25px}.ksn{color:#6F6F6F;font-variant-numeric:tabular-nums}.kst{font-weight:600}.ksd{font-weight:300;max-width:620px}@media(max-width:700px){.ks figcaption{grid-template-columns:36px 1fr}.ksd{grid-column:2}}</style><figure class="ks"><iframe class="ksf" src="motion/ess-flow.html?f=overview" title="ESS overview flow, looping" loading="lazy"></iframe><figcaption><span class="ksn">01</span><span class="kst">Overview</span><span class="ksd">Every idea in the plant on one page. The five stage counts sit on top, so HR sees where ideas pile up before reading a single row.</span></figcaption></figure><figure class="ks"><iframe class="ksf" src="motion/ess-flow.html?f=new" title="ESS new flow, looping" loading="lazy"></iframe><figcaption><span class="ksn">02</span><span class="kst">Share an idea</span><span class="ksd">A short form with one photo. The right column tells the worker exactly who sees the idea next, so nobody wonders where it went.</span></figcaption></figure><figure class="ks"><iframe class="ksf" src="motion/ess-flow.html?f=detail" title="ESS detail flow, looping" loading="lazy"></iframe><figcaption><span class="ksn">03</span><span class="kst">Decide on it</span><span class="ksd">The record on the left, the action on the right. A reviewer only sees the moves their role allows, and every move needs a remark.</span></figcaption></figure><figure class="ks"><iframe class="ksf" src="motion/ess-flow.html?f=reports" title="ESS reports flow, looping" loading="lazy"></iframe><figcaption><span class="ksn">04</span><span class="kst">Reports</span><span class="ksd">Counts by department and the ideas waiting longest, ready as CSV or a spreadsheet. No one rebuilds this by hand each month.</span></figcaption></figure><p style="font-size:14px;line-height:22px;color:#6B6B6B;margin:24px 0 0">Each screen plays one real flow, rebuilt from the ESS app's own theme tokens and status colours, with mock names and figures.</p></section>
+
+<section id="work" class="grp wrap block">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 40px; flex-wrap: wrap">
-<h2 class="h1" style="font-size: clamp(42px, 5.38028px + 7.32394vw, 146px)">Decisions</h2>
+<h2 class="h1" style="font-size: clamp(42px, 5.38028px + 7.32394vw, 146px)">Every move leaves a note</h2>
 <p class="muted" style="margin: 0; max-width: 320px">Five choices, and what each one said no to.</p>
 </div>
 <div class="dgrid">
@@ -224,21 +224,21 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 </div>
 </section>
 
-<section id="about" class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
-<h2 class="h3">Limits and what I would test next</h2>
+<section id="about" class="grp wrap block" ><div style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px">
+<h2 class="h3">What it cannot do yet</h2>
 <div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">No automatic alerts yet.</span> People still have to open ESS to see a change. Notifications are the obvious next step.</p></div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">One plant at a time.</span> Roles for several plants are out of scope for now.</p></div>
 <div class="kv" style="grid-template-columns: 1fr"><p style="margin: 0"><span style="font-weight: 600">No outcome numbers yet.</span> I would measure time from submission to first decision, before and after.</p></div>
 </div>
-</section>
-
-<section class="wrap block">
+</div><div class="part " >
 <div class="dark" style="display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
 <p class="h5" style="max-width: 760px">ESS runs on the Raven Design System, and is moving to its latest release.</p>
 <a href="/work/raven-design-system.html" class="btn btn-dk">See the design system <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a>
 </div>
-</section>
+</div></section>
+
+
 
 <section class="endc" aria-label="Contact"><p>I'm a Senior Visual Designer and Design Engineer.</p><div class="endc-b"><a class="endc-a" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="endc-a endc-l" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a></div></section>
 <footer id="contact" class="wrap" style="padding-bottom: 52px">
