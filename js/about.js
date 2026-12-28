@@ -20,10 +20,13 @@ function tog(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='
 $('note').addEventListener('click',function(){tog(this)});
 var tech=$('tech'),iso=document.querySelector('.iso'),L=[].slice.call(document.querySelectorAll('.tech li button')),Y=iso.children;
 function pick(k){iso.classList.toggle('pick',k>=0);L.forEach(function(b,i){b.setAttribute('aria-pressed',i===k);Y[i].classList.toggle('on',i===k)})}
-tech.onclick=function(){tog(tech);pick(-1);tech.setAttribute('aria-label',tech.getAttribute('aria-pressed')==='true'?'Put the phone back together':'Take the phone apart')};
+tech.onclick=function(){tog(tech);pick(-1);var op=tech.getAttribute('aria-pressed')==='true';tech.setAttribute('aria-label',op?'Put back together: the phone':'Take apart the phone');tech.querySelector('.hint span').textContent=op?'Put back together':'Take apart'};
 L.forEach(function(b,i){b.setAttribute('aria-pressed',false);b.onclick=function(){var on=b.getAttribute('aria-pressed')==='true';if(tech.getAttribute('aria-pressed')!=='true')tech.click();pick(on?-1:i)}});
-var cov=$('cov'),I=cov.querySelectorAll('img'),B=[].slice.call(document.querySelectorAll('.ths button')),cl=cov.querySelector('.cl');
-B.forEach(function(b,i){b.onclick=function(){B.forEach(function(x,j){x.setAttribute('aria-pressed',i===j);I[j].hidden=i!==j});cl.children[0].textContent=b.getAttribute('aria-label').replace('Cover: ','');cl.children[1].textContent='Cover '+(i+1)+' of '+B.length}});
+var cov=$('cov'),I=cov.querySelectorAll('.cv'),K=cov.querySelectorAll('.ct'),B=[].slice.call(document.querySelectorAll('.ths button')),cl=cov.querySelector('.cl'),cur=0;
+function show(i){cur=(i+B.length)%B.length;B.forEach(function(x,j){x.setAttribute('aria-pressed',cur===j);I[j].hidden=cur!==j});K.forEach(function(k){k.hidden=+k.dataset.i!==cur});cl.children[0].textContent=I[cur].dataset.t;cl.children[1].textContent=I[cur].dataset.d;$('cn').textContent='No. '+(cur+1)+' of '+B.length}
+B.forEach(function(b,i){b.onclick=function(){show(i)}});$('cx').onclick=cov.onclick=function(){show(cur+1)};$('cp').onclick=function(){show(cur-1)};
+var wall=document.querySelector('.wall');function slide(d){wall.scrollBy({left:d*wall.clientWidth*.7,behavior:still?'auto':'smooth'})}$('wp').onclick=function(){slide(-1)};$('wn').onclick=function(){slide(1)};
+function ends(){$('wp').disabled=wall.scrollLeft<4;$('wn').disabled=wall.scrollLeft>wall.scrollWidth-wall.clientWidth-4}wall.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);wall.addEventListener('load',ends,true);ends();
 if(!still&&'IntersectionObserver' in window){var o=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;o.unobserve(e.target);if(tech.getAttribute('aria-pressed')!=='true')tech.click()})},{threshold:.6});o.observe(tech)}
 else if(still)tech.click();
 })();
