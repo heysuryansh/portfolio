@@ -157,19 +157,56 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 <section class="wrap" style="padding-top: 72px" id="main" tabindex="-1">
 <div class="ctags" style="--tc:#60C8ED;--tk:#222"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8.01L7.01 7.99889"/><path d="M17 8.01L17.01 7.99889"/><path d="M7 12.01L7.01 11.9989"/><path d="M17 12.01L17.01 11.9989"/><path d="M7 16.01L7.01 15.9989"/><path d="M17 16.01L17.01 15.9989"/><path d="M7 2H3.6C3.26863 2 3 2.26863 3 2.6V21.4C3 21.7314 3.26863 22 3.6 22H7M7 2V4M7 2H17M17 2H20.4C20.7314 2 21 2.26863 21 2.6V21.4C21 21.7314 20.7314 22 20.4 22H17M17 2V4M17 22V20M17 22H7M7 22V20"/></svg>Case study 05</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4V2M15 4V6M15 4H10.5M3 10V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V10H3Z"/><path d="M3 10V6C3 4.89543 3.89543 4 5 4H7"/><path d="M7 2V6"/><path d="M21 10V6C21 4.89543 20.1046 4 19 4H18.5"/></svg>2026</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.0503 10.6066L2.97923 17.6777C2.19818 18.4587 2.19818 19.7251 2.97923 20.5061V20.5061C3.76027 21.2872 5.0266 21.2872 5.80765 20.5061L12.8787 13.4351"/><path d="M17.1927 13.7994L21.071 17.6777C21.8521 18.4587 21.8521 19.7251 21.071 20.5061V20.5061C20.29 21.2872 19.0236 21.2872 18.2426 20.5061L12.0341 14.2977"/><path d="M6.73267 5.90381L4.61135 6.61092L2.49003 3.07539L3.90424 1.66117L7.43978 3.78249L6.73267 5.90381ZM6.73267 5.90381L9.5629 8.73404"/><path d="M10.0503 10.6066C9.2065 8.45359 9.37147 5.62861 11.111 3.8891C12.8505 2.14958 16.0607 1.76778 17.8285 2.82844L14.7878 5.86911L14.5052 8.98015L17.6162 8.69754L20.6569 5.65686C21.7176 7.42463 21.3358 10.6349 19.5963 12.3744C17.8567 14.1139 15.0318 14.2789 12.8788 13.435"/></svg>Working tool</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z"/><path d="M8 21.1679V14L12 7L16 14V21.1679"/><path d="M8 14C8 14 9.12676 15 10 15C10.8732 15 12 14 12 14C12 14 13.1268 15 14 15C14.8732 15 16 14 16 14"/></svg>Visual and interaction design</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.90588 4.53682C6.50592 4.2998 6 4.58808 6 5.05299V18.947C6 19.4119 6.50592 19.7002 6.90588 19.4632L18.629 12.5162C19.0211 12.2838 19.0211 11.7162 18.629 11.4838L6.90588 4.53682Z"/></svg>Motion</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.01L12.01 15.9989"/><path d="M7 19.4V4.6C7 4.26863 7.26863 4 7.6 4H16.4C16.7314 4 17 4.26863 17 4.6V19.4C17 19.7314 16.7314 20 16.4 20H7.6C7.26863 20 7 19.7314 7 19.4Z"/></svg>Desktop and phone</span></div>
 <h1 class="h1">Studio</h1>
-<div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; margin-top: 40px; align-items: end">
-<p class="h5">One app that turns a sentence into a finished video, and shows its work at every step.</p>
+<style>
+.st-top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start;margin-top:24px}
+.st-box{margin-top:32px;max-width:600px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+.st-box:focus-within{border-color:var(--ink)}
+.st-box label{display:block;font-size:14px;line-height:20px;font-weight:600}
+.st-box textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 12px;padding:0;border:0;outline:0;background:none;color:inherit;font:400 17px/1.5 Figtree,system-ui,sans-serif;resize:vertical}
+.st-box textarea::placeholder{color:var(--mut);opacity:1}
+.st-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}.st-foot p{margin:0;font-size:14px;line-height:20px;color:var(--mut)}
+.st-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:0;border-radius:var(--r-button);background:var(--ink);color:var(--bg);font:500 14px/1 Figtree,system-ui,sans-serif;text-decoration:none}.st-go:hover{background:var(--ink-hover)}.st-go:focus-visible,.st-shots a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.st-fine{margin:14px 0 0;font-size:14px;line-height:20px;color:var(--mut)}.st-fine a,.st-shots a{color:var(--ink);text-underline-offset:4px}
+.st-vid{justify-self:center;width:min(280px,100%)}.st-vid video,.st-shots video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#15171c;object-fit:cover}
+.st-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:32px}
+.st-shots blockquote{margin:16px 0 8px;font-size:15px;line-height:1.55}.st-shots blockquote span{display:block}
+.st-shots a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:500}
+@media(max-width:860px){.st-top{grid-template-columns:minmax(0,1fr)}.st-vid{width:200px}}
+@media(max-width:900px){html:not(#x) .st-shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:0 20px 8px}.st-shots article{flex:0 0 min(70%,300px);scroll-snap-align:center}.st-go{flex:1 0 100%}}
+</style>
+<div class="st-top">
 <div>
-<div style="display: flex; gap: 12px; flex-wrap: wrap">
-
-
+<p class="h5">Type a few lines. Download a video.</p>
+<div class="st-box">
+<label for="st-say">What should your video say?</label>
+<textarea id="st-say" rows="3" maxlength="1500" placeholder="We shipped dark mode today.&#10;Your eyes can rest now."></textarea>
+<div class="st-foot"><p id="st-note" role="status">Each line becomes a scene</p><a class="st-go" id="st-go" href="https://heysuryansh.github.io/studio/" target="_blank" rel="noopener">Try it in Studio</a></div>
 </div>
-
+<p class="st-fine">Free, no account. It opens in a new tab and runs in your browser. Or <a href="https://heysuryansh.github.io/studio/#/record" target="_blank" rel="noopener">record your screen</a>.</p>
 </div>
+<div class="st-vid"><video autoplay loop muted playsinline preload="metadata" poster="../media/studio/made/update.jpg" aria-label="A video made in Studio from four typed lines"><source src="../media/studio/made/update.mp4" type="video/mp4"></video></div>
 </div>
+<script>
+(function(){
+  var t=document.getElementById('st-say'),n=document.getElementById('st-note'),go=document.getElementById('st-go'),app=go.href;
+  // the link always carries what is in the box, so it works as a plain link too
+  function read(){var v=t.value.trim(),k=v.split(/\n+|(?<=[.!?])\s+/).filter(function(x){return x.trim()}).length;
+    n.textContent=k?k+(k===1?' scene':' scenes')+' so far':'Each line becomes a scene';go.href=v?app+'#/make?say='+encodeURIComponent(v):app}
+  t.addEventListener('input',read);read();
+})();
+</script>
 </section>
 
 <section class="wrap block">
+<h2 class="h3">Type this, get this</h2>
+<p class="p" style="margin:16px 0 0">Three videos made in Studio, each with the words it started from. The first two are words only. The third adds free pictures.</p>
+<div class="st-shots"><article><video loop muted playsinline preload="none" data-view poster="../media/studio/made/update.jpg" aria-label="Product update: a video made in Studio"><source src="../media/studio/made/update.mp4" type="video/mp4"></video><blockquote><span>We shipped dark mode today.</span><span>Your eyes can rest now.</span><span>Find it in Settings, under Appearance.</span><span>Tell us what to darken next.</span></blockquote><a href="https://heysuryansh.github.io/studio/#/make?example=update" target="_blank" rel="noopener">Start with these words</a></article><article><video loop muted playsinline preload="none" data-view poster="../media/studio/made/tips.jpg" aria-label="Quick tips: a video made in Studio"><source src="../media/studio/made/tips.mp4" type="video/mp4"></video><blockquote><span>Most screens ask you to read before you can act.</span><span>Start with the one thing people came to do.</span><span>Put it where the eye lands first.</span><span>Then remove a step and test again.</span></blockquote><a href="https://heysuryansh.github.io/studio/#/make?example=tips" target="_blank" rel="noopener">Start with these words</a></article><article><video loop muted playsinline preload="none" data-view poster="../media/studio/made/stars.jpg" aria-label="With pictures: a video made in Studio"><source src="../media/studio/made/stars.mp4" type="video/mp4"></video><blockquote><span>Want to see more stars tonight?</span><span>First, get away from the city lights.</span><span>Give your eyes twenty minutes in the dark.</span><span>Then look up and find the Milky Way.</span></blockquote><a href="https://heysuryansh.github.io/studio/#/make?example=stars" target="_blank" rel="noopener">Start with these words</a></article></div>
+<script>(function(){var v=[].slice.call(document.querySelectorAll('video[data-view]'));if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){v.forEach(function(x){x.controls=true});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();p&&p.catch(function(){})}else e.target.pause()})},{threshold:.35});v.forEach(function(x){o.observe(x)})})()</script>
+</section>
+
+<section class="wrap block">
+<h2 class="h3">Where it is going</h2>
+<p class="p" style="margin:16px 0 32px">The guided app I am designing around it, shown as a prototype: you approve the plan before anything is made.</p>
 <video class="img" autoplay loop muted playsinline preload="metadata" poster="../media/studio/67a02583c728f245e7dcebaf5111f5dd-first.webp" data-still="../media/studio/67a02583c728f245e7dcebaf5111f5dd-still.webp" width="960" height="600" style="aspect-ratio:960/600" aria-label="A typed brief becomes a numbered plan of seven scenes, and the agent flags one scene that holds a photo too long"><source src="../media/studio/67a02583c728f245e7dcebaf5111f5dd.mp4" type="video/mp4"></video>
 </section>
 
@@ -183,13 +220,13 @@ html[data-theme="dark"] section.wrap .dark a.btn.btn:hover{background:#fff!impor
 .nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
 @media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
 @media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,.nx .d b{transition:none!important}}
-</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>My two video engines work end to end, but they live inside a coding agent. There is nowhere to see the plan, judge a caption by eye, or learn why the agent said no.</p></div><div><b>What I built</b><p>Studio, one app around both engines: a plan you approve, caption styles chosen on your own frame, checks you can see, and a phone for quick decisions. Solo: visual system, interaction and motion.</p></div><div><b>What changed</b><p>The engines run today, and I have published 14 reels on Instagram with them. The app itself is a 24-screen clickable prototype, and its impact is not yet measured.</p></div></div></div></section><section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
+</style><h2 class="h3" style="grid-column:1/-1">At a glance</h2><div style="grid-column:1/-1"><div class="gl"><div><b>The problem</b><p>My two video engines work end to end, but they live inside a coding agent. There is nowhere to see the plan, judge a caption by eye, or learn why the agent said no.</p></div><div><b>What I built</b><p>Studio, one app around both engines: a plan you approve, caption styles chosen on your own frame, checks you can see, and a phone for quick decisions. Solo: visual system, interaction and motion.</p></div><div><b>What changed</b><p>Anyone can now type a few lines and download a video, or record their screen, in the browser. The engines have made 14 reels I published on Instagram. The guided app is still a 23-screen prototype, and its impact is not yet measured.</p></div></div></div></section><section class="wrap block" style="display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px"><h2 class="h3">The work</h2>
 <div>
 <div class="kv"><span class="k">Role</span><span>Solo. Engines, visual system, interaction and motion</span></div>
 <div class="kv"><span class="k">Engine</span><span>Product Studio and Reel Maker, my open-source video agents</span></div>
 <div class="kv"><span class="k">Platforms</span><span>Desktop for making, phone for deciding</span></div>
-<div class="kv"><span class="k">Output</span><span>24 screens linked as a clickable prototype (13 desktop, 11 phone), a cover, 5 motion studies</span></div>
-<div class="kv"><span class="k">Status</span><span>Working. The engines run today, and I have made and published 14 reels on Instagram with them. These screens are the app I am designing around them; scenes, media, checks and files come from the engines' real runs</span></div>
+<div class="kv"><span class="k">Output</span><span>A working reel maker and screen recorder in the browser, 23 screens linked as a clickable prototype (13 desktop, 10 phone), a cover, 5 motion studies</span></div>
+<div class="kv"><span class="k">Status</span><span>Working. Studio makes and records videos in the browser, and the engines have made the 14 reels I published on Instagram. The screens below are the fuller app I am designing around them; scenes, media, checks and files come from the engines' real runs</span></div>
 </div>
 </section>
 
