@@ -2,7 +2,7 @@
 (function(){var $=function(i){return document.getElementById(i)},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var bot=document.querySelector('.bot'),say=$('perf-s'),n=0,T=['Top notes: the first few minutes.','Heart notes: the next few hours.','Base notes: what is left at night.'];
 /* the spray: hundreds of droplets leave the nozzle fast, the air stops them, and what is left hangs as mist */
-var perf=$('perf'),cv=document.createElement('canvas'),x=cv.getContext('2d'),P=[],em=0,rf=0,lt=0,ox,oy,w,h;cv.className='spray';cv.setAttribute('aria-hidden','true');perf.appendChild(cv);
+var perf=$('perf'),cv=document.createElement('canvas'),x=cv.getContext('2d'),P=[],em=0,rf=0,lt=0,ox,oy,w,h;NX=.638,NY=.2214;cv.className='spray';cv.setAttribute('aria-hidden','true');perf.appendChild(cv);
 function rnd(){return(Math.random()+Math.random()+Math.random())/1.5-1}
 function drop(){var c=rnd(),a=-.05+c*.42,v=(380+Math.random()*820)*(1-Math.abs(c)*.35),m=Math.random();P.push({x:ox,y:oy+rnd()*1.2,u:Math.cos(a)*v,v:Math.sin(a)*v,r:m<.94?.22+Math.random()*.34:.6+Math.random()*.35,k:5.4+Math.random()*3.6,t:0,l:.8+Math.random()*1.5,g:10+Math.random()*26})}
 function puff(){var a=-.05+rnd()*.3,v=260+Math.random()*620;P.push({x:ox,y:oy,u:Math.cos(a)*v,v:Math.sin(a)*v,r:2,k:4.4+Math.random()*1.8,t:0,l:1.3+Math.random()*1.3,g:-6,c:1,s:24+Math.random()*40})}
@@ -12,7 +12,7 @@ P.forEach(function(p){if(!p.c)return;var o=p.t/p.l,r=p.r+p.s*(1-Math.exp(-3.2*p.
 x.lineCap='round';P.forEach(function(p){if(p.c)return;var o=p.t/p.l,s=Math.min(.007,p.t);x.strokeStyle=(dk?'rgba(226,240,247,':'rgba(74,112,130,')+(dk?.7:.5)*(1-o)*Math.min(1,.35+p.t*5)+')';x.lineWidth=p.r*2;x.beginPath();x.moveTo(p.x-p.u*s,p.y-p.v*s);x.lineTo(p.x+.01,p.y);x.stroke()})}
 function tick(t){var d=Math.min(.034,(t-lt)/1000||.016),i;lt=t;if(em>0){em-=d;for(i=0;i<d*4200;i++)drop();for(i=0;i<d*150;i++)puff()}else bot.classList.remove('go');
 P=P.filter(function(p){move(p,d);return p.t<p.l});paint();rf=P.length||em>0?requestAnimationFrame(tick):0}
-function spray(){var r=perf.getBoundingClientRect(),b=bot.querySelector('.noz').getBoundingClientRect(),q=window.devicePixelRatio||1,i;w=r.width;h=r.height;cv.width=w*q;cv.height=h*q;ox=b.right-r.left+3;oy=b.top-r.top+(bot.classList.contains('go')?15.5:24.5);
+function spray(){var r=perf.getBoundingClientRect(),b=bot.querySelector('.noz').getBoundingClientRect(),q=window.devicePixelRatio||1,i;w=r.width;h=r.height;cv.width=w*q;cv.height=h*q;ox=b.left-r.left+b.width*NX;oy=b.top-r.top+b.height*(NY+(bot.classList.contains('go')?0:.019));
 if(still){P=[];for(i=0;i<1100;i++)drop();for(i=0;i<26;i++)puff();P.forEach(function(p){for(var j=0;j<20;j++)move(p,.02);p.t*=.6});paint();clearTimeout(rf);rf=setTimeout(function(){x.clearRect(0,0,cv.width,cv.height)},1600);return}
 bot.classList.add('go');em=.38;if(!rf){lt=performance.now();rf=requestAnimationFrame(tick)}}
 perf.onclick=function(){n=n%3+1;bot.dataset.n=n;say.textContent=T[n-1];spray()};
