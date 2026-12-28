@@ -20,6 +20,22 @@ document.addEventListener('click',function(e){if(!m.contains(e.target)||e.target
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){set(false);b.focus()}});
 m.addEventListener('focusout',function(e){if(!m.contains(e.relatedTarget)&&e.relatedTarget!==b)set(false)});
 })();
+/* Case pages with a side menu: when it scrolls away, the same links dock under the header until the last section arrives */
+(function(){var h=document.querySelector('.sh'),t=document.querySelector('main.fixed .toc');if(!h||!t)return;
+var bar=document.createElement('nav'),L=[];bar.className='sh-toc';bar.setAttribute('aria-label','Sections on this page');
+[].forEach.call(t.querySelectorAll('a[href^="#"]'),function(a){var s=document.getElementById(a.getAttribute('href').slice(1));if(!s)return;
+ var c=document.createElement('a');c.href=a.getAttribute('href');c.textContent=a.textContent;bar.appendChild(c);s.classList.add('toc-to');L.push([s,c])});
+if(L.length<2)return;
+h.querySelector('.sh-in').after(bar);
+var now=null,raf=0;
+function f(){raf=0;var cur=L[0];
+ L.forEach(function(l){if(l[0].getBoundingClientRect().top<=innerHeight*.4)cur=l});
+ bar.classList.toggle('on',t.getBoundingClientRect().bottom<72&&L[L.length-1][0].getBoundingClientRect().top>200);
+ if(cur!==now){if(now)now[1].removeAttribute('aria-current');now=cur;cur[1].setAttribute('aria-current','true');
+  bar.scrollLeft=cur[1].offsetLeft-(bar.clientWidth-cur[1].offsetWidth)/2}}
+function q(){if(!raf)raf=requestAnimationFrame(f)}
+f();addEventListener('scroll',q,{passive:true});addEventListener('resize',q,{passive:true});addEventListener('load',q);
+})();
 /* Fetch the next page ahead of the click: on hover or touch, same-site links only */
 (function(){
   var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||'')))return;
