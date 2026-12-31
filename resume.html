@@ -70,9 +70,9 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
  body{background:#fff;color:#222;font-size:9.5pt;line-height:1.36}
  .acts,.foot{display:none!important}
  .wrap{padding:0;max-width:none}
- .top{padding:0 0 9pt;grid-template-columns:1.6fr 1fr;gap:16pt}
+ .top{padding:0 0 9pt;grid-template-columns:1fr auto;gap:16pt}
  h1{font-size:28pt}.role{font-size:12pt;margin-top:6pt}
- .contact{font-size:9.5pt;gap:2pt}.contact .ci{width:9pt;height:9pt}.contact>*{gap:5pt}
+ .contact{display:grid;grid-template-columns:auto auto;text-align:left;font-size:9pt;gap:2pt 12pt}.contact .ci{width:9pt;height:9pt}.contact>*{gap:5pt;justify-content:flex-start}
  .sum{font-size:10pt;margin:9pt 0 0}
  section.row{grid-template-columns:90pt 1fr;gap:16pt;padding:7pt 0}.job{break-inside:avoid}
  section.row>h2{font-size:8pt}
@@ -82,8 +82,9 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
  .job .lg img{filter:none!important}
  .job ul{margin-top:3pt}.job li{margin:1pt 0}
  .list{gap:4pt}.list li{padding-bottom:4pt}
- .work{gap:6pt 16pt}.work span{font-size:9pt}
- .skills{gap:3pt}.skills b{font-size:9pt;width:80pt}
+ .job li,.job p{max-width:none}
+ .work{grid-template-columns:1fr 1fr;gap:6pt 16pt}.work span{font-size:9pt}
+ .skills{gap:3pt}.skills div{display:flex}.skills b{display:block;font-size:9pt;width:80pt}
  a{text-decoration:none}
 }
 /* one shared button */
@@ -126,13 +127,14 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 <div class="job"><div class="jh"><h3>Product Designer</h3><span class="yr">Jan 2024 to now</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/raven.svg" alt="" onerror="this.remove()"><i>R</i></span>Raven, AI for manufacturing, Bengaluru</div>
 <ul>
 <li>Built Raven's design system in React and MUI, now used by 4 products (Copilot, NMMS, ESS and the P&amp;ID tool): 12 workflow states in 5 status colour families, a full theme from one base colour, and accessibility and screenshot checks on every pull request. Automated accessibility violations fell from 628 to 0, and the bundle shrank from 1.15 MB to 136 KB.</li><li>Made the system readable by AI agents: one MCP connection with three skills (Build, Check, Present), components and tokens as JSON, and shorter, corrected docs that gave agents 13 more right answers in testing.</li>
+<li>Designed the interface and built the React front-end for Raven Copilot, an AI assistant used at Indorama's fertilizer complex, within Raven's product and engineering team: 5,500+ answers since March 2026, 54% of questions from a phone, and the source opened on 31 of every 100 answers.</li>
 <li>Designed and built the near-miss reporting front-end for safety (HSE) teams: 2 ways in, a guided chat on the phone and a full form at the desk, feeding 1 report and 1 review path, plus analytics dashboards and PDF and Excel exports.</li>
 <li>Moved from Figma-first design to shipping production front-end with AI-assisted development; Figma stays for early exploration.</li>
 <li>Run pre-release QA across web and mobile so what ships matches what was designed.</li>
 </ul></div>
 <div class="job"><div class="jh"><h3>Digital Product Designer</h3><span class="yr">Oct 2022 to Jan 2024</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/raven.svg" alt="" onerror="this.remove()"><i>R</i></span>Raven, multi-channel notifications for developers, Bengaluru</div></div>
 <div class="job"><div class="jh"><h3>Senior Designer, earlier Senior Visual Designer</h3><span class="yr">Aug 2020 to Oct 2022</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/valuelabs.svg" alt="" onerror="this.remove()"><i>VL</i></span>ValueLabs, Hyderabad</div>
-<p>Work recognised with 18 MUSE Creative and Indigo Design Awards (7 for FlexCloud, 11 for Design Inspire) and at the VEGA Digital Awards.</p></div>
+<p>Designed the Design Inspire website from scratch and managed the other designers on the project. Team work won 18 MUSE Creative and Indigo Design Awards (11 for Design Inspire, 7 for FlexCloud), and VEGA Digital Awards.</p></div>
 <div class="job"><div class="jh"><h3>Graduate Teaching Assistant</h3><span class="yr">Aug 2018 to Jul 2020</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/iith.svg" alt="" onerror="this.remove()"><i>IIT</i></span>Department of Design, IIT Hyderabad</div></div>
 <div class="job"><div class="jh"><h3>Visual Designer</h3><span class="yr">May to Jul 2019</span></div><div class="co"><span class="lg" aria-hidden="true"><img src="media/logos/svaya.svg" alt="" onerror="this.remove()"><i>SR</i></span>Svaya Robotics, brand identity and brand book</div></div>
 <div class="job"><div class="jh"><h3>Designer and illustrator</h3><span class="yr">2015 to 2017</span></div><div class="co"><span class="lg" aria-hidden="true">FA</span>The Fantasy of Art Design Studio, New Delhi; digital comic artist for ICAI</div></div>
@@ -150,9 +152,9 @@ html[data-theme="dark"] .job .lg img{filter:invert(1) hue-rotate(180deg)}
 <section class="row">
 <h2>Selected work</h2>
 <ul class="work">
+<li><a href="/work/raven-copilot.html">Raven Copilot</a><span>Answers from a plant’s own documents, with the page beside every claim</span></li>
 <li><a href="/work/raven-design-system.html">Raven Design System</a><span>One visual language for four Raven products</span></li>
 <li><a href="/work/near-miss-reporting.html">Near-miss reporting</a><span>A reporting flow for plant floors, built on the same system</span></li>
-<li><a href="/work/raven-copilot.html">Raven Copilot</a><span>Answers from a plant’s own documents, with the page beside every claim</span></li>
 <li><a href="/work/studio.html">Studio</a><span>A desktop and phone app for two working video agents</span></li>
 </ul>
 </section>
