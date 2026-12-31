@@ -1,9 +1,8 @@
 /* Shared header: glass on scroll, and on case pages a Work menu listing every case study. */
 (function(){var h=document.querySelector('.sh');if(!h)return;
 function f(){h.classList.toggle('glass',scrollY>24)}f();addEventListener('scroll',f,{passive:true});
-var C=[['raven-design-system','Raven Design System','Design system'],['near-miss-reporting','Near-miss reporting','Safety reporting'],
- ['raven-copilot','Raven Copilot','AI assistant'],['coolcom-design-system','Coolcom','Brand and system'],['studio','Studio','Agentic video'],['flexcloud','FlexCloud','Client work'],
- ['design-inspire','Design Inspire','Identity and event'],['valuater','Valuater','Personal'],['bhumicheck','BhūmiCheck','Personal'],['ess','ESS','Suggestions']];
+var C=[['raven-copilot','Raven Copilot','AI assistant'],['raven-design-system','Raven Design System','Design system'],['near-miss-reporting','Near-miss reporting','Safety reporting'],['valuater','Valuater','Personal'],['ess','ESS','Suggestions'],
+ ['studio','Studio','Agentic video'],['coolcom-design-system','Coolcom','Brand and system'],['bhumicheck','BhūmiCheck','Personal'],['design-inspire','Design Inspire','Identity and event'],['flexcloud','FlexCloud','Client work']];
 var link=h.querySelector('.sh-nav a[href="/work/index.html"]');if(!link)return;
 var here=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
 var cs=C.some(function(c){return c[0]===here})&&h.querySelector('.sh-crumb'); /* case pages list every case; other pages get the menu on phones only */

@@ -1,5 +1,13 @@
 /* About: the six objects. Each one answers a press; coin and note live in coin.js and note.js. The phone opens once when it first comes into view, to show it can. */
 (function(){var $=function(i){return document.getElementById(i)},still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* the reel waits for Play, then plays with sound. It pauses out of view and goes back to its first picture at the end. */
+var rv=$('reel'),rp=$('reel-p'),rs=$('reel-s'),rw=rv.parentNode;
+function rst(){var on=!rv.paused,l=!rv.muted;rw.classList.toggle('on',on);rw.classList.toggle('loud',l);rp.setAttribute('aria-label',on?'Pause the reel':'Play the reel with sound');rs.setAttribute('aria-label',l?'Turn sound off':'Turn sound on')}
+['play','pause','volumechange'].forEach(function(e){rv.addEventListener(e,rst)});rst();
+rv.addEventListener('ended',function(){rv.load();rst()});
+rp.onclick=function(){if(!rv.paused){rv.pause();return}var p=rv.play();if(p)p.catch(rst)};
+rs.onclick=function(){rv.muted=!rv.muted};
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){if(!es[es.length-1].isIntersecting)rv.pause()},{threshold:.1}).observe(rv);
 var bot=document.querySelector('.bot'),say=$('perf-s'),n=0,T=['Top notes: the first few minutes.','Heart notes: the next few hours.','Base notes: what is left at night.'];
 /* the spray: hundreds of droplets leave the nozzle fast, the air stops them, and what is left hangs as mist */
 var perf=$('perf'),cv=document.createElement('canvas'),x=cv.getContext('2d'),P=[],em=0,rf=0,lt=0,ox,oy,w,h;NX=.638,NY=.2214;cv.className='spray';cv.setAttribute('aria-hidden','true');perf.appendChild(cv);

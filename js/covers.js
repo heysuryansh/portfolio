@@ -19,8 +19,8 @@ function drow(no,t,sub,bdg,live){return '<div class="drow hid"><span class="no">
 
 var C={};
 
-/* 01 */
-C['coolcom']={a:'#1fcbf0',at:'#232323',tag:'Coolcom',meta:'Personal project / Brand kit / Design system',n:'01 / 10',
+/* 07 */
+C['coolcom']={a:'#1fcbf0',at:'#232323',tag:'Coolcom',meta:'Personal project / Brand kit / Design system',n:'07 / 10',
 h:'From a speech bubble to a working button',
 s:(function(){
  var M='<path d="M102.16 21.94A53.4 53.4 0 0 0 23.54 94.08Q16.4 108.6 6 121.9Q27.6 121.6 49.09 110.86A53.4 53.4 0 0 0 102.16 97.46L84.98 80.28A29.1 29.1 0 1 1 84.98 39.12Z"/>',
@@ -92,8 +92,8 @@ steps:6,ms:900,step:function(el,i){
  $$(el,'.bub').forEach(function(b,j){b.classList.toggle('hid',j>=i);});
  $$(el,'.fld').forEach(function(f,j){f.classList.toggle('lit',i>1&&j===Math.min(i-2,3));});}};
 
-/* 04 */
-C['raven-copilot']={a:'#74bcff',at:'#10222e',tag:'AI interface',meta:'Visual and interaction design / Web',n:'04 / 10',
+/* 01 */
+C['raven-copilot']={a:'#74bcff',at:'#10222e',tag:'AI interface',meta:'Visual and interaction design / Web',n:'01 / 10',
 h:'Answers you can trace back to the page',
 s:'<div class="field"></div>'
 +'<div class="pane" style="left:2.6cqw;top:2.2cqw;width:56%;height:200%"><div class="pb">'
@@ -121,8 +121,8 @@ steps:3,ms:1700,step:function(el,i){
  $$(el,'.ref').forEach(function(r){r.classList.toggle('lit',+r.dataset.r===i);});
  $$(el,'.src[data-s]').forEach(function(s){s.classList.toggle('lit',+s.dataset.s===i);});}};
 
-/* 05 */
-C['studio']={a:'#fa5d29',at:'#2a1206',tag:'Studio',meta:'Working tool / Agentic video app / Desktop and phone',n:'05 / 10',
+/* 06 */
+C['studio']={a:'#fa5d29',at:'#2a1206',tag:'Studio',meta:'Working tool / Agentic video app / Desktop and phone',n:'06 / 10',
 h:'A sentence in, a checked and finished video out',
 s:'<div class="field"></div>'
 +'<div class="plan"><div class="ph"><b>Plan</b><span>5 scenes &middot; 0:35 - 9:18</span></div>'
@@ -137,8 +137,8 @@ steps:5,ms:1200,step:function(el,i){
  var sl=$$(el,'.scene');sl.forEach(function(s,j){s.classList.toggle('on',j===i);});
  var t=$(el,'.aur b');if(t)t.textContent=sl[i].querySelector('.t').textContent;}};
 
-/* 06 */
-C['flexcloud']={a:'#cc2027',tag:'ValueLabs',meta:'Client work, InfoTrax / Developer portal / Visual design',n:'06 / 10',
+/* 10 */
+C['flexcloud']={a:'#cc2027',tag:'ValueLabs',meta:'Client work, InfoTrax / Developer portal / Visual design',n:'10 / 10',
 h:'A door for the engineers who build on a shared engine',
 s:'<div class="field"></div><div class="app">'
 +'<div class="side"><div class="brand"><span class="mk"></span><span><b>FlexCloud</b><em>Developer portal</em></span></div>'
@@ -164,14 +164,14 @@ steps:3,ms:1800,step:function(el,i){
  $$(el,'.ep').forEach(function(b){b.textContent=N[i];});
  $$(el,'.path').forEach(function(p){p.textContent=P[i];});}};
 
-/* 07 */
-C['design-inspire']={a:'#c9a646',at:'#2a2206',tag:'ValueLabs',meta:'Identity / Website / Online conference',n:'07 / 10',
+/* 09 */
+C['design-inspire']={a:'#c9a646',at:'#2a2206',tag:'ValueLabs',meta:'Identity / Website / Online conference',n:'09 / 10',
 h:'One look for a talk series, its website and conference',
 s:'<div class="field"></div>'
 +'<div class="cvartw"><div class="cvart" style="background-image:url('+(/\/work\//.test(location.pathname)?'../':'')+'media/design-inspire/cover-art.webp)"></div></div>'};
 
-/* 08 */
-C['valuater']={a:'#fa5d29',at:'#2a1206',tag:'Valuater',meta:'Personal project / Web app / Phone',n:'08 / 10',
+/* 04 */
+C['valuater']={a:'#fa5d29',at:'#2a1206',tag:'Valuater',meta:'Personal project / Web app / Phone',n:'04 / 10',
 h:'What is it worth? Scan it, see the evidence.',
 s:'<div class="field"></div>'
 +'<div class="phone" style="left:4%;top:1cqw;width:28%"><div class="scr">'
@@ -193,8 +193,8 @@ steps:5,ms:900,step:function(el,i){
  if(sh)sh.classList.toggle('flash',i===1);
  if(h)h.classList.toggle('hid',i<2);}};
 
-/* 09 */
-C['bhumicheck']={a:'#7AF1B7',at:'#1B0529',tag:'Bh\u016bmiCheck',meta:'Personal project / Web app / Open data',n:'09 / 10',
+/* 08 */
+C['bhumicheck']={a:'#7AF1B7',at:'#1B0529',tag:'Bh\u016bmiCheck',meta:'Personal project / Web app / Open data',n:'08 / 10',
 h:'Check a place before you decide',
 s:'<div class="field"></div><div class="app" style="display:block">'
 +'<div class="crumb"><span style="display:flex;align-items:center;gap:.8cqw"><img src="'+(/\/work\//.test(location.pathname)?'../':'')+'media/bhumicheck/logo.svg" alt="" style="display:block;flex:none;width:2.2cqw;height:2.2cqw;margin:0;position:static;transform:none"><b style="line-height:1">BH\u016aMICHECK</b><span style="color:var(--mut);font-size:1.05cqw;line-height:1">Check a place before you decide</span></span>'
@@ -213,8 +213,8 @@ s:'<div class="field"></div><div class="app" style="display:block">'
 steps:6,ms:700,step:function(el,i){
  $$(el,'.drow').forEach(function(d,j){d.classList.toggle('hid',j>i);});}};
 
-/* 10 */
-C['ess']={a:'#b35300',tag:'Employee suggestions',meta:'Workflow design / Web and mobile',n:'10 / 10',
+/* 05 */
+C['ess']={a:'#b35300',tag:'Employee suggestions',meta:'Workflow design / Web and mobile',n:'05 / 10',
 h:'A worker\u2019s idea, followed all the way to a decision',
 s:'<div class="field"></div><div class="app">'
 +'<div class="side"><div class="brand"><span class="mk"></span><span><b>Suggestions</b><em>Northfield &middot; Plant</em></span></div>'
