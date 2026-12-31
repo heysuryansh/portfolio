@@ -68,7 +68,7 @@ span.ph{position:static;width:auto;height:auto;white-space:nowrap}/*hint*/</styl
 <template id="fc">
   <canvas></canvas>
   <div class="ui">
-    <div class="top"><div><div class="title">Developer Portal · FlexCloud</div><div class="odo"></div><div class="unit">engineers connected without a ticket</div></div><span class="live"><i></i>Live</span></div>
+    <div class="top"><div><div class="title">Developer Portal · FlexCloud</div><div class="odo"></div><div class="unit">sample searches, mock data</div></div><span class="live"><i></i>Live</span></div>
     <div class="stage"><div class="search"><span class="ico"></span><span class="q"></span><span class="caret"></span></div><div class="rows"></div></div>
     <div class="bot"><span class="label">ValueLabs · Mock data</span><span class="action">View case →</span></div>
   </div>
@@ -145,7 +145,7 @@ function flex(card,offset){
  const o=base(card,'fc',n=>String(n)),q=card.querySelector('.q'),caret=card.querySelector('.caret'),rowsEl=card.querySelector('.rows'),
   resp=card.querySelector('.resp'),path=resp.querySelector('.path'),code=resp.querySelector('code');
  const rows=EPS.map(([m,p])=>{const d=document.createElement('div');d.className='ep';d.innerHTML=`<b>${m}</b><span>${p}</span>`;rowsEl.appendChild(d);return d});
- let i=-1,count=311,ev=null,lines=[];
+ let i=-1,count=0,ev=null,lines=[];
  function begin(){i=(i+1)%CALLS.length;const c=CALLS[i];ev={c,before:count};count++;
   path.textContent=EPS[c.hit].join(' ');code.innerHTML='';lines=c.code.split('\n').map(s=>{const l=document.createElement('span');l.style.display='block';l.textContent=s;code.appendChild(l);return l})}
  function frame(t){const c=ev.c;

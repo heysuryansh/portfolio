@@ -125,7 +125,7 @@ const W={
   for(let i=1;i<=x[1].length;i+=2){if(id!==run)return;t.textContent=x[1].slice(0,i);await sl(28)}t.textContent=x[1];r.querySelector('.caret').remove();r.querySelector('.dot').className='dot ok'}
  await sl(350);if(id!==run)return;const w=h('div','',null);w.style.cssText='display:flex;flex-direction:column;gap:5px;margin-top:4px';w.innerHTML='<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mu)"><span>line3-photo.jpg</span><span class="p">0%</span></div><div class="bar"><i></i></div>';G.appendChild(w);
  const p=w.querySelector('.p'),b=w.querySelector('.bar i');await sl(40);b.style.width='100%';await count(p,0,100,700,y=>Math.round(y)+'%',id);if(id!==run)return;
- await sl(250);B.textContent='Submitted';S.textContent='Saved as ESS-0142, status Submitted';const tt=h('div','toast','Suggestion ESS-0142 sent to HR');G.appendChild(tt);await sl(30);tt.classList.add('on')}},
+ await sl(250);B.textContent='Submitted';S.textContent='Saved as ES-0142, status Submitted';const tt=h('div','toast','Suggestion ES-0142 sent to HR');G.appendChild(tt);await sl(30);tt.classList.add('on')}},
 'es-flow':{t:'Where is my idea?',b:'Submitted',s:'One record from idea to closure',async run(id){
  const st=[['Submitted','Employee'],['Accepted by HR','HR'],['Accepted by plant review','Plant Review'],['Accepted by management','Management Review'],['With HOD','Implementation'],['Closed','Done']];
  const rs=st.map(x=>row(x[0],x[1],'<span class="dot"></span>'));rs.forEach(r=>r.style.opacity='.45');
@@ -138,14 +138,14 @@ const W={
  await sl(400);if(id!==run)return;const a=bx.firstElementChild;a.classList.add('dn');await sl(160);a.classList.remove('dn');
  bx.style.opacity='.35';B.textContent='Under management review';S.textContent='History row written with the remark';
  await sl(350);if(id!==run)return;row('Plant review accepted · HR desk','Today','<span class="dot ok"></span>')}},
-'es-rep':{t:'Programme overview',b:'0 suggestions',s:'This quarter, all departments',async run(id){
- count(B,0,142,900,y=>Math.round(y)+' suggestions',id);
- const d=[['Production',46],['Utilities',34],['Maintenance',27],['Quality',21],['Stores',14]];
+'es-rep':{t:'Programme overview',b:'0 suggestions',s:'April to December, top five departments',async run(id){
+ count(B,0,128,900,y=>Math.round(y)+' suggestions',id);
+ const d=[['Production',38],['Utilities',27],['Maintenance',22],['Logistics',19],['Administration',14]];
  for(const x of d){await sl(260);if(id!==run)return;const w=h('div','',null);w.style.cssText='display:flex;flex-direction:column;gap:5px;margin-bottom:6px';
   w.innerHTML='<div style="display:flex;justify-content:space-between;font-size:12.5px"><span>'+x[0]+'</span><span class="r" style="color:var(--mu);font-variant-numeric:tabular-nums">0</span></div><div class="bar"><i></i></div>';G.appendChild(w);
-  const v=w.querySelector('.r'),b=w.querySelector('.bar i');await sl(40);b.style.width=(x[1]/46*100)+'%';count(v,0,x[1],700,y=>Math.round(y),id)}
- await sl(700);if(id!==run)return;S.textContent='38 closed · 61 in review · ready to export'}},
-'es-hist':{t:'Status history',b:'ESS-0142',s:'The submitter sees what HR sees',async run(id){
+  const v=w.querySelector('.r'),b=w.querySelector('.bar i');await sl(40);b.style.width=(x[1]/38*100)+'%';count(v,0,x[1],700,y=>Math.round(y),id)}
+ await sl(700);if(id!==run)return;S.textContent='74 closed · 54 in review · ready to export'}},
+'es-hist':{t:'Status history',b:'ES-0142',s:'The submitter sees what HR sees',async run(id){
  const e=[['Submitted','12 Nov','Employee'],['Accepted by HR','14 Nov','Fits the scheme'],['Accepted by plant review','21 Nov','Pilot on Line 3'],['Accepted by management','28 Nov','Budget approved'],['With HOD','2 Dec','Plumbing work order']];
  for(const x of e){await sl(620);if(id!==run)return;const r=row('<b style="font-weight:600">'+x[0]+'</b> <span style="color:var(--mu)">· '+x[2]+'</span>',x[1],'<span class="dot ok"></span>');if(G.children.length>4)G.firstElementChild.remove()}
  await sl(400);if(id!==run)return;S.textContent='No email to HR to ask where it is'}}
