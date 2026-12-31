@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BhūmiCheck · Suryansh Srivastava</title>
+<link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><script src="../js/favicon.js" defer></script>
+<meta property="og:title" content="BhūmiCheck · Suryansh Srivastava">
+<meta property="og:description" content="BhūmiCheck: a free tool for anyone buying, renting or verifying a home or plot in India, built on official and open data. Case study by Suryansh Srivastava.">
+<meta property="og:image" content="https://heysuryansh.vercel.app/media/bhumicheck/og.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="description" content="BhūmiCheck: a free tool for anyone buying, renting or verifying a home or plot in India, built on official and open data. Case study by Suryansh Srivastava.">
+<link rel="preload" href="../fonts/red-hat-text.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/figtree.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:300 700;font-display:swap;src:url(../fonts/red-hat-text.woff2) format('woff2')}@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(../fonts/figtree.woff2) format('woff2')}</style>
+<style>
+:root{color-scheme:light;--ink:#222;--soft:#6B6B6B;--bg:#F8F8F8;--line:#DEDEDE;--dot:#A7A7A7;--acc:#60C8ED;--io:var(--spring-calm)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg)}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1400px;margin:0 auto;padding:0 40px}
+.block{margin:clamp(20px,3vw,50px) auto clamp(64px,9vw,140px)}
+.h1{margin:0;font-size:clamp(38px,min(9vw,10.2vw),170px);font-weight:700;line-height:.95;text-transform:uppercase;letter-spacing:-.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.h2{margin:0;font-size:clamp(40px,7vw,130px);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:-.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.h3{margin:0;font-size:clamp(32px,4vw,80px);font-weight:700;line-height:1;text-transform:uppercase;letter-spacing:-.015em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.h5{margin:0;font-size:clamp(24px,2.2vw,42px);font-weight:500;line-height:1.2;letter-spacing:-.01em}
+.ct{margin:0;font-size:clamp(18px,1.4vw,22px);font-weight:600;line-height:1.3}
+.lg{font-size:clamp(17px,1.3vw,20px);line-height:1.6}
+.p{margin:0 0 16px}.muted{color:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:500;line-height:1;border-radius:4px;padding:7px 9px;background:var(--acc);color:#222}
+.chip{display:inline-block;font-size:12px;font-weight:500;line-height:1;border-radius:999px;padding:7px 9px;border:.5px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:8px;font:500 14px Figtree,sans-serif;text-decoration:none;cursor:pointer;transition:background .3s var(--io),color .3s var(--io)}
+.solid{background:#222;color:#fff;border:0}.solid:hover{background:#383838}
+.line{background:transparent;color:#222;border:.5px solid #222}.line:hover{background:#222;color:#fff}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;padding-bottom:28px}
+header.top nav{display:flex;gap:28px;align-items:center;font-size:14px;font-weight:500}
+header.top nav a{text-decoration:none}
+.split{display:grid;grid-template-columns:1fr 1.4fr;gap:64px}
+.kv{display:grid;grid-template-columns:180px 1fr;gap:24px;padding:14px 0;border-bottom:1px dotted var(--dot)}
+.kv:first-child{border-top:1px dotted var(--dot)}
+.k{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--soft);line-height:28px}
+.secno{display:flex;align-items:baseline;gap:18px;margin-bottom:28px;padding-top:18px;border-top:.5px solid var(--ink)}
+.secno b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.secno span{font-size:14px;font-weight:500}
+.card{background:#fff;border:.5px solid var(--line);border-radius:8px;padding:28px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cols3 .lab{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--soft);margin:0 0 10px}
+.cols3 .acc .lab{color:#137099}
+.cols3 p{margin:0}
+
+/* ---------- live product moment ---------- */
+.stage{background:#ECECEC;border-radius:14px;padding:clamp(14px,3vw,48px)}
+.app{position:relative;background:var(--bg);border:.5px solid #CFCFCF;border-radius:10px;overflow:hidden}
+.tb{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#fff;border-bottom:.5px solid var(--line)}
+.mark{width:36px;height:36px;display:block}
+.tb .tbn{margin:0;font-size:15px;font-weight:600;letter-spacing:.04em}
+.tb small{display:block;font-size:12px;color:var(--soft);line-height:1.3}
+.meta{margin-left:auto;border:1px solid #857B8C;border-radius:6px;padding:6px 9px;font-size:12px;font-weight:600;line-height:1;color:#1F1526}
+.meta b{color:#222;font-weight:600}
+.body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:16px;padding:16px}
+.search{display:flex;gap:8px;margin-bottom:10px}
+.search .in{flex:1;height:34px;border:.5px solid var(--line);background:#fff;border-radius:6px;font-size:12px;display:flex;align-items:center;padding:0 10px;color:#222;white-space:nowrap;overflow:hidden}
+.search .in i{display:inline-block;width:1px;height:14px;background:#222;margin-left:1px;animation:blink 1s steps(1) infinite}
+.search .go{height:34px;padding:0 12px;border-radius:6px;background:#1B0529;color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center}
+.map{position:relative;aspect-ratio:1/1;border:.5px solid var(--line);border-radius:6px;overflow:hidden;background:#F1F0EC}
+.map svg:not(.pin){position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;left:52%;top:46%;width:26px;height:34px;margin:-34px 0 0 -13px;opacity:0;transform:translateY(-60px)}
+.pin.on{opacity:1;animation:drop .7s var(--spring-settle) forwards}
+.ring{position:absolute;left:52%;top:46%;width:14px;height:14px;margin:-7px 0 0 -7px;border:1px solid var(--acc);border-radius:50%;opacity:0}
+.ring.on{animation:ring 1.2s var(--io) .45s forwards}
+.coord{display:flex;justify-content:space-between;gap:8px;margin-top:10px;background:#fff;border:.5px solid var(--line);border-radius:6px;padding:8px 10px;font-size:12px;font-variant-numeric:tabular-nums}
+.coord span{color:var(--soft)}.coord b{color:#222;font-weight:600}
+.rep,#rep{display:flex;flex-direction:column;gap:6px}.sum{background:#1B0529;color:#fff;border-radius:8px;padding:14px 16px;display:grid;gap:2px;font-size:12.5px;line-height:1.35;opacity:.35;transition:opacity .45s var(--io)}.sum.on{opacity:1}.sum b{font-size:17px;font-weight:600}.sum span{color:#DCD0E6}.sum i{justify-self:start;margin-top:8px;padding:6px 10px;border-radius:6px;background:#7AF1B7;color:#1B0529;font-style:normal;font-weight:600;font-size:12px}.lbl.cnt{border:0;padding:0;font-size:12px;font-weight:400;letter-spacing:0;color:var(--soft)}
+.sec{background:#fff;border:.5px solid var(--line);border-radius:6px;padding:9px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12.5px;line-height:1.35;opacity:.35;transition:opacity .45s var(--io),transform .45s var(--io)}
+.sec.on{opacity:1}
+.sec .n{font-size:12px;font-weight:600;background:#222;color:#fff;border-radius:3px;padding:2px 4px;text-align:center}
+.sec .t b{display:block;font-weight:600;font-size:12.5px}
+.sec .t em{display:block;font-style:normal;color:var(--soft);font-size:12px;min-height:16px;transition:opacity .4s var(--io)}
+.sk{display:inline-block;height:6px;width:70%;border-radius:2px;background:linear-gradient(90deg,#EDEDED,#DCDCDC,#EDEDED);background-size:200% 100%;animation:sk 1.2s linear infinite;vertical-align:middle}
+.lbl{font-size:9.5px;font-weight:600;letter-spacing:.06em;border-radius:3px;padding:3px 5px;white-space:nowrap;border:.5px solid #222;opacity:0;transform:translateY(4px);transition:opacity .35s var(--io),transform .35s var(--io)}
+.sec.on .lbl{opacity:1;transform:none}
+.lbl.live{background:#222;color:#fff}
+.lbl.inf{background:#fff;color:#222}
+.lbl.none{display:none}
+.lbl.gap{border-color:var(--acc);color:#137099;background:#fff}
+.retry{font:500 10.5px Figtree,sans-serif;border:.5px solid #222;background:#fff;border-radius:4px;padding:3px 7px;margin-left:6px;position:relative}
+.retry.press{background:#222;color:#fff;transition:background .15s var(--io)}
+.cursor{position:absolute;width:16px;height:16px;pointer-events:none;opacity:0;transition:transform .9s var(--io),opacity .3s var(--io);z-index:3}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
+.bar p{margin:0;font-size:13px}
+.replay{height:36px;padding:0 14px;border-radius:999px;border:.5px solid #222;background:transparent;font:500 13px Figtree,sans-serif;cursor:pointer}
+.replay:hover{background:#222;color:#fff}
+@keyframes drop{0%{opacity:0;transform:translateY(-60px)}60%{opacity:1;transform:translateY(0)}78%{transform:translateY(-9px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4.5)}}
+@keyframes sk{to{background-position:-200% 0}}
+@keyframes blink{50%{opacity:0}}
+
+/* gap map */
+.gaps{display:flex;flex-direction:column}
+.g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr) minmax(0,1.3fr);gap:24px;align-items:center;padding:18px 0;border-bottom:1px dotted var(--dot)}
+.g:first-child{border-top:1px dotted var(--dot)}
+.g .nm{font-weight:500}
+.track{height:10px;background:#E6E6E6;border-radius:2px;overflow:hidden}
+.track i{display:block;height:100%;background:#222;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.1s var(--io)}
+.track i.half{background:repeating-linear-gradient(135deg,#222 0 3px,#E6E6E6 3px 6px)}
+.track.gapt{border:.5px solid var(--acc);background:#fff}
+.g small{font-size:13px;color:var(--soft);line-height:1.45}
+
+/* eight sections strip */
+.eight{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:.5px solid var(--ink)}
+.eight div{padding:22px 20px 26px 0;border-bottom:1px dotted var(--dot)}
+.eight b{display:block;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.eight h3{margin:0 0 6px;font-size:18px;font-weight:600;line-height:1.25}
+.eight p{margin:0;font-size:13.5px;line-height:1.5;color:var(--soft)}
+
+/* decisions */
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.dgrid .wide{grid-column:span 2}
+.dcard{background:#fff;border:.5px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:16px;min-height:300px}
+.dcard .num{font-size:14px;font-weight:600}
+.viz{height:112px;border-radius:6px;background:#F1F1F1;display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;flex-wrap:wrap}
+.dline{margin:0;font-size:14px;line-height:1.55}
+.dnot{margin-top:auto;padding-top:12px;border-top:1px dotted var(--dot);font-size:12.5px;line-height:1.5;color:var(--soft)}
+.dnot b{font-weight:500;color:#222;text-transform:uppercase;letter-spacing:.06em;font-size:12px;margin-right:6px}
+.vk{font-size:12px;font-weight:600;border:.5px solid #222;border-radius:3px;padding:4px 6px;background:#fff}
+.vrow{width:100%;display:flex;align-items:center;gap:8px;font-size:12px}
+.vrow span{flex:1;height:7px;border-radius:2px;background:#D6D6D6}
+.vrow.ok span{background:#222}
+
+/* checklist */
+.ck{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;align-items:start}
+.panel{background:#fff;border:.5px solid var(--line);border-radius:10px;padding:22px}
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.tabs button{flex:1;height:44px;border-radius:999px;border:.5px solid var(--line);background:#fff;font:500 14px Figtree,sans-serif;cursor:pointer;color:#222;transition:background .3s var(--io),color .3s var(--io)}
+.tabs button[aria-selected=true]{background:#222;color:#fff;border-color:#222}
+.prog{height:8px;background:#ECECEC;border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;transform:scaleX(0);transform-origin:0 50%;background:var(--acc);transition:transform .5s var(--io)}
+.plab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.item{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;width:100%;text-align:left;padding:12px 4px;border:0;border-top:1px dotted var(--dot);background:none;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.item .bx{width:20px;height:20px;border:.5px solid #222;border-radius:4px;display:grid;place-items:center;font-size:12px;color:transparent;transition:background .25s var(--io),color .25s var(--io);margin-top:2px}
+.item[aria-checked=true] .bx{background:#222;color:#fff}
+.item[aria-checked=true] b{text-decoration:line-through;text-decoration-color:#A7A7A7}
+.item b{font-weight:500;font-size:14.5px}
+.item span{display:block;font-size:13px;line-height:1.45;color:var(--soft)}
+.crit{font-size:9.5px;font-weight:600;letter-spacing:.06em;border:.5px solid #222;border-radius:3px;padding:2px 4px;margin-left:8px;vertical-align:2px}
+
+/* labels legend */
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.legend .card{display:flex;flex-direction:column;gap:12px}
+.legend .lbl{opacity:1;transform:none;align-self:flex-start;font-size:12px;padding:5px 7px}
+
+/* impact */
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.aud h3{margin:0 0 8px;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+.aud p{margin:0;font-size:15.5px;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:16px}
+.stat{background:#fff;border:.5px solid var(--line);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.stat .big{font-size:clamp(46px,5.5vw,88px);font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
+.stat.acc .big{color:#137099}
+.stat p{margin:0;font-size:13.5px;line-height:1.5}
+.next{display:block;text-decoration:none;background:#E3F4FB;border-radius:14px;padding:clamp(28px,4vw,56px);transition:background .3s var(--io)}
+.next:hover{background:#CDEBF7}
+footer{border-top:1px dotted var(--dot);padding-top:20px;padding-bottom:48px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px}
+:focus-visible{outline:2px solid #222;outline-offset:2px}
+
+@media (max-width:1000px){
+ .split,.ck{grid-template-columns:1fr;gap:28px}
+ .cols3,.legend,.aud{grid-template-columns:1fr}
+ .dgrid,.stats,.eight{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .body{grid-template-columns:1fr}
+ .map{aspect-ratio:16/10}
+}
+@media (max-width:640px){
+ .herogrid{grid-template-columns:1fr!important;gap:28px!important}
+ .wrap{padding:0 20px}
+ header.top nav{gap:16px}header.top nav .hide{display:none}
+ .dgrid,.stats,.eight{grid-template-columns:1fr}.dgrid .wide{grid-column:auto}
+ .kv{grid-template-columns:1fr;gap:2px}
+ .g{grid-template-columns:1fr;gap:8px}
+ .meta{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.nc{position:relative}.nc .nc-btn{display:inline-flex;align-items:center;gap:10px;height:44px!important;padding:0 20px!important;border-radius:999px!important;border:0.5px solid #FFFFFF!important;font-family:Figtree,system-ui,sans-serif;font-size:15px!important;font-weight:400!important;color:#FFFFFF;box-sizing:border-box;text-decoration:none;width:auto!important;background:transparent;box-shadow:none}
+.nc .nc-btn::after{content:"";position:absolute;inset:0;border-radius:999px}
+.nc .nc-btn svg{width:16px;height:16px}
+.nc:hover .nc-btn{background:#FFFFFF;color:#222222;opacity:1}
+.nc:focus-within{outline:2px solid #222222;outline-offset:3px}.nc .nc-btn:focus-visible{outline:none}
+.nc,.nx{position:relative;isolation:isolate;overflow:hidden}.nc::before,.nx::before{content:"";position:absolute;inset:0;z-index:-2;background:var(--nc-img) center/cover no-repeat;filter:grayscale(1)}.nc::after,.nx::after{content:"";position:absolute;inset:0;z-index:-1;background:#222;opacity:.85;transition:opacity 400ms var(--spring-calm);pointer-events:none}.nc:hover::after,.nx:hover::after{opacity:.75}@media (prefers-reduced-motion:reduce){.nc::after,.nx::after{transition:none}.nc:hover::after,.nx:hover::after{opacity:.85}}.nc>div:first-child{color:#E6E6E6!important}.nx .k{color:#E6E6E6}
+@media (max-width:900px){.nc{padding:32px 24px!important}}
+/* one shared button */
+.btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;height:44px!important;min-height:44px!important;padding:0 20px!important;border-radius:999px!important;font-family:Figtree,system-ui,sans-serif!important;font-size:14px!important;font-weight:500!important;line-height:1!important;letter-spacing:0!important;text-decoration:none!important;box-sizing:border-box!important;white-space:nowrap!important;width:auto!important;border:.5px solid #222!important;background:#222!important;color:#fff!important;opacity:1!important;box-shadow:none!important;transition:background 400ms var(--spring-calm),color 400ms var(--spring-calm)}
+.btn:hover,.b:hover{background:#383838!important;opacity:1!important}
+.btn.line{background:transparent!important;color:#222!important}
+.btn.line:hover{background:#222!important;color:#fff!important}
+.nc-btn,.btn.nc-btn,.nx .d b{background:transparent!important;color:#fff!important;border-color:#fff!important}
+.nc:hover .nc-btn,.nx:hover .d b{background:#fff!important;color:#222!important}
+.nc-btn svg{width:16px!important;height:16px!important;margin-left:0!important}.nc-btn svg path{stroke:currentColor}
+@media (max-width:900px){.btn,header.wrap .nav .btn,.nc-btn,.b,.nx .d b{height:40px!important;min-height:40px!important;padding:0 16px!important;font-size:13px!important}}
+@media (prefers-reduced-motion:reduce){.btn,.nc-btn,.b,.nx .d b{transition:none!important}}
+</style><link rel="stylesheet" href="../css/theme.css"><script src="../js/theme.js"></script><style id="dark-case">
+html[data-theme="dark"]{--soft:var(--mut);background:var(--bg)}
+html[data-theme="dark"] header.top a:not(.btn){color:var(--ink)}
+html[data-theme="dark"] .app{--bg:#F8F8F8;--ink:#222;--line:#DEDEDE;--dot:#A7A7A7;--soft:#6B6B6B;color:#222}
+html[data-theme="dark"] .stage{background:var(--vzbg)}
+html[data-theme="dark"] .solid{background:var(--ink);color:var(--bg)}
+html[data-theme="dark"] .solid:hover{background:var(--ink2)}
+html[data-theme="dark"] .line{color:var(--ink);border-color:var(--ink)}
+html[data-theme="dark"] .line:hover,html[data-theme="dark"] .replay:hover{background:var(--ink);color:var(--bg)}
+html[data-theme="dark"] .replay{border-color:var(--ink);color:var(--ink)}
+html[data-theme="dark"] .cols3 .acc .lab{color:var(--accent)}
+html[data-theme="dark"] :is(.card,.dcard,.panel,.stat){background:var(--surface)}
+html[data-theme="dark"] .dnot b{color:var(--ink)}
+html[data-theme="dark"] .viz{background:var(--vzbg)}
+html[data-theme="dark"] .vrow span:not(.app *){background:var(--vztile)}
+html[data-theme="dark"] .vrow.ok span:not(.app *){background:var(--ink)}
+html[data-theme="dark"] .vk:not(.app *){background:var(--surface);border-color:var(--ink);color:var(--ink)}
+html[data-theme="dark"] .vk[style*="background:#222" i]:not(.app *){background:var(--ink)!important;color:var(--bg)!important}
+html[data-theme="dark"] .vk[style*="#137099" i]:not(.app *){color:var(--accent)!important}
+html[data-theme="dark"] .retry:not(.app *){background:var(--surface);border-color:var(--ink);color:var(--ink)}
+html[data-theme="dark"] .retry.press:not(.app *){background:var(--ink);color:var(--bg)}
+html[data-theme="dark"] .lbl.live:not(.app *){background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html[data-theme="dark"] .lbl.inf:not(.app *){background:var(--surface);color:var(--ink);border-color:var(--ink)}
+html[data-theme="dark"] .lbl.gap:not(.app *){background:var(--surface);color:var(--accent)}
+html[data-theme="dark"] .track:not(.app *){background:var(--line)}
+html[data-theme="dark"] .track i:not(.app *){background:var(--ink)}
+html[data-theme="dark"] .track i.half:not(.app *){background:repeating-linear-gradient(135deg,var(--ink) 0 3px,var(--line) 3px 6px)}
+html[data-theme="dark"] .track.gapt:not(.app *){background:var(--surface)}
+html[data-theme="dark"] .tabs button{background:var(--surface);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html[data-theme="dark"] .prog{background:var(--line)}
+html[data-theme="dark"] .item .bx{border-color:var(--ink)}
+html[data-theme="dark"] .item[aria-checked=true] .bx{background:var(--ink);color:var(--bg)}
+html[data-theme="dark"] :is(.btn,.nc-btn).btn:not(.nc-btn):not(.line):hover{opacity:1}
+html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line){background:transparent!important;color:var(--ink)!important;border-color:var(--ink)!important}
+html[data-theme="dark"] :is(.btn-line,.btn.ghost,.btn.line):hover{background:var(--ink)!important;color:var(--bg)!important}
+</style><link rel="stylesheet" href="../css/site-header.css"><link rel="stylesheet" href="../css/compact.css"></head>
+<body><a class="skip" href="#main">Skip to content</a><script src="../js/loaders.js"></script>
+
+<header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-crumb" aria-label="Breadcrumb"><span aria-hidden="true">/</span><a href="/work/index.html">Work</a><span aria-hidden="true">/</span><span aria-current="page">BhūmiCheck</span></nav><nav class="sh-nav" aria-label="Main"><a href="/work/index.html">Work <span class="sh-cnt">10</span></a><a class="sh-opt" href="/about.html">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button><a class="sh-cta" href="/#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
+
+<main id="main" tabindex="-1">
+<section class="wrap lead" style="padding-top:64px">
+<div class="ctags" style="--tc:#7AF1B7;--tk:#1B0529"><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10C20 14.4183 12 22 12 22C12 22 4 14.4183 4 10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10Z"/><path d="M12 11C12.5523 11 13 10.5523 13 10C13 9.44772 12.5523 9 12 9C11.4477 9 11 9.44772 11 10C11 10.5523 11.4477 11 12 11Z" fill="currentColor"/></svg>Case study 08</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4V2M15 4V6M15 4H10.5M3 10V19C3 20.1046 3.89543 21 5 21H19C20.1046 21 21 20.1046 21 19V10H3Z"/><path d="M3 10V6C3 4.89543 3.89543 4 5 4H7"/><path d="M7 2V6"/><path d="M21 10V6C21 4.89543 20.1046 4 19 4H18.5"/></svg>2026</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 7C18.1046 7 19 6.10457 19 5C19 3.89543 18.1046 3 17 3C15.8954 3 15 3.89543 15 5C15 6.10457 15.8954 7 17 7Z"/><path d="M7 7C8.10457 7 9 6.10457 9 5C9 3.89543 8.10457 3 7 3C5.89543 3 5 3.89543 5 5C5 6.10457 5.89543 7 7 7Z"/><path d="M7 21C8.10457 21 9 20.1046 9 19C9 17.8954 8.10457 17 7 17C5.89543 17 5 17.8954 5 19C5 20.1046 5.89543 21 7 21Z"/><path d="M7 7V17"/><path d="M17 7V8C17 10.5 15 11 15 11L9 13C9 13 7 13.5 7 16V17"/></svg>Open-source tool</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z"/><path d="M8 21.1679V14L12 7L16 14V21.1679"/><path d="M8 14C8 14 9.12676 15 10 15C10.8732 15 12 14 12 14C12 14 13.1268 15 14 15C14.8732 15 16 14 16 14"/></svg>Product and visual design</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 6L10 18.5"/><path d="M6.5 8.5L3 12L6.5 15.5"/><path d="M17.5 8.5L21 12L17.5 15.5"/></svg>Front end</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V19C5 15.134 8.13401 12 12 12V12C15.866 12 19 15.134 19 19V20"/><path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z"/></svg>Solo</span></div>
+<h1 class="h1 h1-logo"><img src="../media/bhumicheck/logo.svg" alt="" width="96" height="96">BhūmiCheck</h1>
+<div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:64px;margin-top:40px;align-items:end" class="herogrid">
+<p class="h5">Check a place before you decide. BhūmiCheck shows what public data says about any home or plot in India, then helps you check the rest yourself.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn solid" href="https://heysuryansh.github.io/bhumicheck/">Try it live</a><a class="btn line" href="https://github.com/heysuryansh/bhumicheck">Code on GitHub</a></div>
+</div>
+<div class="part "  aria-label="Live product moment">
+<div class="stage">
+<div class="app" id="app">
+ <div class="tb"><img class="mark" src="../media/bhumicheck/logo.svg" alt="" width="36" height="36"><div><div class="tbn">BHŪMICHECK</div><small>Check a place before you decide</small></div>
+  <span class="meta" lang="hi">हिन्दी</span></div>
+ <div class="body">
+  <div>
+   <div class="search"><div class="in"><span id="q"></span><i></i></div><div class="go">Search</div></div>
+   <div class="map" id="map">
+    <svg viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+     <rect width="400" height="400" fill="#F1F0EC"/>
+     <path d="M250 40c40 10 70 40 62 80s-50 46-80 30-30-60-12-86z" fill="#DCE6EA"/>
+     <rect x="40" y="250" width="110" height="80" rx="6" fill="#E3EADF"/>
+     <g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round">
+      <path d="M0 184 L400 170"/><path d="M190 0 L214 400"/><path d="M0 300 C120 290 240 330 400 290"/>
+     </g>
+     <g stroke="#fff" stroke-width="4" fill="none">
+      <path d="M0 90 L400 82"/><path d="M0 240 L400 230"/><path d="M0 360 L400 352"/>
+      <path d="M70 0 L84 400"/><path d="M130 0 L140 400"/><path d="M280 0 L296 400"/><path d="M345 0 L360 400"/>
+     </g>
+     <g stroke="#D6D3CA" stroke-width=".5" fill="none">
+      <path d="M0 184 L400 170"/><path d="M190 0 L214 400"/>
+     </g>
+     <text x="230" y="160" font-size="10" fill="#8C8C8C" font-family=Figtree>100 Feet Rd</text>
+     <text x="60" y="296" font-size="10" fill="#8C8C8C" font-family=Figtree>Park</text>
+    </svg>
+    <div class="ring" id="ring"></div>
+    <svg class="pin" id="pin" viewBox="0 0 26 34" aria-hidden="true"><path d="M13 33s-11-10-11-19a11 11 0 1122 0c0 9-11 19-11 19z" fill="#1B0529"/><circle cx="13" cy="13" r="4" fill="#7AF1B7"/></svg>
+   </div>
+   <div class="coord"><span>LAT <b id="lat">—</b></span><span>LON <b id="lon">—</b></span><span>ELEV <b id="elv">—</b></span></div>
+  </div>
+  <div class="rep"><div class="sum" id="sum"><b>Indiranagar</b><span>Bengaluru, Karnataka 560038</span><i>Next: read the risks, then plan a visit</i></div><div id="rep"></div></div>
+ </div>
+ <svg class="cursor" id="cur" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1l5 14 2-6 6-2z" fill="#222" stroke="#fff" stroke-width=".8"/></svg>
+</div>
+<div class="bar"><p class="muted">Live moment. A pin drops, and each part of the report loads on its own. The nearby places time out, and Try again brings them back without reloading the rest. Drawn for this page; the air reading is from the app at Indiranagar on 25 December 2026.</p><button class="replay" id="replay" type="button">Replay</button></div>
+</div>
+</div></section>
+
+<!-- LIVE MOMENT -->
+
+
+<!-- DEMO -->
+<section class="grp wrap block">
+<style>.bfilm{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#1B0529;border-radius:14px}.bfilm:focus-visible{outline:2px solid var(--ink);outline-offset:3px}</style>
+<h2 class="h3">One place in Bhopal, checked, in a 27-second film</h2>
+<p class="lg" style="max-width:760px;margin:24px 0 40px">One place in Bhopal: what is there, what it really costs, which papers to ask for, and how it compares with another.</p>
+<video class="bfilm" controls muted playsinline preload="none" poster="../media/bhumicheck/demo-poster.webp" width="1920" height="1080" aria-label="BhūmiCheck demo, 27 seconds, no sound: a buyer searches for Arera Colony, reads the warnings, nearby places and air, works out the full cost, ticks a document, and compares it with Kharadi"><source src="../media/bhumicheck/demo.mp4" type="video/mp4"><a href="../media/bhumicheck/demo.mp4">Watch the demo</a></video>
+<div class="part "  aria-label="More live moments"><h3 class="subh">What it knows, and what it admits it cannot</h3><p class="muted" style="max-width:760px">The checklist score, what it cannot tell you, the nearest places and the readings at the pin.</p><style>.kg{display:grid;grid-template-columns:repeat(2,minmax(0,380px));gap:16px;margin:40px 0 12px}.kg iframe{display:block;width:100%;aspect-ratio:4/5;border:0;background:transparent}@media(max-width:700px){.kg{grid-template-columns:minmax(0,380px)}}</style><div class="kg"><iframe src="motion/kit.html?c=bc-score&amp;t=dark" title="Buyer checklist, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-label&amp;t=light" title="What it cannot tell you, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-near&amp;t=light" title="Nearest first, live widget" loading="lazy"></iframe><iframe src="motion/kit.html?c=bc-air&amp;t=dark" title="At the pin, right now, live widget" loading="lazy"></iframe></div><p class="muted" style="font-size:14px">Live widgets drawn for this page with mock data. Select one to replay it.</p></div></section>
+
+
+
+<!-- 01 -->
+<section class="grp wrap block">
+<div class="secno"><b>01</b><span>At a glance</span></div>
+<h2 class="h3" style="max-width:1100px;margin-bottom:48px">The facts about the land are scattered, paid or missing</h2>
+<div class="cols3">
+ <div class="card"><p class="lab">The problem</p><p>A first home is the biggest purchase most people make. Before visiting a plot, a buyer cannot easily see its air, flood exposure, zoning, RERA status or the papers to ask for. Listing sites show the flat, not the ground under it.</p></div>
+ <div class="card"><p class="lab">What I built</p><p>A free browser tool. Say why you are checking, find the place, and get its risks, its air, what is nearby and your next checks. Keep it as a PDF, send it on WhatsApp, or compare up to three places.</p></div>
+ <div class="card acc"><p class="lab">What changed</p><p>One place on a map now gives a buyer or a renter a starting brief and a checklist, with no login, key or server, and with the gaps named instead of filled in.</p></div>
+</div>
+<div style="margin-top:48px">
+ <div class="kv"><span class="k">Role</span><span>Solo, end to end: research, data sourcing, product and visual design, and the React front end, built with AI-assisted development</span></div>
+ <div class="kv"><span class="k">Built with</span><span>React 19, Vite, Leaflet, Three.js, jsPDF. No backend, no API keys, no tracking</span></div>
+ <div class="kv"><span class="k">Data</span><span>OpenStreetMap, Open-Meteo with CAMS, Overpass, ISRO Bhuvan, community master-plan sheets, 26 state and union territory RERA portals</span></div>
+ <div class="kv"><span class="k">Languages</span><span>English and Hindi. The PDF is in English</span></div>
+ <div class="kv"><span class="k">Status</span><span>Live on GitHub Pages and open source under MIT, 2026</span></div>
+</div>
+<div class="part " >
+
+<div class="split" style="margin-bottom:56px">
+ <h3 class="subh">Two buyers, one blind spot</h3>
+ <div class="lg">
+  <p class="p">Is the air bad here? Does this street flood? Is the project registered? The answers sit across a dozen government portals.</p>
+  <p style="margin:0">Some can be read by a machine and some cannot. A tool that hid the difference would mislead someone about to spend their savings.</p>
+ </div>
+</div>
+<div class="aud">
+ <div class="card"><h3>For a first-time buyer in India</h3><p>Knows the area by name, not by survey number. Needs early warnings before paying a lawyer, and a list of the documents that are deal-breakers if missing.</p></div>
+ <div class="card"><h3>For an NRI or OCI buyer</h3><p>Buying from another time zone, often through a power of attorney. Has extra rules on what they may buy and how the money moves, and fewer chances to walk the land.</p></div>
+ <div class="card"><h3>For the data itself</h3><p>Air and amenities have open APIs. Zoning exists only as plan sheets. RERA and land title have no public API at all. The design had to show all three honestly.</p></div>
+</div>
+
+<div style="margin-top:72px">
+ <div class="split" style="margin-bottom:28px"><p class="ct">What a buyer can know for free, at a point</p><p class="muted" style="margin:0">How much of each question an open, key-less source can answer at the pin. Solid is live data, hatched is partial, a blue outline is a verified gap.</p></div>
+ <div class="gaps" id="gaps">
+  <div class="g"><span class="nm">Air, weather, elevation</span><div class="track"><i data-w="100"></i></div><small>Live from Open-Meteo. Air is a model estimate, and the report says so.</small></div>
+  <div class="g"><span class="nm">Schools, hospitals, transit</span><div class="track"><i data-w="82"></i></div><small>Live from OpenStreetMap within 2.5 km. Best effort: coverage varies.</small></div>
+  <div class="g"><span class="nm">Zoning at the plot</span><div class="track"><i class="half" data-w="45"></i></div><small>Plan sheets overlaid for 4 cities, linked out for 27 more. Tens of metres of error.</small></div>
+  <div class="g"><span class="nm">RERA registration</span><div class="track gapt"><i data-w="0"></i></div><small>No public API. The report opens your state's portal, out of 26, and says what to check.</small></div>
+  <div class="g"><span class="nm">Land title</span><div class="track gapt"><i data-w="0"></i></div><small>Not readable by anyone online for free. Turned into a checklist of papers instead.</small></div>
+ </div>
+</div>
+</div></section>
+
+<!-- 02 -->
+
+
+<!-- 03 -->
+<section class="grp wrap block">
+<div class="secno"><b>02</b><span>What I built</span></div>
+<div class="split" style="margin-bottom:48px">
+ <h2 class="h3">First question: why are you checking?</h2>
+ <p class="lg" style="margin:0">The first question is why: buying, renting, verifying details, or just exploring. The report then shows only the parts that help. A buyer gets these eleven. A renter gets the risks, the air, what is nearby, the site visit and a tenant’s checklist.</p>
+</div>
+<div class="eight">
+ <div><h3>Risks</h3><p>Low ground, dips in the land, the sea nearby, heavy rain.</p></div>
+ <div><h3>Nearby</h3><p>Hospitals, schools, banks, pharmacies and stations, nearest first.</p></div>
+ <div><h3>Air</h3><p>India’s own scale, from the last 24 hours of model data.</p></div>
+ <div><h3>Zoning</h3><p>The planning office to ask, and the plan sheet where one exists.</p></div>
+ <div><h3>RERA</h3><p>Your state’s portal and five things to check on it.</p></div>
+ <div><h3>Builder</h3><p>Four public records to look up before you pay.</p></div>
+ <div><h3>Cost</h3><p>Stamp duty, registration and tax, filled in for 12 states.</p></div>
+ <div><h3>Documents</h3><p>19 papers for residents and 12 for NRI or OCI buyers.</p></div>
+ <div><h3>Site visit</h3><p>21 checks, from before you go to the people who live there.</p></div>
+ <div><h3>Agreement</h3><p>14 things to look for in the builder’s draft.</p></div>
+ <div><h3>After booking</h3><p>13 steps, while it is being built and after.</p></div>
+ <div><h3>Sources</h3><p>Every source, its licence, and what it cannot tell you.</p></div>
+</div>
+</section>
+
+<!-- BOARDS -->
+<section class="grp wrap block">
+<style>
+.h1-logo{display:flex;align-items:center;gap:.22em}.h1-logo img{flex:none;width:.86em;height:.86em}
+.bbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px;margin-top:40px}.bbs figure{margin:0}
+.bbs img,.btry img{display:block;width:100%;height:auto;border-radius:14px}
+.bbs figcaption{margin-top:16px;max-width:60ch;font-size:16px;line-height:1.55}.bbs b{display:block;font-weight:600}
+.btry{position:relative}.btry a{display:block;border-radius:14px}.btry a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.btry .btry-g::after{content:"";position:absolute;inset:50% 0 auto;height:max(100%,44px);transform:translateY(-50%)}.btry-g{position:absolute;left:29.4%;top:78.7%;width:14.2%;height:7.8%;border-radius:8px}
+.bbs .w2{grid-column:1/-1}
+@media(max-width:900px){.bbs{grid-template-columns:1fr}}
+</style>
+<h2 class="h3">No map shows a broken title chain</h2>
+<p class="lg" style="max-width:760px;margin:24px 0 0">Public data covers the place. The papers, the builder and the full price are on the buyer, so the tool walks them through it.</p>
+<div class="bbs">
+<figure><img src="../media/bhumicheck/board-checklists.webp" alt="Know which papers to ask for: the documents checklist with two of nineteen collected, and the site visit checklist with 21 checks" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Checklists</b>For the papers, the site visit, the builder’s agreement and what comes after booking. Ticks stay on your device.</figcaption></figure>
+<figure><img src="../media/bhumicheck/board-cost.webp" alt="Know the full cost first: a home priced at 85 lakh comes to 95,62,500 rupees with stamp duty at 9.5% and registration at 3%" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Full cost</b>Stamp duty, registration and tax on top of the price. Where sources disagree, the app says so and uses the higher rate.</figcaption></figure>
+<figure class="w2"><img src="../media/bhumicheck/board-compare.webp" alt="Compare places side by side: Arera Colony and Kharadi compared on warnings, nearest hospital, school and station, air and full cost" width="1920" height="1080" loading="lazy" decoding="async"><figcaption><b>Compare</b>Up to three places side by side. Then save the report as a PDF, or send it to family on WhatsApp.</figcaption></figure>
+</div>
+<div class="part " >
+<div class="ck">
+ <div>
+  <span class="tag" style="background:#222;color:#fff">Try it</span>
+  <h3 class="subh" style="margin-top:24px">A checklist that keeps score</h3>
+  <p class="lg" style="margin:24px 0 0">Ticks stay in your browser and travel into the PDF. Must-have papers are marked, because a missing Occupancy Certificate or a broken title chain is a reason to walk away, not a footnote. Switch buyer to see how the list changes.</p>
+  <p class="muted" style="margin:20px 0 0;font-size:13.5px">A slice of the real lists: 6 of 19 resident papers and 6 of 12 NRI papers. General guidance, not legal advice.</p>
+ </div>
+ <div class="panel">
+  <div class="tabs" role="tablist"><button role="tab" id="tRes" aria-selected="true" type="button">Living in India</button><button role="tab" id="tNri" aria-selected="false" type="button">NRI or OCI</button></div>
+  <div class="prog"><i id="pf"></i></div>
+  <div class="plab"><span id="pl">0 of 6 collected</span><span id="pk">Living in India</span></div>
+  <div id="list" role="group" aria-label="Documents"></div>
+ </div>
+</div>
+</div></section>
+
+<!-- DECISIONS -->
+<section class="grp wrap block">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:40px;flex-wrap:wrap">
+<h2 class="h2">It warns. It never says a place is safe</h2>
+<p class="muted" style="margin:0;max-width:320px">Seven choices, and what each one said no to.</p>
+</div>
+<div class="dgrid">
+ <div class="dcard wide"><span class="num">01</span><div class="viz"><span class="vk">Low ground</span><span class="vk">A dip in the land</span><span class="vk">Heavy rain</span></div><h3 class="ct">Warn, never reassure</h3><p class="dline">The report flags what the data supports: low ground, a dip, the sea nearby, heavy rain. It never says a place is safe.</p><p class="dnot"><b>Not</b>A green tick, or one livability score.</p></div>
+ <div class="dcard"><span class="num">02</span><div class="viz"><span class="vk">No login</span><span class="vk">No key</span><span class="vk">No server</span></div><h3 class="ct">Open data only</h3><p class="dline">Every request goes from your browser to a public source.</p><p class="dnot"><b>Not</b>Paid listing data, or an account to see your own report.</p></div>
+ <div class="dcard"><span class="num">03</span><div class="viz" style="flex-direction:column;align-items:stretch"><div class="vrow ok">01<span></span></div><div class="vrow">04<span style="opacity:.6;background:repeating-linear-gradient(90deg,#D6D6D6 0 6px,transparent 6px 10px)"></span></div><div class="vrow ok">06<span></span></div></div><h3 class="ct">One slow source never blocks the rest</h3><p class="dline">Each section loads alone. A failed one offers Try again.</p><p class="dnot"><b>Not</b>One spinner for the whole page.</p></div>
+ <div class="dcard"><span class="num">04</span><div class="viz"><span class="vk" style="border-color:#60C8ED;color:#137099">RERA, no API</span><span style="font-size:18px">→</span><span class="vk">K-RERA portal</span></div><h3 class="ct">Show the gap, then the door</h3><p class="dline">I checked the Karnataka portal live: search is a form post with no API. So the report names the gap and links the right portal.</p><p class="dnot"><b>Not</b>Scraping a portal, or a made-up "registered" tick.</p></div>
+ <div class="dcard"><span class="num">05</span><div class="viz"><div style="width:76px;height:88px;background:#fff;border:.5px solid #222;border-radius:3px;display:grid;place-items:center;font-size:12px;letter-spacing:0;color:#6F6F6F;transform:rotate(-4deg)">SPECIMEN</div></div><h3 class="ct">Show the paper, never a fake one</h3><p class="dline">Seven key documents open as watermarked specimens with blanked values.</p><p class="dnot"><b>Not</b>A filled-in sample a buyer could mistake for real.</p></div>
+ <div class="dcard"><span class="num">06</span><div class="viz"><span class="vk">An area</span><span style="font-size:18px">→</span><span class="vk">The exact spot</span></div><h3 class="ct">An area is not a plot</h3><p class="dline">Searching an area, a road or a PIN code gives a rough pin. The report says so until you tap the exact spot.</p><p class="dnot"><b>Not</b>A precise answer to a vague address.</p></div>
+ <div class="dcard"><span class="num">07</span><div class="viz"><span class="vk" style="background:#222;color:#fff">Living in India</span><span class="vk">NRI or OCI</span></div><h3 class="ct">Two buyers, two checklists</h3><p class="dline">The NRI list adds what only they face: what they may buy, how money moves, power of attorney, tax.</p><p class="dnot"><b>Not</b>One generic list with footnotes.</p></div>
+</div>
+<div class="part " >
+<div class="split" style="margin-bottom:40px">
+ <h3 class="subh">Three labels became plain words</h3>
+ <p class="lg" style="margin:0">The first version tagged every figure with one of three labels. The current one drops the labels and says the same thing in a sentence, right beside the figure.</p>
+</div>
+<div class="legend">
+ <div class="card"><span class="lbl live">LIVE</span><p class="ct" style="margin:16px 0 8px">“Checked on 25 December 2026.”</p><p class="muted" style="margin:0">The date sits under the name of the place, so a reader knows how fresh the report is.</p></div>
+ <div class="card"><span class="lbl inf">INFERENCE</span><p class="ct" style="margin:16px 0 8px">“A model estimate for the wider area.”</p><p class="muted" style="margin:0">Said beside the air reading, with a link to the pollution board to compare.</p></div>
+ <div class="card"><span class="lbl gap">VERIFIED-GAP</span><p class="ct" style="margin:16px 0 8px">“Cannot tell whether the plot floods.”</p><p class="muted" style="margin:0">Followed by what to do instead: ask three neighbours, and open the ISRO flood map.</p></div>
+</div>
+</div></section>
+
+<!-- CHECKLIST LIVE -->
+
+
+<!-- LABELS -->
+
+
+<!-- 04 -->
+<section class="grp wrap block">
+<div class="secno"><b>03</b><span>What changed</span></div>
+<h2 class="h3" style="margin-bottom:48px">Know which papers to ask for before paying anyone</h2>
+<div class="aud">
+ <div class="card"><h3>For a first-time buyer</h3><p>A starting brief on any place, the full cost, and a list of papers to ask for before paying anyone.</p></div>
+ <div class="card"><h3>For an NRI buyer</h3><p>The rules that apply only to them, in one list, ready to share as a PDF with family or a lawyer back home.</p></div>
+ <div class="card"><h3>For me as a designer</h3><p>Proof that a careful product can be built from public data alone, and that saying "we don't know" can be designed well.</p></div>
+</div>
+<div class="stats">
+ <div class="stat"><span class="big">11</span><p>parts in a buyer’s report, each loading on its own.</p></div>
+ <div class="stat acc"><span class="big">26</span><p>RERA portals mapped by hand, covering 30 of 36 states and union territories.</p></div>
+ <div class="stat"><span class="big">96</span><p>checks across papers, builder, site visit, agreement and renting.</p></div>
+ <div class="stat"><span class="big">0</span><p>logins, keys or servers. Nothing about you is stored.</p></div>
+</div>
+<div style="margin-top:40px">
+ <div class="kv"><span class="k">Status</span><span>Live and open source</span></div>
+ <div class="kv"><span class="k">Impact</span><span>Not measured. The tool has no analytics by design, so there are no usage claims here</span></div>
+ <div class="kv"><span class="k">First thing to measure</span><span>Whether buyers who use the checklist ask for the must-have papers earlier</span></div>
+</div>
+<div class="part " >
+
+<div class="split">
+ <h3 class="subh">Next: watch five people check a real place</h3>
+ <div class="lg">
+  <p class="p">Watch five people use it on a place they are really considering, and see which warning they trust least.</p>
+  <p class="p">Have someone who knows property terms in Hindi check the translation, legal items first. Add flood-hazard and storm-drain layers where a state publishes them.</p>
+  <p style="margin:0">Keep the rule that built it: if a source cannot be read honestly, show the gap and the door.</p>
+ </div>
+</div>
+</div><div class="part " ><div class="btry"><a href="https://heysuryansh.github.io/bhumicheck/"><img src="../media/bhumicheck/board-cover.webp" alt="Open BhūmiCheck in your browser: check a place before you decide" width="1920" height="1080" loading="lazy" decoding="async"></a><a class="btry-g" href="https://github.com/heysuryansh/bhumicheck" aria-label="BhūmiCheck source code on GitHub"></a></div><div class="trybtn"><a class="btn solid" href="https://heysuryansh.github.io/bhumicheck/">Try it in your browser</a><a class="btn line" href="https://github.com/heysuryansh/bhumicheck">Code on GitHub</a></div></div></section>
+
+<!-- 05 -->
+
+
+
+
+</main>
+<section class="endc" aria-label="Contact"><p>I'm a Senior Visual Designer and Design Engineer.</p><div class="endc-b"><a class="endc-a" href="mailto:heysuryansh@gmail.com">Email me <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a><a class="endc-a endc-l" href="https://www.linkedin.com/messaging/compose/?recipient=suryansh-srivastava">Message me on LinkedIn</a></div></section>
+<section class="wrap block">
+<div class="nc" style="--nc-img:url(../media/design-inspire-cover.webp);background: #222; border-radius: 8px; padding: 56px 56px 52px; color: #fff">
+<div style="font-size: 14px; color: #A7A7A7">Next case study, 09 of 10</div>
+<div style="font-weight:700; font-size: clamp(42px, 7vw, 110px); line-height: 1; text-transform: uppercase; margin-top: 20px; letter-spacing: -0.02em;font-family:'Red Hat Text',Figtree,system-ui,sans-serif">Design Inspire</div>
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-top: 56px">
+<p style="margin: 0; font-size: 18px; line-height: 28px; max-width: 520px">Identity, website and virtual event for a design talk series at ValueLabs.</p>
+<a class="btn nc-btn" href="/work/design-inspire.html">View case study <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a>
+</div>
+</div>
+</section>
+
+<footer class="wrap"><span style="font-weight:600">Suryansh Srivastava</span><span class="muted">Senior Visual Designer &amp; Design Engineer</span></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- live report ---------- */
+const S=[
+ ['01','Risks to check','Ask three neighbours how high the water came','none','',600],
+ ['02','What\'s nearby','Hospitals, schools, banks, stations · nearest first','none','',0],
+ ['03','Air and weather','Moderately polluted (175) · PM2.5 27','none','',1100],
+ ['04','Zoning and land use','Bengaluru master plan 2015 over the map','none','',1500],
+ ['05','RERA registration','Karnataka portal · what to check on it','cnt','0 of 5',1900],
+ ['06','The builder','Public records to look up','cnt','0 of 4',2300],
+ ['07','Price and full cost','Stamp duty, registration and tax','none','',2600],
+ ['08','Documents to collect','Papers to ask the seller for','cnt','0 of 19',2900]];
+const rep=$('rep');
+rep.innerHTML=S.map(s=>`<div class="sec" id="s${s[0]}"><span class="t"><b>${s[1]}</b><em><span class="sk"></span></em></span><span class="lbl ${s[3]}">${s[4]}</span></div>`).join('');
+let T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));
+const q='Indiranagar, Bengaluru';
+function count(el,to,dec,ms){const t0=performance.now();const f=n=>{const k=Math.min(1,(n-t0)/ms),e=k<.5?2*k*k:1-((-2*k+2)**2)/2;el.textContent=(to*e).toFixed(dec);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function fill(id,txt){const e=document.querySelector('#s'+id+' em');e.style.opacity=0;setTimeout(()=>{e.textContent=txt;e.style.opacity=1},180);document.getElementById('s'+id).classList.add('on')}
+function reset(){T.forEach(clearTimeout);T=[];$('q').textContent='';['lat','lon','elv'].forEach(i=>$(i).textContent='—');$('sum').classList.remove('on');$('pin').classList.remove('on');$('ring').classList.remove('on');
+ S.forEach(s=>{const el=$('s'+s[0]);el.classList.remove('on');el.querySelector('em').innerHTML='<span class="sk"></span>'});
+ const c=$('cur');c.style.opacity=0}
+function final(){S.forEach(s=>fill(s[0],s[2]));$('q').textContent=q;$('pin').classList.add('on');$('pin').style.opacity=1;$('pin').style.transform='none';$('lat').textContent='12.97329';$('lon').textContent='77.64047';$('elv').textContent='903 m';$('sum').classList.add('on')}
+function play(){
+ reset();if(reduce){final();return}
+ [...q].forEach((ch,i)=>at(40*i,()=>$('q').textContent+=ch));
+ at(q.length*40+250,()=>{$('pin').classList.add('on');$('ring').classList.add('on')});
+ const b=q.length*40+700;
+ at(b,()=>{count($('lat'),12.97329,5,700);count($('lon'),77.64047,5,700);$('sum').classList.add('on')});
+ at(b+900,()=>{count($('elv'),903,0,600);setTimeout(()=>$('elv').textContent='903 m',650)});
+ S.forEach(s=>{if(s[5])at(b+s[5],()=>fill(s[0],s[2]))});
+ // amenities: time out, then retry with a visible cursor press
+ at(b+1700,()=>{const e=document.querySelector('#s02 em');e.innerHTML='Timed out, the map service is busy<button class="retry" id="rt" type="button" tabindex="-1">Try again</button>';$('s02').classList.add('on');$('s02').querySelector('.lbl').style.opacity=0});
+ at(b+3300,()=>{const app=$('app').getBoundingClientRect(),r=$('rt').getBoundingClientRect(),c=$('cur');c.style.transition='none';c.style.transform=`translate(${app.width*.85}px,${app.height*.95}px)`;c.style.opacity=1;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.transition='';c.style.transform=`translate(${r.left-app.left+r.width/2-3}px,${r.top-app.top+r.height/2-3}px)`}))});
+ at(b+4400,()=>$('rt').classList.add('press'));
+ at(b+4650,()=>{document.querySelector('#s02 em').innerHTML='<span class="sk"></span>';$('cur').style.opacity=0});
+ at(b+5500,()=>{$('s02').querySelector('.lbl').style.opacity='';fill('02',S[1][2])});
+ at(b+11000,play);
+}
+$('replay').onclick=play;
+let started=false;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!started){started=true;play()}}),{threshold:.35});
+io.observe($('app'));
+
+/* ---------- gap bars ---------- */
+const go=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.track i').forEach(i=>i.style.transform='scaleX('+i.dataset.w/100+')');go.disconnect()}}),{threshold:.3});
+go.observe($('gaps'));
+
+/* ---------- checklist ---------- */
+const L={
+ res:{k:'Living in India',items:[
+  ['Encumbrance Certificate','From the Sub-Registrar, showing no hidden mortgage, lien or case.',1],
+  ['Khata, Property Card, 7/12 or Patta','Mutation record in the seller\'s name. Khata A, not B, in Karnataka.',1],
+  ['Occupancy Certificate','Confirms the building matches the sanctioned plan. Its absence is a major red flag.',1],
+  ['RERA registration of the project','Mandatory above 500 sq m or 8 units. Check the number on the state portal.',1],
+  ['Latest property-tax receipts','Up-to-date municipal tax with no arrears.',0],
+  ['Society no-dues and transfer NOC','From the owners\' association, for a resale flat.',0]]},
+ nri:{k:'NRI or OCI',items:[
+  ['FEMA eligibility confirmed','Residential and commercial are allowed. Agricultural land and farmhouses are not, except by inheritance or gift.',1],
+  ['Passport and visa, OCI or PIO card','Proof of status for KYC and registration.',1],
+  ['PAN card','Needed for registration and any tax filing in India.',1],
+  ['Payment through NRE, NRO or FCNR','Normal banking channels only. No foreign-currency cash.',1],
+  ['Inward remittance proof','Keeps the door open to taking the money back out later.',0],
+  ['Overseas and Indian address proof','For KYC with the bank, builder and registrar.',0]]}};
+const st={res:{},nri:{}};let tab='res';
+function draw(){const d=L[tab];
+ $('list').innerHTML=d.items.map((it,i)=>`<button class="item" type="button" role="checkbox" aria-checked="${!!st[tab][i]}" data-i="${i}"><span class="bx">✓</span><span><b>${it[0]}</b>${it[2]?'<span class="crit" style="display:inline;white-space:nowrap">Must have</span>':''}<span>${it[1]}</span></span></button>`).join('');
+ const n=Object.values(st[tab]).filter(Boolean).length,t=d.items.length;
+ $('pf').style.transform='scaleX('+n/t+')';$('pl').textContent=`${n} of ${t} collected · ${Math.round(n/t*100)}%`;$('pk').textContent=d.k}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;const i=b.dataset.i;st[tab][i]=!st[tab][i];draw()});
+const setTab=t=>{tab=t;$('tRes').setAttribute('aria-selected',t==='res');$('tNri').setAttribute('aria-selected',t==='nri');draw()};
+$('tRes').onclick=()=>setTab('res');$('tNri').onclick=()=>setTab('nri');
+draw();
+}
+</script>
+<script src="../js/site-header.js"></script></body></html>
