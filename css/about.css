@@ -1,7 +1,7 @@
 /* About: six things to pick up. Type, colour, corners and springs come from theme.css. */
 @font-face{font-family:'Playfair Display';font-weight:500;font-display:swap;src:url(../fonts/playfair-500.woff2) format('woff2')}@font-face{font-family:'Playfair Display';font-weight:600;font-display:swap;src:url(../fonts/playfair-600.woff2) format('woff2')}
 body{font-weight:400}
-.a-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,27vw,400px);gap:clamp(24px,5vw,80px);align-items:end;padding:clamp(40px,6vw,88px) 0 clamp(40px,5vw,72px)}
+.a-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,27vw,400px);gap:clamp(24px,5vw,80px);align-items:center;padding:clamp(40px,7vw,104px) 0 clamp(40px,5vw,72px)}
 .a-top h1{margin:0;font-size:var(--t-display);line-height:.98;text-transform:uppercase}.a-top p{margin:24px 0 0;max-width:36ch;font-size:var(--t-deck);line-height:1.4}
 /* the reel: waits for Play, then plays with sound, never taller than the window */
 .reel{position:relative;width:100%;max-width:max(220px,calc((100svh - 170px)*.5625));margin-left:auto;aspect-ratio:9/16;border-radius:var(--r-m);overflow:hidden;background:#fff}.reel video{display:block;width:100%;height:100%;object-fit:cover}
