@@ -10,3 +10,26 @@
 /* Fewer text sizes */
 .home :is(.lno,.lkind,.ltags .lt,.wd figcaption .wd-y){font-size:var(--fs-small)}
 .home :is(.lg,.b-in,.cline){font-size:var(--t-lead);line-height:1.45}
+
+/* Space between sections: most around the work and the art, less between the short sections at the end */
+.home{--gap-l:clamp(112px,15vw,248px);--gap-m:clamp(88px,9vw,152px);--gap-s:clamp(64px,6vw,104px)}
+.home .rnote,.home #work,.home .art{margin-bottom:var(--gap-l)}
+.home #words,.home #blog{margin-bottom:var(--gap-m)}
+.home #about{margin-bottom:var(--gap-s)}
+.home .art{padding:clamp(96px,12vw,208px) 0}
+
+/* Reel: one more row in the work grid, in the same ruled style */
+.home .wreel{grid-column:1/-1;display:flex;align-items:center;gap:clamp(18px,2vw,28px);margin:0 -1px -1px 0;padding:clamp(16px,1.6vw,22px) clamp(18px,2vw,28px);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .25s}
+.home .wreel:hover,.home .wreel:focus-visible{background:var(--surface)}
+.home .wreel img{flex:none;width:clamp(72px,7vw,104px);height:auto;aspect-ratio:1;object-fit:cover;object-position:50% 18%}
+.home .wr-t{flex:1;display:grid;gap:6px;min-width:0}
+.home .wreel .lkind{text-align:left}
+.home .wreel .wline{margin:0}
+.home .wreel .wgo{margin:0;flex:none}
+@media (max-width:640px){.home .wreel{flex-wrap:wrap}.home .wr-t{flex:1 1 calc(100% - 100px)}.home .wreel .wgo{margin-left:90px}}
+
+/* Objects drawn in the style of the character in the hero (js/pals.js) */
+.home .pal-pencil{width:clamp(150px,15vw,232px);margin-top:clamp(28px,3vw,48px)}
+.home .pal-plane{position:absolute;right:clamp(20px,6vw,104px);top:clamp(-8px,1vw,20px);width:clamp(120px,21vw,320px)}
+@media (max-width:1000px){.home .pal-plane{top:-40px;width:96px}}
+@media (max-width:760px){.home .pal-pencil{display:none}}

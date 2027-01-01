@@ -36,3 +36,5 @@ h1,.b-h,.bp h2,.bp h3{font-family:'Red Hat Text',Figtree,system-ui,sans-serif;fo
 .b-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:32px 0 44px;border-top:1px solid var(--line);color:var(--mut);font-size:var(--fs-small);font-weight:400}.b-foot a{color:var(--ink);min-height:24px}
 @media (max-width:640px){.bp-top,.b-top{padding-top:20px}.b-r{grid-template-columns:112px minmax(0,1fr);gap:6px 16px;padding:20px 0}.b-r .t{font-size:19px;line-height:1.2}.b-r .m{gap:2px 12px}.b-r .go{display:none}.b-r .th{align-self:start;border-radius:var(--r-s)}.bp-end{padding:22px}.sh-crumb [aria-current]{max-width:34vw}}
 @media print{.sh,.b-back,.pts,.bp-end,.b-more{display:none}}
+
+.b-top{position:relative}.pal-quote{position:absolute;right:clamp(0px,4vw,64px);bottom:clamp(36px,5vw,72px);width:clamp(120px,20vw,300px)}@media (max-width:760px){.b-top .pal-quote{display:none}}
