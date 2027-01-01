@@ -10,10 +10,10 @@
       so on an empty background nothing shows. The Art section is always dark, so the
       ruler and the fades are drawn twice, light and dark, and cut at that section's
       edges; each letter takes the colours of the section it is over.
-   Hidden on small or touch screens. With reduced motion the names step, they do not fly. */
+   Shown only where the page margin has room for the names (1720px and up, with a mouse), so they never cover the content. With reduced motion the names step, they do not fly. */
 (function(){
   var SECTIONS=[['.hero-intro','Intro'],['#deep','In depth'],['#work','Work'],['#art','Art'],['#about','About'],['#blog','Blog'],['#contact','Contact']];
-  var mq=window.matchMedia?matchMedia('(min-width:1100px) and (hover:hover) and (pointer:fine)'):null;
+  var mq=window.matchMedia?matchMedia('(min-width:1720px) and (hover:hover) and (pointer:fine)'):null;
   if(!mq||!mq.matches)return;
   var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var secs=SECTIONS.map(function(s){return{el:document.querySelector(s[0]),name:s[1].toUpperCase()}}).filter(function(s){return s.el});
@@ -90,7 +90,7 @@
   function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
   function tint(cur){return 'color-mix(in srgb,var(--ink) '+Math.round(cur*100)+'%,var(--mut))'}
   function paint(sp,c){if(sp._c!==c){sp._c=c;sp.style.color=c}}
-  var vw=0,vh=0,raf=0,lastW=0;
+  var vw=0,vh=0,raf=0,lastW=0,edge=document.querySelector('.wgrid');
   function draw(){
     raf=0;vw=document.documentElement.clientWidth;vh=window.innerHeight;
     if(vw!==lastW){lastW=vw;measure()}
@@ -120,8 +120,9 @@
       var t=T[i],cur=t*(1-(i+1<n?T[i+1]:0));up+=t;
       wT=Math.max(wT,s.w/BIG*(SMALLPX+(s.big-SMALLPX)*cur)*t);wB=Math.max(wB,s.w/BIG*SMALLPX*(1-t));
     });
-    each(padT,function(e){e.style.opacity=T[0].toFixed(3);e.style.width=(PAD+wT+76).toFixed(0)+'px';e.style.height=(TOP+up*LINE+BIG*.5+72).toFixed(0)+'px'});
-    each(padB,function(e){e.style.opacity=clamp((n-up)*2).toFixed(3);e.style.width=(PAD+wB+76).toFixed(0)+'px';e.style.height=(34+(n-up)*LINE+72).toFixed(0)+'px'});
+    var gut=edge?Math.max(0,vw-edge.getBoundingClientRect().right):1e4;   /* the fades stop where the content starts */
+    each(padT,function(e){e.style.opacity=T[0].toFixed(3);e.style.width=Math.min(gut,PAD+wT+76).toFixed(0)+'px';e.style.height=(TOP+up*LINE+BIG*.5+72).toFixed(0)+'px'});
+    each(padB,function(e){e.style.opacity=clamp((n-up)*2).toFixed(3);e.style.width=Math.min(gut,PAD+wB+76).toFixed(0)+'px';e.style.height=(34+(n-up)*LINE+72).toFixed(0)+'px'});
     var right=vw-PAD;
     secs.forEach(function(s,i){
       var t=T[i],cur=t*(1-(i+1<n?T[i+1]:0));            /* 1 while this is the current name */
