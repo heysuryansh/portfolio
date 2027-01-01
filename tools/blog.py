@@ -98,7 +98,7 @@ def page(title, desc, crumb, body, extra='', shape=''):
 <main class="bw" id="main" tabindex="-1">
 {body}
 </main>
-<footer class="bw"><div class="b-foot"><span>© 2026 Suryansh Srivastava</span><a href="/#blog">Back to the home page</a></div></footer>
+<footer class="bw"><div class="b-foot"><span>© 2027 Suryansh Srivastava</span><a href="/#blog">Back to the home page</a></div></footer>
 <script src="../js/site-header.js"></script>{shape}</body></html>
 '''
 def crumb(*c): return '<nav class="sh-crumb" aria-label="Breadcrumb">' + ''.join('<span aria-hidden="true">/</span>' + (f'<a href="{u}">{E(t)}</a>' if u else f'<span aria-current="page">{E(t)}</span>') for t, u in c) + '</nav>'
