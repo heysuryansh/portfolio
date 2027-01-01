@@ -117,7 +117,7 @@ for i, p in enumerate(posts):
     (out/f'{p["slug"]}.html').write_text(page(p['title'], desc, crumb(('Blog', '/blog/index.html'), (p['title'], None)), body, f'<link rel="canonical" href="{E(p["url"])}">' if p['src'] == 'Medium' else ''))
 
 n = lambda s: sum(p['src'] == s for p in posts)
-body = f'''<header class="b-top">{back("/", "Home")}<h1>Blog</h1><p>Notes on design systems, AI and the things I collect. First published on Medium and LinkedIn.</p></header>
+body = f'''<header class="b-top"><i class="pal-quote" data-pal="quote"></i>{back("/", "Home")}<h1>Blog</h1><p>Notes on design systems, AI and the things I collect. First published on Medium and LinkedIn.</p></header>
 <div class="b-f" role="group" aria-label="Filter by source"><button type="button" aria-pressed="true" data-f="">All<sup>{len(posts)}</sup></button><button type="button" aria-pressed="false" data-f="Medium">Medium<sup>{n("Medium")}</sup></button><button type="button" aria-pressed="false" data-f="LinkedIn">LinkedIn<sup>{n("LinkedIn")}</sup></button></div>
 <ul class="b-l" id="posts" style="margin-bottom:clamp(56px,7vw,104px)">
 ''' + '\n'.join(row(p, '/blog/') for p in posts) + '''
@@ -138,7 +138,7 @@ body = f'''<header class="b-top">{back("/", "Home")}<h1>Blog</h1><p>Notes on des
   }).catch(function(){});
 })();
 </script>'''
-(out/'index.html').write_text(page('Blog', 'Notes on design systems, AI and collecting, from Medium and LinkedIn.', crumb(('Blog', None)), body, shape='<script src="../js/points.js" data-shape="quote" data-scale=".8" data-soft=".6" data-alpha=".6" defer></script>'))
+(out/'index.html').write_text(page('Blog', 'Notes on design systems, AI and collecting, from Medium and LinkedIn.', crumb(('Blog', None)), body, shape='<script src="../js/pals.js" defer></script>'))
 
 # the short Blog section: the three newest posts, used on the home page and the Work page
 LATEST = 3
