@@ -1,0 +1,12 @@
+/* Home page only: one loud line (the headline), then plain sentence-case labels */
+.home .h3{font-size:clamp(32px,4.1vw,64px);line-height:1.06;text-transform:none;letter-spacing:-.025em;text-wrap:balance;max-width:17ch}
+.home .ab-l .h3,.home #blog .h3,.home .art-head .h3{max-width:12ch}
+
+/* Quotes: one sentence each, large enough to read while scrolling */
+.home .wd p{font-size:var(--t-lead);line-height:1.4;letter-spacing:-.01em}
+.home .wd-1{padding:clamp(28px,3vw,44px) 0;gap:28px}
+.home .wd-1 p{max-width:22ch;font:700 clamp(28px,3.2vw,48px)/1.14 'Red Hat Text',Figtree,system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance}
+
+/* Fewer text sizes */
+.home :is(.lno,.lkind,.ltags .lt,.wd figcaption .wd-y){font-size:var(--fs-small)}
+.home :is(.lg,.b-in,.cline){font-size:var(--t-lead);line-height:1.45}
