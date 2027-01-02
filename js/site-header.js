@@ -7,7 +7,7 @@ var link=h.querySelector('.sh-nav a[href="/work/index.html"]');if(!link)return;
 var here=(location.pathname.split('/').pop()||'').replace(/\.html$/,'');
 var cs=C.some(function(c){return c[0]===here})&&h.querySelector('.sh-crumb'); /* case pages list every case; other pages get the menu on phones only */
 var b=document.createElement('button');b.type='button';b.className='sh-work';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','sh-menu');
-b.innerHTML=(cs?'<span class="sh-l">Work <span class="sh-cnt">10</span></span>':'')+'<span class="sh-s">Menu</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>';
+b.innerHTML=(cs?'<span class="sh-l">Work</span>':'')+'<span class="sh-s">Menu</span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9L12 15L18 9"/></svg>';
 if(cs)link.replaceWith(b);else{b.className+=' sh-ph';link.classList.add('sh-wk');link.before(b)}
 var m=document.createElement('nav');m.className='sh-menu';m.id='sh-menu';m.setAttribute('aria-label',cs?'Case studies':'Menu');if(!cs)m.className+=' sh-ph';
 var about=h.querySelector('.sh-nav a[href$="about.html"]'),more='<div class="sh-more"><a href="/about.html"'+(here==='about'?' aria-current="page"':'')+'>About</a><a href="/resume.html"'+(here==='resume'?' aria-current="page"':'')+'>Resume</a></div>';
