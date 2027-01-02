@@ -53,7 +53,7 @@ s:'<div class="field"></div><div class="app">'
 +'<span class="av"><span style="background:#522dd8">DK</span><span style="background:#01579b">MP</span><span style="background:#b35300">JS</span></span></div>'
 +'<div class="inr"><div class="bh"><span><b>Reports</b><em>48 reports in the last 30 days</em></span>'
 +'<span class="btnp">+ New Report</span></div>'
-+'<div class="tabs"><span class="on">All<u>48</u></span><span>Pending<u>11</u></span><span>Investigating<u>12</u></span><span>Closed<u>29</u></span></div>'
++'<div class="tabs"><span class="on">All<u>48</u></span><span>Pending<u>7</u></span><span>Investigating<u>12</u></span><span>Closed<u>29</u></span></div>'
 +'<div class="filters"><span>Area: All</span><span>Severity</span><span>Last 30 days</span><span class="r">Sort: Updated</span></div>'
 +'<table><tr><th style="width:17%">ID</th><th>Report</th><th style="width:23%">Severity</th><th style="width:27%">Status</th></tr>'
 +row('NM-1042','Valve leak near Pump Bay 3','Utilities','Medium','#b35300','Pending review','#b35300',0)
