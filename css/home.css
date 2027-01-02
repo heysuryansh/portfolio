@@ -1,5 +1,7 @@
 /* Home page only: one loud line (the headline), then plain sentence-case labels */
-.home .h3{font-size:clamp(32px,4.1vw,64px);line-height:1.06;text-transform:none;letter-spacing:-.025em;text-wrap:balance;max-width:17ch}
+/* Two heading sizes: .big for the work and the art, the smaller one for every other section */
+.home .h3{font-size:clamp(26px,2.6vw,42px);line-height:1.06;text-transform:none;letter-spacing:-.025em;text-wrap:balance;max-width:17ch}
+.home .h3.big{font-size:clamp(36px,5vw,80px)}
 .home .ab-l .h3,.home #blog .h3,.home .art-head .h3{max-width:12ch}
 
 /* Quotes: one sentence each, large enough to read while scrolling */
@@ -13,10 +15,13 @@
 
 /* Space between sections: most around the work and the art, less between the short sections at the end */
 .home{--gap-l:clamp(112px,15vw,248px);--gap-m:clamp(88px,9vw,152px);--gap-s:clamp(64px,6vw,104px)}
-.home .rnote,.home #work,.home .art{margin-bottom:var(--gap-l)}
+.home #work,.home .art{margin-bottom:var(--gap-l)}
+.home .facts{margin-bottom:var(--gap-s)}
 .home #words,.home #blog{margin-bottom:var(--gap-m)}
 .home #about{margin-bottom:var(--gap-s)}
-.home .art{padding:clamp(96px,12vw,208px) 0}
+.home .art{padding:clamp(72px,8vw,144px) 0}
+.home .art-head{margin-bottom:clamp(24px,3vw,48px)}
+.home .art-links{gap:8px 32px;margin-top:32px}
 
 /* Reel: one more row in the work grid, in the same ruled style */
 .home .wreel{grid-column:1/-1;display:flex;align-items:center;gap:clamp(18px,2vw,28px);margin:0 -1px -1px 0;padding:clamp(16px,1.6vw,22px) clamp(18px,2vw,28px);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:background .25s}
