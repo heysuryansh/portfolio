@@ -154,15 +154,17 @@ function textish(el){
   }
   return big&&t>40;
 }
+/* a part that stacks on a narrow window gets its own columns back when the window widens */
+function keep(el){el._k=[el.style.gridTemplateColumns,el.style.rowGap,el.style.flexWrap];el.setAttribute('data-col','')}
 function collapse(el){
   var cs=getComputedStyle(el);
   if(cs.display==='grid'||cs.display==='inline-grid'){
     var cols=cs.gridTemplateColumns.split(' ').filter(Boolean);
     if(cols.length>1){var mn=Math.min.apply(null,cols.map(parseFloat));
-      if(mn<250&&textish(el)){el.style.gridTemplateColumns='1fr';el.style.rowGap='18px';el.setAttribute('data-col','');}}
+      if(mn<250&&textish(el)){keep(el);el.style.gridTemplateColumns='1fr';el.style.rowGap='18px';}}
   }else if(cs.display==='flex'&&cs.flexDirection.indexOf('row')===0&&el.children.length>1&&el.scrollWidth>el.clientWidth+1&&textish(el)){
-    el.style.flexWrap='wrap';el.setAttribute('data-col','');
-    for(var c=el.firstElementChild;c;c=c.nextElementSibling){if(c.offsetWidth>el.clientWidth){c.style.maxWidth='100%';}}
+    keep(el);el.style.flexWrap='wrap';
+    for(var c=el.firstElementChild;c;c=c.nextElementSibling){if(c.offsetWidth>el.clientWidth){c._m=c.style.maxWidth;c.setAttribute('data-mw','');c.style.maxWidth='100%';}}
   }
 }
 function walk(el,depth){
@@ -184,7 +186,8 @@ function walk(el,depth){
   }
 }
 function fit(){
-  var z=main.querySelectorAll('[data-fit]');for(var i=0;i<z.length;i++){z[i].style.zoom='';z[i].removeAttribute('data-fit');}var q=main.querySelectorAll('[data-col]');for(var j=0;j<q.length;j++){q[j].style.gridTemplateColumns='';q[j].style.rowGap='';q[j].style.flexWrap='';q[j].removeAttribute('data-col');}
+  var z=main.querySelectorAll('[data-fit]');for(var i=0;i<z.length;i++){z[i].style.zoom='';z[i].removeAttribute('data-fit');}var q=main.querySelectorAll('[data-col]');for(var j=0;j<q.length;j++){var k=q[j]._k;q[j].style.gridTemplateColumns=k[0];q[j].style.rowGap=k[1];q[j].style.flexWrap=k[2];q[j].removeAttribute('data-col');}
+  main.querySelectorAll('[data-mw]').forEach(function(c){c.style.maxWidth=c._m;c.removeAttribute('data-mw')});
   var vw=document.documentElement.clientWidth;
   if(fixed){
     var reflow=vw<900;document.documentElement.classList.toggle('reflow',reflow);
