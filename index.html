@@ -218,10 +218,6 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 .hero-kicker{margin:0 0 26px;font-size:var(--fs-body);font-weight:500;line-height:1.4;color:var(--ink)}
 .h1 .acc{color:var(--accent)}
 .hero-acts{display:flex;flex-wrap:wrap;gap:12px}
-.wfill-box{aspect-ratio:808/582;border-radius:var(--r-m);background:var(--vzbg);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3vw,44px)}
-.wfill-h{margin:0;font-size:var(--t-card);font-weight:700;line-height:1.05;letter-spacing:-.02em;color:var(--ink);font-family:'Red Hat Text',Figtree,system-ui,sans-serif}
-.wfill-p{margin:12px 0 24px;font-size:var(--fs-body);line-height:1.5;font-weight:400;color:var(--ink2);max-width:28em}
-@media (max-width:860px){.wfill{display:none}}
 .kv .k{font-size:var(--fs-label)}
 .kv{font-size:var(--fs-body);font-weight:400}
 .foot{font-size:var(--fs-small)}
@@ -266,17 +262,7 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 .wcard:hover .media .cv{filter:brightness(96%)}
 @media (prefers-reduced-motion:reduce){.wcard .media .cv{transition:none}}
 </style>
-<link rel="stylesheet" href="css/work.css"><style>
-/* the resume note sits as one full-width row just under the numbers */
-.facts:has(+.rnote){margin-bottom:clamp(24px,3vw,40px)}
-.rnote{margin-bottom:clamp(96px,12vw,200px)}
-.rnote .wfill{display:block!important;border:1px solid var(--line)}
-.rnote .wfill-box{aspect-ratio:auto;border-radius:0;background:none;flex-direction:row;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:20px 40px;padding:clamp(24px,2.6vw,36px) clamp(18px,2vw,28px)}
-.rnote .wfill-h{font-size:var(--t-card);line-height:1.1}
-.rnote .wfill-p{margin:0;flex:1 1 18em;max-width:none}
-.rnote .wfill .cbtns{margin:0}
-</style>
+<link rel="stylesheet" href="css/work.css">
 <link rel="stylesheet" href="css/home.css"></head><body class="home"><a class="skip" href="#main">Skip to content</a><script src="js/loaders.js"></script><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg-refract" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="n"></feTurbulence><feGaussianBlur in="n" stdDeviation="2" result="nb"></feGaussianBlur><feDisplacementMap in="SourceGraphic" in2="nb" scale="38" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg><main class="pg" id="page">
 <header class="sh"><div class="sh-in"><a class="sh-name" href="/">Suryansh Srivastava</a><nav class="sh-nav" aria-label="Main"><a href="/work/index.html">Work</a><a class="sh-opt" href="/about.html">About</a><a class="sh-opt" href="/resume.html">Resume</a><button class="tsw" type="button" aria-label="Switch between light and dark" data-tip="Light or dark"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 18C15.31 18 18 15.31 18 12C18 8.69 15.31 6 12 6C8.69 6 6 8.69 6 12C6 15.31 8.69 18 12 18Z"/> <path d="M22 12L23 12"/> <path d="M12 2V1"/> <path d="M12 23V22"/> <path d="M20 20L19 19"/> <path d="M20 4L19 5"/> <path d="M4 20L5 19"/> <path d="M4 4L5 5"/> <path d="M1 12L2 12"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.51C3 16.75 7.25 21 12.49 21C16.22 21 19.45 18.85 21 15.73C12.49 15.73 8.27 11.51 8.27 3C5.15 4.55 3 7.78 3 11.51Z"/></svg></button><a class="sh-cta" href="#contact"><span class="l">Get in touch</span><span class="s">Contact</span></a></nav></div></header>
 <section class="wrap block hero-intro" id="main" tabindex="-1"><div class="hero-grid"><div class="hero-text">
@@ -319,9 +305,8 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 <div class="fact"><b>628 to 0</b><span>automated accessibility violations in Raven’s design system</span></div>
 <div class="fact"><b data-n="4">4</b><span>products on one design system I designed and built</span></div>
 </section>
-<section class="wrap rnote" aria-label="Resume"><div class="wfill"><div class="wfill-box"><p class="wfill-h">Short on time?</p><p class="wfill-p">The resume has every role, award and tool on one page.</p><div class="cbtns"><a class="btn btn-solid" href="/resume.html">Read the resume</a><a class="btn btn-line" href="#contact">Get in touch</a></div></div></div></section>
 <section id="work" class="wrap block">
-<h2 class="h3 wr" style="margin-bottom:28px">Selected work</h2>
+<h2 class="h3 big wr" style="margin-bottom:28px">Selected work</h2>
 <div class="wgrid lineup best">
 <a class="wcard deep" data-cat="ai" href="/work/raven-copilot.html" style="--a:#74bcff;--on:#10222e">
 <div class="lhd"><span class="lno">01</span><span class="lkind">Product design</span></div>
@@ -386,12 +371,12 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
 <p class="wd-all"><a class="btn btn-line" href="https://www.linkedin.com/in/suryansh-srivastava/details/recommendations/" target="_blank" rel="noopener">Read all 12 on LinkedIn <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 19L19 6M19 6V18.48M19 6H6.52"/></svg></a></p>
 </section><section id="art" class="art on-band">
 <div class="wrap">
-<div class="art-head"><h2 class="h3 wr">Art and photography</h2>
+<div class="art-head"><h2 class="h3 big wr">Art and photography</h2>
 <p class="lg sx">I studied fine art at the College of Art, Delhi, before I designed screens. These are my photos, from Spiti and Lahaul to Bengaluru, set as magazine covers, and the latest posts from my art account, @coolcom.in.</p></div>
 <style>
 /* the framed carousel: a plain framed image, with the lit 3D version (js/art-print.js) fading in on top */
 .art{overflow-x:clip}
-.print{--h:clamp(630px,69vw,min(1140px,94vh));position:relative;width:100vw;margin-left:calc(50% - 50vw);height:var(--h);display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.print{--h:clamp(600px,62vw,min(1040px,86vh));position:relative;width:100vw;margin-left:calc(50% - 50vw);height:var(--h);display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .print-f{--p:clamp(18px,3.1vw,52px);--b:clamp(8px,1.1vw,17px);padding:var(--p);background:#f3f1ec;border:var(--b) solid #17130f;outline:1px solid rgba(237,237,237,.16);pointer-events:none}
 .print-f img{display:block;width:auto;height:auto;max-width:calc(86vw - 2*(var(--p) + var(--b)));max-height:calc(var(--h)*.8 - 2*(var(--p) + var(--b)))}
 /* The same lamp, tilt and ink without WebGL (some apps switch it off). --lx --ly: the lamp on the wall. --fx --fy: on the frame. --tx --ty: the tilt, -1 to 1. */
@@ -520,23 +505,7 @@ html[data-theme="dark"] .fact b{color:var(--accent)}
   },{rootMargin:'900px 0px'}).observe(box);
 })();
 </script>
-<div class="art-links"><a class="lu" href="https://www.behance.net/gallery/86296731/Spiti-and-Lahaul" rel="noopener">See the Spiti and Lahaul series</a><a class="lu" href="https://www.behance.net/gallery/78928461/Ramayana-Kannada-version-folktale-(Graphic-Narration)" rel="noopener">See the Ramayana ink story</a></div>
-<style>
-.ig{margin-top:clamp(72px,9vw,128px);padding-top:clamp(40px,5vw,64px);border-top:.5px solid var(--hair)}
-.ig-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.ig-t{margin:0;font:700 var(--t-card)/1.15 'Red Hat Text',Figtree,system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink)}
-.ig-t a{color:inherit;text-decoration:none}
-.ig-t a:hover{text-decoration:underline;text-underline-offset:4px}
-.ig-n{margin:8px 0 0;font-size:var(--fs-body);color:var(--mut)}
-.ig-cta{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
-.ig-follow{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font:500 var(--fs-small)/1 Figtree,system-ui,sans-serif;text-decoration:none;transition:background .3s}
-.ig-follow:hover{background:var(--ink2)}
-.ig-follow:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-</style>
-<div class="ig" id="ig">
-<div class="ig-head"><div><h3 class="ig-t"><a href="https://www.instagram.com/coolcom.in/" rel="noopener">@coolcom.in</a> on Instagram</h3><p class="ig-n">My art account, <span class="ig-c">695</span> posts and counting.</p></div></div>
-<div class="ig-cta"><a class="ig-follow" href="https://www.instagram.com/coolcom.in/" rel="noopener">Follow @coolcom.in</a><a class="lu" href="https://www.instagram.com/coolcom.in/" rel="noopener">See all <span class="ig-c">695</span> posts on Instagram</a></div>
-</div>
+<div class="art-links"><a class="lu" href="https://www.behance.net/gallery/86296731/Spiti-and-Lahaul" rel="noopener">See the Spiti and Lahaul series</a><a class="lu" href="https://www.behance.net/gallery/78928461/Ramayana-Kannada-version-folktale-(Graphic-Narration)" rel="noopener">See the Ramayana ink story</a><a class="lu" href="https://www.instagram.com/coolcom.in/" rel="noopener">See all <span class="ig-c">695</span> posts on Instagram</a></div>
 </div></section><section id="about" class="wrap block">
 <div class="split" style="display:grid;grid-template-columns:1fr 1.4fr;gap:64px">
 <div class="ab-l"><h2 class="h3 wr">About</h2><i class="pal-pencil" data-pal="pencil"></i></div>
