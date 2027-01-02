@@ -12,7 +12,6 @@ html[data-theme="dark"] .sh.glass .sh-in{background:color-mix(in srgb,var(--surf
 .sh-nav>a:not(.sh-cta){font-size:var(--fs-small);font-weight:500;line-height:1;color:var(--ink);text-decoration:none;white-space:nowrap;transition:opacity .25s}
 .sh-nav>a:not(.sh-cta):hover{opacity:.65}
 .sh-nav>a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-.sh-cnt{color:var(--mut);font-size:var(--fs-tag);margin-left:2px;font-variant-numeric:tabular-nums}
 .sh .sh-cta{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-size:var(--fs-small);font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .25s}
 .sh .sh-cta:hover{background:var(--ink-hover)!important}
 /* keep the CTA label readable whatever page styles or theme sit around it */
@@ -25,7 +24,7 @@ html[data-theme="dark"] .sh.glass .sh-in{background:color-mix(in srgb,var(--surf
 @media (max-width:900px){.sh-crumb{display:none}}
 @media (max-width:640px){.sh{top:8px;padding:0 4px}.sh-in{margin:0;height:52px;padding-left:15px;gap:10px}.sh-nav{gap:14px}.sh-opt{display:none}.sh .sh-cta{height:44px;padding:0 14px;font-size:var(--fs-label)}}
 .sh-cta .s{display:none}
-@media (max-width:480px){.sh-in{padding:0 8px 0 15px}.sh-nav{gap:12px}.sh-cnt{display:none}.sh-name{font-size:var(--fs-body)}.sh-cta .l{display:none}.sh-cta .s{display:inline}.sh .sh-cta{padding:0 12px}}
+@media (max-width:480px){.sh-in{padding:0 8px 0 15px}.sh-nav{gap:12px}.sh-name{font-size:var(--fs-body)}.sh-cta .l{display:none}.sh-cta .s{display:inline}.sh .sh-cta{padding:0 12px}}
 @media print{.sh{display:none}}
 /* Work menu on case pages: every case one click away */
 .sh-work{appearance:none;border:0;background:none;padding:0;font:inherit;font-size:var(--fs-small);font-weight:500;line-height:1;color:var(--ink);display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
